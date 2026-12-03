@@ -42,6 +42,13 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://prj-6b4c9066-d75-metadata-editor.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 
+# The site's own database: the contact form stores its messages here.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "metadata-editor-preview"
+database_id = "b9329374-3861-44d3-9a3c-9a564f12d9ef"
+migrations_dir = "migrations"
+
 [env.production]
 name = "shipsite-site-prj-6b4c9066-d75-metadata-editor"
 workers_dev = true
@@ -59,5 +66,11 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6b4c9066-d75-metadata-editor.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-6b4c9066-d75-metadata-editor.eddyaipt.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "metadata-editor-production"
+database_id = "ee88d21d-cd61-45cf-b857-3ac9fbd6bfcb"
+migrations_dir = "migrations"

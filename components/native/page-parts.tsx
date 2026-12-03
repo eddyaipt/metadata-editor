@@ -1,0 +1,309 @@
+import type { ReactNode } from "react";
+
+// The pieces every inner page is composed from. They render the approved copy
+// in the order content/<page>.json puts it in: a page maps over `sections`, so
+// the owner can reorder them from the Studio without touching this code.
+
+export type Cta = { label: string; href: string; primary?: boolean };
+export type ListEntry = string | { title?: string; body?: string };
+export type PageTableRow =
+  | (string | number)[]
+  | { cells?: (string | number)[]; status?: string; recordKey?: string };
+
+export type PageTable = {
+  head?: string[];
+  columns?: string[];
+  rows?: PageTableRow[];
+  caption?: string;
+  lastCheckedAt?: string;
+};
+
+/** A row of a content table, whichever shape the copy writes it in. */
+function cellsOf(row: PageTableRow): (string | number)[] {
+  if (Array.isArray(row)) return row;
+  return Array.isArray(row.cells) ? row.cells : [];
+}
+export type PageSection = {
+  id: string;
+  title?: string;
+  body?: string;
+  items?: ListEntry[];
+  steps?: ListEntry[];
+  table?: PageTable;
+};
+export type FaqEntry = { question: string; answer: string };
+export type PageBody = {
+  h1?: string;
+  heroText?: string;
+  eyebrow?: string;
+  description?: string;
+  ctas?: Cta[];
+  sections?: PageSection[];
+  faq?: FaqEntry[];
+};
+
+export function pageBody(content: unknown): PageBody {
+  return (content ?? {}) as PageBody;
+}
+
+// Copy carries two inline marks: [a link](/a/path/) and **emphasis**.
+const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+
+export function Inline({ text }: { text?: string }): ReactNode {
+  if (!text) return null;
+  const parts: ReactNode[] = [];
+  const re = new RegExp(TOKEN);
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    if (m[1] && m[2]) {
+      const external = /^https?:/i.test(m[2]);
+      parts.push(
+        <a key={`l${m.index}`} href={m[2]} {...(external ? { rel: "noreferrer" } : {})}>
+          {m[1]}
+        </a>,
+      );
+    } else if (m[3]) {
+      parts.push(<strong key={`s${m.index}`}>{m[3]}</strong>);
+    }
+    last = m.index + m[0].length;
+    if (re.lastIndex === m.index) re.lastIndex += 1;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+export function Paragraphs({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <>
+      {text
+        .split(/\n{2,}/)
+        .map((chunk) => chunk.replace(/\s*\n\s*/g, " ").trim())
+        .filter(Boolean)
+        .map((chunk, i) => (
+          <p key={i}>
+            <Inline text={chunk} />
+          </p>
+        ))}
+    </>
+  );
+}
+
+export function PageHero({
+  title,
+  lead,
+  cta,
+}: {
+  title?: string;
+  lead?: string;
+  cta?: Cta;
+}) {
+  return (
+    <header className="page-hero">
+      <h1>{title}</h1>
+      {lead ? (
+        <p className="page-lede">
+          <Inline text={lead} />
+        </p>
+      ) : null}
+      {cta ? (
+        <p className="page-hero-action">
+          <a className={`btn ${cta.primary ? "btn--primary" : "btn--outline"}`} href={cta.href}>
+            {cta.label}
+          </a>
+        </p>
+      ) : null}
+    </header>
+  );
+}
+
+function TableBlock({ table, checkedLabel }: { table: PageTable; checkedLabel?: string }) {
+  const head = table.head ?? table.columns ?? [];
+  const rows: PageTableRow[] = table.rows ?? [];
+  if (!head.length && !rows.length) return null;
+  const checked = (table as { source?: string }).source ? table.lastCheckedAt : undefined;
+  let checkedText = "";
+  if (checked) {
+    const d = new Date(`${checked}T00:00:00Z`);
+    checkedText = Number.isNaN(d.getTime())
+      ? checked
+      : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  }
+  const columnLabel = (c: number) => {
+    const cols = (table as { columns?: unknown[] }).columns;
+    return cols && cols[c] != null ? String(cols[c]) : head[c] != null ? String(head[c]) : undefined;
+  };
+  return (
+    <>
+      <div className="table-wrap" tabIndex={0}>
+        <table>
+          {head.length ? (
+            <thead>
+              <tr>
+                {head.map((h, i) => (
+                  <th key={i} scope="col">
+                    <Inline text={h} />
+                  </th>
+                ))}
+              </tr>
+            </thead>
+          ) : null}
+          <tbody>
+            {rows.map((row, r) => (
+              <tr key={r}>
+                {cellsOf(row).map((cell, c) =>
+                  c === 0 ? (
+                    <th key={c} scope="row">
+                      <Inline text={String(cell)} />
+                    </th>
+                  ) : (
+                    <td key={c} data-label={columnLabel(c)}>
+                      <Inline text={String(cell)} />
+                    </td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {checked ? (
+        <p className="table-note">
+          {checkedLabel ? `${checkedLabel} ` : ""}
+          <time dateTime={checked}>{checkedText}</time>
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+function EntryList({ entries, steps }: { entries: ListEntry[]; steps: boolean }) {
+  if (steps) {
+    return (
+      <ol className="step-list">
+        {entries.map((entry, i) => {
+          const e = typeof entry === "string" ? { title: entry } : entry;
+          return (
+            <li className="step" key={i}>
+              <span className="step-num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <div className="step-text">
+                {e.title ? <h3>{e.title}</h3> : null}
+                {e.body ? (
+                  <p>
+                    <Inline text={e.body} />
+                  </p>
+                ) : null}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    );
+  }
+  return (
+    <ul className="item-cards">
+      {entries.map((entry, i) => {
+        const e = typeof entry === "string" ? { title: entry } : entry;
+        return (
+          <li key={i}>
+            {e.title ? <h3>{e.title}</h3> : null}
+            {e.body ? (
+              <p>
+                <Inline text={e.body} />
+              </p>
+            ) : null}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+export function Section({ section, checkedLabel, after }: { section: PageSection; checkedLabel?: string; after?: import("react").ReactNode }) {
+  const entries = section.steps?.length ? section.steps : section.items ?? [];
+  return (
+    <section className="section" id={section.id}>
+      {section.title ? (
+        <div className="section-head">
+          <h2>{section.title}</h2>
+        </div>
+      ) : null}
+      <div className="section-body">
+        {section.body ? (
+          <div className="prose">
+            <Paragraphs text={section.body} />
+          </div>
+        ) : null}
+        {entries.length ? <EntryList entries={entries} steps={Boolean(section.steps?.length)} /> : null}
+        {section.table ? <TableBlock table={section.table} checkedLabel={checkedLabel} /> : null}
+      </div>
+      {after ? <div className="section-fig">{after}</div> : null}
+    </section>
+  );
+}
+
+// Every page renders its sections in the order the array gives them.
+export function Sections({
+  sections,
+  checkedLabel, after }: {
+  sections?: PageSection[];
+  checkedLabel?: string; after?: Record<string, import("react").ReactNode> }) {
+  if (!sections?.length) return null;
+  return (
+    <>
+      {sections.map((section) => (
+        <Section key={section.id} section={section} checkedLabel={checkedLabel} after={after?.[section.id]} />
+      ))}
+    </>
+  );
+}
+
+export function Faq({
+  title,
+  entries,
+  id,
+}: {
+  title?: string;
+  entries?: FaqEntry[];
+  id?: string;
+}) {
+  if (!entries?.length) return null;
+  return (
+    <section className="section faq" id={id}>
+      {title ? (
+        <div className="section-head">
+          <h2>{title}</h2>
+        </div>
+      ) : null}
+      <div className="section-body">
+        <div className="faq-list">
+          {entries.map((entry, i) => (
+            <details className="faq-item" key={i}>
+              <summary>{entry.question}</summary>
+              <div className="faq-answer">
+                <Paragraphs text={entry.answer} />
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// The page ends back at its own tool, with the tool's own verb.
+export function BackToTool({ href, label }: { href: string; label: string }) {
+  return (
+    <section className="section back-to-tool">
+      <div className="section-body">
+        <a className="btn btn--primary" href={href}>
+          {label}
+        </a>
+      </div>
+    </section>
+  );
+}

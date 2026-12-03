@@ -1,6 +1,10 @@
 import type { ComponentType } from "react";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
+import ContactPage from "./ContactPage";
+import HomePage from "./HomePage";
+import PolicyPage from "./PolicyPage";
+import PricingPage from "./PricingPage";
 
 // The native authoring agent's route mount point — the one platform file that
 // ships empty on purpose.
@@ -30,4 +34,12 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {};
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+  "/": HomePage,
+  "/pricing/": PricingPage,
+  "/contact/": ContactPage,
+  "/privacy/": PolicyPage,
+  "/terms/": PolicyPage,
+  "/cookies/": PolicyPage,
+  "/refund-policy/": PolicyPage,
+};
