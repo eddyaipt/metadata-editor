@@ -54,7 +54,8 @@
             "cells": [
               "Files per batch",
               "1",
-              "25"
+              "25",
+              "200"
             ],
             "status": "working",
             "recordKey": "cmp-files",
@@ -64,7 +65,8 @@
             "cells": [
               "Batch runs a month",
               "0",
-              "30"
+              "30",
+              "200"
             ],
             "status": "working",
             "recordKey": "cmp-runs",
@@ -74,7 +76,8 @@
             "cells": [
               "Saved presets",
               "0",
-              "10"
+              "10",
+              "50"
             ],
             "status": "working",
             "recordKey": "cmp-presets",
@@ -84,7 +87,8 @@
             "cells": [
               "Report exports a month",
               "0",
-              "30"
+              "30",
+              "200"
             ],
             "status": "working",
             "recordKey": "cmp-reports",
@@ -94,7 +98,8 @@
             "cells": [
               "Report file",
               "—",
-              "CSV"
+              "CSV",
+              "CSV + JSON"
             ],
             "status": "working",
             "recordKey": "cmp-report-format",
@@ -104,7 +109,8 @@
             "cells": [
               "What one run gives you",
               "One edited photo in its original format",
-              "Up to 25 files at once, then a diff list to download"
+              "Up to 25 files at once, then a diff list to download",
+              "Up to 200 files at once, then a diff list to download"
             ],
             "status": "working",
             "recordKey": "cmp-output",
@@ -114,6 +120,7 @@
             "cells": [
               "Billing periods sold",
               "Nothing to pay",
+              "Monthly and yearly",
               "Monthly and yearly"
             ],
             "status": "working",

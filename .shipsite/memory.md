@@ -14,10 +14,13 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-03 · Maker chose build: Deliver what the site promises, on the pages as drawn in DESIGN.md (the memory note stands: DESIGN.md's visual_recipe, not the old hero render, is the standard) — why: The plan and the pricing contract do promise batch, presets and CSV/JSON reports (prd.md lines 58-59, 92, 284; done-criteria D10-D16, D23), and the QA tester + QA agent both measured them absent from the editor while /pricing/ sells them. S (from run_49cbf876-ebe-infra-qa)
+- 2026-12-03 · Batch (25 files on Pro, 200 on Studio), saved presets (10/50) and CSV (Pro) / CSV+JSON (Studio) before/after reports are promises the contract and PRD make (parity T4, T8; done-criteria D10–D16, D23): the editor must imp — why: QA blocked /pricing/ because it sells batch/presets/reports the editor does not have; the PRD (lines 58–59, 92, 284), the pricing contract and the backend contract's /api/batch/start, /api/presets, /api/report all own them, so the missing piece is the build, n (from run_49cbf876-ebe-infra-qa)
 
 ## Open issues
-_(none yet)_
+- 2026-12-03 · The site's Content-Security-Policy must allow fonts.gstatic.com (and fonts.googleapis.com) or Instrument Serif and Public Sans never load and every page silently falls back to the system stack. — why: Chromium console on every preview page blocked the two woff2 files; the drawn typography is part of the identity, so this must not come back. (from run_49cbf876-ebe-infra-qa)
 
 ## Lessons
+- 2026-12-03 · Do not claim a device or hardware requirement the tool has not been shown to have — a narrow browser window on a phone is still the tool working. — why: QA sent it back on /terms/ (from copy agent)
+- 2026-12-03 · The editor completes the whole run (read a 6.2 MB JPEG, edit, save, download) at 390 px with no WebGPU. Never write that a desktop computer is needed or that phones are unsupported anywhere — /terms/ was blocked for exac — why: QA measured the full loop at 390x844 in Chromium with Navigator.prototype.gpu deleted; the site's own principle says everything it says about itself must be true now. (from run_49cbf876-ebe-infra-qa)
 - 2026-12-03 · 首页草稿（render 1，/images/hero-listing-photo.png 那一版）是修复前的版本，别把它当实现基准：它带着 .tool 的 box-shadow、#6E9E92 控件边线、11 档字号和会折行的手机页眉。以 DESIGN.md 里的 visual_recipe 为准。 — why: 渲染回执要求"把 fail 的修法写进文档、由工程师照文档建"；本设计只剩 1 次渲染且已用完，草稿无法重画，doc 才是标准。 (from run_1b566db5-44e-design)

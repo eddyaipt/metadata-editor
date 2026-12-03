@@ -24,17 +24,19 @@ function tierBody(
   name: string,
   period: "month" | "year",
 ): string | undefined {
-  const wanted = period === "year" ? /year/ : /month/;
-  const other = period === "year" ? /month/ : /year/;
-  for (const item of items ?? []) {
-    if (typeof item === "string") continue;
+  const pureYearly = (title: string) => /year|annual/.test(title) && !/month/.test(title);
+  const candidates = (items ?? []).filter((item): item is ListEntry & { title?: string; body?: string } => {
+    if (typeof item === "string") return false;
     const title = (item.title ?? "").toLowerCase();
-    if (!title.startsWith(name.toLowerCase())) continue;
-    const matches = wanted.test(title) && !other.test(title);
-    if (matches) return item.body;
-    if (!/year|month/.test(title)) return item.body;
+    return title.startsWith(name.toLowerCase());
+  });
+  if (!candidates.length) return undefined;
+  if (period === "year") {
+    const yearly = candidates.find((item) => pureYearly((item.title ?? "").toLowerCase()));
+    return (yearly ?? candidates[0]).body;
   }
-  return undefined;
+  const monthly = candidates.find((item) => !pureYearly((item.title ?? "").toLowerCase()));
+  return (monthly ?? candidates[0]).body;
 }
 
 export default function PricingPage({ config, content }: PricingPageProps) {

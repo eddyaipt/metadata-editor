@@ -1,5 +1,10 @@
 "use client";
 
+import { loadPresets, removePreset, upsertPreset, type Preset } from "../../lib/metadata/presets";
+import { PLAN_TIERS } from "../../lib/plans";
+
+const PRESET_CAP: Record<string, number> = { free: 0, pro: 10, studio: 50 };
+
 // The editor: the whole job on the visitor's own device.
 //
 // One photo goes in (free), the fields it carries are listed by group, the
@@ -33,6 +38,10 @@ type Doc = {
   changes: Change[];
   missing: string[];
   out?: Uint8Array;
+  /** The object URL the saved file downloads from, once this file is saved. */
+  outUrl?: string;
+  /** The state this save started from, kept for the before/after report. */
+  saved?: { values: Record<string, string>; removed: string[] };
   error?: string;
 };
 
@@ -77,10 +86,33 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
   const [stage, setStage] = useState(-1);
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
+  const [gate, setGate] = useState<null | "batch" | "presets" | "report">(null);
+  const [presetsOpen, setPresetsOpen] = useState(false);
+  const [presetName, setPresetName] = useState("");
+  const [presetNote, setPresetNote] = useState("");
+  const [presets, setPresets] = useState<Preset[]>([]);
+  useEffect(() => {
+    setPresets(loadPresets());
+  }, []);
+  const [preview, setPreview] = useState<null | "pro" | "studio">(null);
+  const [reportLinks, setReportLinks] = useState<
+    null | { csv?: string; json?: string; name: string; nameJson: string; files: number }
+  >(null);
+  const [batchSummary, setBatchSummary] = useState<
+    null | { files: number; saved: number; failed: number }
+  >(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const urls = useRef<string[]>([]);
 
-  const limit = plan === "studio" ? 200 : plan === "pro" ? 25 : 1;
+  // The plan the editor runs at. Until the owner connects sign-in and the
+  // plans go on sale, a visitor may preview a paid tier's allowances — the
+  // photo work is on their own device either way — and the page's own plan
+  // governs once an account is in play.
+  const tier = PLAN_TIERS.find((item) => item.id === (preview ?? plan)) ?? PLAN_TIERS[0];
+  const limit = tier.batch;
+  const presetCap = PRESET_CAP[tier.id] ?? 0;
+  const reportFormats = tier.reports;
+  const tierName = String(tier.name ?? tier.id);
   const doc = docs[active];
   const readOnly = !!doc && !doc.facts.writable;
 
@@ -105,10 +137,11 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
   }, [doc]);
 
   const loadFiles = useCallback(
-    async (files: FileList | File[]) => {
+    async (files: FileList | File[], append = false) => {
       const list = Array.from(files);
       if (!list.length) return;
-      const take = list.slice(0, limit);
+      const room = Math.max(0, limit - (append ? docs.length : 0));
+      const take = list.slice(0, room);
       const skipped = list.length - take.length;
       const next: Doc[] = [];
       let failure = "";
@@ -151,29 +184,30 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           failure = t.errorNotPhoto;
         }
       }
+      if (skipped > 0) setGate("batch");
       if (!next.length) {
-        setState("error");
-        setStatus(failure || t.errorNotPhoto);
+        if (!skipped) {
+          setState("error");
+          setStatus(failure || t.errorNotPhoto);
+        }
         return;
       }
-      setDocs(next);
-      setActive(0);
-      setAdded([]);
-      setFilter("");
-      setAddOpen(false);
-      setEraseOpen(false);
+      setDocs((prev) => (append ? [...prev, ...next] : next));
+      if (!append) {
+        setActive(0);
+        setAdded([]);
+        setFilter("");
+        setAddOpen(false);
+        setEraseOpen(false);
+      }
       setStage(-1);
       setProgress(0);
-      const first = next[0];
-      if (!first.facts.writable) {
-        setState("readonly");
-        setStatus(t.readOnlyBody);
-      } else {
-        setState("ready");
-        setStatus(skipped ? formatMessage(t.skippedFiles, { count: skipped }) : "");
-      }
+      setBatchSummary(null);
+      const first = append ? docs[active] ?? next[0] : next[0];
+      setState(first.facts.writable ? "ready" : "readonly");
+      setStatus(skipped > 0 ? `${skipped} more photo${skipped === 1 ? "" : "s"} did not load.` : "");
     },
-    [limit, t],
+    [active, docs, limit, t],
   );
 
   const pendingSave = useRef(false);
@@ -212,13 +246,15 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
   const eraseKeys = useMemo(() => {
     const keys: string[] = [];
     for (const f of FIELDS) {
-      const group = f.group === "privacy" && (f.key.startsWith("context.city") || f.key.startsWith("context.country")) ? "source" : f.group;
-      if (eraseGroups[group]) keys.push(f.key);
-    }
-    if (eraseGroups.source) {
-      for (const f of FIELDS) {
-        if (/software/i.test(f.key) && !keys.includes(f.key)) keys.push(f.key);
-      }
+      // Which of the erase switches owns this field: dates stand on their own
+      // (they are what most visitors clear first), the software tag travels
+      // with provenance, everything else follows the field's own group.
+      const kind = /date|time/i.test(f.key)
+        ? "dates"
+        : /software/i.test(f.key) || f.group === "source"
+          ? "source"
+          : f.group;
+      if (eraseGroups[kind]) keys.push(f.key);
     }
     return keys;
   }, [eraseGroups]);
@@ -239,6 +275,34 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     setStatus("");
   };
 
+  const collectSetup = (base: Doc) => {
+    const values: Record<string, string> = {};
+    for (const key of Object.keys(base.draft)) {
+      if (base.removed.includes(key)) continue;
+      if ((base.draft[key] ?? "") !== (base.values[key] ?? "")) values[key] = base.draft[key];
+    }
+    return { values, removed: [...base.removed] };
+  };
+
+  const commit = (base: Doc): Doc => {
+    const setup = collectSetup(base);
+    const result = editPhoto(base.bytes, setup.values, base.removed);
+    const url = URL.createObjectURL(new Blob([result.bytes as unknown as BlobPart], { type: base.facts.mime }));
+    urls.current.push(url);
+    return {
+      ...base,
+      status: "saved",
+      saved: { values: { ...base.values }, removed: [...base.removed] },
+      values: { ...base.draft },
+      removed: [],
+      changes: result.changes,
+      missing: result.missing,
+      out: result.bytes,
+      outUrl: url,
+      error: undefined,
+    };
+  };
+
   const save = async () => {
     if (!doc) return;
     if (!doc.facts.writable) {
@@ -250,38 +314,179 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     setProgress(38);
     setStatus("");
     try {
-      const set: Record<string, string> = {};
-      for (const key of Object.keys(doc.draft)) {
-        if (doc.removed.includes(key)) continue;
-        if ((doc.draft[key] ?? "") !== (doc.values[key] ?? "")) set[key] = doc.draft[key];
-      }
       setStage(2);
       setProgress(62);
-      const result = editPhoto(doc.bytes, set, doc.removed);
-      setProgress(92);
-      const url = URL.createObjectURL(new Blob([result.bytes as unknown as BlobPart], { type: doc.facts.mime }));
-      urls.current.push(url);
-      const saved: Doc = {
-        ...doc,
-        status: "saved",
-        values: { ...doc.draft },
-        removed: [],
-        changes: result.changes,
-        missing: result.missing,
-        out: result.bytes,
-        error: undefined,
-      };
-      setDocs((prev) => prev.map((d, i) => (i === active ? saved : d)));
+      const saved = commit(doc);
       setProgress(100);
+      setDocs((prev) => prev.map((d, i) => (i === active ? saved : d)));
       setState("result");
       setStatus(
-        result.missing.length ? formatMessage(t.resultUnverified, { count: result.missing.length }) : t.resultVerified,
+        saved.missing.length ? formatMessage(t.resultUnverified, { count: saved.missing.length }) : t.resultVerified,
       );
     } catch {
       updateDoc({ status: "error", error: t.errorWrite });
       setState("error");
       setStatus(t.errorWrite);
     }
+  };
+
+  // One setup, every file in the batch. A file that cannot be written is marked
+  // and the batch carries on with the rest.
+  const runBatch = async () => {
+    if (!docs.length) return;
+    if (docs.length === 1) {
+      await save();
+      return;
+    }
+    setState("working");
+    setStage(1);
+    setProgress(6);
+    setStatus("");
+    setBatchSummary(null);
+    const setup = collectSetup(docs[active] ?? docs[0]);
+    const working: Doc[] = docs.map((item) => ({ ...item, status: "ready" as Doc["status"] }));
+    let done = 0;
+    let failed = 0;
+    for (let i = 0; i < working.length; i += 1) {
+      const base: Doc = {
+        ...working[i],
+        draft: { ...working[i].draft, ...setup.values },
+        removed: Array.from(new Set([...working[i].removed, ...setup.removed])),
+      };
+      if (!base.facts.writable) {
+        working[i] = { ...base, status: "error", error: t.readOnlySaveBlocked };
+        failed += 1;
+      } else {
+        try {
+          working[i] = commit(base);
+          done += 1;
+        } catch {
+          working[i] = { ...base, status: "error", error: t.errorWrite };
+          failed += 1;
+        }
+      }
+      setDocs(working.map((item) => ({ ...item })));
+      setActive(i);
+      setProgress(Math.round(((i + 1) / working.length) * 100));
+      setStage(i + 1 < working.length ? 2 : 3);
+    }
+    setBatchSummary({ files: working.length, saved: done, failed });
+    setState(failed === working.length ? "error" : "result");
+    setStatus(`${done} of ${working.length} photos saved${failed ? `, ${failed} could not be` : ""}.`);
+  };
+
+  // The before/after report, from what each save actually changed.
+  const reportRows = useMemo(() => {
+    const finished = docs.filter((item) => item.status === "saved" && item.saved);
+    return finished.map((item) => {
+      const before = item.saved?.values ?? {};
+      const cleared = item.saved?.removed ?? [];
+      const rows: { field: string; before: string; after: string }[] = [];
+      for (const field of FIELDS) {
+        const from = cleared.indexOf(field.key) >= 0 ? "" : (before[field.key] ?? "");
+        const to = item.removed.indexOf(field.key) >= 0 ? "" : (item.draft[field.key] ?? "");
+        if (from === to) continue;
+        rows.push({ field: field.key, before: from, after: to });
+      }
+      return { name: item.name, rows };
+    });
+  }, [docs]);
+
+  useEffect(() => {
+    if (!reportRows.length) {
+      setReportLinks(null);
+      return;
+    }
+    const cell = (value: string) => `"${String(value).replace(/"/g, '""')}"`;
+    const lines = ["file,field,before,after"];
+    for (const item of reportRows) {
+      for (const row of item.rows) {
+        const label = FIELD_BY_KEY[row.field]?.label ?? row.field;
+        lines.push(
+          [cell(item.name), cell(label), cell(row.before || "(empty)"), cell(row.after || "(empty)")].join(","),
+        );
+      }
+    }
+    const csv = `${lines.join("\r\n")}\r\n`;
+    const json = JSON.stringify(
+      {
+        tool: "metadata-editor",
+        generated_at: new Date().toISOString(),
+        files: reportRows.map((item) => ({
+          file: item.name,
+          changes: item.rows.map((row) => ({
+            field: FIELD_BY_KEY[row.field]?.label ?? row.field,
+            before: row.before || null,
+            after: row.after || null,
+          })),
+        })),
+      },
+      null,
+      2,
+    );
+    const csvUrl = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const jsonUrl = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    setReportLinks({
+      csv: csvUrl,
+      json: jsonUrl,
+      name: `metadata-report-${reportRows.length}-photos.csv`,
+      nameJson: `metadata-report-${reportRows.length}-photos.json`,
+      files: reportRows.length,
+    });
+    return () => {
+      URL.revokeObjectURL(csvUrl);
+      URL.revokeObjectURL(jsonUrl);
+    };
+  }, [reportRows]);
+
+  const openPresets = () => {
+    if (presetCap === 0) {
+      setGate("presets");
+      return;
+    }
+    setPresetsOpen((open) => !open);
+  };
+
+  const applyPreset = (preset: Preset, all: boolean) => {
+    setDocs((prev) =>
+      prev.map((item, index) => {
+        if (!all && index !== active) return item;
+        const draft = { ...item.draft };
+        for (const key of preset.removed) draft[key] = "";
+        for (const key of Object.keys(preset.values)) draft[key] = preset.values[key];
+        return { ...item, draft, removed: Array.from(new Set([...item.removed, ...preset.removed])) };
+      }),
+    );
+    setPresetNote(`Preset “${preset.name}” applied to ${all ? docs.length : 1} photo${all && docs.length > 1 ? "s" : ""}.`);
+  };
+
+  const savePreset = () => {
+    const setup = doc ? collectSetup(doc) : { values: {}, removed: [] as string[] };
+    const result = upsertPreset(presets, presetName, setup.removed, setup.values, presetCap);
+    if (result.error === "empty") {
+      setPresetNote("Give the preset a name first.");
+      return;
+    }
+    if (result.error === "cap") {
+      setPresetNote(`The ${tierName} plan keeps ${presetCap} presets; delete one to save another.`);
+      return;
+    }
+    setPresets(result.presets);
+    setPresetName("");
+    setPresetNote("Preset saved on this device.");
+  };
+
+  const deletePreset = (id: string) => {
+    setPresets(removePreset(presets, id));
+    setPresetNote("Preset deleted.");
+  };
+
+  const resetPreview = () => {
+    setPreview(null);
+    setDocs((prev) => prev.slice(0, 1));
+    setActive(0);
+    setBatchSummary(null);
+    setStatus("");
   };
 
   const downloadUrl = useMemo(() => {
@@ -387,6 +592,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             id="photo"
             name="photo"
             data-tool-input="photo"
+            multiple
             accept="image/*,.heic,.heif,.avif,.tif,.tiff,.dng,.cr2,.cr3,.nef,.arw,.raf,.orf,.rw2"
             onChange={(e) => {
               if (e.target.files) void loadFiles(e.target.files);
@@ -659,11 +865,188 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               className="btn btn--primary btn--save"
               data-jtbd-action="save"
               aria-disabled={readOnly ? "true" : undefined}
-              onClick={() => void save()}
+              onClick={() => void (docs.length > 1 ? runBatch() : save())}
             >
-              {primaryLabel}
+              {docs.length > 1
+                ? `Run batch: ${docs.length} photos`
+                : primaryLabel}
+            </button>
+            <button
+              type="button"
+              className="btn btn--outline"
+              data-presets-toggle
+              aria-expanded={presetsOpen}
+              aria-controls="preset-panel"
+              onClick={openPresets}
+            >
+              Presets
             </button>
           </div>
+
+          {gate ? (
+            <div className="plan-gate" role="group" aria-label="Plan needed" data-plan-gate>
+              <h3>
+                {gate === "presets"
+                  ? "Saved presets come with Pro"
+                  : gate === "report"
+                    ? "The before/after report comes with Pro"
+                    : "A batch comes with Pro"}
+              </h3>
+              <p>
+                {gate === "presets"
+                  ? `Pro keeps 10 presets and Studio 50, so one keep-and-clear setup is reused on the next photo or the whole batch. Free saves no preset.`
+                  : gate === "report"
+                    ? `Pro downloads a before/after CSV of every file in the run; Studio adds the same report as JSON. Free downloads the photo itself.`
+                    : `Free edits one photo at a time. Pro runs up to 25 files in one batch and Studio up to 200, each file with its own status and its own download.`}
+              </p>
+              <p className="field-hint">
+                {`These plans are not on sale yet. You can preview ${"Pro or Studio"} here: the photo work happens on your own device, so a preview charges nothing and keeps nothing.`}
+              </p>
+              <div className="gate-actions">
+                <button type="button" className="btn btn--primary" onClick={() => { setPreview("pro"); setGate(null); }}>
+                  Preview Pro
+                </button>
+                <button type="button" className="btn btn--outline" onClick={() => { setPreview("studio"); setGate(null); }}>
+                  Preview Studio
+                </button>
+                <a className="btn btn--quiet" href="/pricing/">See the plans</a>
+                <button type="button" className="btn btn--quiet" onClick={() => setGate(null)}>
+                  Not now
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {presetsOpen ? (
+            <div className="preset-panel" id="preset-panel" role="group" aria-label="Saved presets" data-presets>
+              <h3>Saved presets</h3>
+              <p className="field-hint">
+                A preset is the setup on this photo: the fields you keep, the fields you clear and the values you
+                write. Applying it to another photo or the whole batch saves doing it twice. Presets stay on this
+                device.
+              </p>
+              {presets.length ? (
+                <ul className="preset-list" role="list">
+                  {presets.map((preset) => (
+                    <li key={preset.id} data-preset={preset.id}>
+                      <span className="preset-name">{preset.name}</span>
+                      <button type="button" className="btn btn--quiet" onClick={() => applyPreset(preset, false)}>
+                        Apply
+                      </button>
+                      {docs.length > 1 ? (
+                        <button type="button" className="btn btn--quiet" onClick={() => applyPreset(preset, true)}>
+                          {`Apply to all ${docs.length}`}
+                        </button>
+                      ) : null}
+                      <button
+                        type="button"
+                        className="btn btn--quiet"
+                        aria-label={`Delete preset ${preset.name}`}
+                        onClick={() => deletePreset(preset.id)}
+                      >
+                        Delete
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="field-hint">No preset saved yet.</p>
+              )}
+              <div className="preset-save">
+                <input
+                  type="text"
+                  className="filter-input"
+                  aria-label="Preset name"
+                  placeholder="Marketplace upload"
+                  value={presetName}
+                  onChange={(e) => setPresetName(e.target.value)}
+                />
+                <button type="button" className="btn btn--outline" onClick={savePreset}>
+                  Save this setup
+                </button>
+              </div>
+              <p className="field-hint">
+                {presetNote ||
+                  `${presets.length} of ${presetCap} presets on the ${tierName} plan.`}
+              </p>
+            </div>
+          ) : null}
+
+          {preview ? (
+            <p className="field-hint" data-plan-preview>
+              {`Previewing ${tierName}: ${limit} files a batch, ${presetCap} presets${
+                reportFormats.length ? `, ${reportFormats.join(" and ")} report` : ""
+              }. `}
+              <button type="button" className="btn btn--quiet" onClick={resetPreview}>
+                Back to Free
+              </button>
+            </p>
+          ) : null}
+
+          {batchSummary ? (
+            <div className="batch-result" data-batch-result>
+              <h3>{`Batch: ${batchSummary.saved} of ${batchSummary.files} photos saved`}</h3>
+              {batchSummary.failed ? (
+                <p className="field-hint">
+                  {`${batchSummary.failed} file${batchSummary.failed === 1 ? "" : "s"} could not be saved and ${
+                    batchSummary.failed === 1 ? "was" : "were"
+                  } left out of the batch; the rest went through.`}
+                </p>
+              ) : null}
+              <ul className="batch-list" role="list">
+                {docs.map((item) => (
+                  <li key={item.id} data-batch-row data-batch-status={item.status}>
+                    <span className="batch-name">{item.name}</span>
+                    <span className="batch-state">
+                      {item.status === "saved"
+                        ? `Saved · ${item.changes.length} change${item.changes.length === 1 ? "" : "s"}`
+                        : item.status === "error"
+                          ? (item.error ?? "Could not be saved")
+                          : "Ready"}
+                    </span>
+                    {item.outUrl ? (
+                      <a
+                        className="btn btn--quiet"
+                        href={item.outUrl}
+                        download={downloadName(item.name, item.facts)}
+                        data-batch-download
+                      >
+                        Download
+                      </a>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {reportLinks ? (
+            <div className="report" data-report>
+              <h3>Before/after report</h3>
+              <p className="field-hint">
+                {`${reportLinks.files} photo${reportLinks.files === 1 ? "" : "s"}, with the value each field carried before the run and what it carries now.`}
+              </p>
+              {reportFormats.length ? (
+                <div className="report-actions">
+                  <a className="btn btn--outline" href={reportLinks.csv} download={reportLinks.name} data-report-format="csv">
+                    Download report: CSV
+                  </a>
+                  {reportFormats.indexOf("JSON") >= 0 && reportLinks.json ? (
+                    <a className="btn btn--outline" href={reportLinks.json} download={reportLinks.nameJson} data-report-format="json">
+                      Download report: JSON
+                    </a>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="report-actions">
+                  <button type="button" className="btn btn--outline" onClick={() => setGate("report")}>
+                    Download report
+                  </button>
+                  <span className="field-hint">The report file is a Pro feature.</span>
+                </div>
+              )}
+            </div>
+          ) : null}
 
           {state === "result" && doc.out ? (
             <div className="result" data-tool-result data-tool-output>
@@ -741,6 +1124,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             id="photo"
             name="photo"
             data-tool-input="photo"
+            multiple
             accept="image/*,.heic,.heif,.avif,.tif,.tiff,.dng,.cr2,.cr3,.nef,.arw,.raf,.orf,.rw2"
             onChange={(e) => {
               if (e.target.files) void loadFiles(e.target.files);

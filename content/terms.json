@@ -22,7 +22,7 @@
         },
         {
           "title": "Where the work runs",
-          "body": "Reading and writing happen in the browser tab. A file therefore has to be opened on a computer with a recent desktop browser; phones and some locked-down browsers are not supported."
+          "body": "Reading and writing happen in the browser tab, on whatever device the file is opened on. A recent browser on a computer or a phone works; some locked-down browsers are not supported."
         }
       ]
     },

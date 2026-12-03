@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { toolStrings } from "../../lib/tool-strings";
 
 export type PriceTier = {
   id: string;
@@ -67,7 +68,11 @@ export default function PricingCards({ tiers, t }: { tiers: PriceTier[]; t: UiSt
                 <a className="btn btn--primary" href="/#editor">
                   {t.openEditor}
                 </a>
-              ) : null}
+              ) : (
+                <a className="btn btn--outline" href={`/?plan=${tier.id}#editor`}>
+                  {formatMessage(toolStrings.planPreviewCta, { plan: tier.name })}
+                </a>
+              )}
             </article>
           );
         })}

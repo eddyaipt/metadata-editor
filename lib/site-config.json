@@ -1086,13 +1086,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1720,5 +1713,12 @@
       ]
     }
   ],
-  "footerNote": "Metadata Editor is run by its owner as an independent tool and is not affiliated with, endorsed by or operated by IPTC, C2PA, ExifTool or any camera or software maker. Photos are read and rewritten in your browser and never uploaded; page requests and messages you send are the only things the site r"
+  "footerNote": "Metadata Editor is run by its owner as an independent tool and is not affiliated with, endorsed by or operated by IPTC, C2PA, ExifTool or any camera or software maker. Photos are read and rewritten in your browser and never uploaded; page requests and messages you send are the only things the site r",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
+    ]
+  }
 }

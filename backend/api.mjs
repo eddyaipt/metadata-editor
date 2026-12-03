@@ -13,6 +13,9 @@ const PLANS = [
     price_monthly_usd: 0,
     price_yearly_usd: 0,
     batch_photos: 1,
+    batch_runs_per_month: 0,
+    saved_presets: 0,
+    report_formats: [],
     reports: false,
     adds: ["One photo at a time", "Every field, every writeable format", "Runs on your device"],
   },
@@ -22,6 +25,9 @@ const PLANS = [
     price_monthly_usd: 7,
     price_yearly_usd: 70,
     batch_photos: 25,
+    batch_runs_per_month: 30,
+    saved_presets: 10,
+    report_formats: ["csv"],
     reports: true,
     adds: ["25 photos in one batch run", "Saved presets", "CSV report of what changed"],
   },
@@ -31,6 +37,9 @@ const PLANS = [
     price_monthly_usd: 19,
     price_yearly_usd: 190,
     batch_photos: 200,
+    batch_runs_per_month: 200,
+    saved_presets: 50,
+    report_formats: ["csv", "json"],
     reports: true,
     adds: ["200 photos in one batch run", "Saved presets", "CSV and JSON reports"],
   },
@@ -83,6 +92,8 @@ async function storeContact(request, env) {
  * Answers a /api request, or returns null when the path is not one of ours so
  * the caller can serve the built page instead.
  */
+import { handlePaidApi } from "./routes-paid.mjs";
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = (url.pathname.replace(/\/+$/, "") || "/").toLowerCase();
@@ -130,6 +141,10 @@ export async function handleApi(request, env) {
     await request.arrayBuffer().catch(() => undefined);
     return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
   }
+
+  // The paid allowances: a batch run, saved presets, the before/after report.
+  const paid = await handlePaidApi(request, env, path, method);
+  if (paid) return paid;
 
   return json({ error: "not_found" }, 404);
 }
