@@ -427,7 +427,8 @@ td:first-child{color:var(--text);font-weight:500}
 }
 
 /* first screen: the hero aligns with the container edge, shorter so the tool fits */
-.hero{margin-inline:0;padding-block:clamp(14px,2.4vw,26px) clamp(12px,1.6vw,18px)}
+.hero{margin-inline:auto;max-width:var(--container);padding-block:clamp(14px,2.4vw,26px) clamp(12px,1.6vw,18px)}
+.hero h1{max-width:24ch}
 .hero-lead{max-width:76ch;margin-top:10px;font-size:1.0625rem}
 /* no empty readout: the status line draws only when it has words */
 .tool .tool-status:empty{min-height:0;margin:0;padding:0;background:none;border:0;box-shadow:none}
