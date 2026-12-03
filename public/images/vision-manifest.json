@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T16:05:48.247Z",
+  "assets": {
+    "/images/batch-contact-sheet.png": {
+      "path": "/images/batch-contact-sheet.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#d71509",
+        "#f73719",
+        "#a60301",
+        "#b6190c",
+        "#960503"
+      ],
+      "contentDescription": "Red-lit photographic film strips and a contact sheet hang from a wire with clothespins; blurred equipment is visible in the background.",
+      "subjectTags": [
+        "film-strips",
+        "red-light",
+        "clothespins",
+        "contact-sheet",
+        "darkroom"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T16:05:48.247Z",
+      "sourceEtag": "2d4e4f77f099a858ebd26b3e26dfe51d"
+    },
+    "/images/desk-daylight.png": {
+      "path": "/images/desk-daylight.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d6dee4",
+        "#e2e8eb",
+        "#c9c8c4",
+        "#65422a",
+        "#8798a5"
+      ],
+      "contentDescription": "A person's hands type on a laptop displaying a website with a photo grid. A blurred book is in the foreground on a wooden desk.",
+      "subjectTags": [
+        "laptop",
+        "typing",
+        "website",
+        "photos",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T16:05:48.247Z",
+      "sourceEtag": "9c81afe796c6e21b402f7cca6cfbc21f"
+    },
+    "/images/flatbed-scan.png": {
+      "path": "/images/flatbed-scan.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c9c8c5",
+        "#abaaa4",
+        "#b9b4ad",
+        "#aaa198",
+        "#bbbbb6"
+      ],
+      "contentDescription": "A person in a white shirt opens the lid of a white flatbed scanner. A desk with a coffee cup and books is visible in the background.",
+      "subjectTags": [
+        "scanner",
+        "person",
+        "office",
+        "desk",
+        "coffee"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T16:05:48.247Z",
+      "sourceEtag": "27add366214c414c4b342d7da3ab4f99"
+    },
+    "/images/gps-street.png": {
+      "path": "/images/gps-street.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#006ad4",
+        "#0567c9",
+        "#005ec9",
+        "#4a8ee7",
+        "#8d9596"
+      ],
+      "contentDescription": "A residential street lined with modern two-story houses under a clear blue sky, with landscaping in the foreground.",
+      "subjectTags": [
+        "street",
+        "houses",
+        "residential",
+        "neighborhood",
+        "daylight"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 95,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T16:05:48.247Z",
+      "sourceEtag": "21a9e6b8aadc4ab7d75f071481ad2db7"
+    },
+    "/images/hero-listing-photo.png": {
+      "path": "/images/hero-listing-photo.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d4d5d7",
+        "#383837",
+        "#c8c6c6",
+        "#b7b7b9",
+        "#cecfd1"
+      ],
+      "contentDescription": "A person in a white top and jeans holds a camera, aiming it at an orange handbag on a white table with a laptop beside it.",
+      "subjectTags": [
+        "person",
+        "camera",
+        "handbag",
+        "clothing rack",
+        "photography"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T16:05:48.247Z",
+      "sourceEtag": "5d79c566c46221307bcfe8963bfb314f"
+    },
+    "/images/typing-message.png": {
+      "path": "/images/typing-message.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a9a9a9",
+        "#555555",
+        "#b4b4b4",
+        "#e6e6e6",
+        "#c7c7c7"
+      ],
+      "contentDescription": "Black-and-white close view of two hands typing on a laptop keyboard, with a bright blank screen and window behind.",
+      "subjectTags": [
+        "hands",
+        "typing",
+        "laptop",
+        "keyboard",
+        "black-and-white"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T16:05:48.247Z",
+      "sourceEtag": "8043b9f1665c19776e0696f9a9013409"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T16:05:48.247Z"
+  }
+}

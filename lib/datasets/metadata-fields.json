@@ -1,0 +1,61 @@
+{
+ "collection": "metadata-fields",
+ "observedAt": "2026-12-03T16:07:03.804Z",
+ "recordCount": 6,
+ "records": [
+  {
+   "name": "① Data Privacy & Security",
+   "fields": {
+    "metadatakit-browser-side": "✅ 100% Private Zero Uploads . Files are processed entirely within your browser's secure sandbox .",
+    "typical-online-tools-server-side": "❌ High Risk Files are uploaded to a third-party server , creating a potential data leak vector.",
+    "desktop-cli-apps": "⚠️ Moderate Risk Files stay local , but the software itself can have telemetry or require internet access."
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
+  {
+   "name": "② Core Tech & Performance",
+   "fields": {
+    "metadatakit-browser-side": "🚀 Instant & Powerful Powered by WebAssembly for native-like performance directly in your browser.",
+    "typical-online-tools-server-side": "🐌 Slow & Queued Processing speed depends on server traffic and may require waiting in a queue.",
+    "desktop-cli-apps": "🚀 Fast Leverages your computer's full processing power."
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
+  {
+   "name": "③ Installation & Accessibility",
+   "fields": {
+    "metadatakit-browser-side": "✅ Zero Install, Truly Universal Works on any device with a modern browser. Always up-to-date.",
+    "typical-online-tools-server-side": "✅ No Install Needed Instantly accessible via a web page.",
+    "desktop-cli-apps": "❌ Requires Installation Involves downloading, installing, and managing updates for specific OS (Win/Mac)."
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
+  {
+   "name": "④ File Size & Batch Limits",
+   "fields": {
+    "metadatakit-browser-side": "✅ Handles Gigabyte-scale Files Analyze massive files and compare multiple files side-by-side with ease.",
+    "typical-online-tools-server-side": "- Strictly Limited Often capped at 20-50MB. Batch processing is rarely supported.",
+    "desktop-cli-apps": "✅ Unlimited Handles large files and batch operations, limited only by your local hardware."
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
+  {
+   "name": "⑤ UI & Interaction",
+   "fields": {
+    "metadatakit-browser-side": "✅ Modern & Interactive GUI Features smart grouping, powerful search, filtering, and a clean, ad-free interface.",
+    "typical-online-tools-server-side": "- Basic & Ad-filled Often a simple output with limited filtering, cluttered with ads.",
+    "desktop-cli-apps": "- Command-Line or Clunky GUI CLI tools have a steep learning curve. GUIs can be outdated and complex."
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
+  {
+   "name": "⑥ Cost & Monetization",
+   "fields": {
+    "metadatakit-browser-side": "✅ Completely Free All core features are available for free , with no ads to distract you.",
+    "typical-online-tools-server-side": "⚠️ \"Free\" with Caveats Usually ad-supported, with premium features locked behind a paywall.",
+    "desktop-cli-apps": "- Paid or FOSS Professional software requires a license fee. Free Open Source options can be complex."
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  }
+ ]
+}

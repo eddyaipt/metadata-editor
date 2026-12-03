@@ -1,0 +1,199 @@
+{
+  "title": "Privacy Policy — Metadata Editor",
+  "description": "What Metadata Editor does with your photos, files and account details: which fields are read, what stays on your device, and what is kept and for how long.",
+  "h1": "Privacy Policy — Metadata Editor",
+  "heroText": "Metadata Editor reads the metadata in a photo and, when you ask it to, writes new values back to the same file. That work happens in your browser. This page says what leaves your device, what is stored, and how to have it removed. It applies to every page of the site and was last updated on 3 December 2026.",
+  "ctas": [
+    {
+      "label": "Ask a privacy question",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-stays-on-your-device",
+      "title": "What stays on your device",
+      "body": "Your photo, the EXIF, IPTC and XMP fields you pick, and the file you save stay in the browser tab you opened. Nothing in that list is uploaded to a server, and nothing about the picture is sent to us.",
+      "items": [
+        {
+          "title": "Reports you export",
+          "body": "A metadata report is generated in the tab and downloaded by you. If you open it in a default viewer, the date taken and camera model it lists are on your machine only."
+        }
+      ]
+    },
+    {
+      "id": "what-we-keep",
+      "title": "What we keep",
+      "body": "Only what a plan and a message need. The site keeps no analytics profile of which files you opened, and no record of the tag values inside them.",
+      "table": {
+        "caption": "Information Metadata Editor holds, why, and for how long",
+        "columns": [
+          "What",
+          "Why it is held",
+          "How long"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Google account identifier and email",
+              "Sign-in for a Pro or Studio plan, so a purchase is attached to you",
+              "Until you close the account"
+            ],
+            "status": "working",
+            "recordKey": "privacy-account",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Plan, billing period and payment reference",
+              "To show your allowance and answer a billing question; card details are held by the payment provider, not by this site",
+              "While the plan is active, then as long as tax law requires"
+            ],
+            "status": "working",
+            "recordKey": "privacy-billing",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Batch run counters and report export counts",
+              "To apply the monthly limit of your plan",
+              "Reset each billing month"
+            ],
+            "status": "working",
+            "recordKey": "privacy-counters",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Messages sent through the contact form",
+              "To read and answer them, and to keep a record the site's owner can act on",
+              "Until the question is closed, then deleted on request"
+            ],
+            "status": "working",
+            "recordKey": "privacy-messages",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Photos, tag values, saved files",
+              "Not held: processed in your browser",
+              "Not stored"
+            ],
+            "status": "working",
+            "recordKey": "privacy-not-held",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "cookies-and-storage",
+      "title": "Cookies and storage",
+      "body": "The site sets no advertising or cross-site tracking cookie. The [cookies page](/cookies/) lists every cookie and every item kept in browser storage, with its purpose.",
+      "items": [
+        {
+          "title": "Session cookie",
+          "body": "One cookie keeps you signed in to a plan after Google sign-in. It carries a session token, not your photos."
+        }
+      ]
+    },
+    {
+      "id": "third-parties",
+      "title": "Who else is involved",
+      "body": "Three services touch different parts of the site. None of them receives your photo, because the photo never leaves your browser.",
+      "items": [
+        {
+          "title": "Google sign-in",
+          "body": "If you buy a plan, Google confirms your account and passes your email address. Sign-in is optional and only needed for a paid plan."
+        },
+        {
+          "title": "The payment provider",
+          "body": "Checkout, invoices and refunds run through the payment provider. It holds your card details; this site sees a plan and a payment reference, never a card number."
+        },
+        {
+          "title": "Hosting and network",
+          "body": "The site is served from a hosting network that keeps ordinary request logs (time, page, IP address) for security. These logs are not joined to your files or your tag values."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights",
+      "body": "You can ask for a copy of what is held about you, have it corrected, or have it deleted, and a plan record is removed when you ask. Write through the [contact form](/contact/), say which of the three you want, and include the plan's billing period so the right record is found.",
+      "items": [
+        {
+          "title": "Deletion and the plan",
+          "body": "Closing a plan deletes the account record, the saved presets and the run counters. Invoices are kept for the period tax law requires, without your file data."
+        },
+        {
+          "title": "Photos are yours",
+          "body": "Because no copy of a photo is held, there is nothing to export or delete on our side. A file you overwrote on your own device can only be restored from your own backup."
+        }
+      ]
+    },
+    {
+      "id": "changes-and-independent-status",
+      "title": "Changes and independent status",
+      "body": "When this policy changes, the date at the top of the page changes with it, and a change that affects a paid plan is announced before it applies. Metadata Editor is an independent tool run by its owner. It is not affiliated with, endorsed by or sponsored by any camera maker, photo service or the C2PA organisation, and its field names describe formats rather than claim endorsement.",
+      "items": [
+        {
+          "title": "Children",
+          "body": "The site is not directed at children under 13 and does not knowingly hold an account record for one."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are my photos uploaded when I edit metadata?",
+      "answer": "No. Metadata Editor reads and writes EXIF, IPTC and XMP fields in your browser, and the saved file is produced on your device. Only plan records, run counters and contact messages are held on the server side."
+    },
+    {
+      "question": "Do you need my email address to use the tool?",
+      "answer": "No. Clearing or rewriting fields on a single photo needs no account. An email address is held only when you sign in to buy a Pro or Studio plan or send a message through the contact form."
+    },
+    {
+      "question": "Can you delete a photo's metadata from your servers?",
+      "answer": "There is nothing to delete, because the photo is never stored. Clearing fields changes the file on your own device. A removal of account data or a message is done on request through the contact form."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/privacy/#webpage",
+        "name": "Privacy Policy — Metadata Editor",
+        "url": "https://site.example/privacy/",
+        "description": "What Metadata Editor does with your photos, files and account details.",
+        "inLanguage": "en",
+        "dateModified": "2026-12-03",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://site.example/#website",
+          "name": "Metadata Editor",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Metadata Editor",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Privacy",
+            "item": "https://site.example/privacy/"
+          }
+        ]
+      }
+    ]
+  }
+}

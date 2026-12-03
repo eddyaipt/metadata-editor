@@ -1,0 +1,233 @@
+{
+  "title": "Metadata Editor Pricing — Free Single Photo, Pro and Studio Plans",
+  "description": "Free edits one photo at a time. Pro is $7 a month for 25 files a batch, Studio is $19 for 200. Batch runs, saved presets and a report on each paid plan.",
+  "h1": "Pricing for the Metadata Editor",
+  "heroText": "These plans are for people who clear and correct metadata on a set of photos before every upload, submission or handover, and want the whole set done in one run with a record of what changed.",
+  "ctas": [
+    {
+      "label": "Start with one free photo",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Pick a plan",
+      "body": "Every plan edits on your own device: nothing is uploaded and the result carries no watermark. Pick the one that matches how many photos you handle at a time.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "One photo at a time, as often as you like. Read every field, clear or rewrite EXIF, IPTC and XMP, check the before and after, download in the original format. Batches, presets and report exports are not part of this plan."
+        },
+        {
+          "title": "Pro — $7 a month, or $70 a year",
+          "body": "Most popular. $5.83 a month when billed yearly, which is the year divided by twelve. For the photographer publishing a set every week."
+        },
+        {
+          "title": "Pro yearly — $70 a year",
+          "body": "The same Pro plan, charged once for twelve months. $5.83 a month equivalent, and the year comes out below twelve monthly payments."
+        },
+        {
+          "title": "Studio — $19 a month, or $190 a year",
+          "body": "$15.83 a month when billed yearly. For a whole shoot handed over the same day under one house preset."
+        },
+        {
+          "title": "Studio yearly — $190 a year",
+          "body": "The same Studio plan, charged once for twelve months, at $15.83 a month equivalent."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What separates the plans",
+      "body": "Only the rows below differ between plans; the editing itself is the same in all three.",
+      "table": {
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Files per batch",
+              "1",
+              "25"
+            ],
+            "status": "working",
+            "recordKey": "cmp-files",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Batch runs a month",
+              "0",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "cmp-runs",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Saved presets",
+              "0",
+              "10"
+            ],
+            "status": "working",
+            "recordKey": "cmp-presets",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Report exports a month",
+              "0",
+              "30"
+            ],
+            "status": "working",
+            "recordKey": "cmp-reports",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Report file",
+              "—",
+              "CSV"
+            ],
+            "status": "working",
+            "recordKey": "cmp-report-format",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "What one run gives you",
+              "One edited photo in its original format",
+              "Up to 25 files at once, then a diff list to download"
+            ],
+            "status": "working",
+            "recordKey": "cmp-output",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Billing periods sold",
+              "Nothing to pay",
+              "Monthly and yearly"
+            ],
+            "status": "working",
+            "recordKey": "cmp-periods",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "faq-intro",
+      "title": "Billing questions",
+      "body": "What happens at checkout, at renewal and if you change your mind."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When am I charged?",
+      "answer": "Checkout charges what the card shows for the plan you pick: $7, $70, $19 or $190. The checkout provider takes the card details; this site never sees them."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account whenever you like. The plan stays active to the end of the period you paid for, then the account returns to the free single-photo editor and nothing further is charged. The full steps are on the [refund and cancellation policy](/refund-policy/)."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Yes, within 14 days of a charge. Write through the form on the [contact page](/contact/) with the date of the charge and the plan you bought, and the charge is refunded. After 14 days a plan runs to the end of its period instead."
+    },
+    {
+      "question": "What happens to saved presets if I change or drop a plan?",
+      "answer": "Presets stay with the plan that saves them. Moving between Pro and Studio keeps them. After a drop to Free they remain readable for 30 days, which is long enough to copy the ones you need."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "@id": "https://site.example/pricing/#product",
+        "name": "Metadata Editor",
+        "description": "A browser-based photo metadata editor. Free for one photo at a time; paid plans add batch runs, saved presets and a downloadable before and after report.",
+        "brand": {
+          "@type": "Brand",
+          "name": "Metadata Editor"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/",
+            "availability": "https://schema.org/InStock",
+            "description": "One photo at a time, no account."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/",
+            "availability": "https://schema.org/InStock",
+            "description": "$7 a month or $70 a year. 25 files a batch, 30 batch runs a month, 10 presets, CSV report."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD",
+            "url": "https://site.example/pricing/",
+            "availability": "https://schema.org/InStock",
+            "description": "$19 a month or $190 a year. 200 files a batch, 200 batch runs a month, 50 presets, CSV and JSON report."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When am I charged?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Checkout charges what the card shows for the plan you pick: $7, $70, $19 or $190. The checkout provider takes the card details."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account at any time. The plan stays active to the end of the paid period, then returns you to the free single-photo editor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, within 14 days of a charge. Write through the contact form with the date of the charge and the plan."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to saved presets if I change or drop a plan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Presets travel with the plan that saves them. After a drop to Free they stay readable for 30 days."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

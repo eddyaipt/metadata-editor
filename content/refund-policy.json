@@ -1,0 +1,133 @@
+{
+  "title": "Refunds and Cancellation — Metadata Editor",
+  "description": "Refunds and cancellation for a Metadata Editor plan: when a charge is refunded, how a cancellation stops the next renewal, and what to send with a request.",
+  "h1": "Refund and Cancellation Policy — Metadata Editor",
+  "heroText": "Cancelling a Pro or Studio plan stops the next renewal, and the plan keeps working until the paid period ends. A charge is refunded when the plan has not been used. Everything the tool does on a single photo is free, so a wrong result on one file never needs a refund request.",
+  "ctas": [
+    {
+      "label": "Manage your plan on the pricing page",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancelling takes effect at once for the next renewal and keeps your plan to the end of the period you paid for.",
+      "steps": [
+        {
+          "title": "Open the plan on the pricing page",
+          "body": "The [pricing page](/pricing/) shows the plans and the controls for the plan you bought, signed in with the Google account you used at checkout."
+        },
+        {
+          "title": "Choose cancel and confirm",
+          "body": "The plan changes to \"cancels on\" with the date of the period's end. Batch runs, saved presets and report exports stay available until that date."
+        },
+        {
+          "title": "Keep the free use",
+          "body": "After that date the account keeps the free single-photo use, and the presets you saved are kept until you delete them or close the account."
+        }
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "A charge is refunded within 14 days when the plan has had no batch run and no report export. A plan that has been used runs to the end of the period instead of being returned.",
+      "items": [
+        {
+          "title": "Where the refund goes",
+          "body": "The refund returns to the payment method used at checkout, through the payment provider. The provider's own processing time then applies before the money appears."
+        },
+        {
+          "title": "What is not refunded",
+          "body": "A period where batch runs or report exports were already used, and a single photo, which was never charged."
+        },
+        {
+          "title": "A charge you did not make",
+          "body": "A charge on a card you do not recognise may come from an account signed in with a Google address you share. It is checked before anything is refunded."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Send the request through the [contact form](/contact/) and the payment provider's receipt already identifies the payment, so do not send a card number or a password.",
+      "items": [
+        {
+          "title": "A batch that failed",
+          "body": "The file format and the step where it stopped, with no photo attached unless you choose to send one. The date of the charge, not a failed batch, is what the refund window counts from."
+        },
+        {
+          "title": "After the request",
+          "body": "A refund or a refusal comes with the reason, and a refund is issued within a few working days of the decision."
+        }
+      ]
+    },
+    {
+      "id": "failed-payments",
+      "title": "Failed payments and free of charge",
+      "body": "If a renewal payment fails, the provider retries and the plan keeps its counts for a short grace period. A plan that stays unpaid returns to the free single-photo use.",
+      "items": [
+        {
+          "title": "No trial",
+          "body": "There is no free trial on a paid plan, so the first charge is the one the 14-day window covers."
+        },
+        {
+          "title": "No cancellation fee",
+          "body": "Cancelling costs nothing at any point in a period, whether it is a monthly plan or a yearly one."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel a plan?",
+      "answer": "Sign in, open the plan, and cancel there; the next renewal stops and the plan runs to the end of the period you paid for. A message sent through the contact form works if the account cannot be reached, but cancelling yourself happens at once."
+    },
+    {
+      "question": "Does a refund cover the current period?",
+      "answer": "Yes, when the request arrives within 14 days of the charge and the plan's monthly batch runs and report exports have not been used. A plan that has been used runs to the end of its period instead."
+    },
+    {
+      "question": "What if a charge was not mine?",
+      "answer": "Tell us through the contact form and name the date and amount of the charge. The payment goes back to the card or method that paid, and a removed card cannot be credited without the payment provider stepping in."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund-policy/#webpage",
+        "name": "Refund and Cancellation Policy — Metadata Editor",
+        "url": "https://site.example/refund-policy/",
+        "description": "How to cancel a Metadata Editor plan and when a charge is refunded.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://site.example/#website",
+          "name": "Metadata Editor",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Metadata Editor",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refunds",
+            "item": "https://site.example/refund-policy/"
+          }
+        ]
+      }
+    ]
+  }
+}

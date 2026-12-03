@@ -1,0 +1,123 @@
+{
+  "title": "Contact Metadata Editor — Questions, Bugs and Billing",
+  "description": "Write to Metadata Editor about a wrong result, a missing feature, a paid plan or a privacy request. This page says what to include so it can be acted on.",
+  "h1": "Contact Metadata Editor",
+  "heroText": "Write to us through the form on this page and your message is kept for the person who runs Metadata Editor. Tell us which photo or step you were on and what you expected; that is usually enough for a reply that fixes the problem rather than asks about it. A short note is fine, and every message that arrives is read.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy first",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "The form handles four kinds of message. Pick the one that matches, because each needs different details before it can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "A field that stayed after you cleared it, a date taken value that changed in the saved file, or an embedded tag block that would not change back. Send the file if it is not private, or a screenshot of the field list before and after your save."
+        },
+        {
+          "title": "A missing format or field",
+          "body": "A camera or phone that saved a file the tool would not open, or an EXIF field you expected and did not see. Name the device, the format and the field. IPTC keywords, XMP rights fields and ID3 tags come up most in these notes."
+        },
+        {
+          "title": "A paid plan or a billing question",
+          "body": "A plan that does not show the counts you paid for, a renewal you want to stop, or a receipt you cannot find. Give the Google address on the plan and the date of the charge. The [pricing page](/pricing/) carries what each plan includes; the [refund policy](/refund-policy/) carries the rest."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "A copy of what is held about you, a correction, or removal of an account, your saved presets and your messages. Say which of the three you want. The [privacy policy](/privacy/) lists what is held and how long for."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Two lines save a week of back and forth: what you did, and what you expected instead.",
+      "steps": [
+        {
+          "title": "Copy the exact result",
+          "body": "Paste the value the tool returned, or attach the exported report. For a set of GPS coordinates, send them exactly as shown, not rounded."
+        },
+        {
+          "title": "Name the file and the step",
+          "body": "The format (JPEG, PNG, WebP or TIFF), the fields you picked, and whether you cleared them or wrote new ones. A screenshot of the field list is enough."
+        },
+        {
+          "title": "Say what should have happened",
+          "body": "The field you expected to change, the value you expected to see, or the format you expected to open. One sentence is enough; the rest can follow in a reply."
+        }
+      ]
+    },
+    {
+      "id": "when-you-hear-back",
+      "title": "When you hear back",
+      "body": "Messages about a paid plan or a privacy request are answered first. A wrong result takes longer, because it is reproduced before a reply is sent. Nothing here needs a follow-up phone call: the reply comes back to the address you leave in the form."
+    },
+    {
+      "id": "what-this-page-cannot-help-with",
+      "title": "What this page cannot help with",
+      "body": "A few things sit outside the tool and outside this form. Saying so here saves the wait of a reply that only says no.",
+      "items": [
+        {
+          "title": "Reading a Content Credential for you",
+          "body": "A C2PA manifest or content credential attached by a camera or an AI tool is not interpreted on request. The tool edits the fields it lists and leaves the credential block alone; the home page shows which fields those are."
+        },
+        {
+          "title": "Repairing or editing the picture",
+          "body": "A damaged photo, a wrong exposure or a file that will not open is outside what this tool does. It changes metadata fields only, so send those questions to a photo editor's own support."
+        },
+        {
+          "title": "Advice on rights to someone else's photo",
+          "body": "Whether a copyright notice or an author field may be removed from a file you did not make is a legal question. This page can explain which fields the tool touches, not what your licence permits."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://site.example/contact/#webpage",
+        "name": "Contact Metadata Editor",
+        "url": "https://site.example/contact/",
+        "description": "Write to Metadata Editor through the form on this page.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://site.example/#website",
+          "name": "Metadata Editor",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Metadata Editor",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Metadata Editor",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

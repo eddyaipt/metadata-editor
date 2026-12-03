@@ -1,0 +1,321 @@
+{
+  "title": "Metadata Editor — Edit Photo Metadata in Your Browser",
+  "description": "A free metadata editor that reads EXIF, IPTC and XMP in your browser, clears or rewrites the fields you pick, and saves the photo in its original format.",
+  "h1": "Metadata Editor: edit photo metadata in your browser",
+  "heroText": "Drop a JPEG, PNG, WebP or TIFF into the Metadata Editor and it lists what the file carries: the camera model, the GPS coordinates, the date taken, the copyright notice. Clear or rewrite the fields you choose, see the before and after side by side, then download the photo in its original format. Single photos are free one at a time, with no account and nothing uploaded; the tool runs on your device. Working with a whole set is explained on [pricing](/pricing/).",
+  "ctas": [
+    {
+      "label": "Open the editor",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plan for whole sets",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Read a photo, then edit it",
+      "body": "",
+      "steps": [
+        {
+          "title": "Add one photo",
+          "body": "Choose a photo from your device or drag it in: JPEG, PNG, WebP or TIFF to edit, HEIC, AVIF or RAW to read. The file opens in the page, and its bytes are read where they already are."
+        },
+        {
+          "title": "See every field",
+          "body": "The editor sorts what the file records into privacy, provenance and rights, so a camera model or a set of GPS coordinates is visible before the photo goes to a marketplace or a chat thread."
+        },
+        {
+          "title": "Clear or rewrite the fields you pick",
+          "body": "Untick a field to clear it, or type a new value into the copyright notice, the creator or the description. Fields you leave alone come back as they were."
+        },
+        {
+          "title": "Check the before and after",
+          "body": "The editor lists the fields it will write next to the list the file came in with, before any download button appears."
+        },
+        {
+          "title": "Download in the original format",
+          "body": "The saved file keeps the same format and the same pixels; only the fields changed. Your original file is never modified."
+        }
+      ]
+    },
+    {
+      "id": "about-this-tool",
+      "title": "How the editing works",
+      "body": "Reading and writing the fields happens inside this page, in your own browser. The photo is not uploaded, which is why clearing GPS coordinates can be something you do before checking what else the file says.",
+      "items": [
+        {
+          "title": "Nothing is sent anywhere",
+          "body": "The parser and the writer run in the page you have open, and no account is needed to use them. The only things this site receives are the page requests themselves."
+        },
+        {
+          "title": "Photos only",
+          "body": "The editor is built for photographs and the fields photos carry. Document properties in a PDF, ID3 tags in an audio file and video containers are out of scope, and this site does not open them."
+        },
+        {
+          "title": "Independent site",
+          "body": "Metadata Editor is run by its owner as an independent tool. It is not affiliated with, endorsed by or operated by metadata-editor.com, ExifTool, IPTC, C2PA or any camera or software manufacturer."
+        },
+        {
+          "title": "You see what changes",
+          "body": "Because the file never leaves the page, the comparison you check before downloading is a read of the same bytes you are about to save, not a promise about a server job."
+        }
+      ]
+    },
+    {
+      "id": "fields-by-group",
+      "title": "The three groups of fields",
+      "body": "Every field in a photo sits in one of three groups, and each group answers a different question about what the file says.",
+      "items": [
+        {
+          "title": "Privacy",
+          "body": "EXIF holds what the camera or phone wrote: GPS coordinates, the camera model, the date taken, exposure settings. Clear the location and the make and model before a photo goes to a marketplace or a social post."
+        },
+        {
+          "title": "Provenance",
+          "body": "Content Credentials described in the [C2PA specification](https://c2pa.org/) are a signed record of where an image came from and how it was edited. The editor shows the provenance manifest when a file has one; it reads the record and does not sign a new one."
+        },
+        {
+          "title": "Rights",
+          "body": "IPTC and XMP carry the copyright notice, the creator and credit lines, the web statement of rights and the caption. These are the fields a stock library or a client looks for, and the ones to fill in rather than strip."
+        },
+        {
+          "title": "Removing a rights field",
+          "body": "Clear a copyright, credit or provenance field and the editor warns you and asks you to confirm before it writes the change, since a photo sent on without its notice is harder to claim later."
+        }
+      ]
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Formats and what the editor will not do",
+      "body": "The editor writes four photo formats and opens three more read-only. The table below is the whole list, and the limits under it are the ones worth knowing before you start.",
+      "items": [
+        {
+          "title": "Big files depend on your device",
+          "body": "A very large TIFF uses the memory of the browser and the device it runs on. If a file refuses to open, it is usually size, not format."
+        },
+        {
+          "title": "No completeness promise",
+          "body": "The editor shows every field it reads before you download. It does not claim that a cleared photo holds nothing anywhere else, so the before and after list is the check."
+        },
+        {
+          "title": "No clean-up of the pixels",
+          "body": "The editor changes fields, not image content. A watermark, a face or a sign in the picture stays in the picture."
+        }
+      ],
+      "table": {
+        "caption": "Photo formats the editor writes and opens",
+        "columns": [
+          "Format",
+          "What you can do",
+          "Typical use"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "JPEG",
+              "Read, change or clear fields, download",
+              "Photos from a camera or phone, before upload"
+            ],
+            "status": "working",
+            "recordKey": "fmt-jpeg",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "PNG",
+              "Read, change or clear fields, download",
+              "Screenshots and exported graphics"
+            ],
+            "status": "working",
+            "recordKey": "fmt-png",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "WebP",
+              "Read, change or clear fields, download",
+              "Images saved for a website"
+            ],
+            "status": "working",
+            "recordKey": "fmt-webp",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "TIFF",
+              "Read, change or clear fields, download",
+              "Scans and print-ready files"
+            ],
+            "status": "working",
+            "recordKey": "fmt-tiff",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "HEIC",
+              "Read fields only, no download",
+              "iPhone photos; convert before editing"
+            ],
+            "status": "working",
+            "recordKey": "fmt-heic",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "AVIF",
+              "Read fields only, no download",
+              "Modern web images"
+            ],
+            "status": "working",
+            "recordKey": "fmt-avif",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "RAW",
+              "Read fields only, no download",
+              "Camera raw files; the settings are visible"
+            ],
+            "status": "working",
+            "recordKey": "fmt-raw",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "PDF, audio, video",
+              "Not supported",
+              "Out of scope for this editor"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "fmt-out-of-scope",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "faq-intro",
+      "title": "Questions before you start",
+      "body": "Each answer covers something the steps and the table leave open."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to edit a photo?",
+      "answer": "No. One photo at a time is free with no sign-in, and the file opens straight in the page. An account is only needed to run a whole set, keep a field preset or download the before and after report, and those are the paid plans on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Is there any trace of the edit left in the file?",
+      "answer": "The editor changes the fields you pick and writes nothing else in their place. It cannot promise that a photo becomes undetectable or that every copy of a field on the web disappears, and it makes no claim about fooling AI detectors. What it does promise is that the field list shown before download is the list the saved file carries."
+    },
+    {
+      "question": "Can I clean a whole shoot at once?",
+      "answer": "The free editor takes one photo per run. A batch of 25 or 200 files, saved presets and a downloadable before and after report belong to the paid plans, described on [pricing](/pricing/)."
+    },
+    {
+      "question": "Does editing a field change the picture quality?",
+      "answer": "No. Only the metadata blocks are rewritten; the image data is copied through untouched, which is why the download keeps the original format. There is no re-encoding step and no quality setting to weigh."
+    },
+    {
+      "question": "What happens to my photo when I close the page?",
+      "answer": "It goes away with the page, because it was never anywhere else. Nothing is stored on a server and nothing is kept between visits. How the site handles page requests and form messages is set out in the [privacy policy](/privacy/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "name": "Metadata Editor",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Metadata Editor",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern desktop or mobile browser",
+        "url": "https://site.example/",
+        "description": "A browser-based photo metadata editor that reads EXIF, IPTC and XMP fields, clears or rewrites the ones you pick, and saves the photo in its original format.",
+        "featureList": [
+          "Read EXIF, IPTC and XMP fields from JPEG, PNG, WebP and TIFF photos",
+          "Clear or rewrite selected fields",
+          "Before and after field comparison",
+          "Download in the original format",
+          "Read HEIC, AVIF and RAW files without editing them"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "description": "Edit one photo at a time in the browser, no account needed."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "7",
+            "priceCurrency": "USD",
+            "description": "Up to 25 files a batch, 30 batch runs a month, 10 saved presets, CSV report."
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "19",
+            "priceCurrency": "USD",
+            "description": "Up to 200 files a batch, 200 batch runs a month, 50 saved presets, CSV and JSON report."
+          }
+        ],
+        "publisher": {
+          "@id": "https://site.example/#website"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account to edit a photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. One photo at a time is free with no sign-in, and the file opens straight in the page. An account is only needed for batch runs, saved presets and the downloadable report, which are the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does editing a field change the picture quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Only the metadata blocks are rewritten and the image data is copied through untouched, so the download keeps the original format with no re-encoding."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I clean a whole shoot at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free editor takes one photo per run. Batches of 25 or 200 files, saved presets and a downloadable before and after report belong to the paid plans."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my photo when I close the page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It goes away with the page, because it was never sent anywhere. Nothing is stored on a server and nothing is kept between visits."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

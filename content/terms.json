@@ -1,0 +1,171 @@
+{
+  "title": "Terms of Use — Metadata Editor",
+  "description": "The rules for using Metadata Editor: what the tool does, what it does not do, plan limits, what you are responsible for in a file you edit, and who runs the site.",
+  "h1": "Terms of Use — Metadata Editor",
+  "heroText": "These terms cover every page of Metadata Editor and the tool itself, and using the site means you accept them. The short version: you edit metadata in a photo you own or may edit, the work happens in your browser, and a paid plan adds batch runs, saved presets and report exports within fixed monthly limits.",
+  "ctas": [
+    {
+      "label": "See what each plan includes",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-service-is",
+      "title": "What the service is",
+      "body": "Metadata Editor is a browser tool that reads and rewrites photo metadata. It is not a photo editor, a backup service or a storage service.",
+      "items": [
+        {
+          "title": "What it leaves alone",
+          "body": "A content credential, held in a C2PA manifest attached by a camera or an AI tool, is not rewritten, and neither is any other provenance record. The tool also does not compose or convert images."
+        },
+        {
+          "title": "Where the work runs",
+          "body": "Reading and writing happen in the browser tab. A file therefore has to be opened on a computer with a recent desktop browser; phones and some locked-down browsers are not supported."
+        }
+      ]
+    },
+    {
+      "id": "plans-and-limits",
+      "title": "Plans and limits",
+      "body": "A single photo is free with no account. A paid plan raises what one sitting can do, within the monthly counts the [pricing page](/pricing/) lists.",
+      "items": [
+        {
+          "title": "Monthly counts reset",
+          "body": "Batch runs and report exports reset at the start of each billing month and do not roll over. A saved preset is kept until you delete it or close the account."
+        },
+        {
+          "title": "One person per plan",
+          "body": "A plan covers the account that bought it. It is not a seat for a team, and it is not shared between accounts."
+        },
+        {
+          "title": "Changes to a plan",
+          "body": "A plan's price and its counts stay as published while you are on it. If the counts change for new buyers, your plan keeps the counts it was sold with until it renews."
+        },
+        {
+          "title": "Prices",
+          "body": "Pro costs $7 a month or $70 a year. Studio costs $19 a month or $190 a year. Each plan's batch size, saved presets and export counts are on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "what-you-are-responsible-for",
+      "title": "What you are responsible for",
+      "body": "You edit files at your own hand, and the result is a copy on your device. Keep an original, because the tool overwrites the file you save over.",
+      "items": [
+        {
+          "title": "Rights to the file",
+          "body": "You confirm you may change the metadata in the file. Removing a copyright notice or a creator field from someone else's photo may break their licence terms or the law where you are."
+        },
+        {
+          "title": "Honesty of the values you write",
+          "body": "Fields you fill in claim what you type. A date taken, a camera model or a GPS coordinates pair that is false makes the file misleading, and some publications and platforms treat that as their problem to reject."
+        },
+        {
+          "title": "Your own backups",
+          "body": "The site keeps no copy of a photo, so it cannot restore a file you overwrote. A batch you cancel midway has already written the files it finished."
+        }
+      ]
+    },
+    {
+      "id": "paid-plans-and-payment",
+      "title": "Paid plans and payment",
+      "body": "A Pro or Studio plan is bought through the site's checkout, which runs on the payment provider. A plan is bought by one person for one account.",
+      "items": [
+        {
+          "title": "Renewal",
+          "body": "A monthly plan renews every month and a yearly plan every twelve months, at the price published on the [pricing page](/pricing/). Cancelling stops the next renewal and keeps the plan until the period ends."
+        },
+        {
+          "title": "Refunds",
+          "body": "The [refund and cancellation policy](/refund-policy/) is part of these terms. It sets out the period in which a charge can be refunded and how a cancellation is handled."
+        },
+        {
+          "title": "Failed payments",
+          "body": "If a renewal payment fails, the plan stays active for a short grace period while the provider retries, then returns to the free single-photo use."
+        }
+      ]
+    },
+    {
+      "id": "availability-and-liability",
+      "title": "Availability and liability",
+      "body": "The site aims to be available and cannot promise it always is. A large batch takes as long as your machine takes.",
+      "items": [
+        {
+          "title": "No promise of a particular result",
+          "body": "A field cannot be written if the file does not support it, and a format outside the four editable ones opens read-only. The tool reports what it did instead of promising a field will always change."
+        },
+        {
+          "title": "Liability",
+          "body": "The site is liable only as far as the law where it operates requires. It is not liable for a file you overwrote, for a value you wrote that misleads a reader, or for a loss that follows from either."
+        },
+        {
+          "title": "Changes to these terms",
+          "body": "When these terms change, the date at the top of the page changes with it. A change that affects a paid plan is announced before it applies."
+        }
+      ]
+    },
+    {
+      "id": "the-people-behind-it",
+      "title": "The people behind it",
+      "body": "Metadata Editor is run by its owner as an independent tool. It is not affiliated with, endorsed by or sponsored by a camera maker, a photo service or the C2PA organisation, and the format names it uses describe file standards, not a partnership.",
+      "items": [
+        {
+          "title": "If a claim here is wrong",
+          "body": "A statement on this site that no longer holds should be reported through the [contact form](/contact/); it is corrected or the claim is removed."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I own the file after I edit its metadata?",
+      "answer": "You do. The tool writes to your copy on your device and claims no rights in it. What you may do with the photo depends on your own rights to it and on any licence attached to it, which the tool does not change."
+    },
+    {
+      "question": "Can I use a paid plan for client work?",
+      "answer": "Yes. A Pro or Studio plan is bought by one person and covers that account's monthly batch runs, saved presets and report exports, whether the files are your own or a client's. The site does not sell team seats."
+    },
+    {
+      "question": "What happens to my plan if the site changes its plans?",
+      "answer": "Your plan keeps the counts and the price it was sold with until it renews. A change to the offer applies to new buyers first, and any change that affects your renewal is announced before it takes effect."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/terms/#webpage",
+        "name": "Terms of Use — Metadata Editor",
+        "url": "https://site.example/terms/",
+        "description": "The rules for using Metadata Editor.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://site.example/#website",
+          "name": "Metadata Editor",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Metadata Editor",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}
