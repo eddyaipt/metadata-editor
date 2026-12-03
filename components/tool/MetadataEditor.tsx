@@ -246,13 +246,9 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       return;
     }
     setState("working");
-    setStage(0);
-    setProgress(6);
-    setStatus("");
-    await tick();
     setStage(1);
     setProgress(38);
-    await tick();
+    setStatus("");
     try {
       const set: Record<string, string> = {};
       for (const key of Object.keys(doc.draft)) {
@@ -261,10 +257,8 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       }
       setStage(2);
       setProgress(62);
-      await tick();
       const result = editPhoto(doc.bytes, set, doc.removed);
       setProgress(92);
-      await tick(60);
       const url = URL.createObjectURL(new Blob([result.bytes as unknown as BlobPart], { type: doc.facts.mime }));
       urls.current.push(url);
       const saved: Doc = {

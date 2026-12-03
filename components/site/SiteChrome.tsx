@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteNav } from "./SiteNav";
@@ -35,7 +38,8 @@ export function SiteHeader({
 }) {
   const c = chromeConfig(config);
   const t = uiStringsFor(c.language ?? "en");
-  const here = normalized(currentPath);
+  const pathname = usePathname();
+  const here = normalized(currentPath ?? pathname);
   const nav = c.nav ?? [];
 
   return (
@@ -48,7 +52,7 @@ export function SiteHeader({
           <a className="brand" href="/" aria-label={t.brandHome}>
             {c.brandLogo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={c.brandLogo} alt="" width={30} height={30} />
+              <img className="brand-logo" src={c.brandLogo} alt="" width={30} height={30} />
             ) : null}
             <span className="brand-name">{c.brandName}</span>
           </a>
@@ -85,7 +89,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           <a className="brand" href="/" aria-label={t.brandHome}>
             {c.brandLogo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={c.brandLogo} alt="" width={26} height={26} />
+              <img className="brand-logo" src={c.brandLogo} alt="" width={26} height={26} />
             ) : null}
             <span className="brand-name">{c.brandName}</span>
           </a>
@@ -105,8 +109,10 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         ))}
       </div>
       <div className="container footer-base">
-        <p>
-          {t.footerRunsOnDevice}
+        <p>{t.footerRunsOnDevice}</p>
+        <p className="footer-updated">
+          {t.footerUpdated}{" "}
+          <time dateTime="2026-12-03">{t.footerUpdatedDate}</time>
         </p>
         <p>
           <a href="https://shipsite.ai" rel="noreferrer">

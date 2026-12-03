@@ -139,6 +139,8 @@ const primary = {
   openEditor: "Open the editor",
   footerRunsOnDevice: "Photos are read and rewritten in your browser. Nothing is uploaded and no file leaves your device.",
   footerBuiltWith: "Built with ShipSite",
+  footerUpdated: "Last updated",
+  footerUpdatedDate: "3 December 2026",
   // Pricing page
   billingLabel: "Billing period",
   billingMonthly: "Monthly",

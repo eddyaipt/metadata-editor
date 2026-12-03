@@ -67,13 +67,12 @@ export default function PricingCards({ tiers, t }: { tiers: PriceTier[]; t: UiSt
                 <a className="btn btn--primary" href="/#editor">
                   {t.openEditor}
                 </a>
-              ) : (
-                <p className="plan-note">{t.planNotOnSale}</p>
-              )}
+              ) : null}
             </article>
           );
         })}
       </div>
+      {tiers.some((tier) => tier.monthly > 0) ? <p className="plan-note">{t.planNotOnSale}</p> : null}
     </div>
   );
 }
