@@ -47,3 +47,22 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* one-click sample photos in the editor's empty state */
+.samples { margin-top: 12px; }
+.samples-title { margin: 0 0 8px; font-size: 14px; color: inherit; }
+.samples-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip--sample {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--line, #d8d6cf);
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.chip--sample:hover { border-color: currentColor; }
+.chip--sample:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.samples-credit { margin: 8px 0 0; font-size: 12px; line-height: 1.5; }

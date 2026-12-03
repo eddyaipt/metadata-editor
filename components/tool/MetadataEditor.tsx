@@ -95,6 +95,14 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     setPresets(loadPresets());
   }, []);
   const [preview, setPreview] = useState<null | "pro" | "studio">(null);
+
+  // A pricing card still links here as /?plan=pro#editor (the "Coming soon"
+  // cards keep the allowance detail). Honour it, so the card lands a visitor
+  // in a session whose batch size, presets and report formats are that tier's.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("plan");
+    if (wanted === "pro" || wanted === "studio") setPreview(wanted);
+  }, []);
   const [reportLinks, setReportLinks] = useState<
     null | { csv?: string; json?: string; name: string; nameJson: string; files: number }
   >(null);
@@ -205,7 +213,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       setBatchSummary(null);
       const first = append ? docs[active] ?? next[0] : next[0];
       setState(first.facts.writable ? "ready" : "readonly");
-      setStatus(skipped > 0 ? `${skipped} more photo${skipped === 1 ? "" : "s"} did not load.` : "");
+      setStatus(skipped > 0 ? `${skipped} more photo${skipped === 1 ? "" : "s"} ${tierName === "Free" ? "were" : "were"} skipped — the ${tierName} plan takes ${limit} file${limit === 1 ? "" : "s"} in one batch.` : "");
     },
     [active, docs, limit, t],
   );
@@ -379,12 +387,16 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
   const reportRows = useMemo(() => {
     const finished = docs.filter((item) => item.status === "saved" && item.saved);
     return finished.map((item) => {
+      // Before = the fields as they were read from the file when it arrived;
+      // after = what the saved copy actually carries. The saved snapshot is the
+      // written file, so comparing it with itself reported nothing.
       const before = item.saved?.values ?? {};
       const cleared = item.saved?.removed ?? [];
+      const written = item.values;
       const rows: { field: string; before: string; after: string }[] = [];
       for (const field of FIELDS) {
-        const from = cleared.indexOf(field.key) >= 0 ? "" : (before[field.key] ?? "");
-        const to = item.removed.indexOf(field.key) >= 0 ? "" : (item.draft[field.key] ?? "");
+        const from = before[field.key] ?? "";
+        const to = cleared.indexOf(field.key) >= 0 ? "" : (written[field.key] ?? "");
         if (from === to) continue;
         rows.push({ field: field.key, before: from, after: to });
       }
@@ -612,13 +624,47 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       ) : null}
 
       {!doc ? (
+        <div className="samples" data-samples>
+          <p className="samples-title">Or open a sample photo</p>
+          <div className="samples-row">
+            {[
+              { file: "dog-portrait.jpg", title: "Dog portrait" },
+              { file: "listing-camera.jpg", title: "Camera listing" },
+              { file: "phone-snapshot.jpg", title: "Phone snapshot" },
+            ].map((sample) => (
+              <button
+                key={sample.file}
+                type="button"
+                className="chip chip--sample"
+                data-shipsite-example={sample.file}
+                onClick={async () => {
+                  try {
+                    const res = await fetch(`/samples/${sample.file}`);
+                    if (!res.ok) throw new Error("sample");
+                    const blob = await res.blob();
+                    await loadFiles([new File([blob], sample.file, { type: blob.type || "image/jpeg" })]);
+                  } catch {
+                    setStatus(t.errorNotPhoto);
+                  }
+                }}
+              >
+                {sample.title}
+              </button>
+            ))}
+          </div>
+          <p className="samples-credit" data-shipsite-example-credit>
+            Sample photos: real photos released into the public domain (CC0), included with the tool.
+          </p>
+        </div>
+      ) : null}
+
+      {!doc ? (
         <div className="tool-footer">
           <p className="tool-count">{t.saveEmptyHint}</p>
           <button
             type="button"
             className="btn btn--primary btn--save"
             data-jtbd-action="save"
-            aria-disabled="true"
             onClick={() => {
               pendingSave.current = true;
               inputRef.current?.click();
@@ -1039,10 +1085,12 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
                 </div>
               ) : (
                 <div className="report-actions">
-                  <button type="button" className="btn btn--outline" onClick={() => setGate("report")}>
-                    Download report
-                  </button>
-                  <span className="field-hint">The report file is a Pro feature.</span>
+                  <a className="btn btn--outline" href="/pricing/">
+                    See plans
+                  </a>
+                  <span className="field-hint">
+                    The before/after file comes with Pro (CSV) and Studio (CSV and JSON). Nothing here is held back from what you saved.
+                  </span>
                 </div>
               )}
             </div>
