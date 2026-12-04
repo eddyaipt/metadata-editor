@@ -152,7 +152,7 @@
     },
     {
       "question": "What happens to saved presets if I change or drop a plan?",
-      "answer": "Presets stay with the plan that saves them. After a drop to Free they remain readable for 30 days, which is long enough to copy the ones you need."
+      "answer": "Presets are kept on your own device, so they do not travel with a plan and do not expire when it changes. A Free account keeps reading the presets already saved in that browser; Pro and Studio save new ones (10 and 50), and the extras stay on the device until you delete them."
     }
   ],
   "schema": {
@@ -230,7 +230,7 @@
             "name": "What happens to saved presets if I change or drop a plan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Presets travel with the plan that saves them. After a drop to Free they stay readable for 30 days."
+              "text": "Presets are kept on your own device, so they do not travel with a plan and do not expire when it changes."
             }
           }
         ]

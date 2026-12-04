@@ -220,7 +220,8 @@ td:first-child{color:var(--text);font-weight:500}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::before{content:"+";color:var(--accent);font-weight:700;width:14px;flex:none}
 .faq-item[open] summary::before{content:"\\2212"}
-.faq-item p{padding:0 0 14px 24px;color:var(--muted);font-size:var(--t-small);max-width:64ch}
+.faq-body .faq-list,.section-body .faq-list{margin:0}
+.faq-item p{padding:0;color:var(--muted);font-size:var(--t-small);max-width:64ch}
 .tool-link{display:inline-flex;align-items:center;gap:8px}
 
 /* ---- inner page hero ---- */

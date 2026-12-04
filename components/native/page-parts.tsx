@@ -288,7 +288,7 @@ export function Faq({
           <h2>{title}</h2>
         </div>
       ) : null}
-      <div className="section-body">
+      <div className="section-body faq-body">
         <div className="faq-list">
           {entries.map((entry, i) => (
             <details className="faq-item" key={i}>
