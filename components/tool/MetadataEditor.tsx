@@ -678,6 +678,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           <button
             type="button"
             className="btn btn--primary btn--save"
+            data-tool-primary
             data-jtbd-action="save"
             onClick={() => {
               pendingSave.current = true;
@@ -781,6 +782,8 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             </div>
           ) : null}
 
+          <div className="tool-body">
+          <div className="tool-main">
           <div className="field-tools">
             <label className="filter">
               <span>{t.filterLabel}</span>
@@ -835,7 +838,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             </div>
           ) : null}
 
-          <div className="ledger" role="region" aria-label={t.fieldsTitle}>
+          <div className="ledger">
             {shown.length === 0 ? (
               <div className="field-empty">
                 <p>{filter ? t.filterEmpty : t.fieldsEmpty}</p>
@@ -894,7 +897,9 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               </section>
             ))}
           </div>
+          </div>
 
+          <div className="tool-side">
           {state === "working" ? (
             <div className="stages" data-tool-working>
               <h3>{t.workingTitle}</h3>
@@ -919,7 +924,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             </div>
           ) : null}
 
-          <div className="tool-footer">
+          <div className="tool-foot-wrap">
             <button
               type="button"
               className="btn btn--primary btn--save"
@@ -958,10 +963,14 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
                   ? `Pro keeps 10 presets and Studio 50, so one keep-and-clear setup is reused on the next photo or the whole batch. Free saves no preset.`
                   : gate === "report"
                     ? `Pro downloads a before/after CSV of every file in the run; Studio adds the same report as JSON. Free downloads the photo itself.`
-                    : `Free edits one photo at a time. Pro runs up to 25 files in one batch and Studio up to 200, each file with its own status and its own download.`}
+                    : <>
+                        Free edits one photo at a time. Pro runs up to 25 files in one batch and Studio up to 200,
+                        each file with its own status and its own download
+                        {docs.length > 1 ? `: ${docs.length} photos are ready here, preview one of the paid plans to run them together.` : ", so add every photo of the shoot at once."}
+                      </>}
               </p>
               <p className="field-hint">
-                {`These plans are not on sale yet. You can preview ${"Pro or Studio"} here: the photo work happens on your own device, so a preview charges nothing and keeps nothing.`}
+                These plans are not on sale yet. Previewing one here charges nothing and keeps nothing: the photo work happens on your own device.
               </p>
               <div className="gate-actions">
                 <button type="button" className="btn btn--primary" onClick={() => { setPreview("pro"); setGate(null); }}>
@@ -1179,6 +1188,8 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               </button>
             </div>
           ) : null}
+          </div>
+          </div>
 
           <input
             ref={inputRef}

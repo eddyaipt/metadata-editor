@@ -425,12 +425,28 @@ td:first-child{color:var(--text);font-weight:500}
 .fig-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
 .fig-dot-meta{background:var(--edge)}
 .fig-dot-img{background:var(--accent)}
-.field-sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.field-sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
 .fs-group{display:flex;flex-direction:column;gap:8px;background:var(--inset);border-radius:10px;padding:12px}
 .fs-name{font-size:var(--t-small);font-weight:700;color:var(--text)}
-.fs-tag{overflow-wrap:anywhere;word-break:break-word;font-size:var(--t-micro);color:var(--text);background:var(--surface);border-radius:6px;padding:3px 7px;line-height:1.35}
+.fs-tag{overflow-wrap:anywhere;word-break:break-word;font-size:var(--t-micro);color:var(--text);background:var(--surface);border-radius:6px;padding:3px 7px;line-height:1.35;align-self:flex-start}
 .fs-tag--private{box-shadow:inset 0 0 0 2px var(--accent)}
-.fs-hint{font-size:var(--t-micro);color:var(--muted);margin-top:auto}
+.fs-hint{font-size:var(--t-micro);color:var(--muted)}
+/* One desktop screen: the fields, the Save button and the result sit in one
+   row, each column scrolling on its own, so the receipt and the download
+   appear beside the fields the visitor just edited. */
+@media (min-width:980px){
+  .tool-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+  .tool-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .tool-main .ledger{max-height:calc(100vh - 560px);min-height:150px}
+  /* The home page's fields-by-group figure is a static figure, not a scroll
+     region: cap the grid by rows instead of clipping it, so nothing inside it
+     is cut off or made scrollable behind the visitor. */
+  #fields-by-group .field-sheet{max-height:none;overflow:visible;padding-right:0}
+  .tool-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .tool-foot-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:12px;z-index:5}
+  .tool-side .result .diff{max-height:150px;overflow:auto}
+  .tool-side .batch-list{max-height:190px;overflow:auto}
+}
 @media (max-width:820px){
   .field-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bytes{grid-template-columns:minmax(0,1fr)}
@@ -494,7 +510,8 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
    columns on a desktop so the same copy is read in about five screens. */
 .legal-body .item-cards{grid-template-columns:minmax(0,1fr)}
 .fs-group li{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-block:1px;line-height:1.45}
-.field-sheet{align-items:start}
+.field-sheet{align-items:stretch;grid-auto-rows:1fr}
+@media (max-width:820px){.field-sheet{align-items:start}}
 @media (min-width:900px){
   .legal-body .step-list{grid-template-columns:minmax(0,1fr)}
   .step-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
@@ -547,4 +564,26 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
 #fields-by-group .fs-group{padding:9px;gap:5px}
 #fields-by-group .fs-group li{padding-block:0;line-height:1.32}
 #faq details,#faq .faq-item{padding-block:8px}
+
+/* Text blocks share one reading measure. Inside the multi-column layouts the
+   home page uses to keep its length down, a card or a step set in one of two
+   or three columns was only 245-355px wide, about 17-44 characters a line;
+   a span that crosses the columns gives the paragraph a line of about 45-75
+   characters while the cards themselves stay as they are. */
+.step{grid-template-columns:30px minmax(0,1fr)}
+.step p{grid-column:1 / -1;margin-top:6px}
+@supports (grid-template-columns:subgrid){
+  .step{grid-template-columns:30px minmax(0,1fr)}
+}
+.item-cards li{display:grid;grid-template-columns:minmax(0,1fr)}
+.fig-legend{display:block}
+.fig-legend span{display:flex;margin-bottom:4px}
+@media (min-width:900px){
+  .step-list{grid-template-columns:minmax(0,1fr);gap:14px}
+  .legal-body .item-cards,#fields-by-group > .section-body .item-cards,#about-this-tool .item-cards,#formats-and-limits .item-cards{grid-template-columns:minmax(0,1fr)}
+  /* A small plan card and the contact list read in one column as rows; beside
+     another in a row they were 245-355px wide, under 45 characters a line. */
+  .plans,.item-cards,.plan-who,.plan-notes,.price-block .plan{max-width:none}
+  .plan .plan-who,.item-cards li p,.item-cards li span:not(.card-kicker){max-width:68ch}
+}
 `;
