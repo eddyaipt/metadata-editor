@@ -1,6 +1,6 @@
 {
   "title": "Metadata Editor Pricing — Free Single Photo, Pro and Studio Plans",
-  "description": "Free edits one photo at a time. Pro is $7 a month for 25 files a batch, Studio is $19 for 200. Batch runs, saved presets and a report on each paid plan.",
+  "description": "Free edits one photo at a time. Pro is $7 a month for 25 files a batch, Studio is $19 for 200. Batch runs, saved presets and a report on each paid plan — both paid plans are coming soon.",
   "h1": "Pricing for the Metadata Editor",
   "heroText": "These plans are for people who clear and correct metadata on a set of photos before every upload, submission or handover, and want the whole set done in one run with a record of what changed.",
   "ctas": [
@@ -152,7 +152,7 @@
     },
     {
       "question": "What happens to saved presets if I change or drop a plan?",
-      "answer": "Presets stay with the plan that saves them. Moving between Pro and Studio keeps them. After a drop to Free they remain readable for 30 days, which is long enough to copy the ones you need."
+      "answer": "Presets stay with the plan that saves them. After a drop to Free they remain readable for 30 days, which is long enough to copy the ones you need."
     }
   ],
   "schema": {

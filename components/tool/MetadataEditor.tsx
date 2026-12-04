@@ -923,6 +923,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             <button
               type="button"
               className="btn btn--primary btn--save"
+              data-tool-primary
               data-jtbd-action="save"
               aria-disabled={readOnly ? "true" : undefined}
               onClick={() => void (docs.length > 1 ? runBatch() : save())}

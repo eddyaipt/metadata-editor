@@ -38,7 +38,11 @@ export function SiteHeader({
   }, [open]);
 
   return (
-    <header className="site-header">
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="site-header">
       <div className="container site-header-inner">
         <a className="brand" href="/" aria-label={t.brandHome}>
           {config.brandLogo ? (
@@ -72,7 +76,8 @@ export function SiteHeader({
           </nav>
         </div>
       </div>
-    </header>
+      </header>
+    </>
   );
 }
 

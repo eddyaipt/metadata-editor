@@ -60,7 +60,7 @@ export default function HomePage({ config, content }: HomePageProps) {
           <Sections sections={page.sections} checkedLabel={t.lastChecked}
           after={{
             tool: <FileMap language={(page as { language?: string }).language ?? "en"} />,
-            "about-this-tool": <FieldSheet language={(page as { language?: string }).language ?? "en"} />,
+            "fields-by-group": <FieldSheet language={(page as { language?: string }).language ?? "en"} />,
           }}
         />
           <Faq entries={page.faq} />

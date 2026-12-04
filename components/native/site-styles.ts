@@ -15,7 +15,7 @@ export const siteStyles: string = `
   --ok:#9BE3C6;
   --err:#FFB4A2;
   --t-micro:.8125rem;
-  --s-seam:clamp(32px,4.5vw,56px);
+  --s-seam:clamp(14px,1.6vw,20px);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -228,7 +228,7 @@ td:first-child{color:var(--text);font-weight:500}
 .page-hero p{margin-top:12px;color:var(--muted);font-size:1.0625rem;max-width:64ch}
 
 /* ---- legal pages: contents rail + prose ---- */
-.legal{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(20px,4vw,48px);padding-block:clamp(8px,2vw,20px) var(--s-seam);align-items:start}
+.legal{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,48px);padding-block:clamp(8px,2vw,20px) var(--s-seam);align-items:start}
 .contents{position:sticky;top:16px;background:var(--surface);border-radius:var(--r-card);padding:14px}
 .contents p{font-size:var(--t-micro);color:var(--muted);margin-bottom:6px}
 .contents ol{list-style:none;display:grid;gap:2px;counter-reset:c}
@@ -254,7 +254,14 @@ td:first-child{color:var(--text);font-weight:500}
 .toggle button[aria-pressed=true]{background:var(--accent);color:var(--ink-on-accent)}
 .toggle button:hover{color:var(--text)}
 .toggle button[aria-pressed=true]:hover{color:var(--ink-on-accent)}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px;align-items:start}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px;align-items:stretch}
+/* The three tiers are compared side by side across the whole content width,
+   not squeezed into a reading column: each card keeps enough width for its
+   price, its list and its own button, and one row's cards share a height. */
+.section--plans{grid-template-columns:minmax(0,1fr)}
+.section--plans .section-body{max-width:none}
+.section--plans .plan{height:100%}
+.section--plans .plan > .btn{margin-top:auto}
 .plan{background:var(--surface);border-radius:var(--r-card);padding:22px 20px;display:flex;flex-direction:column;gap:12px}
 .plan--featured{background:var(--surface-2);outline:2px solid var(--accent);outline-offset:-2px}
 .plan-rank{font-size:var(--t-micro);color:var(--accent);font-weight:700}
@@ -452,7 +459,7 @@ td:first-child{color:var(--text);font-weight:500}
 /* Long tokens wrap instead of widening a column past the screen. */
 h1,h2,h3,p,li,td,th,dd,.page-lede{overflow-wrap:break-word}
 /* Legal pages: a fixed sidebar only where there is room for it. */
-.legal{grid-template-columns:minmax(0,230px) minmax(0,1fr)}
+.legal{grid-template-columns:minmax(0,1fr)}
 @media (max-width:720px){.legal{grid-template-columns:minmax(0,1fr)}}
 .legal-body{min-width:0}
 .table-wrap th:first-child,.table-wrap td:first-child{min-width:96px}
@@ -479,4 +486,65 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
   .table-wrap td{display:block;border:0;padding:2px 0 0}
   .table-wrap td[data-label]::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600}
 }
+
+/* ---- reading measure and page length (repair pass) ----
+   Cards and lists that carry a paragraph are set in one column on the legal
+   pages, so a line runs about 60-75 characters instead of 36-41 inside a
+   340px card. The home page's step list and field sheet run in two and three
+   columns on a desktop so the same copy is read in about five screens. */
+.legal-body .item-cards{grid-template-columns:minmax(0,1fr)}
+.fs-group li{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-block:1px;line-height:1.45}
+.field-sheet{align-items:start}
+@media (min-width:900px){
+  .legal-body .step-list{grid-template-columns:minmax(0,1fr)}
+  .step-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+  .field-sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fs-group ul{columns:2;column-gap:16px}
+}
+
+/* The home page's reference depth sits beside its reading text on a desktop
+   screen, so the same words the visitor decides with need five screens
+   instead of seven: the figure next to the steps it draws, the field sheet
+   next to the group list, the two long lists split in half. */
+@media (min-width:1000px){
+  #tool,#fields-by-group{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}
+  #tool > .section-head,#fields-by-group > .section-head{grid-column:1 / -1}
+  #tool > .section-body,#fields-by-group > .section-body{grid-column:1;grid-row:2;min-width:0}
+  #tool > .section-fig{grid-column:2;grid-row:2;margin:0;min-width:0}
+  /* The group list reads in one measure and the field sheet that draws it sits
+     beside it, so the section occupies one screen instead of two. */
+  #fields-by-group{grid-template-columns:minmax(0,1fr)}
+  #fields-by-group > .section-head{grid-column:1}
+  #fields-by-group > .section-body{grid-column:1;grid-row:2;max-width:none;margin-inline:0}
+  #fields-by-group > .section-body .item-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #fields-by-group > .section-fig{grid-column:1;grid-row:3;margin:0;min-width:0}
+  #fields-by-group .field-sheet{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #fields-by-group .fs-group ul{columns:2;column-gap:14px}
+
+  #about-this-tool .item-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #formats-and-limits .section-body{max-width:none}
+  #formats-and-limits .item-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ---- density: the home page's depth, said once and set tight ----
+   The page reads in about five screens at 1440x900 (page-length review);
+   these are the same measures and spacing, only closer together: no copy
+   is removed and every block keeps its own text. */
+:root{--s-seam:clamp(8px,1.1vw,14px)}
+.hero{padding-block:clamp(14px,2vw,26px) 10px}
+.tool-footnote{margin-top:8px;font-size:13px}
+.section-head{margin-bottom:9px}
+.section h2,.section-head h2{font-size:1.375rem}
+.step p{font-size:13px}
+.step-list{gap:10px}
+#about-this-tool .item-cards p{font-size:13px}
+#about-this-tool .item-cards{gap:12px 24px}
+#formats-and-limits .item-cards{gap:10px 24px}
+#formats-and-limits .item-cards p{font-size:13px}
+#formats-and-limits .item-cards li{padding-bottom:2px}
+.table-wrap table{font-size:.92rem}
+.table-wrap th,.table-wrap td{padding-block:5px}
+#fields-by-group .fs-group{padding:9px;gap:5px}
+#fields-by-group .fs-group li{padding-block:0;line-height:1.32}
+#faq details,#faq .faq-item{padding-block:8px}
 `;
