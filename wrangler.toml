@@ -29,10 +29,10 @@ SHIPSITE_ENVIRONMENT = "production"
 
 # A named environment inherits from the top-level [vars], so the preview sets
 # its own assets/observability/version-metadata/workers_dev (never production's).
-# It no longer redeclares `name`: a deploy with --env preview keeps the Worker
-# name from the `ship/shipsite deploy --env preview --name <dev Worker>` command
-# line, which is how QA's preview is uploaded to the dev Worker.
+# It redeclares its own `name` so a `--env preview` deploy never falls back to
+# the top-level (production) Worker name.
 [env.preview]
+name = "shipsite-site-prj-6b4c9066-d75-metadata-editor-preview"
 workers_dev = true
 
 [env.preview.assets]
