@@ -782,6 +782,8 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             </div>
           ) : null}
 
+          <div className="tool-body">
+          <div className="tool-main">
           <div className="field-tools">
             <label className="filter">
               <span>{t.filterLabel}</span>
@@ -836,7 +838,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             </div>
           ) : null}
 
-          <div className="ledger" role="region" aria-label={t.fieldsTitle}>
+          <div className="ledger">
             {shown.length === 0 ? (
               <div className="field-empty">
                 <p>{filter ? t.filterEmpty : t.fieldsEmpty}</p>
@@ -895,7 +897,9 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               </section>
             ))}
           </div>
+          </div>
 
+          <div className="tool-side">
           {state === "working" ? (
             <div className="stages" data-tool-working>
               <h3>{t.workingTitle}</h3>
@@ -920,7 +924,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             </div>
           ) : null}
 
-          <div className="tool-footer">
+          <div className="tool-foot-wrap">
             <button
               type="button"
               className="btn btn--primary btn--save"
@@ -1184,6 +1188,8 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               </button>
             </div>
           ) : null}
+          </div>
+          </div>
 
           <input
             ref={inputRef}

@@ -69,23 +69,19 @@
     {
       "id": "fields-by-group",
       "title": "The three groups of fields",
-      "body": "Every field in a photo sits in one of three groups, and each group answers a different question about what the file says.",
+      "body": "Every field in a photo belongs to one of three groups, and the editor lists them in this order.",
       "items": [
         {
           "title": "Privacy",
-          "body": "EXIF holds what the camera or phone wrote: GPS coordinates, the camera model, the date taken, exposure settings. Clear the location and the make and model before a photo goes to a marketplace or a social post."
+          "body": "GPS coordinates, camera make and model, date taken."
         },
         {
           "title": "Provenance",
-          "body": "Content Credentials described in the [C2PA specification](https://c2pa.org/) are a signed record of where an image came from and how it was edited. The editor shows the provenance manifest when a file has one; it reads the record and does not sign a new one."
+          "body": "A C2PA record of where the image came from — read, never signed."
         },
         {
           "title": "Rights",
-          "body": "IPTC and XMP carry the copyright notice, the creator and credit lines, the web statement of rights and the caption. These are the fields a stock library or a client looks for, and the ones to fill in rather than strip."
-        },
-        {
-          "title": "Removing a rights field",
-          "body": "Clear a copyright, credit or provenance field and the editor marks that row as changed and nothing is written until you press Save, and Undo puts the value back if you change your mind, since a photo sent on without its notice is harder to claim later."
+          "body": "Copyright, creator, credit and caption — the fields to fill in, not strip."
         }
       ]
     },

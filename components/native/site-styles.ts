@@ -431,6 +431,22 @@ td:first-child{color:var(--text);font-weight:500}
 .fs-tag{overflow-wrap:anywhere;word-break:break-word;font-size:var(--t-micro);color:var(--text);background:var(--surface);border-radius:6px;padding:3px 7px;line-height:1.35;align-self:flex-start}
 .fs-tag--private{box-shadow:inset 0 0 0 2px var(--accent)}
 .fs-hint{font-size:var(--t-micro);color:var(--muted)}
+/* One desktop screen: the fields, the Save button and the result sit in one
+   row, each column scrolling on its own, so the receipt and the download
+   appear beside the fields the visitor just edited. */
+@media (min-width:980px){
+  .tool-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+  .tool-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .tool-main .ledger{max-height:calc(100vh - 560px);min-height:150px}
+  /* The home page's fields-by-group figure is a static figure, not a scroll
+     region: cap the grid by rows instead of clipping it, so nothing inside it
+     is cut off or made scrollable behind the visitor. */
+  #fields-by-group .field-sheet{max-height:none;overflow:visible;padding-right:0}
+  .tool-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .tool-foot-wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:12px;z-index:5}
+  .tool-side .result .diff{max-height:150px;overflow:auto}
+  .tool-side .batch-list{max-height:190px;overflow:auto}
+}
 @media (max-width:820px){
   .field-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bytes{grid-template-columns:minmax(0,1fr)}
