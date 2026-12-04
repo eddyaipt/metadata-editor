@@ -54,7 +54,7 @@
         },
         {
           "title": "Photos only",
-          "body": "The editor is built for photographs and the fields photos carry. Document properties in a PDF, ID3 tags in an audio file and video containers are out of scope, and this site does not open them."
+          "body": "The editor is built for photographs and the fields photos carry. Document properties in a PDF, tag blocks in an audio file and video containers are out of scope: the editor does not read or write their fields."
         },
         {
           "title": "Independent site",

@@ -51,11 +51,14 @@ export const toolStrings = {
   // Plan gate
   gateTitle: "That is a paid plan's job",
   gateBody: "Free edits one photo at a time. Pro: 25 photos per batch, 10 saved presets and a CSV report, $7 a month. Studio: 200 photos per batch, 50 presets, CSV and JSON reports, $19 a month.",
-  gateNote: "Plans are not on sale yet — everything free is yours now, and the paid rows open when they are.",
+  gateNote: "Plans are coming soon — everything free is yours now, and the paid rows open after payment is connected.",
   gateCta: "See the plans",
   gateClose: "Not now",
   planPreview: "Plan preview",
   planPreviewCta: "Preview {plan} in the editor",
+  planComingSoon: "Coming soon",
+  planNotBuyable: "Not on sale yet",
+  planComingSoonCta: "{plan}: coming soon, see what it adds",
   planPreviewNote: "Previewing {plan}. Plans are not on sale yet.",
 } as const;
 

@@ -14,7 +14,7 @@
     {
       "id": "what-stays-on-your-device",
       "title": "What stays on your device",
-      "body": "Your photo, the EXIF, IPTC and XMP fields you pick, and the file you save stay in the browser tab you opened. Nothing in that list is uploaded to a server, and nothing about the picture is sent to us.",
+      "body": "Your photo, the EXIF, IPTC and XMP fields you pick, and the file you save stay in the browser tab you opened. Nothing in that list is uploaded to a server, and nothing about the picture is sent to us. The one thing that leaves your device is what you choose to type into the contact form, together with a file or screenshot you attach to it yourself.",
       "items": [
         {
           "title": "Reports you export",
@@ -147,7 +147,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. Nothing about a photo you edit is sent to the site's server: its content, its name, its format and the fields you change all stay in the browser tab. The server holds only what a plan, a contact message or a page visit hands it."
     }
   ],
   "faq": [

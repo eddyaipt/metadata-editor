@@ -53,6 +53,12 @@ export default function PricingCards({ tiers, t }: { tiers: PriceTier[]; t: UiSt
           return (
             <article key={tier.id} className="plan">
               <h2>{tier.name}</h2>
+              {free ? null : (
+                <p className="plan-badge">
+                  {toolStrings.planComingSoon}
+                  {tier.name === "Pro" ? <span className="plan-rank"> · Most popular</span> : null}
+                </p>
+              )}
               <p className="plan-price">
                 <span className="plan-figure">{money(perMonth)}</span>
                 <span className="plan-per">{free ? t.planFreeUnit : t.planPerMonth}</span>
@@ -69,8 +75,8 @@ export default function PricingCards({ tiers, t }: { tiers: PriceTier[]; t: UiSt
                   {t.openEditor}
                 </a>
               ) : (
-                <a className="btn btn--outline" href={`/?plan=${tier.id}#editor`}>
-                  {formatMessage(toolStrings.planPreviewCta, { plan: tier.name })}
+                <a className="btn btn--outline" href="#comparison">
+                  {formatMessage(toolStrings.planComingSoonCta, { plan: tier.name })}
                 </a>
               )}
             </article>

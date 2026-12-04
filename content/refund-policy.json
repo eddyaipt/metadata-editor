@@ -33,7 +33,7 @@
     {
       "id": "refunds",
       "title": "Refunds",
-      "body": "A charge is refunded within 14 days when the plan has had no batch run and no report export. A plan that has been used runs to the end of the period instead of being returned.",
+      "body": "A charge can be refunded within 14 days of that charge: write through the contact form with the date of the charge and the plan. Past 14 days a plan is not refunded; it runs to the end of the period you paid for.",
       "items": [
         {
           "title": "Where the refund goes",

@@ -22,7 +22,7 @@
         },
         {
           "title": "A missing format or field",
-          "body": "A camera or phone that saved a file the tool would not open, or an EXIF field you expected and did not see. Name the device, the format and the field. IPTC keywords, XMP rights fields and ID3 tags come up most in these notes."
+          "body": "A camera or phone that saved a file the tool would not open, or an EXIF field you expected and did not see. Name the device, the format and the field. IPTC keywords and XMP rights fields come up most in these notes."
         },
         {
           "title": "A paid plan or a billing question",
