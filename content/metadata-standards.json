@@ -1,0 +1,69 @@
+{
+  "title": "EXIF vs IPTC vs XMP: Which Photo Metadata Holds What",
+  "description": "EXIF, IPTC and XMP hold different things in one JPEG. See where each block sits, who reads it, and which one to edit or delete — before you lose rights data.",
+  "h1": "EXIF vs IPTC vs XMP: what each block in your photo actually says",
+  "heroText": "EXIF records how and where the shot was taken; IPTC (IIM) carries the caption, keywords and the copyright notice; XMP is the newer XML block that can repeat and extend both. C2PA provenance sits alongside them, not instead of them.",
+  "ctas": [
+    {
+      "label": "Edit your own photo",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "where-blocks-sit",
+      "title": "Where the three blocks sit in a JPEG",
+      "body": "A JPEG carries metadata in segments. EXIF sits in its own segment; IPTC (IIM) sits in a Photoshop image resource block; XMP sits in an XML packet. They can overlap: the same copyright notice can be written to IPTC and again to XMP, and caption and keywords can appear in both. That is why deleting one copy leaves the other readable."
+    },
+    {
+      "id": "fields-by-block",
+      "title": "Typical fields and which block they are read from",
+      "body": "The table lists the usual home of each field. A dash means the block is not the usual home, not that the block cannot hold it. XMP can repeat most fields because it extends both older blocks."
+    },
+    {
+      "id": "who-reads-which",
+      "title": "Who reads which block",
+      "body": "Readers differ. A social platform may read only one block; a stock agency may read another; a desktop file manager or photo app may read a third. A rights field written to IPTC can be invisible to a reader that only checks XMP, and the other way round. That is why a rights field is often written to more than one block."
+    },
+    {
+      "id": "what-to-change",
+      "title": "What to change or delete for each goal",
+      "body": "Pick the goal, then edit the block that holds the field. Read the downloaded file back to confirm.",
+      "items": [
+        {
+          "title": "Remove GPS",
+          "body": "Edit or clear the GPS fields in EXIF. XMP can also carry coordinates, so check XMP as well if the reader you care about reads XMP."
+        },
+        {
+          "title": "Add or keep a copyright notice",
+          "body": "Write it to IPTC and to XMP, then read both back."
+        },
+        {
+          "title": "Strip everything before posting",
+          "body": "Clear EXIF, IPTC and XMP, then read the downloaded file back to confirm nothing remains."
+        },
+        {
+          "title": "When to leave a block alone",
+          "body": "Leave EXIF alone if you need shooting data for editing or as proof. Leave IPTC and XMP alone if the file goes to a stock agency that reads them."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "One photo before and after",
+      "body": "A JPEG from a phone, before editing and after the GPS fields were removed and the copyright notice kept. Values that would identify the exact date or coordinates are left out here; the editor shows them on your own file. Load your own photo to see the actual values in each block, change or remove them, and download the file in its original format. The file is processed in your browser; nothing is uploaded."
+    },
+    {
+      "id": "consequences",
+      "title": "What goes wrong if you delete the wrong block",
+      "body": "Deleting the wrong block can lose the copyright notice, lose shooting data you need later, or leave a copy in another block that a reader still finds. The safe routine: keep the original file, re-write the rights fields, and read the downloaded file back before you send it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I edit metadata in a HEIC, AVIF or RAW file?",
+      "answer": "You can view the metadata in these formats, but write-back is not available; the editor says so before you start. JPEG and other common photo formats are editable."
+    }
+  ]
+}

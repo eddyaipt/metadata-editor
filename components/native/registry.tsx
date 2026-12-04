@@ -3,6 +3,7 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 import ContactPage from "./ContactPage";
 import HomePage from "./HomePage";
+import MetadataStandardsPage from "./MetadataStandardsPage";
 import PolicyPage from "./PolicyPage";
 import PricingPage from "./PricingPage";
 
@@ -37,6 +38,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/pricing/": PricingPage,
+  "/metadata-standards/": MetadataStandardsPage,
   "/contact/": ContactPage,
   "/privacy/": PolicyPage,
   "/terms/": PolicyPage,
