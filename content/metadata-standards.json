@@ -68,7 +68,7 @@
         },
         {
           "title": "What the Extension schema adds",
-          "body": "People and organisations shown in the picture, the location shown, model releases, and the AI fields introduced in the 2025.1 version."
+          "body": "People and organisations shown in the picture, the location shown, model releases, and the AI fields IPTC now defines."
         },
         {
           "title": "The older IIM format",
@@ -170,7 +170,7 @@
     },
     {
       "question": "My camera app wrote AI markers. What are they?",
-      "answer": "IPTC added four properties in its 2025.1 version to describe generated content: the AI prompt, who wrote it, and the AI system and its version. Apps that use these write them as ordinary IPTC fields, so they appear with the rights fields and can be cleared the same way."
+      "answer": "IPTC added four properties to describe generated content: the AI prompt, who wrote it, and the AI system and its version. Apps that use these write them as ordinary IPTC fields, so they appear with the rights fields and can be cleared the same way."
     },
     {
       "question": "Do I lose copyright by removing metadata?",
@@ -263,7 +263,7 @@
             "name": "My camera app wrote AI markers. What are they?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "IPTC added four properties in its 2025.1 version to describe generated content: the AI prompt, who wrote it, and the AI system and its version. They are ordinary IPTC fields."
+              "text": "IPTC added four properties to describe generated content: the AI prompt, who wrote it, and the AI system and its version. They are ordinary IPTC fields."
             }
           },
           {
