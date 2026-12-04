@@ -18,12 +18,21 @@ enabled = true
 [version_metadata]
 binding = "CF_VERSION_METADATA"
 
+# The site's own address, declared at the top level too: a deploy with no --env
+# (the one the deploy check refused) reads these vars, and in production the
+# Worker moves a *.workers.dev host to this address. Top-level vars must match
+# [env.production.vars]: SHIPSITE_ENVIRONMENT is what enables the canonical hop,
+# and a preview origin there pointed production's redirect at the preview.
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6b4c9066-d75-metadata-editor.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://meta-data-editor.app"
 SHIPSITE_ENVIRONMENT = "production"
 
+# A named environment inherits from the top-level [vars], so the preview sets
+# its own assets/observability/version-metadata/workers_dev (never production's).
+# It no longer redeclares `name`: a deploy with --env preview keeps the Worker
+# name from the `ship/shipsite deploy --env preview --name <dev Worker>` command
+# line, which is how QA's preview is uploaded to the dev Worker.
 [env.preview]
-name = "shipsite-site-prj-6b4c9066-d75-metadata-editor-preview"
 workers_dev = true
 
 [env.preview.assets]
