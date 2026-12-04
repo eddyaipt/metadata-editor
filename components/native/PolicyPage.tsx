@@ -29,6 +29,9 @@ export default function PolicyPage({ config, content, route }: PolicyPageProps) 
             <div className="legal-body">
               <PageHero title={page.h1} lead={page.heroText} />
               <Sections sections={page.sections ?? []} checkedLabel={t.lastChecked} />
+              {/* Faq already renders its own <section class="section faq"> with
+                  the page's one measure; wrapping it in another section indents
+                  it 40px off the page's left edge. */}
               <Faq entries={page.faq} />
               <section className="section back-to-tool">
                 <div className="section-body">
