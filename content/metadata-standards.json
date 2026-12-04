@@ -29,7 +29,7 @@
     {
       "id": "what-to-change",
       "title": "What to change or delete for each goal",
-      "body": "Pick the goal, then edit the block that holds the field. Read the downloaded file back to confirm.",
+      "body": "Pick the goal, then edit the block that holds the field; each item says which block that is.",
       "items": [
         {
           "title": "Remove GPS",
@@ -37,7 +37,7 @@
         },
         {
           "title": "Add or keep a copyright notice",
-          "body": "Write it to IPTC and to XMP, then read both back."
+          "body": "Write it to IPTC and to XMP. Stock agencies and some social platforms read only one of the two, so writing both covers whichever your reader uses."
         },
         {
           "title": "Strip everything before posting",
@@ -57,7 +57,7 @@
     {
       "id": "consequences",
       "title": "What goes wrong if you delete the wrong block",
-      "body": "Deleting the wrong block can lose the copyright notice, lose shooting data you need later, or leave a copy in another block that a reader still finds. The safe routine: keep the original file, re-write the rights fields, and read the downloaded file back before you send it."
+      "body": "Deleting the wrong block can lose the copyright notice, lose shooting data you need later, or leave a copy in another block that a reader still finds. The safe routine: keep the original file and re-write the rights fields in both blocks before you send it."
     }
   ],
   "faq": [

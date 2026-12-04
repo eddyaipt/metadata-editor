@@ -8,10 +8,10 @@ type BlockRow = { block: string; field: string; before: string; after: string };
 
 const ROWS: BlockRow[] = [
   { block: "EXIF", field: "GPS latitude / longitude", before: "Present", after: "Removed" },
-  { block: "EXIF", field: "Camera make and model", before: "Kept", after: "Kept" },
+  { block: "EXIF", field: "Camera make and model", before: "Present", after: "Untouched" },
   { block: "EXIF", field: "Date taken", before: "Present", after: "Kept" },
   { block: "IPTC (IIM)", field: "Copyright notice", before: "Present", after: "Still present" },
-  { block: "IPTC (IIM)", field: "Caption and keywords", before: "Present", after: "Kept" },
+  { block: "IPTC (IIM)", field: "Caption and keywords", before: "Present", after: "Unchanged" },
   { block: "XMP", field: "GPS coordinates", before: "Absent", after: "Absent" },
   { block: "XMP", field: "Copyright (dc:rights)", before: "Present", after: "Still present" },
   { block: "C2PA", field: "Provenance manifest", before: "Absent", after: "Absent" },
