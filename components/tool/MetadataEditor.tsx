@@ -23,6 +23,7 @@ import {
 } from "../../lib/metadata/fields";
 import { editPhoto, readPhoto, FORMAT_LABEL, type Change, type PhotoFacts } from "../../lib/metadata/engine";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
+import { trackEvent } from "../native/site-events";
 
 type DocStatus = "ready" | "saving" | "saved" | "error";
 
@@ -153,6 +154,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       const skipped = list.length - take.length;
       const next: Doc[] = [];
       let failure = "";
+      trackEvent("task_start", { files: take.length });
       for (const file of take) {
         try {
           const buffer = new Uint8Array(await file.arrayBuffer());
@@ -344,10 +346,12 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       setStatus(
         saved.missing.length ? formatMessage(t.resultUnverified, { count: saved.missing.length }) : t.resultVerified,
       );
+      trackEvent("task_complete", { format: saved.facts.format, changes: saved.changes.length });
     } catch {
       updateDoc({ status: "error", error: t.errorWrite });
       setState("error");
       setStatus(t.errorWrite);
+      trackEvent("task_error", { reason: "write" });
     }
   };
 
@@ -897,7 +901,6 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               </section>
             ))}
           </div>
-          </div>
 
           <div className="tool-side">
           {state === "working" ? (
@@ -924,30 +927,6 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             </div>
           ) : null}
 
-          <div className="tool-foot-wrap">
-            <button
-              type="button"
-              className="btn btn--primary btn--save"
-              data-tool-primary
-              data-jtbd-action="save"
-              aria-disabled={readOnly ? "true" : undefined}
-              onClick={() => void (docs.length > 1 ? runBatch() : save())}
-            >
-              {docs.length > 1
-                ? `Run batch: ${docs.length} photos`
-                : primaryLabel}
-            </button>
-            <button
-              type="button"
-              className="btn btn--outline"
-              data-presets-toggle
-              aria-expanded={presetsOpen}
-              aria-controls="preset-panel"
-              onClick={openPresets}
-            >
-              Presets
-            </button>
-          </div>
 
           {gate ? (
             <div className="plan-gate" role="group" aria-label="Plan needed" data-plan-gate>
@@ -1188,6 +1167,49 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               </button>
             </div>
           ) : null}
+
+          </div>
+
+          <div className="tool-foot-wrap" data-edit-bar>
+            <button
+              type="button"
+              className="btn btn--outline edit-add-field-foot"
+              data-add-field-foot
+              aria-expanded={addOpen}
+              aria-controls="add-field-picker"
+              onClick={() => {
+                setAddOpen(true);
+                setTimeout(() => {
+                  document.getElementById("add-field-picker")?.scrollIntoView({ block: "start", behavior: "smooth" });
+                  document.getElementById("add-field-picker")?.querySelector("input")?.focus({ preventScroll: true });
+                }, 80);
+              }}
+            >
+              {t.addField}
+            </button>
+            <button
+              type="button"
+              className="btn btn--primary btn--save"
+              data-tool-primary
+              data-jtbd-action="save"
+              aria-disabled={readOnly ? "true" : undefined}
+              onClick={() => void (docs.length > 1 ? runBatch() : save())}
+            >
+              {docs.length > 1
+                ? `Run batch: ${docs.length} photos`
+                : primaryLabel}
+            </button>
+            <button
+              type="button"
+              className="btn btn--outline"
+              data-presets-toggle
+              aria-expanded={presetsOpen}
+              aria-controls="preset-panel"
+              onClick={openPresets}
+            >
+              Presets
+            </button>
+          </div>
           </div>
           </div>
 

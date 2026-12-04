@@ -93,6 +93,34 @@ export function httpsRedirectStatus(method) {
   return method === "GET" || method === "HEAD" ? 301 : 308;
 }
 
+// - The production site answers on its own address (NEXT_PUBLIC_SITE_URL),
+//   never on the Worker's workers.dev host: the deploy check refused a
+//   production whose workers.dev page answered 200, and a second origin
+//   splits every page's ranking. A production request on a *.workers.dev
+//   host (or any other host than the site's own) is moved permanently, same
+//   path and query, to NEXT_PUBLIC_SITE_URL; 301 for GET and HEAD, 308 for
+//   any other method. Preview, the dev Worker, local hosts and a site with
+//   no domain yet (no NEXT_PUBLIC_SITE_URL) never redirect.
+export function canonicalHostRedirectFor(requestUrl, env) {
+  if (env?.SHIPSITE_ENVIRONMENT !== "production") return null;
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  const host = url.hostname.toLowerCase();
+  // Only the Worker's generic workers.dev host moves. The site's own domain,
+  // a custom domain the owner put on the Worker and a local host all answer
+  // in place (never a loop), and preview/dev Workers keep their address.
+  if (!host.endsWith(".workers.dev") || host === "workers.dev") return null;
+  let target;
+  try { target = new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "").trim()); } catch { return null; }
+  if (target.protocol !== "https:" || !target.hostname) return null;
+  const targetHost = target.hostname.toLowerCase();
+  if (!targetHost || targetHost === host) return null;
+  url.protocol = "https:";
+  url.hostname = target.host;
+  url.port = "";
+  return url.toString();
+}
+
 // - The asset layer's trailing-slash redirect (/pricing -> /pricing/) is a
 //   307, which says "temporary"; the slash URL is the canonical one for
 //   good, so the redirect says so (308 keeps the method like 307 does).
@@ -116,6 +144,11 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // Production lives on the site's own address: the workers.dev origin (and
+    // any other host) moves to it permanently. Before the asset layer and the
+    // API, so no address answers twice.
+    const canonicalUrl = canonicalHostRedirectFor(request.url, env);
+    if (canonicalUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: canonicalUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own routes answer before the asset layer sees the request.
     const apiResponse = await handleApi(request, env);
     if (apiResponse) return apiResponse;

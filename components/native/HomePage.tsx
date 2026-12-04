@@ -54,6 +54,10 @@ export default function HomePage({ config, content }: HomePageProps) {
               <Inline text={rest} />
             </p>
           ) : null}
+          <p className="tool-footnote">
+            Not sure which block holds the copyright or the shooting data?{" "}
+            <a href="/metadata-standards/">EXIF vs IPTC vs XMP: what each block in your photo actually says</a>.
+          </p>
         </section>
 
         <div className="container page-prose">

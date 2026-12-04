@@ -47,6 +47,7 @@ ul,ol{margin:0;padding:0}
 .site-header .btn--primary{width:auto;min-width:0;padding-inline:20px}
 
 /* ---- buttons ---- */
+.edit-add-field-foot{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-ctrl);border:0;font:inherit;font-weight:600;font-size:var(--t-small);line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .12s ease}
 .btn--primary{background:var(--accent);color:var(--ink-on-accent)}
 .btn--primary:hover{background:var(--accent-hover);color:var(--ink-on-accent)}
@@ -213,7 +214,7 @@ thead th{font-weight:700;color:var(--text);border-bottom:1px solid var(--edge)}
 tbody tr+tr td{border-top:1px solid rgba(60,114,100,.5)}
 td{color:var(--muted)}
 td:first-child{color:var(--text);font-weight:500}
-.faq-list{margin-top:16px;display:grid;gap:8px}
+.faq-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .faq-item{background:var(--surface);border-radius:var(--r-card);padding:2px 16px}
 .faq-item summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:600;font-size:1rem;display:flex;gap:10px;align-items:baseline;min-height:44px}
 .faq-item summary::-webkit-details-marker{display:none}
@@ -585,5 +586,43 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
      another in a row they were 245-355px wide, under 45 characters a line. */
   .plans,.item-cards,.plan-who,.plan-notes,.price-block .plan{max-width:none}
   .plan .plan-who,.item-cards li p,.item-cards li span:not(.card-kicker){max-width:68ch}
+}
+
+/* ---- phone: the field list folds into cards; Add field and Save stay on a pinned bottom bar ---- */
+@media (max-width:720px){
+  .tool-body .edit-add-field{display:none}
+  /* the pinned bar's Add field opens the hidden picker inside .tool-main, so
+     the fields grid must not scroll on its own between them */
+  .tool-main{overflow:visible}
+  .tool-foot-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:sticky;top:auto;bottom:0;z-index:30;margin-top:0;padding:10px 6px calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-radius:14px 14px 0 0;box-shadow:0 -10px 20px rgba(0,0,0,.35),0 -1px 0 #3d7466}
+  .tool-foot-wrap .btn{width:100%;min-width:0;min-height:48px}
+  .tool-foot-wrap .tool-count{grid-column:1/-1;margin:0;order:-1}
+  .tool-foot-wrap .s-ready,.tool-foot-wrap .s-changed,.tool-foot-wrap .s-done,.tool-foot-wrap .s-error{grid-column:1/-1}
+  .edit-add-field-foot{display:inline-flex}
+  .add-field{scroll-margin-bottom:110px}
+}
+
+/* ---- /metadata-standards/: the before/after figure of one photo ---- */
+.standards-figure{margin:18px 0 0}
+.fig-lanes{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.fig-lane{background:var(--surface);border:1px solid var(--line,#3d7466);border-radius:14px;padding:14px 16px}
+.fig-lane-title{margin:0 0 10px;font-size:15px;letter-spacing:.01em;color:var(--accent)}
+/* Screen readers get the columns' labels; the rows already say their block. */
+.fig-lane-title--sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.fig-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fig-rows li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px;line-height:1.35;padding:0;border:0}
+.fig-block{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#a9c8bf)}
+.fig-value{font-weight:600;white-space:nowrap}
+.fig-value--removed{color:var(--accent)}
+.fig-value--absent{color:var(--muted,#a9c8bf);font-weight:400}
+.standards-figure figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted,#a9c8bf);max-width:68ch}
+@media (min-width:820px){
+  .fig-lanes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+}
+@media (max-width:520px){
+  .fig-rows li{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .fig-field{grid-column:1/-1;grid-row:2}
+  .fig-value{grid-column:2;grid-row:1}
+  .fig-block{grid-column:1/-1}
 }
 `;

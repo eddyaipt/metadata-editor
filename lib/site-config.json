@@ -212,12 +212,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-03"
+    },
+    {
+      "path": "/metadata-standards/",
+      "contentKey": "metadata-standards",
+      "role": "compare",
+      "title": "EXIF vs IPTC vs XMP: Which Photo Metadata Holds What",
+      "description": "EXIF, IPTC and XMP hold different things in one JPEG. See where each block sits, who reads it, and which one to edit or delete — before you lose rights data.",
+      "index": true,
+      "navLabel": "Metadata standards",
+      "lastModified": "2026-12-04",
+      "canonical": "/metadata-standards/"
     }
   ],
   "nav": [
     {
       "label": "Editor",
       "href": "/"
+    },
+    {
+      "label": "Metadata standards",
+      "href": "/metadata-standards/"
     },
     {
       "label": "Pricing",
@@ -1683,6 +1698,15 @@
       ]
     },
     {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "EXIF vs IPTC vs XMP",
+          "href": "/metadata-standards/"
+        }
+      ]
+    },
+    {
       "title": "Trust",
       "links": [
         {
@@ -1720,5 +1744,11 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "meta-data-editor.app"
+    }
   }
 }
