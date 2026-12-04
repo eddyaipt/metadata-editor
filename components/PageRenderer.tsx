@@ -11,6 +11,7 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 import { SiteAnalytics } from "@/components/native/SiteAnalytics";
+import { AnalyticsTags } from "@/components/native/AnalyticsTags";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -420,6 +421,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
         <SiteAnalytics />
+        <AnalyticsTags />
       </body>
     </html>
   );

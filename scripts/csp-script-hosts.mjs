@@ -49,8 +49,17 @@ export const CSP_EXTRA_SCRIPT_HOSTS = Object.freeze([
   "https://*.adtrafficquality.google",
   "https://fundingchoicesmessages.google.com",
   "https://*.clarity.ms",
-  // Cloudflare Web Analytics' beacon (the owner's analyticsTags.cloudflare).
+  // Cloudflare Web Analytics' beacon (the owner's analyticsTags.cloudflare),
+  // which also reports to cloudflareinsights.com.
   "https://static.cloudflareinsights.com",
+  "https://cloudflareinsights.com",
+  // Google Tag Manager's container entry point (the owner's analyticsTags.gtm).
+  "https://www.googletagmanager.com",
+  // Clarity's entry point (the owner's analyticsTags.clarity; *.clarity.ms above
+  // covers the script it then loads).
+  "https://www.clarity.ms",
+  // The setup's Plausible host (the owner's analyticsTags.plausible.src).
+  "https://plausible.shipsolo.io",
 ]);
 
 /**
