@@ -85,7 +85,7 @@
         },
         {
           "title": "Removing a rights field",
-          "body": "Clear a copyright, credit or provenance field and the editor warns you and asks you to confirm before it writes the change, since a photo sent on without its notice is harder to claim later."
+          "body": "Clear a copyright, credit or provenance field and the editor marks that row as changed and nothing is written until you press Save, and Undo puts the value back if you change your mind, since a photo sent on without its notice is harder to claim later."
         }
       ]
     },

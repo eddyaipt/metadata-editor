@@ -219,6 +219,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
   );
 
   const pendingSave = useRef(false);
+  const resultRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (doc && pendingSave.current) {
@@ -227,6 +228,18 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [doc]);
+
+  // A saved photo puts its receipt, its download and its diff below the fold on
+  // a desktop screen: bring the result to the visitor who just pressed Save.
+  useEffect(() => {
+    if (state !== "result") return;
+    const el = resultRef.current;
+    if (!el) return;
+    const frame = window.requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [state]);
 
   const updateDoc = (patch: Partial<Doc>) => {
     setDocs((prev) => prev.map((d, i) => (i === active ? { ...d, ...patch } : d)));
@@ -623,9 +636,11 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
         </label>
       ) : null}
 
-      {!doc ? (
-        <div className="samples" data-samples>
-          <p className="samples-title">Or open a sample photo</p>
+      {/* The samples stay on the page in every state. After a photo has been
+          read, edited or saved the visitor can still open one, and it replaces
+          the photo in the editor with the same fresh before/after state. */}
+      <div className="samples" data-samples>
+          <p className="samples-title">{doc ? "Or try a sample photo" : "Or open a sample photo"}</p>
           <div className="samples-row">
             {[
               { file: "dog-portrait.jpg", title: "Dog portrait" },
@@ -655,11 +670,10 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           <p className="samples-credit" data-shipsite-example-credit>
             Sample photos: real photos released into the public domain (CC0), included with the tool.
           </p>
-        </div>
-      ) : null}
+      </div>
 
       {!doc ? (
-        <div className="tool-footer">
+        <div className="tool-footer tool-footer--flat">
           <p className="tool-count">{t.saveEmptyHint}</p>
           <button
             type="button"
@@ -1097,7 +1111,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           ) : null}
 
           {state === "result" && doc.out ? (
-            <div className="result" data-tool-result data-tool-output>
+            <div className="result" data-tool-result data-tool-output ref={resultRef}>
               <div className="result-head">
                 <h3>{formatMessage(t.resultTitle, { name: downloadName(doc.name, doc.facts) })}</h3>
                 <p>

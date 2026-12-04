@@ -120,9 +120,16 @@ export function PageHero({
 }
 
 function TableBlock({ table, checkedLabel }: { table: PageTable; checkedLabel?: string }) {
-  const head = table.head ?? table.columns ?? [];
+  const rawColumns = (table as { columns?: unknown[] }).columns;
+  const rawHead: unknown[] = (table.head ?? table.columns ?? []) as unknown[];
   const rows: PageTableRow[] = table.rows ?? [];
-  if (!head.length && !rows.length) return null;
+  if (!rawHead.length && !rows.length) return null;
+  // Every row opens with its own name cell (th scope="row"), which the head
+  // list does not carry: without a cell for that column the plan headers sit
+  // over the wrong columns and the browser pads the header with an empty box.
+  const widestRow = rows.reduce((n, row) => Math.max(n, cellsOf(row).length), 0);
+  const rowLabelColumn = widestRow > rawHead.length;
+  const head: unknown[] = rowLabelColumn ? ["", ...rawHead] : rawHead;
   const checked = (table as { source?: string }).source ? table.lastCheckedAt : undefined;
   let checkedText = "";
   if (checked) {
@@ -132,8 +139,10 @@ function TableBlock({ table, checkedLabel }: { table: PageTable; checkedLabel?: 
       : d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   }
   const columnLabel = (c: number) => {
-    const cols = (table as { columns?: unknown[] }).columns;
-    return cols && cols[c] != null ? String(cols[c]) : head[c] != null ? String(head[c]) : undefined;
+    const i = rowLabelColumn ? c - 1 : c;
+    if (i < 0) return undefined;
+    const label = rawColumns && rawColumns[i] != null ? rawColumns[i] : rawHead[i];
+    return label != null ? String(label) : undefined;
   };
   return (
     <>
@@ -144,7 +153,7 @@ function TableBlock({ table, checkedLabel }: { table: PageTable; checkedLabel?: 
               <tr>
                 {head.map((h, i) => (
                   <th key={i} scope="col">
-                    <Inline text={h} />
+                    {rowLabelColumn && i === 0 ? <span className="sr-only">Feature</span> : <Inline text={String(h)} />}
                   </th>
                 ))}
               </tr>

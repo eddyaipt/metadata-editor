@@ -174,6 +174,9 @@ ul,ol{margin:0;padding:0}
 .queue{list-style:none;display:grid;gap:6px;margin:10px 0}
 .queue li{display:flex;justify-content:space-between;gap:10px;font-size:var(--t-small);color:var(--muted)}
 .tool-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 2px;background:var(--surface);position:sticky;bottom:0;z-index:5;border-radius:0 0 var(--r-card) var(--r-card)}
+/* Before a photo the footer holds no action, only the sample credit: keep it in
+   the flow so no sticky bar can sit on top of the line's words. */
+.tool-footer.tool-footer--flat{position:static;bottom:auto;z-index:auto;background:transparent;padding:10px 0 0;border-radius:0}
 .btn--save{min-width:220px}
 
 /* ---- page sections ---- */
