@@ -261,6 +261,10 @@ td:first-child{color:var(--text);font-weight:500}
    price, its list and its own button, and one row's cards share a height. */
 .section--plans{grid-template-columns:minmax(0,1fr)}
 .section--plans .section-body{max-width:none}
+/* every price on one screen: the three plans side by side, toggle above them */
+.section--plans .plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.section--plans .plans{grid-template-columns:minmax(0,1fr)}}
+.plan-badge{display:inline-block;margin:0 0 8px;padding:2px 10px;border:1px solid currentColor;border-radius:999px;font-size:.8em;font-weight:600;letter-spacing:.02em}
 .section--plans .plan{height:100%}
 .section--plans .plan > .btn{margin-top:auto}
 .plan{background:var(--surface);border-radius:var(--r-card);padding:22px 20px;display:flex;flex-direction:column;gap:12px}

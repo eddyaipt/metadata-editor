@@ -95,15 +95,10 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
   useEffect(() => {
     setPresets(loadPresets());
   }, []);
-  const [preview, setPreview] = useState<null | "pro" | "studio">(null);
-
-  // A pricing card still links here as /?plan=pro#editor (the "Coming soon"
-  // cards keep the allowance detail). Honour it, so the card lands a visitor
-  // in a session whose batch size, presets and report formats are that tier's.
-  useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("plan");
-    if (wanted === "pro" || wanted === "studio") setPreview(wanted);
-  }, []);
+  // Paid plans are not on sale yet (the site launches free first), so nothing
+  // here unlocks a paid allowance: the gate explains what a plan adds and the
+  // editor always runs at the free tier.
+  const [preview] = useState<null | "pro" | "studio">(null);
   const [reportLinks, setReportLinks] = useState<
     null | { csv?: string; json?: string; name: string; nameJson: string; files: number }
   >(null);
@@ -510,8 +505,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     setPresetNote("Preset deleted.");
   };
 
-  const resetPreview = () => {
-    setPreview(null);
+  const resetDocs = () => {
     setDocs((prev) => prev.slice(0, 1));
     setActive(0);
     setBatchSummary(null);
@@ -945,20 +939,14 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
                     : <>
                         Free edits one photo at a time. Pro runs up to 25 files in one batch and Studio up to 200,
                         each file with its own status and its own download
-                        {docs.length > 1 ? `: ${docs.length} photos are ready here, preview one of the paid plans to run them together.` : ", so add every photo of the shoot at once."}
+                        {docs.length > 1 ? `: ${docs.length} photos are ready here, and each one is edited and saved on its own.` : ", so add every photo of the shoot at once."}
                       </>}
               </p>
               <p className="field-hint">
-                These plans are not on sale yet. Previewing one here charges nothing and keeps nothing: the photo work happens on your own device.
+                These plans are not on sale yet. Everything you can do today happens on your own device and charges nothing.
               </p>
               <div className="gate-actions">
-                <button type="button" className="btn btn--primary" onClick={() => { setPreview("pro"); setGate(null); }}>
-                  Preview Pro
-                </button>
-                <button type="button" className="btn btn--outline" onClick={() => { setPreview("studio"); setGate(null); }}>
-                  Preview Studio
-                </button>
-                <a className="btn btn--quiet" href="/pricing/">See the plans</a>
+                <a className="btn btn--primary" href="/pricing/">See the plans</a>
                 <button type="button" className="btn btn--quiet" onClick={() => setGate(null)}>
                   Not now
                 </button>
@@ -1026,7 +1014,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               {`Previewing ${tierName}: ${limit} files a batch, ${presetCap} presets${
                 reportFormats.length ? `, ${reportFormats.join(" and ")} report` : ""
               }. `}
-              <button type="button" className="btn btn--quiet" onClick={resetPreview}>
+              <button type="button" className="btn btn--quiet" onClick={resetDocs}>
                 Back to Free
               </button>
             </p>
