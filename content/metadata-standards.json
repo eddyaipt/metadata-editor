@@ -1,69 +1,307 @@
 {
-  "title": "EXIF vs IPTC vs XMP: Which Photo Metadata Holds What",
-  "description": "EXIF, IPTC and XMP hold different things in one JPEG. See where each block sits, who reads it, and which one to edit or delete — before you lose rights data.",
-  "h1": "EXIF vs IPTC vs XMP: what each block in your photo actually says",
-  "heroText": "EXIF records how and where the shot was taken; IPTC (IIM) carries the caption, keywords and the copyright notice; XMP is the newer XML block that can repeat and extend both. C2PA provenance sits alongside them, not instead of them.",
+  "title": "EXIF vs IPTC vs XMP: which photo metadata holds what",
+  "description": "EXIF records the camera and GPS, IPTC the caption and rights, XMP can hold both, and C2PA Content Credentials sign the edit history. Compare all four.",
+  "h1": "Photo metadata standards: EXIF vs IPTC vs XMP vs C2PA",
+  "heroText": "A photo can carry three or four metadata blocks at once, and each one answers a different question. EXIF says how the picture was made, IPTC says who owns it and what it shows, XMP is the container many tools now write into, and C2PA Content Credentials record where the file came from. [Metadata Editor](/) lists every field under the block it came from, so you can see which standard holds what before you clear it.",
   "ctas": [
     {
-      "label": "Edit your own photo",
+      "label": "See your photo's fields in Metadata Editor",
       "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "where-blocks-sit",
-      "title": "Where the three blocks sit in a JPEG",
-      "body": "A JPEG carries metadata in segments. EXIF sits in its own segment; IPTC (IIM) sits in a Photoshop image resource block; XMP sits in an XML packet. They can overlap: the same copyright notice can be written to IPTC and again to XMP, and caption and keywords can appear in both. That is why deleting one copy leaves the other readable."
-    },
-    {
-      "id": "fields-by-block",
-      "title": "Typical fields and which block they are read from",
-      "body": "The table lists the usual home of each field. A dash means the block is not the usual home, not that the block cannot hold it. XMP can repeat most fields because it extends both older blocks."
-    },
-    {
-      "id": "who-reads-which",
-      "title": "Who reads which block",
-      "body": "Readers differ. A social platform may read only one block; a stock agency may read another; a desktop file manager or photo app may read a third. A rights field written to IPTC can be invisible to a reader that only checks XMP, and the other way round. That is why a rights field is often written to more than one block."
-    },
-    {
-      "id": "what-to-change",
-      "title": "What to change or delete for each goal",
-      "body": "Pick the goal, then edit the block that holds the field; each item says which block that is.",
+      "id": "answer",
+      "title": "Short answer",
+      "body": "Each standard owns a different kind of fact: EXIF the camera and location, IPTC the caption and rights, XMP the container both are written into, and C2PA the signed edit history. Read the one that holds the field you mean to clear.",
       "items": [
         {
-          "title": "Remove GPS",
-          "body": "Edit or clear the GPS fields in EXIF. XMP can also carry coordinates, so check XMP as well if the reader you care about reads XMP."
+          "title": "EXIF answers how",
+          "body": "Body of the camera, model, date taken, aperture, shutter speed, ISO, lens, and GPS latitude and longitude from a phone."
         },
         {
-          "title": "Add or keep a copyright notice",
-          "body": "Write it to IPTC and to XMP. Stock agencies and some social platforms read only one of the two, so writing both covers whichever your reader uses."
+          "title": "IPTC answers who and what",
+          "body": "Caption, keywords, creator, credit line, copyright notice and licensing terms, the fields news and stock desks rely on."
         },
         {
-          "title": "Strip everything before posting",
-          "body": "Clear EXIF, IPTC and XMP, then read the downloaded file back to confirm nothing remains."
+          "title": "XMP answers where the rest is written",
+          "body": "An XMP packet can repeat EXIF data, carry IPTC properties, and hold a rating, an edit history or an AI prompt description."
         },
         {
-          "title": "When to leave a block alone",
-          "body": "Leave EXIF alone if you need shooting data for editing or as proof. Leave IPTC and XMP alone if the file goes to a stock agency that reads them."
+          "title": "C2PA answers where it came from",
+          "body": "Signed statements about the tools and agents behind each edit, bound to the image through a content hash."
         }
       ]
     },
     {
-      "id": "before-after",
-      "title": "One photo before and after",
-      "body": "A JPEG from a phone, before editing and after the GPS fields were removed and the copyright notice kept. Values that would identify the exact date or coordinates are left out here; the editor shows them on your own file. Load your own photo to see the actual values in each block, change or remove them, and download the file in its original format. The file is processed in your browser; nothing is uploaded."
+      "id": "exif",
+      "title": "EXIF: the camera and the location",
+      "body": "EXIF stands for Exchangeable Image File Format. Its fields are organised in image file directories inside the image, which is why a reader lists them in groups — IFD0, the Exif sub-directory, the GPS tags — rather than as one flat list; the [public EXIF tag catalogue](https://exiftool.org/TagNames/EXIF.html) names every one of them.",
+      "items": [
+        {
+          "title": "Camera model",
+          "body": "Make and Model sit in the first directory. They identify the body that took the picture, which is useful to a reviewer and unnecessary in a public listing."
+        },
+        {
+          "title": "Date taken",
+          "body": "DateTimeOriginal is written once at capture. The later ModifyDate changes every time an editor rewrites the file, so it can show a file made on a different day."
+        },
+        {
+          "title": "GPS coordinates",
+          "body": "Latitude, longitude and altitude arrive as rational numbers with reference letters. Solved, they point at a street address, often the one where the photo was taken."
+        },
+        {
+          "title": "Shown as a field",
+          "body": "In this tool the camera model, the date taken and the coordinates each appear as their own row, so you can clear the location and keep the model, or the reverse."
+        }
+      ]
     },
     {
-      "id": "consequences",
-      "title": "What goes wrong if you delete the wrong block",
-      "body": "Deleting the wrong block can lose the copyright notice, lose shooting data you need later, or leave a copy in another block that a reader still finds. The safe routine: keep the original file and re-write the rights fields in both blocks before you send it."
+      "id": "iptc",
+      "title": "IPTC: caption, credit and rights",
+      "body": "The [IPTC Photo Metadata Standard](https://iptc.org/standards/photo-metadata/iptc-standard/) is the description news agencies, photographers, libraries and museums use. It has two schemas, IPTC Core and IPTC Extension, built on Adobe's XMP technology, so an IPTC property is normally written inside an XMP packet rather than as a separate binary block.",
+      "items": [
+        {
+          "title": "What the Core schema holds",
+          "body": "Creator, credit line, copyright notice, headline, description and keywords: the facts a publisher attaches to a picture."
+        },
+        {
+          "title": "What the Extension schema adds",
+          "body": "People and organisations shown in the picture, the location shown, model releases, and the AI fields introduced in the 2025.1 version."
+        },
+        {
+          "title": "The older IIM format",
+          "body": "The original binary IPTC-IIM block still appears in JPEG files. Converters and stock desks read it, and it can survive an edit that leaves the XMP copy untouched."
+        },
+        {
+          "title": "Before sending a photo to a client",
+          "body": "A copyright notice is evidence of copyright, not the right itself, and the creator's real name is not always one you want public. Keep the notice, clear the person."
+        }
+      ]
+    },
+    {
+      "id": "xmp",
+      "title": "XMP: one packet, many properties",
+      "body": "XMP is Adobe's metadata model, built on the Resource Description Framework and maintained now as ISO 16684, which is why the IPTC standard writes its properties into it. A packet holds properties as text, so a tool can add one without changing the file format. The flexibility has a cost: deleting an IPTC field in one app may leave an XMP copy of the same fact behind.",
+      "items": [
+        {
+          "title": "It travels inside the file",
+          "body": "In JPEG the packet sits in an APP1 segment. In PNG it lives in an iTXt chunk, in TIFF and AVIF in their own tags. Each format needs its own reader, and a proper editor rewrites only that segment."
+        },
+        {
+          "title": "The duplicate problem",
+          "body": "A caption written by a camera app may exist as an IIM block and again as an XMP property. Clearing one leaves the other readable, which is why a before-and-after re-read is the only proof."
+        },
+        {
+          "title": "Common XMP properties",
+          "body": "Creator, Rights, Title and Description in the Dublin Core group, plus Photoshop history, Lightroom develop settings and rating."
+        },
+        {
+          "title": "Tags that are not images",
+          "body": "ID3 tags carry the metadata in MP3 audio, and XMP can be embedded inside an ID3v2 tag; document properties in PDF and Office files sit in XMP, so a file manager that reads one standard cannot promise a clean file."
+        }
+      ]
+    },
+    {
+      "id": "c2pa",
+      "title": "C2PA and Content Credentials",
+      "body": "C2PA, the Coalition for Content Provenance and Authenticity, publishes an open standard for certifying the source and history of media content, and calls the result Content Credentials; the [C2PA specification](https://c2pa.org/specifications/specifications/2.1/index.html) defines them. Credentials work like a nutrition label for a file: a short history anyone can inspect.",
+      "items": [
+        {
+          "title": "What a manifest records",
+          "body": "The claim generator, the list of edits with the tool and the agent that made each one, and an optional signature whose certificate a viewer checks against a known trust list."
+        },
+        {
+          "title": "What the hash proves",
+          "body": "The manifest is bound to a hash of the pixels. Edit the image without the right tool and the hash no longer matches, so the viewer marks the credentials invalid."
+        },
+        {
+          "title": "What that means for an edit",
+          "body": "Clearing GPS or a caption inside a signed file can break the signature. Decide which you need: privacy in the copy you send, or a verified history in the copy you archive."
+        },
+        {
+          "title": "Where it sits",
+          "body": "The manifest usually travels in a JUMBF box set inside the same file rather than as a separate block, so removing it is a separate decision from clearing EXIF."
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "title": "Check the same photo in Metadata Editor",
+      "body": "Open a photo in the [browser tool](/) and the privacy, rights and provenance groups appear with every field the file carries. The reading happens with the browser's own [File API](https://developer.mozilla.org/en-US/docs/Web/API/File_API), so the file is never uploaded.",
+      "items": [
+        {
+          "title": "What you get",
+          "body": "Every EXIF, IPTC and XMP field found, with its value, grouped by what it leaks. A JPEG, PNG, WebP, TIFF, HEIC or AVIF photo is read in place."
+        },
+        {
+          "title": "What changes",
+          "body": "Only the segments holding the fields you check. The picture data and every other byte stay as they were, and the download is readable by the same apps as the original."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "The answers below take on the mix-ups that come up most: a field that survives a delete, and a file that looks clean when it is not."
     }
   ],
   "faq": [
     {
-      "question": "Can I edit metadata in a HEIC, AVIF or RAW file?",
-      "answer": "You can view the metadata in these formats, but write-back is not available; the editor says so before you start. JPEG and other common photo formats are editable."
+      "question": "Is IPTC stored inside XMP?",
+      "answer": "Yes, in most files written today. The IPTC Photo Metadata Standard defines its properties on Adobe's XMP technology, so the caption, keywords and copyright notice normally sit in an XMP packet. Older JPEGs may also carry the original binary IIM block, so a thorough reader reports both."
+    },
+    {
+      "question": "What does EXIF record about a camera?",
+      "answer": "Make, model, lens, serial number where the body writes it, aperture, shutter speed, ISO, exposure compensation, the firmware version and the date taken to the second. Some bodies also write a shutter count and a GPS position from an attached receiver."
+    },
+    {
+      "question": "Does deleting EXIF change the picture?",
+      "answer": "No. EXIF, IPTC and XMP live in separate segments beside the image data. Removing or rewriting those segments leaves the pixels untouched, which is why an editor can clear the location and still return the same frame your camera produced."
+    },
+    {
+      "question": "Is a screenshot free of metadata?",
+      "answer": "Usually, but you have to check. A screenshot app writes no camera block, yet the file can still carry a colour profile, a software name, an author from the editing app, and on phones a location field in the file's own XMP. Read the file before you trust it."
+    },
+    {
+      "question": "Can two of these standards contradict each other?",
+      "answer": "Yes, and then the reading app chooses. A caption edited in one tool may sit as a new XMP property while the older IIM block keeps the old text; a GPS field can survive in a vendor block after the main one is cleared. Reading every block is the only way to see which copy a viewer will show."
+    },
+    {
+      "question": "My camera app wrote AI markers. What are they?",
+      "answer": "IPTC added four properties in its 2025.1 version to describe generated content: the AI prompt, who wrote it, and the AI system and its version. Apps that use these write them as ordinary IPTC fields, so they appear with the rights fields and can be cleared the same way."
+    },
+    {
+      "question": "Do I lose copyright by removing metadata?",
+      "answer": "Your copyright does not depend on the field. A copyright notice inside the file is evidence, not the right itself. If you send work to a client or a stock agency, keep the notice and clear only the private fields, such as the GPS position or a personal name."
+    },
+    {
+      "question": "Which standard should I keep for a stock submission?",
+      "answer": "Keep IPTC and XMP and clear EXIF's location. Stock agencies read the caption, keywords, creator and credit from IPTC. Camera settings are useful to a buyer but a GPS position in a home studio is not, so clear that field and leave the rest."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://meta-data-editor.app/metadata-standards/#article",
+        "headline": "EXIF vs IPTC vs XMP: which photo metadata holds what",
+        "description": "EXIF records the camera and GPS, IPTC the caption and rights, XMP can hold both, and C2PA Content Credentials sign the edit history. Compare all four.",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://meta-data-editor.app/metadata-standards/",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://meta-data-editor.app/#organization",
+          "name": "Metadata Editor"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://meta-data-editor.app/#organization",
+          "name": "Metadata Editor"
+        },
+        "citation": [
+          {
+            "@type": "CreativeWork",
+            "name": "C2PA Specifications",
+            "url": "https://c2pa.org/specifications/specifications/2.1/index.html"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "IPTC Photo Metadata Standard",
+            "url": "https://iptc.org/standards/photo-metadata/iptc-standard/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://meta-data-editor.app/metadata-standards/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is IPTC stored inside XMP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in most files written today. The IPTC Photo Metadata Standard defines its properties on Adobe's XMP technology, so the caption, keywords and copyright notice normally sit in an XMP packet. Older JPEGs may also carry the original binary IIM block."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does EXIF record about a camera?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Make, model, lens, serial number where the body writes it, aperture, shutter speed, ISO, exposure compensation, the firmware version and the date taken to the second."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does deleting EXIF change the picture?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. EXIF, IPTC and XMP live in separate segments beside the image data. Removing or rewriting those segments leaves the pixels untouched."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is a screenshot free of metadata?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually, but you have to check. A screenshot app writes no camera block, yet the file can still carry a colour profile, a software name and, on phones, a location field."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can two of these standards contradict each other?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, and then the reading app chooses. A caption may sit as a new XMP property while the older IIM block keeps the old text. Reading every block shows which copy a viewer will show."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My camera app wrote AI markers. What are they?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "IPTC added four properties in its 2025.1 version to describe generated content: the AI prompt, who wrote it, and the AI system and its version. They are ordinary IPTC fields."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I lose copyright by removing metadata?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your copyright does not depend on the field. A copyright notice inside the file is evidence, not the right itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which standard should I keep for a stock submission?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keep IPTC and XMP and clear EXIF's location. Stock agencies read the caption, keywords, creator and credit from IPTC."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://meta-data-editor.app/metadata-standards/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Metadata Editor",
+            "item": "https://meta-data-editor.app/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Metadata standards",
+            "item": "https://meta-data-editor.app/metadata-standards/"
+          }
+        ]
+      }
+    ]
+  }
 }

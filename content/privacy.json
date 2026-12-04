@@ -1,204 +1,121 @@
 {
   "title": "Privacy Policy — Metadata Editor",
-  "description": "What Metadata Editor does with your photos, files and account details: which fields are read, what stays on your device, and what is kept and for how long.",
-  "h1": "Privacy Policy — Metadata Editor",
-  "heroText": "Metadata Editor reads the metadata in a photo and, when you ask it to, writes new values back to the same file. That work happens in your browser. This page says what leaves your device, what is stored, and how to have it removed. It applies to every page of the site and was last updated on 3 December 2026.",
+  "description": "How Metadata Editor handles your files, your metadata and your account. Photo metadata is read and rewritten in your browser; only your account and billing reach us.",
+  "h1": "Privacy policy: what happens to your files and your data",
+  "heroText": "A photo can name the camera model that took it, carry GPS coordinates and a date taken inside its EXIF block, and hold XMP fields nobody opened before sending it. Before we ask you to upload anything, this page says plainly what reaches Metadata Editor and what never leaves your device.",
   "ctas": [
     {
-      "label": "Ask a privacy question",
-      "href": "/contact/",
+      "label": "See the metadata your photos carry",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Read the standards guide",
+      "href": "/metadata-standards/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-stays-on-your-device",
-      "title": "What stays on your device",
-      "body": "Your photo, the EXIF, IPTC and XMP fields you pick, and the file you save stay in the browser tab you opened. Nothing in that list is uploaded to a server, and nothing about the picture is sent to us. The one thing that leaves your device is what you choose to type into the contact form, together with a file or screenshot you attach to it yourself.",
+      "id": "files-and-metadata",
+      "title": "Photo files and their metadata",
+      "body": "Placing a photo in Metadata Editor leaves it where it is: the file is held in your browser's own memory, never uploaded, and the page code that reads it runs on your device.",
       "items": [
         {
-          "title": "Reports you export",
-          "body": "A metadata report is generated in the tab and downloaded by you. If you open it in a default viewer, the date taken and camera model it lists are on your machine only."
-        }
-      ]
-    },
-    {
-      "id": "what-we-keep",
-      "title": "What we keep",
-      "body": "Only what a plan and a message need. The site keeps no analytics profile of which files you opened, and no record of the tag values inside them.",
-      "table": {
-        "caption": "Information Metadata Editor holds, why, and for how long",
-        "columns": [
-          "What",
-          "Why it is held",
-          "How long"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Google account identifier and email",
-              "Sign-in for a Pro or Studio plan, so a purchase is attached to you",
-              "Until you close the account"
-            ],
-            "status": "working",
-            "recordKey": "privacy-account",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Plan, billing period and payment reference",
-              "To show your allowance and answer a billing question; card details are held by the payment provider, not by this site",
-              "While the plan is active, then as long as tax law requires"
-            ],
-            "status": "working",
-            "recordKey": "privacy-billing",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Batch run counters and report export counts",
-              "To apply the monthly limit of your plan",
-              "Reset each billing month"
-            ],
-            "status": "working",
-            "recordKey": "privacy-counters",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Messages sent through the contact form",
-              "To read and answer them, and to keep a record the site's owner can act on",
-              "Until the question is closed, then deleted on request"
-            ],
-            "status": "working",
-            "recordKey": "privacy-messages",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Photos, tag values, saved files",
-              "Not held: processed in your browser",
-              "Not stored"
-            ],
-            "status": "working",
-            "recordKey": "privacy-not-held",
-            "observedAt": "2026-12-03"
-          }
-        ],
-        "lastCheckedAt": "2026-12-03"
-      }
-    },
-    {
-      "id": "cookies-and-storage",
-      "title": "Cookies and storage",
-      "body": "The site sets no advertising or cross-site tracking cookie. The [cookies page](/cookies/) lists every cookie and every item kept in browser storage, with its purpose.",
-      "items": [
-        {
-          "title": "Session cookie",
-          "body": "One cookie keeps you signed in to a plan after Google sign-in. It carries a session token, not your photos."
-        }
-      ]
-    },
-    {
-      "id": "third-parties",
-      "title": "Who else is involved",
-      "body": "Three services touch different parts of the site. None of them receives your photo, because the photo never leaves your browser.",
-      "items": [
-        {
-          "title": "Google sign-in",
-          "body": "If you buy a plan, Google confirms your account and passes your email address. Sign-in is optional and only needed for a paid plan."
+          "title": "What is read",
+          "body": "The EXIF, IPTC and XMP blocks of a JPEG, PNG, WebP, TIFF, HEIC or AVIF file. Each field found is listed with its value and grouped as privacy, rights or provenance."
         },
         {
-          "title": "The payment provider",
-          "body": "Checkout, invoices and refunds run through the payment provider. It holds your card details; this site sees a plan and a payment reference, never a card number."
+          "title": "What is written back",
+          "body": "Only the segments that hold the fields you checked. Clearing deletes the field; editing replaces its value. Every byte outside those segments stays as it was."
         },
         {
-          "title": "Hosting and network",
-          "body": "The site is served from a hosting network that keeps ordinary request logs (time, page, IP address) for security. These logs are not joined to your files or your tag values."
-        }
-      ]
-    },
-    {
-      "id": "your-rights",
-      "title": "Your rights",
-      "body": "You can ask for a copy of what is held about you, have it corrected, or have it deleted, and a plan record is removed when you ask. Write through the [contact form](/contact/), say which of the three you want, and include the plan's billing period so the right record is found.",
-      "items": [
-        {
-          "title": "Deletion and the plan",
-          "body": "Closing a plan deletes the account record, the saved presets and the run counters. Invoices are kept for the period tax law requires, without your file data."
+          "title": "What the download contains",
+          "body": "The exported file, rebuilt on your device. The before/after table you see after downloading is produced by reading those exported bytes, not a server copy."
         },
         {
-          "title": "Photos are yours",
-          "body": "Because no copy of a photo is held, there is nothing to export or delete on our side. A file you overwrote on your own device can only be restored from your own backup."
+          "title": "What is not kept",
+          "body": "No copy of your photo, its [GPS coordinates](/metadata-standards/), its camera model or its XMP fields is stored on our side."
         }
       ]
     },
     {
-      "id": "changes-and-independent-status",
-      "title": "Changes and independent status",
-      "body": "When this policy changes, the date at the top of the page changes with it, and a change that affects a paid plan is announced before it applies. Metadata Editor is an independent tool run by its owner. It is not affiliated with, endorsed by or sponsored by any camera maker, photo service or the C2PA organisation, and its field names describe formats rather than claim endorsement.",
+      "id": "account-and-billing",
+      "title": "Your account and billing",
+      "body": "A free single-photo job needs no account, so a visitor who never signs in leaves no record here beyond one server log line.",
       "items": [
         {
-          "title": "Children",
-          "body": "The site is not directed at children under 13 and does not knowingly hold an account record for one."
+          "title": "If you create an account",
+          "body": "We hold your email address and a hashed sign-in credential, used to sign you in and contact you about the account itself."
+        },
+        {
+          "title": "If you subscribe",
+          "body": "Payments run through Stripe. It processes your card details; we receive your email address, plan name, billing period and subscription status, never a full card number."
+        },
+        {
+          "title": "Usage counts",
+          "body": "Signed-in plans count batch runs and report exports per month against the allowance your plan carries. Those counts are attached to your account, not to your images."
         }
       ]
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. Nothing about a photo you edit is sent to the site's server: its content, its name, its format and the fields you change all stay in the browser tab. The server holds only what a plan, a contact message or a page visit hands it."
+      "id": "third-parties-and-rights",
+      "title": "Third parties, cookies and your rights",
+      "body": "This site sets no advertising or analytics cookies and loads no third-party script that profiles you; the [cookies page](/cookies/) lists each item that is actually stored.",
+      "items": [
+        {
+          "title": "Services we use",
+          "body": "Stripe for billing and our hosting provider for delivery and logs. We do not sell personal data and do not share it for advertising."
+        },
+        {
+          "title": "What we never do",
+          "body": "We do not upload your images, do not fingerprint file contents on our servers and do not use your photos to train anything."
+        },
+        {
+          "title": "Access and deletion",
+          "body": "Write through the [form on the contact page](/contact/) to ask for a copy of your account data, a correction, or deletion of the account and its usage counts. Deleting an account removes the email address and subscription record we hold; Stripe keeps the invoice records it is legally required to keep, and we say so rather than promise otherwise."
+        },
+        {
+          "title": "Children and changes",
+          "body": "The site is not aimed at people under 16. Material changes to this policy are posted on this page, and a change to what we collect reaches signed-in users by email."
+        }
+      ]
+    },
+    {
+      "id": "verified-export-boundary",
+      "title": "Where this policy ends",
+      "body": "Removing a field here removes it from the file this site reads. It does not remove the same information from a copy someone else already has, from a caption you typed into a social network, or from an image re-encoded by a service that adds [content credentials](/metadata-standards/) on its way out."
     }
   ],
   "faq": [
     {
-      "question": "Are my photos uploaded when I edit metadata?",
-      "answer": "No. Metadata Editor reads and writes EXIF, IPTC and XMP fields in your browser, and the saved file is produced on your device. Only plan records, run counters and contact messages are held on the server side."
+      "question": "Is my photo uploaded to Metadata Editor?",
+      "answer": "No. The file stays in your browser's memory while the page reads and rewrites it, and the download is assembled there too. Our servers only see your account and billing details, never the image."
     },
     {
-      "question": "Do you need my email address to use the tool?",
-      "answer": "No. Clearing or rewriting fields on a single photo needs no account. An email address is held only when you sign in to buy a Pro or Studio plan or send a message through the contact form."
+      "question": "Do you keep the metadata you read?",
+      "answer": "No field you check, edit or clear is sent to us. The values shown in the field list and in the before/after table come from the file as it sits in your browser."
     },
     {
-      "question": "Can you delete a photo's metadata from your servers?",
-      "answer": "There is nothing to delete, because the photo is never stored. Clearing fields changes the file on your own device. A removal of account data or a message is done on request through the contact form."
+      "question": "What data do you hold if I subscribe?",
+      "answer": "Your email address, plan name, billing period and subscription status, plus monthly counters for batch runs and report exports. Card details stay with Stripe; we never receive the full number."
+    },
+    {
+      "question": "Do you use analytics or advertising cookies?",
+      "answer": "No advertising or profiling script is loaded. The [cookies page](/cookies/) names each item the site stores and whether it is strictly necessary."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/privacy/#webpage",
-        "name": "Privacy Policy — Metadata Editor",
-        "url": "https://site.example/privacy/",
-        "description": "What Metadata Editor does with your photos, files and account details.",
-        "inLanguage": "en",
-        "dateModified": "2026-12-03",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://site.example/#website",
-          "name": "Metadata Editor",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Metadata Editor",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Privacy",
-            "item": "https://site.example/privacy/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Privacy Policy — Metadata Editor",
+    "url": "https://meta-data-editor.app/privacy/",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Metadata Editor",
+      "url": "https://meta-data-editor.app/"
+    },
+    "dateModified": "2026-12-04"
   }
 }

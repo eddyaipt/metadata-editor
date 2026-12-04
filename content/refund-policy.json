@@ -1,133 +1,141 @@
 {
-  "title": "Refunds and Cancellation — Metadata Editor",
-  "description": "Refunds and cancellation for a Metadata Editor plan: when a charge is refunded, how a cancellation stops the next renewal, and what to send with a request.",
-  "h1": "Refund and Cancellation Policy — Metadata Editor",
-  "heroText": "Cancelling a Pro or Studio plan stops the next renewal, and the plan keeps working until the paid period ends. A charge is refunded when the plan has not been used. Everything the tool does on a single photo is free, so a wrong result on one file never needs a refund request.",
+  "title": "Refund and Cancellation Policy — Metadata Editor",
+  "description": "How to cancel a Metadata Editor plan and when a refund is available: the window, the conditions, one-time packs and how to request the money back.",
+  "h1": "Refund and cancellation policy",
+  "heroText": "Plans on Metadata Editor renew until you cancel, and a charge you did not mean to make should be answerable. This page states the window, the conditions and the steps, so you can decide before checkout rather than after.",
   "ctas": [
     {
-      "label": "Manage your plan on the pricing page",
-      "href": "/pricing/",
+      "label": "Request a refund through the contact form",
+      "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "Compare the plans",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "cancelling",
-      "title": "Cancelling",
-      "body": "Cancelling takes effect at once for the next renewal and keeps your plan to the end of the period you paid for.",
-      "steps": [
+      "id": "window",
+      "title": "The refund window",
+      "body": "Every purchase below can be refunded in full inside 14 days of the charge; what differs is how much of the plan must stay unused.",
+      "items": [
         {
-          "title": "Open the plan on the pricing page",
-          "body": "The [pricing page](/pricing/) shows the plans and the controls for the plan you bought, signed in with the Google account you used at checkout."
+          "title": "First monthly subscription charge",
+          "body": "14 days after the charge, requested before the plan is used beyond a single photo at a time."
         },
         {
-          "title": "Choose cancel and confirm",
-          "body": "The plan changes to \"cancels on\" with the date of the period's end. Batch runs, saved presets and report exports stay available until that date."
+          "title": "First yearly subscription charge",
+          "body": "The same 14 days and the same condition; the full yearly amount comes back."
         },
         {
-          "title": "Keep the free use",
-          "body": "After that date the account keeps the free single-photo use, and the presets you saved are kept until you delete them or close the account."
+          "title": "Renewal charge",
+          "body": "14 days after the charge, requested before the new period is used."
+        },
+        {
+          "title": "A cancellation that did not stop the renewal",
+          "body": "The whole amount, with no window. We check the cancellation in the billing record and confirm the stop."
         }
       ]
     },
     {
-      "id": "refunds",
-      "title": "Refunds",
-      "body": "A charge can be refunded within 14 days of that charge: write through the contact form with the date of the charge and the plan. Past 14 days a plan is not refunded; it runs to the end of the period you paid for.",
+      "id": "cancel",
+      "title": "Cancelling a plan",
+      "body": "Cancelling stops the next renewal. The plan and its allowance stay available until the period you paid for ends.",
       "items": [
         {
-          "title": "Where the refund goes",
-          "body": "The refund returns to the payment method used at checkout, through the payment provider. The provider's own processing time then applies before the money appears."
+          "title": "No cancellation fee",
+          "body": "Cancelling costs nothing and carries no notice period."
         },
         {
-          "title": "What is not refunded",
-          "body": "A period where batch runs or report exports were already used, and a single photo, which was never charged."
+          "title": "Deleting the account too",
+          "body": "Deleting the account cancels the subscription first. Invoice records that the [privacy policy](/privacy/) says must be kept stay with Stripe."
+        }
+      ],
+      "steps": [
+        {
+          "title": "Open billing from your account",
+          "body": "The account you signed in with holds your subscription. No email or phone call is needed to stop it."
         },
         {
-          "title": "A charge you did not make",
-          "body": "A charge on a card you do not recognise may come from an account signed in with a Google address you share. It is checked before anything is refunded."
+          "title": "Choose cancel and confirm",
+          "body": "Stripe records the cancellation as soon as it is confirmed, and a confirmation reaches the email address on the account."
+        },
+        {
+          "title": "Use the plan until the period ends",
+          "body": "Batch runs, saved presets and report exports continue at your plan's allowance until the period ends, then the account returns to free single-photo use."
         }
       ]
     },
     {
       "id": "how-to-ask",
-      "title": "How to ask",
-      "body": "Send the request through the [contact form](/contact/) and the payment provider's receipt already identifies the payment, so do not send a card number or a password.",
+      "title": "Asking for a refund",
+      "body": "Send one message through the [contact form](/contact/) and the owner answers it. Tell us the email on the account, the date of the charge and what went wrong, and we can act the same day.",
       "items": [
         {
-          "title": "A batch that failed",
-          "body": "The file format and the step where it stopped, with no photo attached unless you choose to send one. The date of the charge, not a failed batch, is what the refund window counts from."
+          "title": "What to include",
+          "body": "The account email, the charge date and amount, the plan name, and whether the plan is monthly or yearly."
         },
         {
-          "title": "After the request",
-          "body": "A refund or a refusal comes with the reason, and a refund is issued within a few working days of the decision."
+          "title": "What happens next",
+          "body": "We reply to confirm whether the refund is approved and when it was submitted. Money returns to the payment method on the card, on Stripe's usual timing for your bank."
+        },
+        {
+          "title": "If a charge looks unknown",
+          "body": "Look for the Stripe receipt sent to your email before disputing a charge; a chargeback on a charge we could refund directly takes longer for you."
         }
       ]
     },
     {
-      "id": "failed-payments",
-      "title": "Failed payments and free of charge",
-      "body": "If a renewal payment fails, the provider retries and the plan keeps its counts for a short grace period. A plan that stays unpaid returns to the free single-photo use.",
+      "id": "when-not",
+      "title": "When a refund is not given",
+      "body": "Some requests fall outside the window, and it is fairer to name them than to decide each one privately.",
       "items": [
         {
-          "title": "No trial",
-          "body": "There is no free trial on a paid plan, so the first charge is the one the 14-day window covers."
+          "title": "A period already used",
+          "body": "A plan used past the single-photo baseline, asked for after the 14 days, is not refunded for that period."
         },
         {
-          "title": "No cancellation fee",
-          "body": "Cancelling costs nothing at any point in a period, whether it is a monthly plan or a yearly one."
+          "title": "Renewals already used",
+          "body": "A renewal whose new period has been spent cannot be refunded; cancel before the renewal date to avoid the charge."
+        },
+        {
+          "title": "Repeated requests",
+          "body": "Repeated refunds on the same account, or a plan bought to clear one large batch and refunded each time, ends the refund option for that account."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How do I cancel a plan?",
-      "answer": "Sign in, open the plan, and cancel there; the next renewal stops and the plan runs to the end of the period you paid for. A message sent through the contact form works if the account cannot be reached, but cancelling yourself happens at once."
+      "question": "How long do I have to ask for a refund?",
+      "answer": "14 days from the charge. On a first monthly or yearly charge, the plan must not be used beyond a single photo at a time; on a renewal, the new period must not be used at all. What to include when you ask is listed in the section above."
     },
     {
-      "question": "Does a refund cover the current period?",
-      "answer": "Yes, when the request arrives within 14 days of the charge and the plan's monthly batch runs and report exports have not been used. A plan that has been used runs to the end of its period instead."
+      "question": "Does cancelling refund the current period?",
+      "answer": "No. Cancelling stops the next renewal and leaves the current period running with its allowance. A refund of the current period is a separate request, made inside the window."
     },
     {
-      "question": "What if a charge was not mine?",
-      "answer": "Tell us through the contact form and name the date and amount of the charge. The payment goes back to the card or method that paid, and a removed card cannot be credited without the payment provider stepping in."
+      "question": "How is the money returned?",
+      "answer": "Through Stripe, to the payment method used for the charge. We submit the refund and confirm it by email; your bank's timing then decides when it appears."
+    },
+    {
+      "question": "Can I switch from monthly to yearly and get the difference back?",
+      "answer": "The change applies from your next billing period. A partly used monthly period is refunded only through a normal request inside the 14 days."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/refund-policy/#webpage",
-        "name": "Refund and Cancellation Policy — Metadata Editor",
-        "url": "https://site.example/refund-policy/",
-        "description": "How to cancel a Metadata Editor plan and when a charge is refunded.",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://site.example/#website",
-          "name": "Metadata Editor",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Metadata Editor",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Refunds",
-            "item": "https://site.example/refund-policy/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Refund and Cancellation Policy — Metadata Editor",
+    "url": "https://meta-data-editor.app/refund-policy/",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Metadata Editor",
+      "url": "https://meta-data-editor.app/"
+    },
+    "dateModified": "2026-12-04"
   }
 }
