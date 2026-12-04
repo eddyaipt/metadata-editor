@@ -147,7 +147,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. Nothing about a photo you edit is sent to the site's server: its content, its name, its format and the fields you change all stay in the browser tab. The server holds only what a plan, a contact message or a page visit hands it."
     }
   ],
   "faq": [
