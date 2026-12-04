@@ -607,6 +607,8 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
 .fig-lanes{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .fig-lane{background:var(--surface);border:1px solid var(--line,#3d7466);border-radius:14px;padding:14px 16px}
 .fig-lane-title{margin:0 0 10px;font-size:15px;letter-spacing:.01em;color:var(--accent)}
+/* Screen readers get the columns' labels; the rows already say their block. */
+.fig-lane-title--sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .fig-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .fig-rows li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:14px;line-height:1.35;padding:0;border:0}
 .fig-block{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#a9c8bf)}

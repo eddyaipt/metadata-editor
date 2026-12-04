@@ -26,7 +26,7 @@ function tone(value: string): string {
 function Lane({ caption, side }: { caption: string; side: "before" | "after" }) {
   return (
     <div className="fig-lane" data-side={side}>
-      <h3 className="fig-lane-title">{caption}</h3>
+      <h3 className="fig-lane-title fig-lane-title--sr">{caption}</h3>
       <ul className="fig-rows">
         {ROWS.map((row) => {
           const value = side === "before" ? row.before : row.after;
