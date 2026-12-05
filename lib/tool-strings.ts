@@ -61,6 +61,7 @@ export const toolStrings = {
   planNotBuyable: "Not on sale yet",
   planComingSoonCta: "See what {plan} adds",
   planComingSoonNote: "{plan} opens once payments are connected. The free tool works today, no account needed.",
+  planComingSoonNoteAlt: "{plan} opens once payments are connected, after Pro. The free editor keeps working in the meantime.",
   planPreviewNote: "Previewing {plan}. Plans are not on sale yet.",
 } as const;
 

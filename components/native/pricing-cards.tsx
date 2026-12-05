@@ -94,7 +94,7 @@ export default function PricingCards({
                     {formatMessage(toolStrings.planComingSoonCta, { plan: tier.name })}
                   </a>
                   <p className="plan-coming-soon-note">
-                    {formatMessage(toolStrings.planComingSoonNote, { plan: tier.name })}
+                    {formatMessage(tier.id === "studio" ? toolStrings.planComingSoonNoteAlt : toolStrings.planComingSoonNote, { plan: tier.name })}
                   </p>
                 </>
               )}
