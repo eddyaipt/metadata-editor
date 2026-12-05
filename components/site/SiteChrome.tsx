@@ -30,7 +30,22 @@ export function SiteHeader({
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    const root = document.documentElement;
+    if (!root.dataset.theme) {
+      let stored: string | null = null;
+      try {
+        stored = localStorage.getItem("theme");
+      } catch {
+        // Private mode: nothing stored is fine.
+      }
+      root.dataset.theme =
+        stored === "light" || stored === "dark"
+          ? stored
+          : window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    }
+    setTheme(root.dataset.theme === "dark" ? "dark" : "light");
   }, []);
 
   const toggleTheme = () => {
