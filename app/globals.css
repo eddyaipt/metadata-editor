@@ -23,7 +23,7 @@
 html[data-theme="dark"]{
 color-scheme:dark;
 --paper:#141816;--sheet:#1C211E;--ink:#ECEEEA;--ink-soft:#B4BCB5;
---red-wash:#331410;
+--red:#E61D12;--red-wash:#331410;
 --bg:var(--paper);--surface:var(--sheet);--surface-2:#262C29;
 --text:var(--ink);--muted:#A8B0AA;--secondary:#A8B0AA;--on-deep:#ECEEEA;
 --ink-on-accent:#FFFFFF;--notready:#D0897F;
@@ -34,13 +34,18 @@ color-scheme:dark;
   html:not([data-theme]){
   color-scheme:dark;
   --paper:#141816;--sheet:#1C211E;--ink:#ECEEEA;--ink-soft:#B4BCB5;
-  --red-wash:#331410;
+  --red:#E61D12;--red-wash:#331410;
   --bg:var(--paper);--surface:var(--sheet);--surface-2:#262C29;
   --text:var(--ink);--muted:#A8B0AA;--secondary:#A8B0AA;--on-deep:#ECEEEA;
   --ink-on-accent:#FFFFFF;--notready:#D0897F;
   --field-edge:#8A938B;--edge:#8A938B;--line:#3A423D;--s-seam:#2B322E;
   --inset:var(--red-wash);--ok:#8CCFB1;--err:#F2A39A;
   }
+}
+/* Editable chip: light red ink on the dark wash, both dark modes */
+html[data-theme="dark"] .chip--write{color:#F2A39A}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme]) .chip--write{color:#F2A39A}
 }
 html[data-theme="dark"] .filter input::placeholder,
 html[data-theme="dark"] .field-input::placeholder,
