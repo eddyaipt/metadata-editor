@@ -169,7 +169,7 @@
               "AVIF",
               "EXIF, XMP",
               "Same AVIF, edited chunks",
-              "The newer web format, read the same way as a JPEG"
+              "The newer web format; its metadata sits in typed HEIF-style boxes, so nothing reads like a JPEG's segments"
             ],
             "status": "working",
             "recordKey": "avif",

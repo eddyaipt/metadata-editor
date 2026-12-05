@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { trackPageView } from "../native/site-events";
+import { Analytics } from "./Analytics";
 
 // The site's own header and footer. The platform writes no chrome: everything
 // here is this site's code, drawn in the design system's tokens.
@@ -68,8 +70,13 @@ export function SiteHeader({
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    trackPageView();
+  }, []);
+
   return (
     <>
+      <Analytics />
       <a className="skip-link" href="#main">
         Skip to content
       </a>

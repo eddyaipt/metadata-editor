@@ -728,7 +728,7 @@ a{color:inherit}
 .faq-answer p{margin:0 0 10px}
 .table-wrap{overflow-x:auto;background:var(--surface);border-radius:var(--r-card)}
 .table-note{font-size:var(--t-micro);color:var(--muted);margin:8px 0 0}
-.back-to-tool{padding-top:clamp(20px,2.6vw,32px)}
+.back-to-tool{padding-top:clamp(20px,2.6vw,32px);grid-template-columns:minmax(0,1fr)}
 .back-to-tool .section-body{max-width:none}
 
 /* ---- items and steps ---- */

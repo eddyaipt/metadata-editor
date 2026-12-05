@@ -99,7 +99,7 @@
         },
         {
           "title": "Tags that are not images",
-          "body": "ID3 tags carry the metadata in MP3 audio, and XMP can be embedded inside an ID3v2 tag; document properties in PDF and Office files sit in XMP, so a file manager that reads one standard cannot promise a clean file."
+          "body": "ID3 tags carry the metadata in MP3 audio, and XMP can be embedded inside an ID3v2 tag; Office documents keep properties in docProps/core.xml and PDFs in their metadata dictionary, with XMP only where a tool wrote it, so a file manager that reads one standard cannot promise a clean file."
         }
       ]
     },
