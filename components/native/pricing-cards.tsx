@@ -89,9 +89,14 @@ export default function PricingCards({
                   {t.openEditor}
                 </a>
               ) : (
-                <a className="btn btn--outline plan-cta" href={compareHref}>
-                  {formatMessage(toolStrings.planComingSoonCta, { plan: tier.name })}
-                </a>
+                <>
+                  <a className="btn btn--outline plan-cta" href={compareHref}>
+                    {formatMessage(toolStrings.planComingSoonCta, { plan: tier.name })}
+                  </a>
+                  <p className="plan-coming-soon-note">
+                    {formatMessage(toolStrings.planComingSoonNote, { plan: tier.name })}
+                  </p>
+                </>
               )}
             </article>
           );

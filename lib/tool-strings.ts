@@ -60,6 +60,7 @@ export const toolStrings = {
   planRecommended: "Most popular",
   planNotBuyable: "Not on sale yet",
   planComingSoonCta: "See what {plan} adds",
+  planComingSoonNote: "{plan} opens once payments are connected. The free tool works today, no account needed.",
   planPreviewNote: "Previewing {plan}. Plans are not on sale yet.",
 } as const;
 

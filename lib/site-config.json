@@ -1462,6 +1462,7 @@
     ]
   },
   "analyticsTags": {
+    "clarity": "zobiirmrya",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "meta-data-editor.app"

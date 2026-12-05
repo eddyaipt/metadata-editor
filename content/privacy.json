@@ -89,13 +89,13 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "Processing that runs on your device uploads no file. Nothing reaches the site's servers from an edit: no file's content or name, and no job summary. The page keeps its own summary of each edit (such as its length, format and whether it succeeded) on your device only. Like the editor says, an edit even runs end to end offline once the page is open."
     }
   ],
   "faq": [
     {
       "question": "Is my photo uploaded to Metadata Editor?",
-      "answer": "No. The file stays in your browser's memory while the page reads and rewrites it, and the download is assembled there too. Our servers only see your account and billing details, never the image."
+      "answer": "No. The file stays in your browser's memory while the page reads and rewrites it, and the download is assembled there too. Nothing about an edit — not the image, not its name, not a summary of the job — reaches the site's servers, and an edit finishes even with no internet connection once the page is open."
     },
     {
       "question": "Do you keep the metadata you read?",
