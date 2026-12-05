@@ -256,6 +256,19 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     updateDoc({ removed: has ? doc.removed.filter((k) => k !== key) : [...doc.removed, key] });
   };
 
+  // Clear one group in one step: the same tick-to-clear logic the global
+  // erase uses, but only for the group whose header carries the button.
+  const clearGroup = (group: (typeof FIELD_GROUPS)[number]) => {
+    if (!doc || readOnly) return;
+    const present = FIELDS.filter((f) => f.group === group.id && (doc.values[f.key] ?? "") !== "").map(
+      (f) => f.key,
+    );
+    const draft = { ...doc.draft };
+    for (const k of present) draft[k] = "";
+    updateDoc({ draft, removed: Array.from(new Set([...doc.removed, ...present])) });
+    setStatus(formatMessage(t.eraseDone, { count: present.length }));
+  };
+
   const undoKey = (key: string) => {
     if (!doc) return;
     updateDoc({
@@ -574,11 +587,11 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
   };
 
   // The state the plan's acceptance samples wait for: a photo that has been
-  // read is "marked", a photo that has been saved is "done". The three job
-  // surfaces carry the terminal state the tool's own state machine uses.
+  // read is "marked", a completed save settles at "success" (a failed save at
+  // "error") and stays there — the run has ended and the visitor can see it.
   const sampleState =
-    state === "result" ? "done" : state === "ready" || state === "readonly" ? "marked" : state;
-  const surfaceState = state === "result" ? "done" : state === "ready" || state === "readonly" ? "marked" : state;
+    state === "result" ? "success" : state === "ready" || state === "readonly" ? "marked" : state;
+  const surfaceState = state === "result" ? "success" : state === "ready" || state === "readonly" ? "marked" : state;
 
   const openSample = async (file: string) => {
     setState("working");
@@ -724,7 +737,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       ) : null}
 
       {doc ? (
-        <div className="tool-doc" {...(state === "result" ? {} : { "data-tool-output": "" })}>
+        <div className="tool-doc" {...(state === "result" ? {} : { "data-tool-output": "", ...(state === "error" ? { "data-state": "error" } : {}) })}>
           <div className="facts" data-tool-facts>
             <span className="fact">
               <span className="fact-k">{t.factFormat}</span>
@@ -890,6 +903,16 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
                 <header className="field-head">
                   <h3>{group.title}</h3>
                   <span>{group.hint}</span>
+                  <button
+                    type="button"
+                    className="field-group-clear"
+                    data-field-group-clear={group.id}
+                    disabled={readOnly}
+                    aria-label={`${t.clearGroup}: ${group.title}`}
+                    onClick={() => clearGroup(group)}
+                  >
+                    {t.clearGroup}
+                  </button>
                 </header>
                 {fields.map((f) => {
                   const changed =
@@ -1128,7 +1151,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           ) : null}
 
           {state === "result" && doc.out ? (
-            <div className="result" data-tool-result data-tool-output ref={resultRef}>
+            <div className="result" data-tool-result data-tool-output data-state="success" ref={resultRef}>
               <div className="result-head">
                 <h3>{formatMessage(t.resultTitle, { name: downloadName(doc.name, doc.facts) })}</h3>
                 <p>
@@ -1188,7 +1211,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           ) : null}
 
           {state === "error" ? (
-            <div className="tool-error" role="alert">
+            <div className="tool-error" role="alert" data-tool-output data-state="error">
               <p>{doc.error || status || t.errorRead}</p>
               <button type="button" className="btn btn--outline" onClick={() => inputRef.current?.click()}>
                 {t.retry}

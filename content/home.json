@@ -47,7 +47,7 @@
     {
       "id": "about-this-tool",
       "title": "Why the work happens on your device",
-      "body": "Most online tools ask you to upload the photo, so the location data you are trying to remove reaches a server first. Here the file is read and rewritten in your browser and never leaves it, which is the only way to be sure nobody kept a copy on the way in.",
+      "body": "Most online tools ask you to upload the photo, so the location data you are trying to remove reaches a server first. Here the file is read and rewritten in your browser and never leaves it, which is the only way to be sure nobody kept a copy on the way in. That also means an edit runs end to end offline: once the page is open, no internet connection is needed to finish it.",
       "items": [
         {
           "title": "Only the field segments change",

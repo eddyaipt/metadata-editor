@@ -68,6 +68,7 @@ const primary = {
   undoOne: "Undo this change",
 
   // Erasing
+  clearGroup: "Clear this group",
   eraseAction: "Erase personal fields",
   eraseTitle: "Erase these fields?",
   eraseBody: "Clears the selected fields from the copy you save. The original on your device is untouched.",

@@ -123,6 +123,9 @@ ul,ol{margin:0;padding:0}
 .field-group{padding-top:10px}
 .field-head{position:sticky;top:0;z-index:1;background:var(--inset);display:flex;align-items:baseline;gap:10px;padding:6px 2px;flex-wrap:wrap}
 .field-head h3{font-family:"Public Sans",sans-serif;font-size:var(--t-small);font-weight:700;letter-spacing:0}
+.field-group-clear{margin-left:auto;font-family:"Public Sans",sans-serif;font-size:var(--t-small);color:var(--ink);background:var(--paper);border:1px solid var(--line-strong);border-radius:6px;padding:3px 10px;min-height:28px;cursor:pointer}
+.field-group-clear:hover:not(:disabled){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.field-group-clear:disabled{opacity:.55;cursor:default}
 .field-hint{color:var(--muted);font-size:var(--t-micro)}
 .field-row{display:grid;grid-template-columns:22px minmax(120px,1fr) minmax(140px,1.5fr) auto;gap:8px;align-items:center;padding:5px 4px;border-radius:8px}
 .field-row[data-changed]{background:rgba(242,194,48,.1)}
@@ -681,6 +684,7 @@ a{color:inherit}
 .table-wrap{overflow-x:auto;background:var(--surface);border-radius:var(--r-card)}
 .table-note{font-size:var(--t-micro);color:var(--muted);margin:8px 0 0}
 .back-to-tool{padding-top:clamp(20px,2.6vw,32px)}
+.back-to-tool .section-body{max-width:none}
 
 /* ---- items and steps ---- */
 .item-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
