@@ -379,6 +379,15 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        <meta name="color-scheme" content="light dark" />
+        {/* The theme follows the visitor's system unless they chose one in the
+            header toggle; it is set before anything paints, so there is no flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(function(){try{var s=localStorage.getItem("theme");var d=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=(s==="light"||s==="dark")?s:(d?"dark":"light");}catch(e){}})();',
+          }}
+        />
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />

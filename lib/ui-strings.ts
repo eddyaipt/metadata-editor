@@ -18,6 +18,8 @@ const primary = {
   // Chrome
   skipToContent: "Skip to the editor",
   menuLabel: "Menu",
+  themeDarkLabel: "Dark",
+  themeLightLabel: "Light",
   menuOpen: "Open menu",
   menuClose: "Close menu",
   navLabel: "Site",

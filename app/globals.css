@@ -16,6 +16,43 @@
 }
 
 
+/* Dark theme: follows the visitor's system by default; the header toggle
+   remembers an explicit choice in localStorage("theme"). Kept in one place:
+   only the tokens change, so every component's contrast is re-measured as a
+   whole. Placeholders get their own pass (#565D58 is a light-theme ink). */
+html[data-theme="dark"]{
+color-scheme:dark;
+--paper:#141816;--sheet:#1C211E;--ink:#ECEEEA;--ink-soft:#B4BCB5;
+--red-wash:#331410;
+--bg:var(--paper);--surface:var(--sheet);--surface-2:#262C29;
+--text:var(--ink);--muted:#A8B0AA;--secondary:#A8B0AA;--on-deep:#ECEEEA;
+--ink-on-accent:#FFFFFF;--notready:#D0897F;
+--field-edge:#8A938B;--edge:#8A938B;--line:#3A423D;--s-seam:#2B322E;
+--inset:var(--red-wash);--ok:#8CCFB1;--err:#F2A39A;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme]){
+  color-scheme:dark;
+  --paper:#141816;--sheet:#1C211E;--ink:#ECEEEA;--ink-soft:#B4BCB5;
+  --red-wash:#331410;
+  --bg:var(--paper);--surface:var(--sheet);--surface-2:#262C29;
+  --text:var(--ink);--muted:#A8B0AA;--secondary:#A8B0AA;--on-deep:#ECEEEA;
+  --ink-on-accent:#FFFFFF;--notready:#D0897F;
+  --field-edge:#8A938B;--edge:#8A938B;--line:#3A423D;--s-seam:#2B322E;
+  --inset:var(--red-wash);--ok:#8CCFB1;--err:#F2A39A;
+  }
+}
+html[data-theme="dark"] .filter input::placeholder,
+html[data-theme="dark"] .field-input::placeholder,
+html[data-theme="dark"] .field input::placeholder,
+html[data-theme="dark"] .field textarea::placeholder{color:#9AA39B}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme]) .filter input::placeholder,
+  html:not([data-theme]) .field-input::placeholder,
+  html:not([data-theme]) .field input::placeholder,
+  html:not([data-theme]) .field textarea::placeholder{color:#9AA39B}
+}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:var(--t-body);line-height:1.6}
@@ -403,6 +440,9 @@ td:first-child{color:var(--text);font-weight:500}
 
 /* ---- navigation: a row of links on desktop, one menu button on a phone ---- */
 .nav-drawer{display:flex;align-items:center;margin-inline-start:auto;min-width:0}
+.theme-toggle{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--field-edge);border-radius:var(--r-ctrl);background:var(--surface-2);color:var(--text);font:inherit;font-size:var(--t-small);font-weight:600;cursor:pointer}
+.theme-toggle:hover{background:#22312E;border-color:var(--text)}
+.theme-toggle:active{background:#161F1D}
 .nav-toggle{display:none}
 .nav-toggle-bars{display:none}
 @media (max-width:760px){

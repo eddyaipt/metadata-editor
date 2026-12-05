@@ -27,6 +27,22 @@ export function SiteHeader({
   const here = normalized(currentPath ?? pathname);
   const nav = config.nav ?? [];
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  }, []);
+
+  const toggleTheme = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Private mode: the choice just is not remembered.
+    }
+    setTheme(next);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -75,6 +91,14 @@ export function SiteHeader({
             ))}
           </nav>
         </div>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+        >
+          {theme === "dark" ? t.themeLightLabel : t.themeDarkLabel}
+        </button>
       </div>
       </header>
     </>
