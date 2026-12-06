@@ -10,8 +10,8 @@
 // A missing pair answers `payments_unavailable` instead of pretending to sell.
 
 const PRICES = {
-  pro: { monthly: 2.99 },
-  studio: { monthly: 6.99 },
+  pro: { monthly: 7, yearly: 70 },
+  studio: { monthly: 19, yearly: 190 },
 };
 
 const JSON_HEADERS = {

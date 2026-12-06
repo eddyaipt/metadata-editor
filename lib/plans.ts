@@ -1,13 +1,15 @@
 // The plans the site publishes, in the numbers the pricing contract fixes.
 // Shared by the pricing page and the Worker's /api/pay/plan so a page and the
-// server can never disagree about a price. Monthly billing only: the pricing
-// restart removed the yearly tiers, so no yearly price exists anywhere.
+// server can never disagree about a price: Free $0; Pro $7/month or $70/year
+// billed yearly; Studio $19/month or $190/year billed yearly.
 
 export type PlanTier = {
   id: "free" | "pro" | "studio";
   name: string;
   /** US dollars a month, billed monthly. */
   monthly: number;
+  /** US dollars a year, billed yearly; 0 when the plan has no yearly tier. */
+  yearly: number;
   /** Photos one batch may hold. */
   batch: number;
   /** Reports the plan can export, empty for free. */
@@ -21,6 +23,7 @@ export const PLAN_TIERS: PlanTier[] = [
     id: "free",
     name: "Free",
     monthly: 0,
+    yearly: 0,
     batch: 1,
     reports: [],
     adds: [
@@ -32,7 +35,8 @@ export const PLAN_TIERS: PlanTier[] = [
   {
     id: "pro",
     name: "Pro",
-    monthly: 2.99,
+    monthly: 7,
+    yearly: 70,
     batch: 25,
     reports: ["CSV"],
     adds: [
@@ -44,7 +48,8 @@ export const PLAN_TIERS: PlanTier[] = [
   {
     id: "studio",
     name: "Studio",
-    monthly: 6.99,
+    monthly: 19,
+    yearly: 190,
     batch: 200,
     reports: ["CSV", "JSON"],
     adds: [
@@ -69,6 +74,7 @@ export function planContract() {
       id: tier.id,
       name: tier.name,
       price_monthly_usd: tier.monthly,
+      price_yearly_usd: tier.yearly || undefined,
       batch_photos: tier.batch,
       reports: tier.reports,
       adds: tier.adds,

@@ -2,7 +2,7 @@
   "title": "Metadata Editor pricing: free single photo, Pro and Studio",
   "description": "Metadata Editor is free for one photo at a time. Pro and Studio add batch runs, saved presets and report exports for photographers and studios.",
   "h1": "Metadata Editor pricing",
-  "heroText": "One photo at a time is free and needs no account. The plans are for people who clean whole shoots: batch runs and report exports on a paid plan, billed every month.",
+  "heroText": "One photo at a time is free and needs no account. The plans are for people who clean whole shoots: batch runs and report exports on a paid plan, billed monthly or yearly.",
   "ctas": [
     {
       "label": "Start with one free photo",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Three ways in: the free single photo, Pro for a photographer finishing one shoot at a time, Studio for a studio clearing several shoots a week. Each paid plan is billed every month.",
+      "body": "Three ways in: the free single photo, Pro for a photographer finishing one shoot at a time, Studio for a studio clearing several shoots a week. Each paid plan is billed monthly, or yearly at two months free.",
       "items": [
         {
           "title": "Free — try one photo",
@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro — for a photographer finishing one shoot at a time",
-          "body": "A shoot of a few hundred frames takes ten batch runs, and 10 saved presets hold the fields you clear on every job, so a contract shoot is cleared and re-read before you send it."
+          "body": "$7 a month, or $70 a year billed yearly. A shoot of a few hundred frames takes ten batch runs, and 10 saved presets hold the fields you clear on every job, so a contract shoot is cleared and re-read before you send it."
         },
         {
           "title": "Studio — for a team clearing several shoots a week",
-          "body": "Ten shoots of two hundred frames still leave half the monthly runs for rework. 50 saved presets let each photographer in a studio keep their own clear list."
+          "body": "$19 a month, or $190 a year billed yearly. Ten shoots of two hundred frames still leave half the monthly runs for rework. 50 saved presets let each photographer in a studio keep their own clear list."
         }
       ],
       "table": {
@@ -39,8 +39,8 @@
         "rows": [
           {
             "cells": [
-              "Pro",
-              "$2.99",
+              "Pro, monthly",
+              "$7",
               "every month"
             ],
             "status": "working",
@@ -49,12 +49,32 @@
           },
           {
             "cells": [
-              "Studio",
-              "$6.99",
+              "Pro, yearly",
+              "$70",
+              "every year, billed yearly"
+            ],
+            "status": "working",
+            "recordKey": "pro-yearly",
+            "observedAt": "2026-12-03T14:51:11.872Z"
+          },
+          {
+            "cells": [
+              "Studio, monthly",
+              "$19",
               "every month"
             ],
             "status": "working",
             "recordKey": "studio",
+            "observedAt": "2026-12-03T14:51:11.872Z"
+          },
+          {
+            "cells": [
+              "Studio, yearly",
+              "$190",
+              "every year, billed yearly"
+            ],
+            "status": "working",
+            "recordKey": "studio-yearly",
             "observedAt": "2026-12-03T14:51:11.872Z"
           }
         ],
@@ -131,7 +151,7 @@
   "faq": [
     {
       "question": "How is a paid plan billed?",
-      "answer": "Pro is $2.99 a month and Studio is $6.99 a month, charged every month from the first charge. There is no yearly plan."
+      "answer": "Pro is $7 a month or $70 a year, and Studio is $19 a month or $190 a year. The yearly price is billed once a year and works out two months free against the monthly price."
     },
     {
       "question": "How do I cancel a paid plan?",
@@ -143,7 +163,7 @@
     },
     {
       "question": "Is there an offer on the first month?",
-      "answer": "No. Pro is $2.99 a month and Studio is $6.99 a month from the first charge, with the same limits either way, and no intro price to watch for."
+      "answer": "No. Pro is $7 a month and Studio is $19 a month from the first charge, with the same limits either way, and no intro price to watch for."
     }
   ],
   "schema": {
@@ -170,16 +190,32 @@
           },
           {
             "@type": "Offer",
-            "name": "Pro",
-            "price": "2.99",
+            "name": "Pro monthly",
+            "price": "7.00",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://meta-data-editor.app/pricing/"
           },
           {
             "@type": "Offer",
-            "name": "Studio",
-            "price": "6.99",
+            "name": "Pro yearly",
+            "price": "70.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://meta-data-editor.app/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio monthly",
+            "price": "19.00",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://meta-data-editor.app/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "190.00",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://meta-data-editor.app/pricing/"

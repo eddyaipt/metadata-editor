@@ -8,33 +8,24 @@
 // WAFFO_PRODUCT_STUDIO_MONTHLY) is reused. Otherwise checkout creates the
 // monthly subscription product in the merchant's store, tagged so a later run
 // finds the same one, and remembers its id in KV when KV is bound. Billing is
-// monthly only, per the pricing contract the restart fixed.
+// per the pricing contract.
 
 import { paymentKeys } from "./payments.mjs";
 
 const TIERS = {
-  pro: { productEnv: "WAFFO_PRODUCT_PRO_MONTHLY", name: "Metadata Editor Pro", amount: 2.99 },
-  studio: { productEnv: "WAFFO_PRODUCT_STUDIO_MONTHLY", name: "Metadata Editor Studio", amount: 6.99 },
+  pro: { productEnv: "WAFFO_PRODUCT_PRO_MONTHLY", name: "Metadata Editor Pro", amount: 7 },
+  studio: { productEnv: "WAFFO_PRODUCT_STUDIO_MONTHLY", name: "Metadata Editor Studio", amount: 19 },
 };
 
 const TAG = "shipsite_tier_id";
-
-/** The SDK wraps every list as `{ stores: [...] }` or `{ products: [...] }`, with a cursor when more remain. */
-function unwrapList(result, key) {
-  if (Array.isArray(result)) return result;
-  if (result && Array.isArray(result[key])) return result[key];
-  if (result && Array.isArray(result.data)) return result.data;
-  return [];
-}
 
 /** The store this merchant sells from: the one the environment names, else the first. */
 async function storeIdFor(client, env) {
   const named = env.WAFFO_STORE_ID || env.PAYMENT_STORE_ID;
   if (named) return named;
-  const page = await client.stores.list({ limit: 100 });
-  const stores = unwrapList(page, "stores");
-  const store = stores[0];
-  return store ? store.id : "";
+  const { data } = await client.graphql.query({ query: "query { stores { id name status } }" });
+  const stores = (data && Array.isArray(data.stores) ? data.stores : []).filter((s) => s.status === "active");
+  return stores[0] ? stores[0].id : "";
 }
 
 /** A subscription product already tagged for this tier, in this environment,
@@ -42,17 +33,28 @@ async function storeIdFor(client, env) {
  * different price (a price changed since) is never charged: a new product is
  * created instead. */
 async function findProduct(client, env, tierId, amount) {
-  const page = await client.subscriptionProducts.list({ limit: 100 });
-  const products = unwrapList(page, "products");
+  const storeId = await storeIdFor(client, env);
+  if (!storeId) return null;
+  const { data } = await client.graphql.query({
+    query: `query ($storeId: String!) {
+      subscriptionProducts(storeId: $storeId) {
+        id name billingPeriod status metadata
+        prices { currency priceInfo { amount } }
+      }
+    }`,
+    variables: { storeId },
+  });
+  const products = data && Array.isArray(data.subscriptionProducts) ? data.subscriptionProducts : [];
   const project = env.SHIPSITE_PROJECT_ID || "";
   return products.find((product) => {
     const meta = product && product.metadata;
     if (!meta || meta[TAG] !== tierId) return false;
-    if (!project || !meta.shipsite_project_id || meta.shipsite_project_id !== project) return false;
-    const price = product && product.prices && product.prices.USD;
-    const value = price && (typeof price.amount === "number" ? price.amount : Number(price.amount));
+    if (project && meta.shipsite_project_id && meta.shipsite_project_id !== project) return false;
+    if (product.status !== "active" || product.billingPeriod !== "monthly") return false;
+    const price = product.prices && product.prices.find((p) => p.currency === "USD");
+    const value = price && Number(price.priceInfo && price.priceInfo.amount);
     return Number.isFinite(value) && Math.abs(value - amount) < 0.001;
-  });
+  }) || null;
 }
 
 /** The product id checkout charges: a matching tagged product, else one created now. */

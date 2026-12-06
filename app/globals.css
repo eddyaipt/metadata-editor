@@ -321,6 +321,7 @@ td:first-child{color:var(--text);font-weight:500}
 .plan-rank{font-size:var(--t-micro);color:var(--accent);font-weight:700}
 .plan h2{font-size:1.5rem}
 .plan-price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.plan-yearly{margin:4px 0 0;font-size:.875rem;color:var(--ink-soft,currentColor);opacity:.75}
 .plan-figure{font-family:"Instrument Serif",Georgia,serif;font-size:2.75rem;line-height:1}
 .plan-per{color:var(--muted);font-size:var(--t-small)}
 .plan-then{color:var(--muted);font-size:var(--t-micro)}

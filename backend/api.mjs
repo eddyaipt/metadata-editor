@@ -20,7 +20,7 @@ import {
 import { payStatus, startCheckout } from "./checkout.mjs";
 
 // The plans as the pricing contract fixes them (mirrors lib/plans.ts; the
-// Worker cannot import the Next app's TypeScript module). Monthly only:
+// Worker cannot import the Next app's TypeScript module). Prices mirror lib/plans.ts.
 // the pricing restart removed yearly billing.
 const PLANS = [
   {
@@ -32,13 +32,15 @@ const PLANS = [
   {
     id: "pro",
     name: "Pro",
-    price_monthly_usd: 2.99,
+    price_monthly_usd: 7,
+    price_yearly_usd: 70,
     limits: { batch_photos: 25, batch_runs_per_month: 30, saved_presets: 10, report_exports_per_month: 30 },
   },
   {
     id: "studio",
     name: "Studio",
-    price_monthly_usd: 6.99,
+    price_monthly_usd: 19,
+    price_yearly_usd: 190,
     limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
   },
 ];

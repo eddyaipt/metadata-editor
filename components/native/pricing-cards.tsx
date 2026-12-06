@@ -82,6 +82,11 @@ export default function PricingCards({
                 <span className="plan-figure">{money(tier.monthly)}</span>
                 <span className="plan-per">{free ? t.planFreeUnit : t.planPerMonth}</span>
               </p>
+              {!free && tier.yearly > 0 ? (
+                <p className="plan-yearly">
+                  or {money(tier.yearly)} a year, billed yearly
+                </p>
+              ) : null}
               <ul className="plan-adds">
                 {tier.adds.map((line) => (
                   <li key={line}>{line}</li>

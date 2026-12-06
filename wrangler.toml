@@ -83,6 +83,9 @@ binding = "CF_VERSION_METADATA"
 NEXT_PUBLIC_SITE_URL = "https://meta-data-editor.app"
 SHIPSITE_ENVIRONMENT = "production"
 GOOGLE_REDIRECT_URI = "https://meta-data-editor.app/api/auth/google/callback"
+# SHA-256 of the owner's forwarding address (never the address itself, which
+# lives only in the SHIPSITE_MAIL_FORWARD_TO secret on this Worker).
+SHIPSITE_MAIL_FORWARD_SHA256 = "27d6c28440e59dca6de924ab58afa99e7157f204bfaa279e8b748c662496e9d8"
 
 [[env.production.d1_databases]]
 binding = "DB"
