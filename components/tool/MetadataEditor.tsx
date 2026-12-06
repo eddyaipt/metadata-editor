@@ -181,15 +181,6 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
       <span className="facts">
         {facts ? `${facts.label} · ${facts.width} × ${facts.height} px · ${facts.bytes} bytes` : ""}
       </span>
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/jpeg,image/png,image/webp,image/tiff,image/heic,image/avif,.jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.avif"
-        className="visually-hidden"
-        data-tool-input="photo"
-        aria-label={t.dropTitle}
-        onChange={(e) => onInput(e.target.files)}
-      />
       <button type="button" onClick={() => inputRef.current?.click()}>{t.replaceButton}</button>
     </span>
   );
@@ -209,7 +200,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         className="rewrite-scope"
         data-capability="photo-field-rewrite"
         data-operation="rewrite"
-        data-state={receipt ? "success" : state === "error" ? "error" : state === "marked" || state === "success" ? "working" : undefined}
+        data-state={receipt ? (receipt.verified ? "success" : "error") : state === "error" ? "error" : state === "marked" || state === "success" ? "working" : undefined}
       >
       <div className="striprule">
         <span>{t.stripLocal}</span>
@@ -274,9 +265,6 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         {/* marked */}
         <div
           className="s-marked"
-          data-capability="photo-field-rewrite"
-          data-operation="rewrite"
-          data-state={receipt ? (receipt.verified ? "success" : "error") : undefined}
         >
           {note ? <p style={{ color: "var(--muted)", marginTop: 0 }}>{note}</p> : null}
           {receipt ? (
