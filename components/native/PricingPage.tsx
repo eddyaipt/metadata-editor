@@ -62,14 +62,15 @@ export default function PricingPage({ config, content }: PricingPageProps) {
                             {t.openEditor}
                           </a>
                         ) : (
-                          <a
-                            className="btn btn--primary"
-                            href={`/api/pay/checkout?plan=${tier.id}`}
-                            data-shipsite-checkout
-                            data-product={tier.id}
-                          >
-                            {`Get ${tier.name} — $${tier.priceUsd.toFixed(2)}/month`}
-                          </a>
+                          // The site launches free first: until the owner's live
+                          // payment keys are connected nothing is for sale, so the
+                          // paid cards say so and point at the comparison table.
+                          <>
+                            <p className="plan-soon">Coming soon</p>
+                            <a className="btn btn--outline" href="#comparison">
+                              {`Preview ${tier.name} — $${tier.priceUsd.toFixed(2)}/month`}
+                            </a>
+                          </>
                         )}
                       </article>
                     ))}

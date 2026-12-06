@@ -44,6 +44,7 @@ a:hover{color:var(--red)}
 .btn--outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--edge)}
 .btn--outline:hover{background:var(--sheet);box-shadow:inset 0 0 0 2px var(--ink)}
 .btn--outline:active{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.plan-soon{margin:0 0 10px;font-weight:600;color:var(--muted)}
 .btn--quiet{background:none;border:0;padding:0 4px;min-height:24px;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 .btn--quiet:hover{color:var(--red)}
 .btn[aria-busy=true]{cursor:progress}
@@ -157,6 +158,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:44ch}
 @media (max-width:430px){h1{font-size:1.85rem}.band figure.print{display:none}.body{padding:16px}.drop{min-height:200px;padding:16px}.drop .btn--primary{width:100%;min-width:0}.foot .btn--primary{width:100%}.diff li{grid-template-columns:1fr}.nav-links a{padding:0 8px}.header-action{margin-left:0}
 main{display:flex;flex-direction:column;padding:0 16px}
 main>*{order:3}
+main>.container{padding-left:0;padding-right:0}
 main>.tool-section{order:1;padding:0}
 .hero{display:contents}
 .hero h1{order:0}
