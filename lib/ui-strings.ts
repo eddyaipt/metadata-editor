@@ -18,6 +18,8 @@ const primary = {
   // Chrome
   skipToContent: "Skip to the editor",
   menuLabel: "Menu",
+  themeDarkLabel: "Dark",
+  themeLightLabel: "Light",
   menuOpen: "Open menu",
   menuClose: "Close menu",
   navLabel: "Site",
@@ -30,7 +32,7 @@ const primary = {
   chooseMore: "Add more photos",
   formatsWrite: "Editable: JPEG, PNG, WebP, TIFF",
   formatsRead: "Opens read-only: HEIC, AVIF, RAW",
-  localNote: "Read and rewritten on your device. Nothing is uploaded.",
+  localNote: "Nothing leaves your device.",
   dropActive: "Release to add the photo",
 
   // Facts
@@ -68,6 +70,7 @@ const primary = {
   undoOne: "Undo this change",
 
   // Erasing
+  clearGroup: "Clear this group",
   eraseAction: "Erase personal fields",
   eraseTitle: "Erase these fields?",
   eraseBody: "Clears the selected fields from the copy you save. The original on your device is untouched.",
@@ -100,9 +103,14 @@ const primary = {
 
   // Result
   resultTitle: "Saved {name}",
+  resultVerifiedWord: "Verified",
   resultMeta: "{format} · {size} bytes · {count} changes",
   resultVerified: "Re-read from the saved file: every change landed.",
   resultUnverified: "{count} fields did not read back.",
+  clearPending: "{count} field will be cleared from the copy you save.",
+  clearPendingPlural: "{count} fields will be cleared from the copy you save.",
+  resultRemoved: "{count} field removed, then checked against the saved copy.",
+  resultRemovedPlural: "{count} fields removed, then checked against the saved copy.",
   resultNote: "The whole photo is downloaded, not a preview. Pixels are copied, never re-encoded.",
   download: "Download in the original format",
   another: "Edit another photo",

@@ -129,7 +129,7 @@ export default function MetadataStandardsPage({ config, content }: MetadataStand
               checkedLabel={t.lastChecked}
               after={{ "fields-by-block": <FieldTable />, "before-after": <BeforeAfterFigure /> }}
             />
-            <Faq entries={page.faq} id="faq" />
+            <Faq entries={page.faq} id="standards-faq" />
             <RelatedPages />
             {primary ? <BackToTool href={primary.href} label={primary.label} /> : null}
           </div>

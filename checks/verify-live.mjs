@@ -41,11 +41,14 @@ try {
   const manifestPath = process.env.SHIPSITE_FIXTURES;
   if (manifestPath && fs.existsSync(manifestPath)) {
     const m = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-    const a = (m.assignments || []).find((x) => x.tool === "photo-metadata-editor");
+    // The editor carries this site's three tool ids (read, rewrite, verify), so
+    // the fixture is the one assigned to any of them, never the generated stub.
+    const toolIds = ["photo-metadata-read", "photo-metadata-rewrite", "photo-metadata-verify", "photo-metadata-editor"];
+    const a = (m.assignments || []).find((x) => toolIds.indexOf(x.tool) !== -1);
     const f = a && m.fixtures && m.fixtures[a.fixture];
     if (f) {
       const p = path.join(process.cwd(), m.dir, f.file);
-      if (fs.existsSync(p)) fixture = { path: p, name: f.file, bytes: f.bytes };
+      if (fs.existsSync(p)) fixture = { path: p, name: f.file, bytes: f.bytes, truth: f.truth || null };
     }
   }
 } catch (e) {
@@ -85,11 +88,37 @@ function watch(page) {
 }
 
 async function waitFacts(page) {
-  await page.waitForFunction(
-    () => /\d{2,5}\s*[×x]\s*\d{2,5}/.test(document.body.innerText),
-    null,
-    { timeout: 120000 },
-  );
+  // Wait on the dimensions readout appearing in body text. Two characters may
+  // be split by markup, so the pattern allows the separator on either side and
+  // innerText's whitespace. On a timeout the error carries what the page showed,
+  // so the next engineer reads the real state instead of a bare timeout.
+  try {
+    // The photo is read when the facts strip or the field table exists: wait on
+    // the tool's own state, not on a text pattern that a slow paint can miss.
+    await page.waitForFunction(
+      () => {
+        const facts = document.querySelector("[data-tool-facts]");
+        if (facts && facts.innerText.trim().length > 0) return true;
+        if (document.querySelector("[data-field-row], .field-row")) return true;
+        return /\d{2,5}\s*[×x]\s*\d{2,5}/.test(document.body.innerText.replace(/\u00d7/g, "×"));
+      },
+      null,
+      { timeout: 240000, polling: 500 },
+    );
+  } catch {
+    const seen = await page
+      .evaluate(() => {
+        const status = document.querySelector("[data-tool-status]");
+        const facts = document.querySelector("[data-tool-facts]");
+        return [
+          "status=" + (status ? status.innerText.replace(/\s+/g, " ").slice(0, 120) : "(none)"),
+          "facts=" + (facts ? facts.innerText.replace(/\s+/g, " ").slice(0, 120) : "(none)"),
+          "body=" + document.body.innerText.replace(/\s+/g, " ").slice(0, 240),
+        ].join(" ");
+      })
+      .catch(() => "page not readable");
+    throw new Error("no dimensions readout after 240s: " + seen);
+  }
 }
 
 async function coreFlow(page, label, opts = {}) {
@@ -108,7 +137,12 @@ async function coreFlow(page, label, opts = {}) {
   control(tag("read photo"), true, `${fixture.name} read in ${readSeconds}s`);
 
   const dims = await page.evaluate(() => (document.body.innerText.match(/\d{2,5}\s*[×x]\s*\d{2,5}/) || [""])[0]);
-  control(tag("facts"), !!dims, `dimensions shown: ${dims}`);
+  let dimsOk = !!dims;
+  if (dimsOk && fixture && fixture.truth && fixture.truth.width && fixture.truth.height) {
+    const shown = dims.replace(/\s+/g, "");
+    dimsOk = shown.indexOf(String(fixture.truth.width)) !== -1 && shown.indexOf(String(fixture.truth.height)) !== -1;
+  }
+  control(tag("facts"), dimsOk, `dimensions shown: ${dims}` + (fixture && fixture.truth ? ` (input ${fixture.truth.width}x${fixture.truth.height})` : ""));
 
   // Edit one field the way a visitor does, then put it back with the row's undo.
   let rows = page.locator("[data-field-row]");

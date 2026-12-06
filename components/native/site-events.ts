@@ -7,6 +7,22 @@
 //   task_complete the tool handed back a result
 //   tool_job    once per job, after the visitor's first action on a fine or failed result
 
+// One page_view per page load; the first on a fresh session carries entrance=true so the
+// owner can tell a visitor who arrived from outside from one moving between pages.
+export function trackPageView(): void {
+  if (typeof window === "undefined") return;
+  let entrance = true;
+  try {
+    const fromSameSite =
+      document.referrer !== "" && new URL(document.referrer).host === window.location.host;
+    if (fromSameSite || window.sessionStorage.getItem("shipsite-pv")) entrance = false;
+    window.sessionStorage.setItem("shipsite-pv", "1");
+  } catch {
+    /* storage refused; count the visit as an arrival */
+  }
+  trackEvent("page_view", { entrance });
+}
+
 type Props = Record<string, string | number | boolean | null | undefined>;
 
 function clean(props: Props): Record<string, string | number | boolean> {

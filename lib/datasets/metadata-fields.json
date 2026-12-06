@@ -1,8 +1,342 @@
 {
  "collection": "metadata-fields",
- "observedAt": "2026-12-03T16:07:03.804Z",
- "recordCount": 6,
+ "observedAt": "2026-12-04T20:26:07.309Z",
+ "recordCount": 45,
  "records": [
+  {
+   "name": "Title",
+   "fields": {
+    "metadata-kind": "descriptive",
+    "what-it-holds": "what the file is about",
+    "metadata-standard": "XMP for photos",
+    "found-in": "photos and ebooks"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Author",
+   "fields": {
+    "metadata-kind": "descriptive",
+    "what-it-holds": "what the file is about",
+    "found-in": "PDF and Office document properties; ebooks"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Keywords",
+   "fields": {
+    "metadata-kind": "descriptive",
+    "what-it-holds": "what the file is about"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Caption",
+   "fields": {
+    "metadata-kind": "descriptive",
+    "what-it-holds": "what the file is about",
+    "metadata-standard": "XMP for photos"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Camera",
+   "fields": {
+    "metadata-kind": "technical",
+    "what-it-holds": "how the file was made",
+    "metadata-standard": "EXIF",
+    "records": "camera"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Lens",
+   "fields": {
+    "metadata-kind": "technical",
+    "what-it-holds": "how the file was made",
+    "metadata-standard": "EXIF",
+    "records": "lens"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Codec",
+   "fields": {
+    "metadata-kind": "technical",
+    "what-it-holds": "how the file was made",
+    "found-in": "video containers such as AVI and MP4"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Resolution",
+   "fields": {
+    "metadata-kind": "technical",
+    "what-it-holds": "how the file was made"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Bit rate",
+   "fields": {
+    "metadata-kind": "technical",
+    "what-it-holds": "how the file was made"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Owner",
+   "fields": {
+    "metadata-kind": "administrative",
+    "what-it-holds": "owner"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Copyright",
+   "fields": {
+    "metadata-kind": "administrative",
+    "what-it-holds": "copyright"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Licence",
+   "fields": {
+    "metadata-kind": "administrative",
+    "what-it-holds": "licence"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Software",
+   "fields": {
+    "metadata-kind": "administrative",
+    "what-it-holds": "software that produced the file",
+    "found-in": "documents"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Pages",
+   "fields": {
+    "metadata-kind": "structural",
+    "what-it-holds": "pages in a document"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Streams",
+   "fields": {
+    "metadata-kind": "structural",
+    "what-it-holds": "streams in a video",
+    "found-in": "video containers"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Chapters",
+   "fields": {
+    "metadata-kind": "structural",
+    "what-it-holds": "chapters in an ebook"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Dates",
+   "fields": {
+    "metadata-kind": "preservation",
+    "what-it-holds": "dates and history a file keeps"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Creation date",
+   "fields": {
+    "what-it-holds": "creation date",
+    "found-in": "documents"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Date picture taken",
+   "fields": {
+    "what-it-holds": "date the picture was taken",
+    "metadata-standard": "EXIF"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "GPS coordinates",
+   "fields": {
+    "what-it-holds": "location where a photo was taken",
+    "metadata-standard": "EXIF",
+    "written-by": "phones and many cameras",
+    "may-indicate": "a real address",
+    "how-to-remove": "use the app that strips hidden fields"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Shutter speed",
+   "fields": {
+    "metadata-standard": "EXIF",
+    "what-it-holds": "camera setting"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Aperture",
+   "fields": {
+    "metadata-standard": "EXIF",
+    "what-it-holds": "camera setting"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "ISO",
+   "fields": {
+    "metadata-standard": "EXIF",
+    "what-it-holds": "camera setting"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Artist",
+   "fields": {
+    "metadata-standard": "ID3",
+    "found-in": "audio files",
+    "what-it-holds": "artist"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Album",
+   "fields": {
+    "metadata-standard": "ID3",
+    "found-in": "audio files",
+    "what-it-holds": "album"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Track number",
+   "fields": {
+    "metadata-standard": "ID3",
+    "found-in": "audio files",
+    "what-it-holds": "track number"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Year",
+   "fields": {
+    "metadata-standard": "ID3",
+    "found-in": "audio files",
+    "what-it-holds": "year"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Encoder",
+   "fields": {
+    "metadata-standard": "ID3",
+    "found-in": "audio files",
+    "what-it-holds": "software that encoded them"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Description",
+   "fields": {
+    "found-in": "podcast files",
+    "what-it-holds": "description"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Chapter list",
+   "fields": {
+    "found-in": "podcast files",
+    "what-it-holds": "chapter list"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Publisher",
+   "fields": {
+    "found-in": "ebooks",
+    "what-it-holds": "publisher"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Language",
+   "fields": {
+    "found-in": "ebooks",
+    "what-it-holds": "language"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Reading software",
+   "fields": {
+    "found-in": "ebooks",
+    "what-it-holds": "reading software that last opened it"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "File size",
+   "fields": {
+    "found-in": "documents",
+    "what-it-holds": "file size"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Company",
+   "fields": {
+    "found-in": "PDF and Office document properties",
+    "what-it-holds": "company"
+   },
+   "sourceUrl": "https://www.metadata2go.com/"
+  },
+  {
+   "name": "Shutter count",
+   "fields": {
+    "what-it-holds": "camera shutter count",
+    "found-in": "RAW or JPG image",
+    "purpose": "verify the true condition of the camera",
+    "used-for": "checking camera lifespan"
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
+  {
+   "name": "Exposure settings",
+   "fields": {
+    "what-it-holds": "exposure settings",
+    "found-in": "photos"
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
+  {
+   "name": "Cover art",
+   "fields": {
+    "metadata-standard": "ID3",
+    "found-in": "MP3 files",
+    "what-it-holds": "cover art"
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
+  {
+   "name": "Revision history",
+   "fields": {
+    "found-in": "PDF business reports",
+    "how-to-remove": "scrubbed with a PDF metadata cleaner"
+   },
+   "sourceUrl": "https://metadatakit.com/"
+  },
   {
    "name": "① Data Privacy & Security",
    "fields": {

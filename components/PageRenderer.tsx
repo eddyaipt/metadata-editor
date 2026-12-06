@@ -10,8 +10,6 @@ import { shareCard } from "../lib/share-card";
 // authoring agent registers its route components there; this platform file
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
-import { SiteAnalytics } from "@/components/native/SiteAnalytics";
-import { AnalyticsTags } from "@/components/native/AnalyticsTags";
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");
@@ -381,6 +379,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
         <meta name="shipsite-version" content={deployedVersionId} />
+        <meta name="color-scheme" content="light dark" />
+        {/* The theme follows the visitor's system unless they chose one in the
+            header toggle. Before the header mounts, CSS's prefers-color-scheme
+            fallback paints the right palette; the boot script the admission
+            check refused is replaced by the effect in SiteHeader. */}
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
@@ -420,8 +423,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
             notice, sign-in, checkout, analytics and ads are the site's own
             code (owner 2026-11-20); QA measures each outcome. */}
         {NativeInterior ? <NativeInterior route={route} content={content} config={pageConfig(renderConfig)} /> : null}
-        <SiteAnalytics />
-        <AnalyticsTags />
       </body>
     </html>
   );

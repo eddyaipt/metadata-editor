@@ -1,171 +1,123 @@
 {
   "title": "Terms of Use — Metadata Editor",
-  "description": "The rules for using Metadata Editor: what the tool does, what it does not do, plan limits, what you are responsible for in a file you edit, and who runs the site.",
-  "h1": "Terms of Use — Metadata Editor",
-  "heroText": "These terms cover every page of Metadata Editor and the tool itself, and using the site means you accept them. The short version: you edit metadata in a photo you own or may edit, the work happens in your browser, and a paid plan adds batch runs, saved presets and report exports within fixed monthly limits.",
+  "description": "The terms for using Metadata Editor: what the tool does and does not do to a photo, what you may edit, who owns the file, and how paid plans and liability work.",
+  "h1": "Terms of use for editing and removing photo metadata",
+  "heroText": "These terms cover the edits Metadata Editor makes on your behalf and the limits that come with them. Using the tool means accepting them, so read the parts that apply to you: free use, a paid plan, or a batch you output for a client.",
   "ctas": [
     {
-      "label": "See what each plan includes",
-      "href": "/pricing/",
+      "label": "Open the metadata editor",
+      "href": "/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-the-service-is",
-      "title": "What the service is",
-      "body": "Metadata Editor is a browser tool that reads and rewrites photo metadata. It is not a photo editor, a backup service or a storage service.",
+      "id": "what-the-service-does",
+      "title": "What the service does",
+      "body": "The editor reads the EXIF, IPTC and XMP blocks of a JPEG, PNG, WebP, TIFF, HEIC or AVIF file and returns the same format with only the segments of your checked fields rewritten.",
       "items": [
         {
-          "title": "What it leaves alone",
-          "body": "A content credential, held in a C2PA manifest attached by a camera or an AI tool, is not rewritten, and neither is any other provenance record. The tool also does not compose or convert images."
+          "title": "Verification is a reading, not a guarantee",
+          "body": "The before/after table marks a result verified when every cleared field is absent from the exported bytes and every edited field holds its new value. It cannot see what another app does to the file afterwards."
         },
         {
-          "title": "Where the work runs",
-          "body": "Reading and writing happen in the browser tab, on whatever device the file is opened on. A recent browser on a computer or a phone works; some locked-down browsers are not supported."
+          "title": "Formats outside the list",
+          "body": "Files the editor cannot parse, including many RAW formats and the video and audio containers that carry [ID3 tags](/metadata-standards/), are declined rather than half-edited."
+        },
+        {
+          "title": "Your own backup",
+          "body": "Download the edited file and keep the original if you need it. We hold no copy to restore you from."
         }
       ]
     },
     {
-      "id": "plans-and-limits",
-      "title": "Plans and limits",
-      "body": "A single photo is free with no account. A paid plan raises what one sitting can do, within the monthly counts the [pricing page](/pricing/) lists.",
+      "id": "acceptable-use",
+      "title": "What you may edit",
+      "body": "You may remove or change metadata in photos you own or are authorized to handle, such as your own work or a client deliverable you were hired to prepare.",
       "items": [
         {
-          "title": "Monthly counts reset",
-          "body": "Batch runs and report exports reset at the start of each billing month and do not roll over. A saved preset is kept until you delete it or close the account."
+          "title": "Keep elsewhere what the law needs",
+          "body": "A copyright notice, licence terms or a provenance record may have to survive your delivery. Removing them is your decision, made where you have the right to make it. Rewriting a [copyright notice](/metadata-standards/) to name someone other than the holder is not permitted."
         },
         {
-          "title": "One person per plan",
-          "body": "A plan covers the account that bought it. It is not a seat for a team, and it is not shared between accounts."
+          "title": "No false authorship",
+          "body": "Do not use the editor to attribute a photo to a person or organization that did not make it, and do not use it to hide that an image was altered where a platform or buyer requires content credentials."
         },
         {
-          "title": "Changes to a plan",
-          "body": "A plan's price and its counts stay as published while you are on it. If the counts change for new buyers, your plan keeps the counts it was sold with until it renews."
-        },
-        {
-          "title": "Prices",
-          "body": "Pro costs $7 a month or $70 a year. Studio costs $19 a month or $190 a year. Each plan's batch size, saved presets and export counts are on the [pricing page](/pricing/)."
+          "title": "No unlawful use",
+          "body": "The tool may not be used to hide evidence of a crime, to misrepresent a document you present as certified, or to break the rules of a platform you upload to."
         }
       ]
     },
     {
-      "id": "what-you-are-responsible-for",
-      "title": "What you are responsible for",
-      "body": "You edit files at your own hand, and the result is a copy on your device. Keep an original, because the tool overwrites the file you save over.",
+      "id": "plans-and-payment",
+      "title": "Plans, payment and cancellation",
+      "body": "The editor is free for one photo at a time. Paid plans add larger batches, monthly runs, saved presets and report exports; the [pricing page](/pricing/) lists every allowance by plan.",
       "items": [
         {
-          "title": "Rights to the file",
-          "body": "You confirm you may change the metadata in the file. Removing a copyright notice or a creator field from someone else's photo may break their licence terms or the law where you are."
+          "title": "Charging",
+          "body": "A subscription renews each period at the price shown at checkout until cancelled, and a yearly plan bills once a year. Processing is handled by Stripe."
         },
         {
-          "title": "Honesty of the values you write",
-          "body": "Fields you fill in claim what you type. A date taken, a camera model or a GPS coordinates pair that is false makes the file misleading, and some publications and platforms treat that as their problem to reject."
+          "title": "Cancelling and refunds",
+          "body": "The [refund and cancellation policy](/refund-policy/) states the window, the conditions and how a refund is requested. It forms part of these terms."
         },
         {
-          "title": "Your own backups",
-          "body": "The site keeps no copy of a photo, so it cannot restore a file you overwrote. A batch you cancel midway has already written the files it finished."
+          "title": "Changing plans",
+          "body": "A change takes effect with the subscription you hold, and the allowance of the new plan starts with the next billing period."
         }
       ]
     },
     {
-      "id": "paid-plans-and-payment",
-      "title": "Paid plans and payment",
-      "body": "A Pro or Studio plan is bought through the site's checkout, which runs on the payment provider. A plan is bought by one person for one account.",
+      "id": "ownership-liability",
+      "title": "Ownership, availability and liability",
+      "body": "You own your images and the metadata written in them; editing them here transfers no rights to us. We claim no licence over the files you process.",
       "items": [
         {
-          "title": "Renewal",
-          "body": "A monthly plan renews every month and a yearly plan every twelve months, at the price published on the [pricing page](/pricing/). Cancelling stops the next renewal and keeps the plan until the period ends."
-        },
-        {
-          "title": "Refunds",
-          "body": "The [refund and cancellation policy](/refund-policy/) is part of these terms. It sets out the period in which a charge can be refunded and how a cancellation is handled."
-        },
-        {
-          "title": "Failed payments",
-          "body": "If a renewal payment fails, the plan stays active for a short grace period while the provider retries, then returns to the free single-photo use."
-        }
-      ]
-    },
-    {
-      "id": "availability-and-liability",
-      "title": "Availability and liability",
-      "body": "The site aims to be available and cannot promise it always is. A large batch takes as long as your machine takes.",
-      "items": [
-        {
-          "title": "No promise of a particular result",
-          "body": "A field cannot be written if the file does not support it, and a format outside the four editable ones opens read-only. The tool reports what it did instead of promising a field will always change."
+          "title": "Availability",
+          "body": "We aim to keep the site available but promise no uninterrupted service. Editing that runs in the browser continues while parts of the site that need a server are down."
         },
         {
           "title": "Liability",
-          "body": "The site is liable only as far as the law where it operates requires. It is not liable for a file you overwrote, for a value you wrote that misleads a reader, or for a loss that follows from either."
+          "body": "To the extent the law allows, we are not liable for indirect loss from a metadata edit, including a file shared with information you chose to keep. Nothing here limits liability that cannot be limited."
         },
         {
           "title": "Changes to these terms",
-          "body": "When these terms change, the date at the top of the page changes with it. A change that affects a paid plan is announced before it applies."
+          "body": "Terms are updated when the tool, the plans or the law change, and the current version stands on this page. Continued use after a change accepts it."
         }
       ]
     },
     {
-      "id": "the-people-behind-it",
-      "title": "The people behind it",
-      "body": "Metadata Editor is run by its owner as an independent tool. It is not affiliated with, endorsed by or sponsored by a camera maker, a photo service or the C2PA organisation, and the format names it uses describe file standards, not a partnership.",
-      "items": [
-        {
-          "title": "If a claim here is wrong",
-          "body": "A statement on this site that no longer holds should be reported through the [contact form](/contact/); it is corrected or the claim is removed."
-        }
-      ]
+      "id": "affiliation",
+      "title": "An independent site",
+      "body": "Metadata Editor is an independent tool run by its owner. It is not affiliated with, endorsed by or sponsored by any camera maker, photo application or standards body, and the brands named in [our guide to the standards](/metadata-standards/) appear only to describe formats a photo can carry."
     }
   ],
   "faq": [
     {
-      "question": "Do I own the file after I edit its metadata?",
-      "answer": "You do. The tool writes to your copy on your device and claims no rights in it. What you may do with the photo depends on your own rights to it and on any licence attached to it, which the tool does not change."
+      "question": "Does editing metadata transfer rights to Metadata Editor?",
+      "answer": "No. You keep every right in your images and the fields written in them. We take no licence and keep no copy of the file, because the editing happens in your browser."
     },
     {
-      "question": "Can I use a paid plan for client work?",
-      "answer": "Yes. A Pro or Studio plan is bought by one person and covers that account's monthly batch runs, saved presets and report exports, whether the files are your own or a client's. The site does not sell team seats."
+      "question": "Who is responsible for metadata I chose to keep?",
+      "answer": "You are. The editor removes only what you check, so a camera model, a [date taken](/metadata-standards/) or a document property left unticked stays in the file you share."
     },
     {
-      "question": "What happens to my plan if the site changes its plans?",
-      "answer": "Your plan keeps the counts and the price it was sold with until it renews. A change to the offer applies to new buyers first, and any change that affects your renewal is announced before it takes effect."
+      "question": "Do these terms change how a disputed charge is handled?",
+      "answer": "Charges follow the [refund and cancellation policy](/refund-policy/), which is part of these terms. That policy states when a refund is available and how to ask for one."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/terms/#webpage",
-        "name": "Terms of Use — Metadata Editor",
-        "url": "https://site.example/terms/",
-        "description": "The rules for using Metadata Editor.",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://site.example/#website",
-          "name": "Metadata Editor",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Metadata Editor",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Terms",
-            "item": "https://site.example/terms/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Terms of Use — Metadata Editor",
+    "url": "https://meta-data-editor.app/terms/",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Metadata Editor",
+      "url": "https://meta-data-editor.app/"
+    },
+    "dateModified": "2026-12-04"
   }
 }

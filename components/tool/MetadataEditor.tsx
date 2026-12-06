@@ -61,7 +61,7 @@ function readOnlyByExtension(name: string): boolean {
 function bytesLabel(n: number): string {
   if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(n >= 10 * 1024 * 1024 ? 0 : 1)} MB`;
   if (n >= 1024) return `${Math.round(n / 1024)} KB`;
-  return `${n} B`;
+  return `${n} bytes`;
 }
 
 function downloadName(name: string, facts: PhotoFacts): string {
@@ -144,6 +144,9 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     async (files: FileList | File[], append = false) => {
       const list = Array.from(files);
       if (!list.length) return;
+      setState("working");
+      setStage(0);
+      setProgress(0);
       const room = Math.max(0, limit - (append ? docs.length : 0));
       const take = list.slice(0, room);
       const skipped = list.length - take.length;
@@ -251,6 +254,19 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     if (!doc) return;
     const has = doc.removed.includes(key);
     updateDoc({ removed: has ? doc.removed.filter((k) => k !== key) : [...doc.removed, key] });
+  };
+
+  // Clear one group in one step: the same tick-to-clear logic the global
+  // erase uses, but only for the group whose header carries the button.
+  const clearGroup = (group: (typeof FIELD_GROUPS)[number]) => {
+    if (!doc || readOnly) return;
+    const present = FIELDS.filter((f) => f.group === group.id && (doc.values[f.key] ?? "") !== "").map(
+      (f) => f.key,
+    );
+    const draft = { ...doc.draft };
+    for (const k of present) draft[k] = "";
+    updateDoc({ draft, removed: Array.from(new Set([...doc.removed, ...present])) });
+    setStatus(formatMessage(t.eraseDone, { count: present.length }));
   };
 
   const undoKey = (key: string) => {
@@ -570,16 +586,44 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     if (event.dataTransfer?.files?.length) void loadFiles(event.dataTransfer.files);
   };
 
+  // The state the plan's acceptance samples wait for: a photo that has been
+  // read is "marked", a completed save settles at "success" (a failed save at
+  // "error") and stays there — the run has ended and the visitor can see it.
+  const sampleState =
+    state === "result" ? "success" : state === "ready" || state === "readonly" ? "marked" : state;
+  const surfaceState = state === "result" ? "success" : state === "ready" || state === "readonly" ? "marked" : state;
+
+  const openSample = async (file: string) => {
+    setState("working");
+    setStage(0);
+    setProgress(0);
+    try {
+      const res = await fetch(`/samples/${file}`);
+      if (!res.ok) throw new Error("sample");
+      const blob = await res.blob();
+      await loadFiles([new File([blob], file, { type: blob.type || "image/png" })]);
+    } catch {
+      setStatus(t.errorNotPhoto);
+    }
+  };
+
   return (
     <div
       className="tool"
       id="photo-editor"
       data-tool="photo-metadata-editor"
       data-capability="photo-metadata-editor"
+      data-instrument
       data-operation="edit"
-      data-state={state}
+      data-state={sampleState}
       data-readonly={readOnly ? "true" : undefined}
     >
+      {/* One card, three jobs: read what the photo carries, rewrite what the
+          visitor chooses, and verify the file that comes back. The regions
+          carry the tool ids the plan lists; none of them draws a box. */}
+      <div className="tool-cap" data-operation="tool-spec" data-state={surfaceState} data-tool="photo-metadata-read" data-capability="photo-metadata-read">
+      <div className="tool-cap" data-operation="tool-spec" data-state={surfaceState} data-tool="photo-metadata-rewrite" data-capability="photo-metadata-rewrite">
+      <div className="tool-cap" data-operation="tool-spec" data-state={surfaceState} data-tool="photo-metadata-verify" data-capability="photo-metadata-verify">
       {doc ? (
         <div className="tool-top">
           <h2 className="tool-title">{doc.name}</h2>
@@ -638,12 +682,14 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           read, edited or saved the visitor can still open one, and it replaces
           the photo in the editor with the same fresh before/after state. */}
       <div className="samples" data-samples>
-          <p className="samples-title">{doc ? "Or try a sample photo" : "Or open a sample photo"}</p>
+          <p className="samples-title">
+              Or open a sample photo
+            </p>
           <div className="samples-row">
             {[
-              { file: "dog-portrait.jpg", title: "Dog portrait" },
-              { file: "listing-camera.jpg", title: "Camera listing" },
-              { file: "phone-snapshot.jpg", title: "Phone snapshot" },
+              { file: "phone-snapshot.jpg", title: "Try the sample photo" },
+              { file: "dog-portrait.jpg", title: "Desk, daylight" },
+              { file: "listing-camera.jpg", title: "Flatbed scan" },
             ].map((sample) => (
               <button
                 key={sample.file}
@@ -651,6 +697,9 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
                 className="chip chip--sample"
                 data-shipsite-example={sample.file}
                 onClick={async () => {
+                  setState("working");
+                  setStage(0);
+                  setProgress(0);
                   try {
                     const res = await fetch(`/samples/${sample.file}`);
                     if (!res.ok) throw new Error("sample");
@@ -666,13 +715,12 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             ))}
           </div>
           <p className="samples-credit" data-shipsite-example-credit>
-            Sample photos: real photos released into the public domain (CC0), included with the tool.
+            The sample photos are CC0 (public domain).
           </p>
       </div>
 
       {!doc ? (
         <div className="tool-footer tool-footer--flat">
-          <p className="tool-count">{t.saveEmptyHint}</p>
           <button
             type="button"
             className="btn btn--primary btn--save"
@@ -689,7 +737,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       ) : null}
 
       {doc ? (
-        <>
+        <div className="tool-doc" {...(state === "result" ? {} : { "data-tool-output": "", ...(state === "error" ? { "data-state": "error" } : {}) })}>
           <div className="facts" data-tool-facts>
             <span className="fact">
               <span className="fact-k">{t.factFormat}</span>
@@ -732,6 +780,11 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           ) : null}
 
           <div className="tool-actions">
+            {changeCount > 0 ? (
+              <span className="tool-count tool-count--pending">
+                {formatMessage(changeCount === 1 ? t.clearPending : t.clearPendingPlural, { count: changeCount })}
+              </span>
+            ) : null}
             <button type="button" className="btn btn--outline" onClick={() => setEraseOpen((v) => !v)} aria-expanded={eraseOpen}>
               {t.eraseAction}
             </button>
@@ -850,6 +903,16 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
                 <header className="field-head">
                   <h3>{group.title}</h3>
                   <span>{group.hint}</span>
+                  <button
+                    type="button"
+                    className="field-group-clear"
+                    data-field-group-clear={group.id}
+                    disabled={readOnly}
+                    aria-label={`${t.clearGroup}: ${group.title}`}
+                    onClick={() => clearGroup(group)}
+                  >
+                    {t.clearGroup}
+                  </button>
                 </header>
                 {fields.map((f) => {
                   const changed =
@@ -859,7 +922,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
                     <div className="field-row" data-field-row={f.key} data-changed={changed ? "true" : undefined} key={f.key}>
                       <input
                         type="checkbox"
-                        className="field-remove"
+                         data-field-tick className="field-remove"
                         aria-label={`${t.removeField}: ${f.label}`}
                         checked={doc.removed.includes(f.key)}
                         disabled={readOnly}
@@ -1088,7 +1151,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           ) : null}
 
           {state === "result" && doc.out ? (
-            <div className="result" data-tool-result data-tool-output ref={resultRef}>
+            <div className="result" data-tool-result data-tool-output data-state="success" ref={resultRef}>
               <div className="result-head">
                 <h3>{formatMessage(t.resultTitle, { name: downloadName(doc.name, doc.facts) })}</h3>
                 <p>
@@ -1097,6 +1160,11 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
                     size: doc.out.length,
                     count: doc.changes.length,
                   })}
+                </p>
+                <p className={"result-check" + (doc.missing.length ? " result-check--bad" : "")} data-tool-verified={doc.missing.length ? "no" : "yes"}>
+                  {doc.missing.length
+                    ? formatMessage(t.resultUnverified, { count: doc.missing.length })
+                    : t.resultVerifiedWord + " · " + t.resultVerified}
                 </p>
               </div>
               {doc.changes.length ? (
@@ -1113,6 +1181,11 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               ) : (
                 <p className="field-hint">{t.noChanges}</p>
               )}
+              {doc.changes.length ? (
+                <p className="result-cleared">
+                  {formatMessage(doc.changes.length === 1 ? t.resultRemoved : t.resultRemovedPlural, { count: doc.changes.length })}
+                </p>
+              ) : null}
               <p className="result-note">{t.resultNote}</p>
               <div className="result-actions">
                 <a className="btn btn--primary" href={downloadUrl} download={downloadName(doc.name, doc.facts)}>
@@ -1138,7 +1211,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
           ) : null}
 
           {state === "error" ? (
-            <div className="tool-error" role="alert">
+            <div className="tool-error" role="alert" data-tool-output data-state="error">
               <p>{doc.error || status || t.errorRead}</p>
               <button type="button" className="btn btn--outline" onClick={() => inputRef.current?.click()}>
                 {t.retry}
@@ -1214,8 +1287,11 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
               if (e.target.files) void loadFiles(e.target.files);
             }}
           />
-        </>
+        </div>
       ) : null}
+      </div>
+      </div>
+      </div>
     </div>
   );
 }

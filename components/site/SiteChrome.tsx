@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { trackPageView } from "../native/site-events";
+import { Analytics } from "./Analytics";
 
 // The site's own header and footer. The platform writes no chrome: everything
 // here is this site's code, drawn in the design system's tokens.
@@ -27,6 +29,37 @@ export function SiteHeader({
   const here = normalized(currentPath ?? pathname);
   const nav = config.nav ?? [];
   const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!root.dataset.theme) {
+      let stored: string | null = null;
+      try {
+        stored = localStorage.getItem("theme");
+      } catch {
+        // Private mode: nothing stored is fine.
+      }
+      root.dataset.theme =
+        stored === "light" || stored === "dark"
+          ? stored
+          : window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+    }
+    setTheme(root.dataset.theme === "dark" ? "dark" : "light");
+  }, []);
+
+  const toggleTheme = () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Private mode: the choice just is not remembered.
+    }
+    setTheme(next);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -37,8 +70,13 @@ export function SiteHeader({
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    trackPageView();
+  }, []);
+
   return (
     <>
+      <Analytics />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -75,6 +113,14 @@ export function SiteHeader({
             ))}
           </nav>
         </div>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+        >
+          {theme === "dark" ? t.themeLightLabel : t.themeDarkLabel}
+        </button>
       </div>
       </header>
     </>

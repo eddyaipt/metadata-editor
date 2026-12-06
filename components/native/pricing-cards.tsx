@@ -3,15 +3,7 @@
 import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { toolStrings } from "../../lib/tool-strings";
-
-export type PriceTier = {
-  id: string;
-  name: string;
-  monthly: number;
-  yearly: number;
-  monthlyBody?: string;
-  yearlyBody?: string;
-};
+import { yearlySavingPercent, type PlanTier } from "../../lib/plans";
 
 const whole = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -29,7 +21,26 @@ function money(value: number): string {
   return Number.isInteger(value) ? whole.format(value) : cents.format(value);
 }
 
-export default function PricingCards({ tiers, t }: { tiers: PriceTier[]; t: UiStrings }) {
+/**
+ * The three plan cards and the monthly/yearly switch. Every figure comes from
+ * lib/plans.ts, which is the pricing contract's own data: the big number is
+ * what the buyer pays today (a yearly plan shows its monthly equivalent and
+ * the amount billed once a year).
+ *
+ * The site launches free first (lib/site-config.json freeFirstLaunch): the
+ * paid tiers are shown and compared but nothing on this page takes money
+ * yet, so no card carries a checkout link — its button opens the comparison
+ * table instead, and says in words that the tier is not on sale.
+ */
+export default function PricingCards({
+  tiers,
+  t,
+  compareHref,
+}: {
+  tiers: PlanTier[];
+  t: UiStrings;
+  compareHref: string;
+}) {
   const [period, setPeriod] = useState<"month" | "year">("month");
   const yearly = period === "year";
 
@@ -48,17 +59,16 @@ export default function PricingCards({ tiers, t }: { tiers: PriceTier[]; t: UiSt
         {tiers.map((tier) => {
           const free = tier.monthly === 0;
           const perMonth = yearly && !free ? tier.yearly / 12 : tier.monthly;
-          const body = yearly ? tier.yearlyBody ?? tier.monthlyBody : tier.monthlyBody;
-          const saving = tier.monthly > 0 ? Math.round((1 - tier.yearly / 12 / tier.monthly) * 100) : 0;
           return (
-            <article key={tier.id} className="plan">
-              <h2>{tier.name}</h2>
-              {free ? null : (
-                <p className="plan-badge">
-                  {toolStrings.planComingSoon}
-                  {tier.name === "Pro" ? <span className="plan-rank"> · Most popular</span> : null}
-                </p>
-              )}
+            <article key={tier.id} className={`plan plan--${tier.id}`}>
+              <div className="plan-head">
+                <h2 className="plan-name">{tier.name}</h2>
+                {tier.id === "pro" ? (
+                  <span className="plan-badge">{toolStrings.planRecommended}</span>
+                ) : free ? null : (
+                  <span className="plan-badge plan-badge--quiet">{toolStrings.planComingSoon}</span>
+                )}
+              </div>
               <p className="plan-price">
                 <span className="plan-figure">{money(perMonth)}</span>
                 <span className="plan-per">{free ? t.planFreeUnit : t.planPerMonth}</span>
@@ -66,24 +76,32 @@ export default function PricingCards({ tiers, t }: { tiers: PriceTier[]; t: UiSt
               {yearly && !free ? (
                 <>
                   <p className="plan-then">{formatMessage(t.planBilledYearly, { price: money(tier.yearly) })}</p>
-                  <p className="plan-then">{formatMessage(t.planSave, { percent: saving })}</p>
+                  <p className="plan-then">{formatMessage(t.planSave, { percent: yearlySavingPercent(tier) })}</p>
                 </>
               ) : null}
-              {body ? <p className="plan-who">{body}</p> : null}
+              <ul className="plan-adds">
+                {tier.adds.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
               {free ? (
-                <a className="btn btn--primary" href="/#editor">
+                <a className="btn btn--primary plan-cta" href="/#editor">
                   {t.openEditor}
                 </a>
               ) : (
-                <a className="btn btn--outline" href="#comparison">
-                  {formatMessage(toolStrings.planComingSoonCta, { plan: tier.name })}
-                </a>
+                <>
+                  <a className="btn btn--outline plan-cta" href={compareHref}>
+                    {formatMessage(toolStrings.planComingSoonCta, { plan: tier.name })}
+                  </a>
+                  <p className="plan-coming-soon-note">
+                    {formatMessage(tier.id === "studio" ? toolStrings.planComingSoonNoteAlt : toolStrings.planComingSoonNote, { plan: tier.name })}
+                  </p>
+                </>
               )}
             </article>
           );
         })}
       </div>
-      {tiers.some((tier) => tier.monthly > 0) ? <p className="plan-note">{t.planNotOnSale}</p> : null}
     </div>
   );
 }
