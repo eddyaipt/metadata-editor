@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
 
 const BRAND_MARK = (
   <svg viewBox="0 0 64 64" aria-hidden="true">
@@ -43,6 +44,7 @@ export function SiteHeader({
         <Link className="btn btn--outline header-action" href="/#tool">
           Choose a photo
         </Link>
+        <AccountArea />
       </div>
     </header>
   );

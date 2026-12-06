@@ -1,7 +1,7 @@
 /* Metadata Editor — the approved design's stylesheet, ported from the first-screen comp
    (.shipsite/plan/approved-drafts/home.html). Tokens, chrome, buttons and the tool surface. */
 
-:root{--paper:#EDEEEA;--sheet:#FFFFFF;--ink:#161A18;--muted:#5A625E;--red:#CE1A10;--red-hover:#B3160C;--red-press:#8F1109;--red-wash:#FBEDEB;--edge:#8E958F;--edge-soft:#D3D6D2;--dim-fill:#E2E3DF;--dim-ink:#4A504C;--r:2px;--s2:12px;--s3:20px;--s4:32px;--s5:56px;--s6:88px;--container:1200px;--ease:cubic-bezier(.3,0,.2,1);--dur:.18s;--display:'Newsreader',Georgia,serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+:root{--paper:#EDEEEA;--sheet:#FFFFFF;--ink:#161A18;--muted:#5A625E;--red:#CE1A10;--red-hover:#B3160C;--red-press:#8F1109;--red-wash:#FBEDEB;--edge:#8E958F;--edge-soft:#D3D6D2;--dim-fill:#E2E3DF;--dim-ink:#4A504C;--r:2px;--s2:12px;--s3:20px;--s4:32px;--s5:56px;--s6:88px;--container:1200px;--ease:cubic-bezier(.3,0,.2,1);--dur:.18s;--display:'Newsreader',Georgia,serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--accent:var(--red);--on-accent:#fff;--surface:var(--sheet);--text:var(--ink);--text-muted:var(--muted);--line:var(--edge-soft);--radius:var(--r);--radius-control:var(--r)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-text-size-adjust:100%}
 body{margin:0;font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility}
@@ -60,6 +60,11 @@ a:hover{color:var(--red)}
 .prose table.time{caption-side:bottom}
 .faq-item{border-top:1px solid var(--edge-soft);padding:var(--s2) 0}
 .faq-item:first-of-type{border-top:0}
+.faq-item summary{display:flex;align-items:baseline;justify-content:space-between;gap:12px;min-height:44px;list-style:none;font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--red)}
+.faq-item summary::after{content:"+";color:var(--red);font-weight:600;flex:none}
+.faq-item[open] summary::after{content:"\2212"}
 .faq-q{background:none;border:0;padding:0;min-height:44px;font:inherit;font-weight:600;color:var(--ink);text-align:left;cursor:pointer;display:flex;gap:10px;align-items:baseline;width:100%}
 .faq-q:hover{color:var(--red)}
 .faq-q .mark{color:var(--red);font-weight:600}
