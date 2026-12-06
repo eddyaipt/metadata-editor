@@ -5,26 +5,29 @@ import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { toolStrings } from "../../lib/tool-strings";
 import { type PlanTier } from "../../lib/plans";
 
-type PayMode = "unknown" | "test" | "live";
+type PayMode = "none" | "test" | "live";
 
 /**
- * Which mode checkout is in, read from the Worker. Buying waits for the
- * owner's live payment keys: while checkout runs in test mode (or the status
- * route has not answered yet) no plan card offers a buy button — a visitor
- * cannot be sent to a charge — and the card says the checkout opens here
- * once payments go live.
+ * Whether the site's own Worker has payment keys bound, read from
+ * /api/pay/status. Test mode (the Waffo test merchant) offers a real hosted
+ * checkout that charges nothing; live charges. With no keys bound at all no
+ * card offers a buy button.
  */
 function usePayMode(): PayMode {
-  const [mode, setMode] = useState<PayMode>("unknown");
+  // The buy buttons are rendered on the server (the Worker's status route is
+  // the only gate); this fetch only corrects them when the keys have been
+  // removed since the build.
+  const [mode, setMode] = useState<PayMode>("test");
   useEffect(() => {
     let alive = true;
     fetch("/api/pay/status", { headers: { accept: "application/json" } })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((status: { mode?: string }) => {
-        if (alive) setMode(status && status.mode === "live" ? "live" : "test");
+      .then((status: { keysBound?: boolean; mode?: string }) => {
+        if (!alive) return;
+        setMode(status && status.keysBound && status.mode === "live" ? "live" : status && status.keysBound ? "test" : "none");
       })
       .catch(() => {
-        if (alive) setMode("test");
+        // leave the server-rendered state
       });
     return () => {
       alive = false;
@@ -51,11 +54,11 @@ function money(value: number): string {
 
 /**
  * The three plan cards. Every figure comes from lib/plans.ts, which is the
- * pricing contract's own data. Each card shows the monthly price with the
- * yearly price beside it ("or $70 a year, billed yearly"): the buy button goes
- * straight to the hosted checkout for that tier
- * (/api/pay/checkout?plan=<tier id>); a visitor who is not signed in is
- * redirected through Google sign-in first by the Worker.
+ * pricing data. Each card shows its monthly price ($2.99 Pro, $6.99 Studio —
+ * monthly billing only, no yearly tier); the buy button goes straight to the
+ * hosted checkout for that tier (/api/pay/checkout?plan=<tier id>); a visitor
+ * who is not signed in is redirected through Google sign-in first by the
+ * Worker. Test mode (the Waffo test merchant) charges nothing.
  */
 export default function PricingCards({
   tiers,
@@ -70,7 +73,7 @@ export default function PricingCards({
       <div className="plans">
         {tiers.map((tier) => {
           const free = tier.monthly === 0;
-          const checkoutLive = payMode === "live";
+          const checkoutOpen = payMode === "live" || payMode === "test";
           return (
             <article key={tier.id} className={`plan plan--${tier.id}`}>
               <div className="plan-head">
@@ -83,21 +86,7 @@ export default function PricingCards({
                 <span className="plan-figure">{money(tier.monthly)}</span>
                 <span className="plan-per">{free ? t.planFreeUnit : t.planPerMonth}</span>
               </p>
-              {!free && tier.yearly > 0 ? (
-                <p className="plan-yearly">
-                  or {money(tier.yearly)} a year, billed yearly
-                </p>
-              ) : null}
-              <ul className="plan-adds">
-                {tier.adds.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-              {free ? (
-                <a className="btn btn--primary plan-cta" href="/#editor">
-                  {t.openEditor}
-                </a>
-              ) : checkoutLive ? (
+              {!free && checkoutOpen ? (
                 <a
                   className="btn btn--primary plan-cta"
                   href={`/api/pay/checkout?plan=${tier.id}`}
@@ -106,18 +95,15 @@ export default function PricingCards({
                 >
                   {formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
                 </a>
-              ) : (
-                <p className="plan-soon-note">
-                  {tier.id === "pro"
-                    ? toolStrings.planCheckoutSoonPro
-                    : toolStrings.planCheckoutSoonStudio}
-                </p>
-              )}
+              ) : null}
+              {!free && payMode === "none" ? <p className="plan-soon-note">Checkout opens soon.</p> : null}
             </article>
           );
         })}
       </div>
-      {payMode === "test" ? <p className="plan-test-note">Test checkout — no real charge yet.</p> : null}
+      {payMode === "test" ? (
+        <p className="plan-test-note">Test checkout — no real charge yet.</p>
+      ) : null}
     </div>
   );
 }
