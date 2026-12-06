@@ -102,7 +102,9 @@ export default function PricingCards({
                 </a>
               ) : (
                 <p className="plan-soon-note">
-                  {formatMessage(toolStrings.planCheckoutSoon, { plan: tier.name })}
+                  {tier.id === "pro"
+                    ? toolStrings.planCheckoutSoonPro
+                    : toolStrings.planCheckoutSoonStudio}
                 </p>
               )}
             </article>
