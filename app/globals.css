@@ -154,10 +154,9 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:44ch}
 .next h2{margin-bottom:var(--s2)}
 
 @media (max-width:900px){.band{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.col+.col .group:first-child{border-top:1px solid var(--edge-soft)}.foot{position:sticky;bottom:0;background:var(--sheet)}.frow{grid-template-columns:26px minmax(0,1fr);gap:2px 10px;padding:8px 4px}.frow .value,.frow .flag{grid-column:2}}
-@media (max-width:430px){h1{font-size:1.85rem}.band figure.print{display:none}.body{padding:14px}.drop{min-height:200px;padding:16px}.drop .btn--primary{width:100%;min-width:0}.foot .btn--primary{width:100%}.diff li{grid-template-columns:1fr}.nav-links a{padding:0 8px}.header-action{margin-left:0}
-main{display:flex;flex-direction:column;padding:0 14px}
+@media (max-width:430px){h1{font-size:1.85rem}.band figure.print{display:none}.body{padding:16px}.drop{min-height:200px;padding:16px}.drop .btn--primary{width:100%;min-width:0}.foot .btn--primary{width:100%}.diff li{grid-template-columns:1fr}.nav-links a{padding:0 8px}.header-action{margin-left:0}
+main{display:flex;flex-direction:column;padding:0}
 main>*{order:3}
-main>.body{padding:0}
 main>.tool-section{order:1;padding:0}
 .hero{display:contents}
 .hero h1{order:0}
