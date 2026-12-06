@@ -135,7 +135,7 @@ export default function PricingPage({ config, content }: PricingPageProps) {
               <Sections key={section.id} sections={[section]} checkedLabel={t.lastChecked} />
             ),
           )}
-          <Faq entries={page.faq} />
+          <Faq entries={page.faq} id="faq" />
           <section className="section back-to-tool">
             <div className="section-body">
               <a className="btn btn--primary" href="/#editor">

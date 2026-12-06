@@ -26,10 +26,6 @@
           "body": "14 days after the charge, requested before the plan is used beyond a single photo at a time."
         },
         {
-          "title": "First yearly subscription charge",
-          "body": "The same 14 days and the same condition; the full yearly amount comes back."
-        },
-        {
           "title": "Renewal charge",
           "body": "14 days after the charge, requested before the new period is used."
         },
@@ -75,7 +71,7 @@
       "items": [
         {
           "title": "What to include",
-          "body": "The account email, the charge date and amount, the plan name, and whether the plan is monthly or yearly."
+          "body": "The account email, the charge date and amount, the plan name and the charge amount."
         },
         {
           "title": "What happens next",
@@ -110,7 +106,7 @@
   "faq": [
     {
       "question": "How long do I have to ask for a refund?",
-      "answer": "14 days from the charge. On a first monthly or yearly charge, the plan must not be used beyond a single photo at a time; on a renewal, the new period must not be used at all. What to include when you ask is listed in the section above."
+      "answer": "14 days from the charge. On any first charge, the plan must not be used beyond a single photo at a time; on a renewal, the new period must not be used at all. What to include when you ask is listed in the section above."
     },
     {
       "question": "Does cancelling refund the current period?",
@@ -121,7 +117,7 @@
       "answer": "Through Stripe, to the payment method used for the charge. We submit the refund and confirm it by email; your bank's timing then decides when it appears."
     },
     {
-      "question": "Can I switch from monthly to yearly and get the difference back?",
+      "question": "Can I change my plan and get the difference back?",
       "answer": "The change applies from your next billing period. A partly used monthly period is refunded only through a normal request inside the 14 days."
     }
   ],

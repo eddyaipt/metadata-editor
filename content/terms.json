@@ -56,7 +56,7 @@
       "items": [
         {
           "title": "Charging",
-          "body": "A subscription renews each period at the price shown at checkout until cancelled, and a yearly plan bills once a year. Processing is handled by Stripe."
+          "body": "A subscription renews monthly at the price shown at checkout until cancelled; there is no yearly plan. Processing is handled by Stripe."
         },
         {
           "title": "Cancelling and refunds",
