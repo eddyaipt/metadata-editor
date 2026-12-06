@@ -1,0 +1,23 @@
+:root{--paper:#EDEEEA;--sheet:#FFFFFF;--ink:#161A18;--muted:#5A625E;--red:#CE1A10;--red-hover:#B3160C;--red-press:#8F1109;--red-wash:#FBEDEB;--edge:#8E958F;--edge-soft:#D3D6D2;--dim-fill:#E2E3DF;--dim-ink:#4A504C;--r:2px;--s1:6px;--s2:12px;--s3:20px;--s4:32px;--s5:56px;--s6:88px;--container:1200px;--measure:66ch;--ease:cubic-bezier(.3,0,.2,1);--dur:.18s;--display:'Newsreader',Georgia,serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+html{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p,li,figcaption{text-wrap:pretty}
+.prose{max-width:72ch}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:var(--r);font:inherit;font-weight:600;cursor:pointer}
+.btn--primary{background:var(--red);color:#fff}.btn--primary:hover{background:var(--red-hover)}.btn--primary:active{background:var(--red-press)}.btn--primary[aria-disabled=true]{background:var(--dim-fill);color:var(--dim-ink);cursor:not-allowed}
+.btn--outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--edge)}.btn--outline:hover{box-shadow:inset 0 0 0 2px var(--ink)}.btn--outline:active{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn--quiet{background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:.2em;min-height:24px}
+.drop{border:2px dashed var(--edge);border-radius:var(--r);min-height:200px;padding:24px;transition:border-color var(--dur) var(--ease),background-color var(--dur) var(--ease)}.drop:hover,.drop.is-over{border-color:var(--red);background:var(--red-wash)}.drop:focus-within{border-color:var(--red)}
+input[type=text],input[type=email],input[type=search],textarea{width:100%;min-height:44px;padding:10px 12px;background:var(--sheet);border:2px solid var(--edge);border-radius:var(--r);font:inherit;color:var(--ink)}
+input:hover,textarea:hover,select:hover{border-color:var(--ink)}
+select{appearance:none;min-height:44px;padding:10px 36px 10px 12px;background-color:var(--sheet);border:2px solid var(--edge);border-radius:var(--r);font:inherit;color:var(--ink);background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+input[type=range]{appearance:none;width:100%;height:4px;background:var(--edge-soft);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--red);border:2px solid var(--sheet)}
+input[type=checkbox],input[type=radio]{accent-color:var(--red);width:22px;height:22px}
+.striprule{background:var(--red);color:#fff}.striprule a,.striprule button{color:#fff;text-decoration:underline}
+.tick:checked{background:var(--red);border-color:var(--red)}
+.row[data-changed=true]{background:var(--red-wash);box-shadow:inset 3px 0 0 var(--red)}
+.strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.stamp{border:3px solid var(--red);color:var(--red);border-radius:var(--r);transform:rotate(-6deg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}

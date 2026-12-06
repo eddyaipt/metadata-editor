@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-listing-photo.png": {
+    "src": "/images/derived/share/hero-listing-photo.fd7a7b9f.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "fd7a7b9fdac8a108d5f48a96dc39c0cb3b129302780242b6510ff7dca0a6988e"
+  }
+}

@@ -85,6 +85,11 @@
       "id": "verified-export-boundary",
       "title": "Where this policy ends",
       "body": "Removing a field here removes it from the file this site reads. It does not remove the same information from a copy someone else already has, from a caption you typed into a social network, or from an image re-encoded by a service that adds [content credentials](/metadata-standards/) on its way out."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "faq": [

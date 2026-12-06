@@ -1,7 +1,7 @@
 {
   "title": "Metadata Editor — Remove Photo Metadata Free",
   "description": "Free metadata editor for JPEG, PNG, WebP, TIFF, HEIC and AVIF: see every EXIF, IPTC, XMP and C2PA field, clear or change what you choose, then check the download.",
-  "h1": "Remove or edit photo metadata before you send it",
+  "h1": "The free browser metadata editor: remove or edit photo metadata before you send it",
   "heroText": "Open a photo in this free metadata editor and you see what it carries before it goes anywhere: GPS coordinates, camera model, date taken, creator, copyright notice, and any C2PA provenance record. Clear the fields you do not want to publish or type new values, then download the same photo back in its original format. Your original file is not touched, single photos cost nothing, and no account is needed. [What each metadata standard holds](/metadata-standards/) explains the groups before you start.",
   "ctas": [
     {
