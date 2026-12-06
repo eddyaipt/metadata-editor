@@ -6,7 +6,7 @@
   "ctas": [
     {
       "label": "See your photo's fields in Metadata Editor",
-      "href": "/",
+      "href": "/#editor",
       "primary": true
     }
   ],

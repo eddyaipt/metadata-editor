@@ -264,7 +264,7 @@ td:first-child{color:var(--text);font-weight:500}
 .faq-item summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:600;font-size:1rem;display:flex;gap:10px;align-items:baseline;min-height:44px}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::before{content:"+";color:var(--accent);font-weight:700;width:14px;flex:none}
-.faq-item[open] summary::before{content:"−"}
+.faq-item[open] summary::before{content:"+";transform:rotate(45deg)}
 .faq-body .faq-list,.section-body .faq-list{margin:0}
 .faq-item p{padding:0;color:var(--muted);font-size:var(--t-small);max-width:64ch}
 .tool-link{display:inline-flex;align-items:center;gap:8px}
@@ -742,7 +742,7 @@ a{color:inherit}
 .faq-item summary{font-family:var(--font-text);font-weight:600;font-size:var(--t-body);padding:14px 18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::after{content:"+";font-family:var(--font-text);font-size:1.15rem;color:var(--accent)}
-.faq-item[open] summary::after{content:"–"}
+.faq-item[open] summary::after{content:"+";transform:rotate(45deg)}
 .faq-answer{padding:0 18px 16px;color:var(--ink-soft);max-width:70ch}
 .faq-answer p{margin:0 0 10px}
 .table-wrap{overflow-x:auto;background:var(--surface);border-radius:var(--r-card)}

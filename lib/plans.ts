@@ -1,7 +1,8 @@
 // The plans the site publishes, in the numbers the pricing contract fixes.
 // Shared by the pricing page and the Worker's /api/pay/plan so a page and the
 // server can never disagree about a price: Free $0; Pro $7/month or $70/year;
-// Studio $19/month or $190/year.
+// Studio $6.99/month or $190/year (Studio's monthly price is the owner's
+// own instruction, set 2026-12).
 
 export type PlanTier = {
   id: "free" | "pro" | "studio";
@@ -48,7 +49,7 @@ export const PLAN_TIERS: PlanTier[] = [
   {
     id: "studio",
     name: "Studio",
-    monthly: 19,
+    monthly: 6.99,
     yearly: 190,
     batch: 200,
     reports: ["CSV", "JSON"],
