@@ -1,162 +1,108 @@
 {
-  "title": "Cookies — Metadata Editor",
-  "description": "Every cookie Metadata Editor sets and every item it keeps in your browser, with its purpose and how to clear it. There is no advertising or tracking cookie.",
-  "h1": "Cookies — Metadata Editor",
-  "heroText": "Metadata Editor keeps one cookie, for sign-in, and a little browser storage for your own settings. There is no advertising cookie, no cross-site tracking pixel and no analytics profile of the photos you open. This page lists each item, what it holds and how to remove it.",
+  "title": "Cookies — What Metadata Editor Stores in Your Browser",
+  "description": "The short list of what Metadata Editor stores on your device: a session for sign-in, a plan choice, and the editor's working state. No advertising cookies.",
+  "h1": "Cookies and local storage at Metadata Editor",
+  "heroText": "Most of what Metadata Editor needs lives in the page while it runs and disappears when you close the tab. A small amount is kept on your device so a sign-in, a plan choice or a half-finished edit survives a refresh. This page names each item.",
   "ctas": [
     {
       "label": "Read the privacy policy",
       "href": "/privacy/",
       "primary": true
+    },
+    {
+      "label": "Contact us about your data",
+      "href": "/contact/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "the-cookie-list",
-      "title": "The cookie list",
-      "body": "One cookie is set by the site. Everything else listed here is browser storage, which stays on your device and is never sent with a page request.",
-      "table": {
-        "caption": "Cookies and browser storage on Metadata Editor",
-        "columns": [
-          "Name",
-          "Kind",
-          "Purpose",
-          "Lifetime"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "session",
-              "Cookie, first-party",
-              "Keeps you signed in to a Pro or Studio plan after Google sign-in; holds a session token only",
-              "Until you sign out or the session expires"
-            ],
-            "status": "working",
-            "recordKey": "cookie-session",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "column-layout",
-              "Local storage",
-              "Remembers the order of the field columns and the field group you picked last, such as EXIF or IPTC",
-              "Until you clear site data"
-            ],
-            "status": "working",
-            "recordKey": "cookie-layout",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "checkout-return",
-              "Local storage",
-              "Holds the plan you chose while checkout is open, so you land back on the same plan",
-              "Deleted within a day or when checkout closes"
-            ],
-            "status": "working",
-            "recordKey": "cookie-checkout",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "Advertising or tracking cookies",
-              "None set",
-              "The site runs no ad network and no cross-site tracker",
-              "Not set"
-            ],
-            "status": "working",
-            "recordKey": "cookie-none",
-            "observedAt": "2026-12-03"
-          }
-        ],
-        "lastCheckedAt": "2026-12-03"
-      }
-    },
-    {
-      "id": "what-is-never-stored",
-      "title": "What is never stored",
-      "body": "A photo, its EXIF fields and the file you save never enter a cookie or browser storage. Reading a camera model, a date taken value, GPS coordinates or an ID3 tag block happens in the tab's memory and ends when you close it."
-    },
-    {
-      "id": "clearing-them",
-      "title": "Clearing them",
-      "body": "Clearing site data in your browser removes the storage items and, on most browsers, signs you out as well. Nothing else on the site breaks as a result.",
+      "id": "what-is-stored",
+      "title": "What is stored on your device",
+      "body": "These four items are the whole list. None of them carries your image, and none is used to follow you to other sites. First comes the session cookie, which only signed-in use needs; the other three are optional.",
       "items": [
         {
-          "title": "Sign out instead",
-          "body": "Signing out of a plan clears the session cookie and keeps the saved column and field settings, which is what most people want."
+          "title": "Session cookie",
+          "body": "A sign-in token so the site knows which account is open. It lasts until you sign out or the session expires, and only signed-in use needs it."
         },
         {
-          "title": "Browser settings",
-          "body": "Every major browser has a site-data panel for the current site. Look for the entry for Metadata Editor and remove it; the next visit starts from the defaults."
+          "title": "Plan preference",
+          "body": "Which billing period you last viewed on the pricing page. It lasts a few months and is optional."
+        },
+        {
+          "title": "Editor working state",
+          "body": "The field list of the photo you have open, kept for the tab so a refresh does not lose your selection. It is not written to a cookie and not sent anywhere."
+        },
+        {
+          "title": "Offer notice dismissal",
+          "body": "That you closed a launch offer notice. It lasts until the offer ends and is optional."
+        },
+        {
+          "title": "Removing them",
+          "body": "Clearing site data in your browser removes all four. You keep using the tool; you simply sign in again."
         }
       ]
     },
     {
-      "id": "c2pa-and-other-embedded-data",
-      "title": "Data inside the file, not in a cookie",
-      "body": "A C2PA manifest, a copyright notice or a provenance record is part of the file you opened, not something the site stores. A tracer in a photo is a fact about that photo, and clearing site data does not change it.",
+      "id": "what-is-not-stored",
+      "title": "What is not set",
+      "body": "There are no advertising cookies, no cross-site identifiers and no third-party scripts that build a profile of you.",
       "items": [
         {
-          "title": "Content credentials",
-          "body": "A content credential written by a camera or an editing app travels with the file. The tool shows the fields it can edit and leaves the credential block as it found it."
+          "title": "No analytics cookie",
+          "body": "Page views are not tracked with a cookie. A server log line records the address a page was served to, not what you did inside the editor."
         },
         {
-          "title": "Third-party pixels",
-          "body": "If a policy ever requires one, it is listed in the table above before it is switched on, and the [privacy policy](/privacy/) describes its purpose."
+          "title": "Payment pages",
+          "body": "Checkout opens on Stripe's own pages, and Stripe sets its cookies there under its own policy. We set none on your card details."
+        },
+        {
+          "title": "Your photos",
+          "body": "The [metadata you read and rewrite](/) never enters a cookie or local storage: the file stays in the tab's memory."
+        }
+      ]
+    },
+    {
+      "id": "control",
+      "title": "Your choice",
+      "body": "A browser that blocks non-essential items still lets you read and download a photo, because the editor needs no cookie for that.",
+      "items": [
+        {
+          "title": "If you block the session cookie",
+          "body": "Sign-in stops working and paid allowances cannot be counted. Free single-photo editing is unaffected."
+        },
+        {
+          "title": "Ask us",
+          "body": "A question about a stored item, or a request to delete your account data, goes through the [contact form](/contact/), which reaches the owner."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "Does the site use cookies to recognise me?",
-      "answer": "Only after you sign in to a paid plan, and only through the one session cookie that keeps you signed in. A visit without a plan sets no cookie at all."
+      "question": "Do you use cookies to track me across other websites?",
+      "answer": "No. Nothing this site sets is read by another site, and no advertising or profiling script is loaded. The four items listed above are the complete list."
     },
     {
-      "question": "Do you track which photos I open?",
-      "answer": "No. File contents are read in the tab and never leave it, so there is nothing to track. The only things held on the server side are a plan record, run counters and messages you send through the contact form."
+      "question": "Does clearing cookies delete the photo I was editing?",
+      "answer": "It closes the session and forgets your selections; keep the original file and load it again. A download you already made stays on your disk, not in the browser."
     },
     {
-      "question": "Are cookies used for advertising?",
-      "answer": "No. There is no ad network, no advertising cookie and no cross-site pixel on the site. A paid plan is the site's revenue, and it is never supported by advertising."
+      "question": "Are there cookies on the checkout page?",
+      "answer": "Checkout runs on Stripe's pages under Stripe's own cookie policy. Those cookies are set while you pay and are not ours to change or read."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/cookies/#webpage",
-        "name": "Cookies — Metadata Editor",
-        "url": "https://site.example/cookies/",
-        "description": "Every cookie and browser storage item Metadata Editor uses.",
-        "inLanguage": "en",
-        "dateModified": "2026-12-03",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://site.example/#website",
-          "name": "Metadata Editor",
-          "url": "https://site.example/"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Metadata Editor",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Cookies",
-            "item": "https://site.example/cookies/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Cookies — What Metadata Editor Stores in Your Browser",
+    "url": "https://meta-data-editor.app/cookies/",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Metadata Editor",
+      "url": "https://meta-data-editor.app/"
+    },
+    "dateModified": "2026-12-04"
   }
 }

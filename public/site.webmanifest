@@ -1,11 +1,11 @@
 {
   "name": "Metadata Editor",
   "short_name": "Metadata Editor",
-  "description": "See every EXIF, IPTC and XMP field in a photo, change or clear the ones you choose and download the file in its original format. Nothing is uploaded.",
+  "description": "See every EXIF, IPTC and XMP field a photo carries, clear the ones that reveal your location, camera or time, and download the file in its original format.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#10352f",
-  "theme_color": "#10352f",
+  "background_color": "#edeeea",
+  "theme_color": "#edeeea",
   "icons": [
     {
       "src": "/favicon.svg",
