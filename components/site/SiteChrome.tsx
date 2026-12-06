@@ -68,7 +68,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         </div>
         {config.footerNote ? <p className="footer-note">{config.footerNote}</p> : null}
         <p className="footer-small">
-          © {new Date().getFullYear()} {config.brandName}. Independent and not affiliated with ExifTool, IPTC, C2PA or any camera maker.
+          © {new Date().getFullYear()} {config.brandName}. Independent and not affiliated with ExifTool, IPTC, C2PA or any camera maker. Last updated{" "}
+          <time dateTime={new Date().toISOString().slice(0, 10)}>
+            {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+          </time>
+          .
         </p>
       </div>
     </footer>

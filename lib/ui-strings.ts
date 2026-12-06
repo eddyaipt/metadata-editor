@@ -96,7 +96,7 @@ const primary = {
   removeFieldHint: "Remove on save",
   saveEmptyHint: "The field list appears once a photo is in.",
   saveNeedsPhoto: "Add a photo first",
-  groupEmpty: "Nothing of this kind is on this photo yet. Use Add field to put one in.",
+  groupEmpty: "No {group} fields are written on this photo yet — Add field puts one in.",
   changedFrom: "Was {value}",
   emptyValue: "(empty)",
   undoOne: "Undo this change",

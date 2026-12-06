@@ -264,7 +264,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
                         ) : null}
                       </div>
                       {fields.length === 0 ? (
-                        <p className="drop-sub">{t.groupEmpty}</p>
+                        <p className="drop-sub">{t.groupEmpty.replace("{group}", g.title)}</p>
                       ) : (
                         fields.map((f) => (
                           <div className="frow" key={f.key} data-changed={removed.has(f.key)}>

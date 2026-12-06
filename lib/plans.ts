@@ -58,7 +58,7 @@ export const PLAN_TIERS: PlanTier[] = [
       "Finish a whole shoot in one run — up to 200 files in a single batch",
       "Up to 50 saved presets, applied across the whole batch, so a studio's house rule is one click",
       "Download the before/after report as CSV and JSON, one line per file with every field that changed",
-      "Up to 200 batch runs a month and the whole single-file tool, on your own device, with no upload and no watermark",
+      "200 batch runs a month — the highest limit here — plus 50 presets, 200 report exports and the same browser-only editing with no watermark",
     ],
   },
 ];
