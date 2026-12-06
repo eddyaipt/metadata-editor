@@ -50,20 +50,18 @@
       "body": "Most online tools ask you to upload the photo, so the location data you are trying to remove reaches a server first. Here the file is read and rewritten in your browser and never leaves it, which is the only way to be sure nobody kept a copy on the way in. That also means an edit runs end to end offline: once the page is open, no internet connection is needed to finish it.",
       "items": [
         {
-          "title": "Only the field segments change",
-          "body": "The editor rewrites the segments that hold the fields you ticked. Every byte outside them is copied through unchanged and the format stays the same, so no re-encode and no quality loss."
+          "title": "Only the field segments change"
         },
         {
           "title": "What it does not do",
-          "body": "It does not certify that a file carries no metadata at all. It does not create or sign C2PA credentials. RAW files are outside it. The before and after table is the record of what changed."
+          "body": "It does not certify that a file carries no metadata at all. It does not create or sign C2PA credentials. RAW files are outside it. The before and after table is the record of what changed. Questions about a specific file go through the [contact page](/contact/)."
         },
         {
           "title": "Why the privacy group is first",
-          "body": "GPS coordinates are location data about a person, and the European Commission's [rules on personal data](https://commission.europa.eu/law/law-topic/data-protection/data-protection-eu_en) treat that as protected. A phone photo of your kitchen can carry the street it was taken on."
+          "body": "GPS coordinates are location data about a person, and the European Commission's [rules on personal data](https://commission.europa.eu/law/law-topic/data-protection/data-protection-eu_en) treat that as protected. A phone photo of your kitchen can carry the street it was taken on. What the site itself stores about you is set out in the [privacy policy](/privacy/)."
         },
         {
-          "title": "Why the rights group needs care",
-          "body": "The IPTC [Photo Metadata Standard](https://iptc.org/standards/photo-metadata/) carries creator, credit and copyright notice, and IPTC notes how often rights information is lost as images move between platforms. Clearing a notice is sometimes right and sometimes strips the credit you need."
+          "title": "Why the rights group needs care"
         }
       ]
     },
@@ -92,12 +90,11 @@
       "body": "Six photo formats open here. What you download is the format you put in, never a converted copy.",
       "items": [
         {
-          "title": "The free path",
-          "body": "One photo at a time costs nothing, needs no sign-in, leaves no watermark and has no cap on how often you run it."
+          "title": "The free path"
         },
         {
           "title": "When a whole set has to go",
-          "body": "Batch runs, saved field presets and a downloadable before and after report come with the paid plans, with their limits set out on the [pricing page](/pricing/)."
+          "body": "Batch runs, saved field presets and a downloadable before and after report come with the paid plans, with their limits set out on the [pricing page](/pricing/). Paid orders are covered by the site's [refund policy](/refund-policy/)."
         }
       ],
       "table": {
