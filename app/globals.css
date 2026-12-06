@@ -155,12 +155,13 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:44ch}
 
 @media (max-width:900px){.band{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.col+.col .group:first-child{border-top:1px solid var(--edge-soft)}.foot{position:sticky;bottom:0;background:var(--sheet)}.frow{grid-template-columns:26px minmax(0,1fr);gap:2px 10px;padding:8px 4px}.frow .value,.frow .flag{grid-column:2}}
 @media (max-width:430px){h1{font-size:1.85rem}.band figure.print{display:none}.body{padding:16px}.drop{min-height:200px;padding:16px}.drop .btn--primary{width:100%;min-width:0}.foot .btn--primary{width:100%}.diff li{grid-template-columns:1fr}.nav-links a{padding:0 8px}.header-action{margin-left:0}
-main{display:flex;flex-direction:column;padding:0}
+main{display:flex;flex-direction:column;padding:0 16px}
 main>*{order:3}
 main>.tool-section{order:1;padding:0}
 .hero{display:contents}
 .hero h1{order:0}
 main>.tool-section{order:1}
 .hero .hero-lead{order:2;font-size:15px}
+.body{padding:16px 0}
 .raw-list{font-size:12.5px;line-height:1.6;overflow-x:auto;background:var(--sheet);border:1px solid var(--edge-soft);border-radius:var(--r);padding:12px;margin:8px 0 0;white-space:pre-wrap;word-break:break-word}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}

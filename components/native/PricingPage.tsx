@@ -62,8 +62,13 @@ export default function PricingPage({ config, content }: PricingPageProps) {
                             {t.openEditor}
                           </a>
                         ) : (
-                          <a className="btn btn--primary" href="#comparison">
-                            {`Coming soon — preview ${tier.name}`}
+                          <a
+                            className="btn btn--primary"
+                            href={`/api/pay/checkout?plan=${tier.id}`}
+                            data-shipsite-checkout
+                            data-product={tier.id}
+                          >
+                            {`Get ${tier.name} — $${tier.priceUsd.toFixed(2)}/month`}
                           </a>
                         )}
                       </article>

@@ -50,6 +50,10 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6b4c9066-d75-metadata-editor.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+# Monthly-only tiers in the owner's Waffo test store (the owner cancelled the
+# annual plans): shipsite_project_id=prj_6b4c9066-d75 on both.
+WAFFO_PRODUCT_PRO_MONTHLY = "PROD_19DQl1X58ivNanmamz36rQ"
+WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_5M4usyLuUX9ETUn0Z1zDKY"
 
 # The site's own database: the contact form stores its messages here.
 [[env.preview.d1_databases]]

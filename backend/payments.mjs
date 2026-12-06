@@ -10,8 +10,8 @@
 // A missing pair answers `payments_unavailable` instead of pretending to sell.
 
 const PRICES = {
-  pro: { monthly: 7, yearly: 70 },
-  studio: { monthly: 19, yearly: 190 },
+  pro: { monthly: 2.99 },
+  studio: { monthly: 6.99 },
 };
 
 const JSON_HEADERS = {
@@ -65,7 +65,7 @@ export async function payCheckout(request, env, url) {
   if (!Object.prototype.hasOwnProperty.call(PRICES, tier)) {
     return redirect(`${siteOrigin(env)}/pricing/?error=unknown_plan`);
   }
-  const period = url.searchParams.get("period") === "year" ? "year" : "month";
+  const period = "month"; // Monthly only: the owner cancelled the annual tiers.
   const id = productId(env, tier, period);
   if (!id) return redirect(`${siteOrigin(env)}/pricing/?error=payments_unavailable`);
   try {

@@ -1038,9 +1038,9 @@
     "privacyNote": "Only the message itself reaches the site's own backend route; no file content is involved."
   }
 ],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Read the EXIF, IPTC and XMP blocks of a JPEG, PNG, WebP, TIFF, HEIC or AVIF photo and list every field found with its value, grouped as privacy, rights or provenance.","Rewrite only the segments that hold the checked fields — clearing a field removes it, editing a field replaces its value — and return the same format with every byte outside those segments unchanged.","After download, re-read the exported bytes and show a field-by-field before/after table, marking the result verified only when every cleared field is absent and every edited field holds its new value."],"requiresAuth":true,"requiresBilling":false},
-  "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in","live_payment_keys"]},
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Read the EXIF, IPTC and XMP blocks of a JPEG, PNG, WebP, TIFF, HEIC or AVIF photo and list every field found with its value, grouped as privacy, rights or provenance.","Rewrite only the segments that hold the checked fields — clearing a field removes it, editing a field replaces its value — and return the same format with every byte outside those segments unchanged.","After download, re-read the exported bytes and show a field-by-field before/after table, marking the result verified only when every cleared field is absent and every edited field holds its new value."],"requiresAuth":true,"requiresBilling":true},
+  "publicSalesAllowed": true,
+  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["live_payment_keys"]},
   "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "c7a03af229df4ba2464dd841769c5ef3512400fbd5a43b71b0552cba6db3b24c",
   "assetPlan": [

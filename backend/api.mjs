@@ -22,8 +22,7 @@ const PLANS = [
   {
     id: "pro",
     name: "Pro",
-    price_monthly_usd: 7,
-    price_yearly_usd: 70,
+    price_monthly_usd: 2.99,
     batch_photos: 25,
     batch_runs_per_month: 30,
     saved_presets: 10,
@@ -34,8 +33,7 @@ const PLANS = [
   {
     id: "studio",
     name: "Studio",
-    price_monthly_usd: 19,
-    price_yearly_usd: 190,
+    price_monthly_usd: 6.99,
     batch_photos: 200,
     batch_runs_per_month: 200,
     saved_presets: 50,
@@ -93,6 +91,7 @@ async function storeContact(request, env) {
  * the caller can serve the built page instead.
  */
 import { handlePaidApi } from "./routes-paid.mjs";
+import { payStatus, payCheckout, payWebhook } from "./payments.mjs";
 
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -117,18 +116,22 @@ export async function handleApi(request, env) {
     });
   }
 
+  if (path === "/api/pay/status" && (method === "GET" || method === "HEAD")) {
+    return payStatus(env);
+  }
+
   if (path === "/api/pay/plan" && (method === "GET" || method === "HEAD")) {
-    return json({ currency: "USD", sales_paused: true, plans: PLANS });
+    // Monthly billing only: the owner cancelled the annual tiers.
+    return json({ currency: "USD", sales_paused: false, plans: PLANS });
   }
 
   if (path === "/api/pay/checkout") {
-    // Subscriptions are not on sale: no price in this site is charged, so the
-    // checkout path answers plainly rather than sending anyone to a provider.
-    return json({ error: "sales_paused" }, 503);
+    if (method !== "GET" && method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    return payCheckout(request, env, url);
   }
-
-  if (path === "/api/pay/webhook" && method === "POST") {
-    return json({ error: "sales_paused" }, 503);
+  if (path === "/api/pay/webhook") {
+    if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    return payWebhook(request, env);
   }
 
   if (path === "/api/_site/contact" && method === "POST") {
