@@ -215,13 +215,15 @@ tbody tr+tr td{border-top:1px solid rgba(60,114,100,.5)}
 td{color:var(--muted)}
 td:first-child{color:var(--text);font-weight:500}
 .faq-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.faq-item{background:var(--surface);border-radius:var(--r-card);padding:2px 16px}
-.faq-item summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:600;font-size:1rem;display:flex;gap:10px;align-items:baseline;min-height:44px}
+.faq-item{background:var(--surface);border-radius:var(--r-card);padding:0}
+.faq-item summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;font-size:1rem;display:flex;gap:10px;align-items:center;min-height:44px}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::before{content:"+";color:var(--accent);font-weight:700;width:14px;flex:none}
-.faq-item[open] summary::before{content:"\\2212"}
+.faq-item[open] summary::before{content:"−"}
 .faq-body .faq-list,.section-body .faq-list{margin:0}
 .faq-item p{padding:0;color:var(--muted);font-size:var(--t-small);max-width:64ch}
+.faq-item .faq-answer{padding:0 16px 16px}
+.faq-item summary::-moz-list-bullet{display:none}
 .tool-link{display:inline-flex;align-items:center;gap:8px}
 
 /* ---- inner page hero ---- */
@@ -569,7 +571,7 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
 .table-wrap th,.table-wrap td{padding-block:5px}
 #fields-by-group .fs-group{padding:9px;gap:5px}
 #fields-by-group .fs-group li{padding-block:0;line-height:1.32}
-#faq details,#faq .faq-item{padding-block:8px}
+#faq details,#faq .faq-item{padding-block:0}
 
 /* Text blocks share one reading measure. Inside the multi-column layouts the
    home page uses to keep its length down, a card or a step set in one of two
