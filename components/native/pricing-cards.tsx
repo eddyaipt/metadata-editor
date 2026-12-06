@@ -51,7 +51,8 @@ function money(value: number): string {
 
 /**
  * The three plan cards. Every figure comes from lib/plans.ts, which is the
- * pricing contract's own data. Monthly billing only: the buy button goes
+ * pricing contract's own data. Each card shows the monthly price with the
+ * yearly price beside it ("or $70 a year, billed yearly"): the buy button goes
  * straight to the hosted checkout for that tier
  * (/api/pay/checkout?plan=<tier id>); a visitor who is not signed in is
  * redirected through Google sign-in first by the Worker.

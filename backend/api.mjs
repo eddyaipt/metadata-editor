@@ -21,7 +21,8 @@ import { payStatus, startCheckout } from "./checkout.mjs";
 
 // The plans as the pricing contract fixes them (mirrors lib/plans.ts; the
 // Worker cannot import the Next app's TypeScript module). Prices mirror lib/plans.ts.
-// the pricing restart removed yearly billing.
+// pricing contract's own data. Prices mirror lib/plans.ts: Pro $7/month or
+// $70/year, Studio $19/month or $190/year.
 const PLANS = [
   {
     id: "free",
