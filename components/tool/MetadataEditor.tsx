@@ -181,7 +181,16 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
       <span className="facts">
         {facts ? `${facts.label} · ${facts.width} × ${facts.height} px · ${facts.bytes} bytes` : ""}
       </span>
-      <button type="button" onClick={reset}>{t.replaceButton}</button>
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/tiff,image/heic,image/avif,.jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.avif"
+        className="visually-hidden"
+        data-tool-input="photo"
+        aria-label={t.dropTitle}
+        onChange={(e) => onInput(e.target.files)}
+      />
+      <button type="button" onClick={() => inputRef.current?.click()}>{t.replaceButton}</button>
     </span>
   );
 
@@ -189,12 +198,19 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
     <section
       className="specimen"
       data-tool="metadata-editor"
-      data-state={state}
+      data-state={state === "marked" ? "success" : state}
+      data-stage={state}
       data-instrument="metadata-editor"
       data-capability="photo-field-scan"
       data-operation="scan"
       aria-label={t.fieldsTitle}
     >
+      <div
+        className="rewrite-scope"
+        data-capability="photo-field-rewrite"
+        data-operation="rewrite"
+        data-state={receipt ? "success" : state === "error" ? "error" : state === "marked" || state === "success" ? "working" : undefined}
+      >
       <div className="striprule">
         <span>{t.stripLocal}</span>
         {stripFile}
@@ -211,7 +227,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
           >
             <p className="drop-title">{t.dropTitle}</p>
             <p className="drop-sub">{t.dropSub}</p>
-            <button type="button" className="btn btn--primary" onClick={() => inputRef.current?.click()}>
+            <button type="button" className="btn btn--primary" data-jtbd-action="choose" onClick={() => inputRef.current?.click()}>
               {t.chooseButton}
             </button>
             <input
@@ -270,7 +286,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
                 : `${fileName}: ${receipt.changes} fields rewritten.`}
             </p>
           ) : null}
-          <div className="fields">
+          <div className="fields" data-tool-output>
             {[FIELD_GROUPS.slice(0, 2), FIELD_GROUPS.slice(2)].map((col, ci) => (
               <div className="col" key={ci}>
                 {col.map((g) => {
@@ -419,6 +435,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
                   type="button"
                   className="btn btn--primary"
                   data-tool-primary
+                  data-jtbd-action="rewrite"
                   onClick={() => void save()}
                   aria-busy={busy}
                   aria-disabled={!writable}
@@ -445,11 +462,12 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         {state === "error" ? (
           <>
             <p className="count">{t.nothingUploaded}</p>
-            <button type="button" className="btn btn--primary" onClick={reset}>
+            <button type="button" className="btn btn--primary" data-jtbd-action="retry" onClick={reset}>
               {t.retry}
             </button>
           </>
         ) : null}
+      </div>
       </div>
     </section>
   );

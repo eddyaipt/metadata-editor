@@ -129,7 +129,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:44ch}
 .steps li[data-done=true]::before{content:'✓ ';color:var(--red)}
 .progress{height:6px;border-radius:999px;background:var(--paper);overflow:hidden;margin-top:var(--s3)}
 .progress i{display:block;height:100%;background:var(--red);width:0;transition:width .3s var(--ease)}
-.specimen[data-state=reading] .progress i{width:64%}
+.specimen[data-stage=reading] .progress i{width:64%}
 .receipt{display:grid;gap:var(--s2)}
 .receipt-head{display:flex;gap:var(--s3);align-items:flex-start;flex-wrap:wrap}
 .receipt-head h3{font-family:var(--display);font-size:1.5rem;font-weight:500;overflow-wrap:anywhere}
@@ -140,17 +140,17 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:44ch}
 .diff .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
 .diff .to{overflow-wrap:anywhere}
 .s-arrival,.s-reading,.s-marked,.s-success,.s-error{display:none}
-.specimen[data-state=arrival] .s-arrival{display:block}
-.specimen[data-state=reading] .s-reading{display:block}
-.specimen[data-state=marked] .s-marked{display:block}
-.specimen[data-state=success] .s-success{display:block}
-.specimen[data-state=error] .s-error{display:block}
-.specimen[data-state=marked] .drop,.specimen[data-state=reading] .drop,.specimen[data-state=success] .drop,.specimen[data-state=error] .drop{display:none}
-.specimen[data-state=marked] .s-arrival,.specimen[data-state=reading] .s-arrival,.specimen[data-state=success] .s-arrival,.specimen[data-state=error] .s-arrival{display:none}
-.specimen[data-state=success] .fields{display:none}
-.specimen[data-state=success] .s-marked{display:none}
+.specimen[data-stage=arrival] .s-arrival{display:block}
+.specimen[data-stage=reading] .s-reading{display:block}
+.specimen[data-stage=marked] .s-marked{display:block}
+.specimen[data-stage=success] .s-success{display:block}
+.specimen[data-stage=error] .s-error{display:block}
+.specimen[data-stage=marked] .drop,.specimen[data-stage=reading] .drop,.specimen[data-stage=success] .drop,.specimen[data-stage=error] .drop{display:none}
+.specimen[data-stage=marked] .s-arrival,.specimen[data-stage=reading] .s-arrival,.specimen[data-stage=success] .s-arrival,.specimen[data-stage=error] .s-arrival{display:none}
+.specimen[data-stage=success] .fields{display:none}
+.specimen[data-stage=success] .s-marked{display:none}
 .strip-file{display:none}
-.specimen[data-state=reading] .strip-file,.specimen[data-state=marked] .strip-file,.specimen[data-state=success] .strip-file,.specimen[data-state=error] .strip-file{display:flex;align-items:center;gap:12px}
+.specimen[data-stage=reading] .strip-file,.specimen[data-stage=marked] .strip-file,.specimen[data-stage=success] .strip-file,.specimen[data-stage=error] .strip-file{display:flex;align-items:center;gap:12px}
 .next{margin:0 0 var(--s6);max-width:72ch}
 .next h2{margin-bottom:var(--s2)}
 
