@@ -59,6 +59,7 @@ export const toolStrings = {
   planComingSoon: "Coming soon",
   planRecommended: "Most popular",
   planBuyCta: "Get {plan} — {price}",
+  planCheckoutSoon: "{plan} checkout opens here once payments go live.",
   planNotBuyable: "Not on sale yet",
   planComingSoonCta: "See what {plan} adds",
   planComingSoonNote: "{plan} opens once payments are connected. The free tool works today, no account needed.",

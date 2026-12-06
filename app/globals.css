@@ -893,6 +893,8 @@ button.chip--sample:focus-visible{outline:3px solid var(--accent);outline-offset
 .plan-adds li{position:relative;padding-left:18px;line-height:1.45}
 .plan-adds li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .plan-cta{margin-top:auto;justify-content:center;text-align:center}
+  .plan-soon-note{margin-top:auto;font-size:.9rem;color:var(--ink-soft,#555);padding:12px 14px;border:1px dashed var(--line,#ccc);border-radius:8px;line-height:1.4}
+  .plan-test-note{margin-top:12px;font-size:.8rem;color:var(--ink-soft,#555);text-align:center}
 .plan-coming-soon-note{margin:.5rem 0 0;font-size:var(--t-micro);color:var(--muted)}
 .plan-soon{margin:0;font-size:var(--t-small);font-weight:600;color:var(--ink)}
 .plan-note{margin-top:var(--s-3);font-size:var(--t-small);color:var(--muted)}

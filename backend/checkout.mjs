@@ -37,27 +37,27 @@ async function storeIdFor(client, env) {
   return store ? store.id : "";
 }
 
-/** A subscription product already tagged for this tier, in this environment. */
-async function findProduct(client, env, tierId) {
+/** A subscription product already tagged for this tier, in this environment,
+ * whose USD price matches the tier's contract amount. A tagged product at a
+ * different price (a price changed since) is never charged: a new product is
+ * created instead. */
+async function findProduct(client, env, tierId, amount) {
   const page = await client.subscriptionProducts.list({ limit: 100 });
   const products = unwrapList(page, "products");
   const project = env.SHIPSITE_PROJECT_ID || "";
   return products.find((product) => {
     const meta = product && product.metadata;
     if (!meta || meta[TAG] !== tierId) return false;
-    return !project || !meta.shipsite_project_id || meta.shipsite_project_id === project;
+    if (!project || !meta.shipsite_project_id || meta.shipsite_project_id !== project) return false;
+    const price = product && product.prices && product.prices.USD;
+    const value = price && (typeof price.amount === "number" ? price.amount : Number(price.amount));
+    return Number.isFinite(value) && Math.abs(value - amount) < 0.001;
   });
 }
 
-/** The product id checkout charges: env, then KV, then a product created now. */
+/** The product id checkout charges: a matching tagged product, else one created now. */
 async function productIdFor(client, env, tierId, tier) {
-  if (env[tier.productEnv]) return env[tier.productEnv];
-  const cacheKey = `waffo-product:${tierId}`;
-  if (env.KV) {
-    const cached = await env.KV.get(cacheKey);
-    if (cached) return cached;
-  }
-  const existing = await findProduct(client, env, tierId);
+  const existing = await findProduct(client, env, tierId, tier.amount);
   const storeId = existing ? "" : await storeIdFor(client, env);
   if (!existing && !storeId) return "";
   let product = existing;
@@ -76,7 +76,6 @@ async function productIdFor(client, env, tierId, tier) {
     product = created && (created.product || created);
   }
   const id = product && product.id;
-  if (id && env.KV) await env.KV.put(cacheKey, id);
   return id || "";
 }
 
