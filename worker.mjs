@@ -142,8 +142,13 @@ import { handleApi } from "./backend/api.mjs";
 
 export default {
   async fetch(request, env) {
+    // Preview search hygiene: every host that is not the production
+    // environment keeps every page out of search engines, on pages and on the
+    // early redirects alike.
+    const noindex = env.SHIPSITE_ENVIRONMENT !== "production";
+    const noindexHeaders = noindex ? { "X-Robots-Tag": "noindex, nofollow" } : {};
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...noindexHeaders } });
     // Production lives on the site's own address: the workers.dev origin (and
     // any other host) moves to it permanently. Before the asset layer and the
     // API, so no address answers twice.
@@ -165,6 +170,7 @@ export default {
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     // The site loads its two families from Google Fonts (lib/site-config.json
     // fonts): the CSS from fonts.googleapis.com and the woff2 files from
     // fonts.gstatic.com. Without style-src/font-src the CSP fell back to

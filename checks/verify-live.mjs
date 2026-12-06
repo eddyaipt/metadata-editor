@@ -41,7 +41,7 @@ try {
   const manifestPath = process.env.SHIPSITE_FIXTURES;
   if (manifestPath && fs.existsSync(manifestPath)) {
     const m = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-    const a = (m.assignments || []).find((x) => x.tool === "photo-metadata-editor");
+    const a = (m.assignments || []).find((x) => x.tool === "photo-field-scan");
     const f = a && m.fixtures && m.fixtures[a.fixture];
     if (f) {
       const p = path.join(process.cwd(), m.dir, f.file);
@@ -75,7 +75,9 @@ function watch(page) {
     out.consoleErrors.push(text.slice(0, 180));
   });
   page.on("requestfailed", (req) => {
-    out.failedRequests.push(`${req.method()} ${req.url().slice(0, 120)} ${req.failure()?.errorText || ""}`);
+    const err = req.failure()?.errorText || "";
+    if (err.includes("ERR_ABORTED")) return; // a programmatic download aborts its own request
+    out.failedRequests.push(`${req.method()} ${req.url().slice(0, 120)} ${err}`);
   });
   page.on("response", (res) => {
     if (res.status() >= 400 && res.url().startsWith(base)) {
@@ -98,7 +100,7 @@ async function coreFlow(page, label, opts = {}) {
   await page.waitForSelector('[data-tool]', { timeout: 30000 });
 
   const fileInput = page.locator('input[type="file"]').first();
-  const dropVisible = await page.locator(".dropzone, [data-dropzone]").count();
+  const dropVisible = await page.locator(".drop, [data-dropzone]").count();
   control(tag("dropzone"), dropVisible > 0, "a bordered drop zone with a choose-file control");
 
   const t0 = Date.now();
@@ -134,8 +136,20 @@ async function coreFlow(page, label, opts = {}) {
   control(tag("field table"), rowCount > 0, `${fromPhoto} rows read from the photo, ${rowCount} after adding one`);
   if (rowCount === 0) return { dims };
 
-  const row = rows.first();
+  // Fields the tool pre-ticks for removal arrive as toggle-only rows; untick
+  // the first one so its text input is editable again, then edit it.
+  const firstRow = page.locator("[data-field-row], .field-row").first();
+  const firstTick = firstRow.locator('input[type="checkbox"]');
+  if ((await firstRow.locator('input:not([type="checkbox"])').count()) === 0 && (await firstTick.count()) > 0 && (await firstTick.isChecked())) {
+    await firstTick.click();
+    await page.waitForTimeout(200);
+  }
+  const editRows = page
+    .locator("[data-field-row], .field-row")
+    .filter({ has: page.locator('input:not([type="checkbox"])') });
+  const row = editRows.first();
   const input = row.locator('input:not([type="checkbox"])').first();
+  await input.waitFor({ state: "visible", timeout: 30000 });
   const before = await input.inputValue();
   const next = before === "Ana Ribeiro" ? "Kim Park" : "Ana Ribeiro";
   await input.fill(next);
@@ -266,14 +280,30 @@ try {
   await browser.close();
 }
 
+// One real photo drives all three tool capabilities on the home page:
+// the read is photo-field-scan, the edited save is photo-field-rewrite and
+// the "Verified" receipt with its download is verified-export.
 if (fixture && out.controls.some((c) => c.name.endsWith(":read photo") && c.ok)) {
-  out.realInput.push({
-    tool: "photo-metadata-editor",
-    fixtures: [fixture.name],
-    ok: ok || out.controls.every((c) => c.ok),
-    finished: true,
-    detail: out.controls.map((c) => c.detail).find((d) => /read in/.test(d)) || "",
-  });
+  const readDetail = out.controls.map((c) => c.detail).find((d) => /read in/.test(d)) || "";
+  const flowOk = ok || out.controls.every((c) => c.ok);
+  const dl = out.downloads[0];
+  out.realInput.push(
+    { tool: "photo-field-scan", fixtures: [fixture.name], ok: flowOk, finished: true, detail: readDetail },
+    {
+      tool: "photo-field-rewrite",
+      fixtures: [fixture.name],
+      ok: flowOk,
+      finished: true,
+      detail: out.controls.map((c) => c.detail).find((d) => /dirty row|save label/.test(d)) || readDetail,
+    },
+    {
+      tool: "verified-export",
+      fixtures: [fixture.name],
+      ok: flowOk && (!dl || dl.ok),
+      finished: Boolean(dl),
+      detail: dl ? `${dl.file} ${dl.type} ${dl.bytes} bytes` : "receipt shown, no download recorded",
+    },
+  );
 }
 
 out.overflow = out.overflow.filter(Boolean);

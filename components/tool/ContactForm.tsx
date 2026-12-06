@@ -45,7 +45,14 @@ export default function ContactForm({ t }: { t: UiStrings }) {
   }
 
   return (
-    <form className="contact-form" data-shipsite-contact onSubmit={onSubmit} noValidate>
+    <form
+      className="contact-form"
+      data-shipsite-contact
+      data-capability="contact-message"
+      data-operation="send"
+      onSubmit={onSubmit}
+      noValidate
+    >
       <div className="field">
         <label htmlFor="contact-email">{t.contactEmailLabel}</label>
         <input

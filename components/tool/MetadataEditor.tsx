@@ -35,13 +35,14 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
   const [removed, setRemoved] = useState<Set<string>>(new Set());
   const [note, setNote] = useState<string | null>(null);
   const [errorText, setErrorText] = useState("");
-  const [receipt, setReceipt] = useState<{ name: string; meta: string; verified: boolean; unverified: number; rows: ReceiptRow[] } | null>(null);
+  const [receipt, setReceipt] = useState<{ name: string; meta: string; verified: boolean; unverified: number; changes: number; rows: ReceiptRow[] } | null>(null);
   const [over, setOver] = useState(false);
   const [busy, setBusy] = useState(false);
   const [showRaw, setShowRaw] = useState(false);
   const bytesRef = useRef<Uint8Array | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const urlRef = useRef<string | null>(null);
+  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
 
   const carry = useCallback(async (file: File) => {
     setState("reading");
@@ -91,6 +92,8 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
 
   const presentFields = FIELDS.filter((f) => values[f.key] !== undefined);
   const clearCount = Array.from(removed).filter((k) => values[k] !== undefined).length;
+  const dirtyCount =
+    removed.size + FIELDS.filter((f) => draft[f.key] !== values[f.key] && !removed.has(f.key)).length;
   const writable = facts?.writable ?? false;
 
   const save = useCallback(async () => {
@@ -103,6 +106,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
       if (urlRef.current) URL.revokeObjectURL(urlRef.current);
       const url = URL.createObjectURL(blob);
       urlRef.current = url;
+      setDownloadUrl(url);
       const a = document.createElement("a");
       a.href = url;
       a.download = outputName(fileName, facts);
@@ -123,9 +127,13 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
       const unverified = result.missing.length;
       setReceipt({
         name: outputName(fileName, facts),
-        meta: `${facts.label} · ${result.bytes.length} bytes · ${result.changes.length} changes`,
+        meta:
+          result.changes.length === 0
+            ? `${facts.label} · ${result.bytes.length} bytes · every byte unchanged`
+            : `${facts.label} · ${result.bytes.length} bytes · ${result.changes.length} changes`,
         verified: result.verified,
         unverified,
+        changes: result.changes.length,
         rows,
       });
       setState("success");
@@ -148,6 +156,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
     setRemoved(new Set());
     setNote(null);
     setReceipt(null);
+    setDownloadUrl(null);
     setErrorText("");
   }, []);
 
@@ -170,14 +179,22 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
     <span className="strip-file">
       <span className="file">{fileName}</span>
       <span className="facts">
-        {facts ? `${facts.label} · ${facts.bytes} bytes` : ""}
+        {facts ? `${facts.label} · ${facts.width} × ${facts.height} px · ${facts.bytes} bytes` : ""}
       </span>
       <button type="button" onClick={reset}>{t.replaceButton}</button>
     </span>
   );
 
   return (
-    <section className="specimen" data-state={state} aria-label={t.fieldsTitle}>
+    <section
+      className="specimen"
+      data-tool="metadata-editor"
+      data-state={state}
+      data-instrument="metadata-editor"
+      data-capability="photo-field-scan"
+      data-operation="scan"
+      aria-label={t.fieldsTitle}
+    >
       <div className="striprule">
         <span>{t.stripLocal}</span>
         {stripFile}
@@ -202,6 +219,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
               type="file"
               accept="image/jpeg,image/png,image/webp,image/tiff,image/heic,image/avif,.jpg,.jpeg,.png,.webp,.tif,.tiff,.heic,.avif"
               className="visually-hidden"
+              data-tool-input="photo"
               aria-label={t.dropTitle}
               onChange={(e) => onInput(e.target.files)}
             />
@@ -238,8 +256,20 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         </div>
 
         {/* marked */}
-        <div className="s-marked">
+        <div
+          className="s-marked"
+          data-capability="photo-field-rewrite"
+          data-operation="rewrite"
+          data-state={receipt ? (receipt.verified ? "success" : "error") : undefined}
+        >
           {note ? <p style={{ color: "var(--muted)", marginTop: 0 }}>{note}</p> : null}
+          {receipt ? (
+            <p data-tool-output>
+              {receipt.changes === 0
+                ? `${fileName}: no fields were changed — every byte of the file is unchanged.`
+                : `${fileName}: ${receipt.changes} fields rewritten.`}
+            </p>
+          ) : null}
           <div className="fields">
             {[FIELD_GROUPS.slice(0, 2), FIELD_GROUPS.slice(2)].map((col, ci) => (
               <div className="col" key={ci}>
@@ -267,7 +297,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
                         <p className="drop-sub">{t.groupEmpty.replace("{group}", g.title)}</p>
                       ) : (
                         fields.map((f) => (
-                          <div className="frow" key={f.key} data-changed={removed.has(f.key)}>
+                          <div className="frow" key={f.key} data-field-row={f.key} data-changed={removed.has(f.key)}>
                             <input
                               type="checkbox"
                               className="tick"
@@ -314,7 +344,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         {/* success */}
         <div className="s-success">
           {receipt ? (
-            <div className="receipt">
+            <div className="receipt" data-tool-result data-tool-output>
               <div className="receipt-head">
                 <div>
                   <h3>{receipt.name}</h3>
@@ -323,6 +353,16 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
                   </p>
                 </div>
                 {receipt.verified ? <span className="stamp">{t.verifiedStamp}</span> : null}
+                <a
+                  className="btn btn--primary receipt-dl"
+                  data-tool-primary
+                  href={downloadUrl ?? undefined}
+                  download={receipt.name}
+                  aria-disabled={!downloadUrl}
+                  style={downloadUrl ? undefined : { pointerEvents: "none", opacity: 0.55 }}
+                >
+                  {t.downloadAgain}
+                </a>
               </div>
               {!receipt.verified ? (
                 <p className="receipt-meta">{t.resultUnverified.replace("{count}", String(receipt.unverified))}</p>
@@ -352,7 +392,12 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         </div>
       </div>
 
-      <div className="foot">
+      <div
+        className="foot"
+        data-capability="verified-export"
+        data-operation="export"
+        data-state={state === "success" ? "success" : state === "error" ? "error" : undefined}
+      >
         {state === "arrival" ? <p className="count">{t.nothingUploaded}</p> : null}
         {state === "marked" ? (
           (() => {
@@ -373,12 +418,17 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
                 <button
                   type="button"
                   className="btn btn--primary"
+                  data-tool-primary
                   onClick={() => void save()}
                   aria-busy={busy}
                   aria-disabled={!writable}
                   title={!writable ? t.readOnlySaveBlocked : undefined}
                 >
-                  {writable ? t.downloadCompare : t.readOnlySaveBlocked}
+                  {writable
+                    ? dirtyCount > 0
+                      ? `${t.downloadCompare} (${dirtyCount})`
+                      : t.downloadCompare
+                    : t.readOnlySaveBlocked}
                 </button>
               </>
             );
@@ -387,9 +437,6 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         {state === "success" ? (
           <>
             <p className="count">{t.nothingUploaded}</p>
-            <button type="button" className="btn btn--primary" onClick={() => void save()}>
-              {t.downloadAgain}
-            </button>
             <button type="button" className="btn btn--quiet" onClick={reset}>
               {t.editAnother}
             </button>
