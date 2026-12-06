@@ -129,7 +129,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         name: outputName(fileName, facts),
         meta:
           result.changes.length === 0
-            ? `${facts.label} · ${result.bytes.length} bytes · every byte unchanged`
+            ? `${facts.label} · ${result.bytes.length} bytes · no EXIF, IPTC or XMP fields — every byte unchanged`
             : `${facts.label} · ${result.bytes.length} bytes · ${result.changes.length} changes`,
         verified: result.verified,
         unverified,
@@ -178,11 +178,28 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
   const stripFile = (
     <span className="strip-file">
       <span className="file">{fileName}</span>
-      <span className="facts">
-        {facts ? `${facts.label} · ${facts.width} × ${facts.height} px · ${facts.bytes} bytes` : ""}
-      </span>
-      <button type="button" onClick={() => inputRef.current?.click()}>{t.replaceButton}</button>
     </span>
+  );
+
+  // One persistent primary for the whole instrument: "Choose a photo" on
+  // arrival, disabled while the file is read, "Replace photo" afterwards.
+  // It carries the jtbd handle only on arrival so that once the file is
+  // marked, the run action (Download and compare) is the primary a press
+  // reaches first on every capability surface.
+  const persistentAction = (
+    <div className="specimen-actions">
+      <button
+        type="button"
+        className="btn btn--primary"
+        data-jtbd-action={state === "arrival" ? "choose" : undefined}
+        data-tool-action={state === "arrival" ? undefined : "replace"}
+        disabled={state === "reading" || busy}
+        aria-busy={state === "reading" || busy}
+        onClick={() => inputRef.current?.click()}
+      >
+        {state === "arrival" ? t.chooseButton : state === "reading" ? t.workingTitle : t.replaceButton}
+      </button>
+    </div>
   );
 
   return (
@@ -207,6 +224,8 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         {stripFile}
       </div>
 
+      {persistentAction}
+
       <div className="body">
         {/* arrival */}
         <div className="s-arrival">
@@ -218,9 +237,6 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
           >
             <p className="drop-title">{t.dropTitle}</p>
             <p className="drop-sub">{t.dropSub}</p>
-            <button type="button" className="btn btn--primary" data-jtbd-action="choose" onClick={() => inputRef.current?.click()}>
-              {t.chooseButton}
-            </button>
             <input
               ref={inputRef}
               type="file"
@@ -270,7 +286,7 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
           {receipt ? (
             <p data-tool-output>
               {receipt.changes === 0
-                ? `${fileName}: no fields were changed — every byte of the file is unchanged.`
+                ? `${fileName}: no EXIF, IPTC or XMP fields — nothing to clear, every byte of the file is unchanged.`
                 : `${fileName}: ${receipt.changes} fields rewritten.`}
             </p>
           ) : null}
@@ -403,6 +419,11 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
         data-state={state === "success" ? "success" : state === "error" ? "error" : undefined}
       >
         {state === "arrival" ? <p className="count">{t.nothingUploaded}</p> : null}
+        {state === "reading" ? (
+          <button type="button" className="btn btn--primary" data-tool-primary data-jtbd-action="rewrite" disabled>
+            {t.workingTitle}
+          </button>
+        ) : null}
         {state === "marked" ? (
           (() => {
             const wc = t.willClear.replace("{n}", String(clearCount)).replace("{m}", String(presentFields.length));
@@ -439,9 +460,28 @@ export default function MetadataEditor({ t }: { t: UiStrings }) {
             );
           })()
         ) : null}
-        {state === "success" ? (
+        {state === "success" && receipt ? (
           <>
-            <p className="count">{t.nothingUploaded}</p>
+            <p className="count">
+              {receipt.verified
+                ? `${t.verifiedStamp} · ${receipt.name} · ${receipt.meta}`
+                : t.resultUnverified.replace("{count}", String(receipt.unverified))}
+            </p>
+            <div data-tool-output className="export-note">
+              {receipt.verified
+                ? `${t.verifiedStamp}: ${receipt.name} — ${receipt.meta}, ${t.readBack}.`
+                : `${receipt.name} — ${receipt.meta}. ${t.resultUnverified.replace("{count}", String(receipt.unverified))}`}
+            </div>
+            <a
+              className="btn btn--primary"
+              data-tool-primary
+              href={downloadUrl ?? undefined}
+              download={receipt.name}
+              aria-disabled={!downloadUrl}
+              style={downloadUrl ? undefined : { pointerEvents: "none", opacity: 0.55 }}
+            >
+              {t.downloadCompare}
+            </a>
             <button type="button" className="btn btn--quiet" onClick={reset}>
               {t.editAnother}
             </button>
