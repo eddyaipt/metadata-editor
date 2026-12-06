@@ -13,8 +13,8 @@
 import { paymentKeys } from "./payments.mjs";
 
 const TIERS = {
-  pro: { productEnv: "WAFFO_PRODUCT_PRO_MONTHLY", name: "Metadata Editor Pro", amount: 7 },
-  studio: { productEnv: "WAFFO_PRODUCT_STUDIO_MONTHLY", name: "Metadata Editor Studio", amount: 19 },
+  pro: { productEnv: "WAFFO_PRODUCT_PRO_MONTHLY", name: "Metadata Editor Pro", amount: 2.99 },
+  studio: { productEnv: "WAFFO_PRODUCT_STUDIO_MONTHLY", name: "Metadata Editor Studio", amount: 6.99 },
 };
 
 const TAG = "shipsite_tier_id";

@@ -33,15 +33,13 @@ const PLANS = [
   {
     id: "pro",
     name: "Pro",
-    price_monthly_usd: 7,
-    price_yearly_usd: 70,
+    price_monthly_usd: 2.99,
     limits: { batch_photos: 25, batch_runs_per_month: 30, saved_presets: 10, report_exports_per_month: 30 },
   },
   {
     id: "studio",
     name: "Studio",
-    price_monthly_usd: 19,
-    price_yearly_usd: 190,
+    price_monthly_usd: 6.99,
     limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
   },
 ];
@@ -119,6 +117,10 @@ export async function handleApi(request, env) {
   const path = (url.pathname.replace(/\/+$/, "") || "/").toLowerCase();
   if (!path.startsWith("/api/")) return null;
   const method = request.method.toUpperCase();
+
+  if (path === "/api/health" && (method === "GET" || method === "HEAD")) {
+    return json({ ok: true });
+  }
 
   if (path === "/api/auth/config" && (method === "GET" || method === "HEAD")) {
     return json({ sign_in_ready: isSignInReady(env) });
@@ -221,7 +223,8 @@ export async function handleApi(request, env) {
   if (path === "/api/pay/checkout" && (method === "GET" || method === "HEAD")) {
     const session = await readSession(env.DB, request);
     if (!session) {
-      const returnTo = safeReturnTo(url.searchParams.get("returnTo")) || "/pricing/";
+      const rawReturnTo = url.searchParams.get("returnTo");
+      const returnTo = rawReturnTo ? safeReturnTo(rawReturnTo) : "/pricing/";
       return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
     }
     const tier = (url.searchParams.get("plan") || "").toLowerCase();
@@ -251,7 +254,7 @@ export async function handleApi(request, env) {
     return json({ ok: true });
   }
 
-  const paid = await handlePaidApi(request, env, url, method);
+  const paid = await handlePaidApi(request, env, url.pathname, method);
   if (paid) return paid;
 
   return json({ error: "not_found" }, 404);
