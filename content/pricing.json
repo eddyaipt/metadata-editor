@@ -2,7 +2,7 @@
   "title": "Metadata Editor pricing: free single photo, Pro and Studio",
   "description": "Metadata Editor is free for one photo at a time. Pro and Studio add batch runs, saved presets and report exports for photographers and studios.",
   "h1": "Metadata Editor pricing",
-  "heroText": "One photo at a time is free and needs no account. The plans are for people who clean whole shoots: batch runs and report exports on a paid plan, priced monthly or yearly.",
+  "heroText": "One photo at a time is free and needs no account. The plans are for people who clean whole shoots: batch runs and report exports on a paid plan, billed every month.",
   "ctas": [
     {
       "label": "Start with one free photo",
@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Three ways in: the free single photo, Pro for a photographer finishing one shoot at a time, Studio for a studio clearing several shoots a week. Each paid plan is billed monthly or yearly, and yearly is two months' worth cheaper.",
+      "body": "Three ways in: the free single photo, Pro for a photographer finishing one shoot at a time, Studio for a studio clearing several shoots a week. Each paid plan is billed every month.",
       "items": [
         {
           "title": "Free — try one photo",
@@ -40,7 +40,7 @@
           {
             "cells": [
               "Pro",
-              "$7",
+              "$2.99",
               "every month"
             ],
             "status": "working",
@@ -49,32 +49,12 @@
           },
           {
             "cells": [
-              "Pro",
-              "$70",
-              "once a year"
-            ],
-            "status": "working",
-            "recordKey": "pro-2",
-            "observedAt": "2026-12-03T14:51:11.872Z"
-          },
-          {
-            "cells": [
               "Studio",
-              "$19",
+              "$6.99",
               "every month"
             ],
             "status": "working",
             "recordKey": "studio",
-            "observedAt": "2026-12-03T14:51:11.872Z"
-          },
-          {
-            "cells": [
-              "Studio",
-              "$190",
-              "once a year"
-            ],
-            "status": "working",
-            "recordKey": "studio-2",
             "observedAt": "2026-12-03T14:51:11.872Z"
           }
         ],
@@ -150,8 +130,8 @@
   ],
   "faq": [
     {
-      "question": "Can I switch between monthly and yearly billing?",
-      "answer": "Yes. Move a Pro or Studio plan from monthly to yearly, or back, from your account. The yearly price is $70 for Pro and $190 for Studio, charged once for the year, and a switch takes effect at the next renewal."
+      "question": "How is a paid plan billed?",
+      "answer": "Pro is $2.99 a month and Studio is $6.99 a month, charged every month from the first charge. There is no yearly plan."
     },
     {
       "question": "How do I cancel a paid plan?",
@@ -163,7 +143,7 @@
     },
     {
       "question": "Is there an offer on the first month?",
-      "answer": "No. Pro is $7 a month or $70 a year from the first charge, with the same limits either way, and no intro price to watch for."
+      "answer": "No. Pro is $2.99 a month and Studio is $6.99 a month from the first charge, with the same limits either way, and no intro price to watch for."
     }
   ],
   "schema": {
@@ -191,15 +171,7 @@
           {
             "@type": "Offer",
             "name": "Pro",
-            "price": "7",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "url": "https://meta-data-editor.app/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro (yearly)",
-            "price": "70",
+            "price": "2.99",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://meta-data-editor.app/pricing/"
@@ -207,15 +179,7 @@
           {
             "@type": "Offer",
             "name": "Studio",
-            "price": "19",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "url": "https://meta-data-editor.app/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio (yearly)",
-            "price": "190",
+            "price": "6.99",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
             "url": "https://meta-data-editor.app/pricing/"

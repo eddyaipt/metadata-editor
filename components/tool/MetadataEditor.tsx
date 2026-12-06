@@ -751,6 +751,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
             <span className="fact">
               <span className="fact-k">{t.factFileSize}</span>
               <b>{bytesLabel(doc.facts.bytes)}</b>
+              <span className="fact-dim">{formatMessage(t.factBytes, { size: doc.facts.bytes })}</span>
             </span>
             <span className="fact fact-file">
               <span className="fact-k">{t.factFile}</span>

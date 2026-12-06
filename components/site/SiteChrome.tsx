@@ -6,6 +6,7 @@ import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { trackPageView } from "../native/site-events";
 import { Analytics } from "./Analytics";
+import { AccountArea } from "../AccountArea";
 
 // The site's own header and footer. The platform writes no chrome: everything
 // here is this site's code, drawn in the design system's tokens.
@@ -111,7 +112,15 @@ export function SiteHeader({
                 {item.label}
               </a>
             ))}
+            {/* The phone menu's account area, inside the opened menu. */}
+            <div className="nav-account nav-account--mobile">
+              <AccountArea layout="list" />
+            </div>
           </nav>
+        </div>
+        {/* The header's account area: Sign in, then the avatar and its menu. */}
+        <div className="nav-account nav-account--desktop">
+          <AccountArea />
         </div>
         <button
           type="button"

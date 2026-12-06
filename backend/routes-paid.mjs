@@ -14,8 +14,7 @@ const PLAN_LIMITS = {
   studio: { batch: 200, presets: 50, runs: 200, reports: ["CSV", "JSON"] },
 };
 
-const encoder = new TextEncoder();
-const decoder = new TextDecoder();
+import { readSession } from "./auth.mjs";
 
 function json(body, status) {
   return new Response(JSON.stringify(body), {
@@ -54,39 +53,13 @@ async function sign(secret, body) {
   return base64url(new Uint8Array(signature));
 }
 
-// The session cookie the sign-in writes once it is connected: a base64url JSON
-// payload and its HMAC, so a route can trust the account it names.
+// The session cookie the Google callback writes: a random token whose hash
+// lives in shipsite_sessions (backend/auth.mjs).
 async function currentUser(request, env) {
-  if (!env.SESSION_SECRET) return null;
-  const cookie = request.headers.get("cookie") || "";
-  const match = /(?:^|;\s*)me=([^;]+)/.exec(cookie);
-  if (!match) return null;
-  let raw;
-  try {
-    raw = decodeURIComponent(match[1]);
-  } catch {
-    return null;
-  }
-  const dot = raw.lastIndexOf(".");
-  if (dot < 1) return null;
-  const body = raw.slice(0, dot);
-  const signature = raw.slice(dot + 1);
-  if (!body || !signature) return null;
-  let expected;
-  try {
-    expected = await sign(env.SESSION_SECRET, body);
-  } catch {
-    return null;
-  }
-  if (expected !== signature) return null;
-  try {
-    const payload = JSON.parse(decoder.decode(fromBase64url(body)));
-    if (!payload || typeof payload.sub !== "string" || !payload.sub) return null;
-    if (typeof payload.exp === "number" && payload.exp * 1000 < Date.now()) return null;
-    return { id: payload.sub, email: typeof payload.email === "string" ? payload.email : null };
-  } catch {
-    return null;
-  }
+  if (!env.DB) return null;
+  const session = await readSession(env.DB, request);
+  if (!session) return null;
+  return { id: session.sub, email: session.email || null };
 }
 
 // The account and its plan, or the answer a visitor without one gets: the same
@@ -101,7 +74,11 @@ async function requireAccount(request, env) {
   if (!env.DB) return { response: json({ error: "storage_unavailable" }, 503) };
   let plan = "free";
   try {
-    const row = await env.DB.prepare("SELECT plan FROM users WHERE id = ?").bind(user.id).first();
+    const row = await env.DB.prepare(
+      "SELECT plan FROM shipsite_subscriptions WHERE user_sub = ? AND status IN ('trialing','active','past_due','canceling') ORDER BY current_period_end DESC LIMIT 1",
+    )
+      .bind(user.id)
+      .first();
     if (row && typeof row.plan === "string" && PLAN_LIMITS[row.plan]) plan = row.plan;
   } catch {
     return { response: json({ error: "storage_unavailable" }, 503) };

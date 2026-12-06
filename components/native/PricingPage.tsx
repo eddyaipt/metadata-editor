@@ -32,7 +32,7 @@ export default function PricingPage({ config, content }: PricingPageProps) {
                 <div className="section-head">
                   {section.title ? <h2>{section.title}</h2> : null}
                 </div>
-                <PricingCards tiers={PLAN_TIERS} t={t} compareHref="#comparison" />
+                <PricingCards tiers={PLAN_TIERS} t={t} />
                 {section.body ? (
                   <div className="plans-body">
                     <Paragraphs text={section.body} />

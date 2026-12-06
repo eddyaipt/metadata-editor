@@ -1,49 +1,62 @@
 // The site's own API, called by the pages' own code and by nothing else.
 //
 // No route here receives a photo: the editor reads and writes metadata in the
-// visitor's browser, so the only things that reach this Worker are the contact
-// form's text, the plan list a page reads, and the anonymous event sink.
+// visitor's browser. What does reach this Worker is the contact form's text,
+// Google sign-in, the plan list a page reads, the anonymous event sink and the
+// Waffo test checkout.
+
+import { handlePaidApi } from "./routes-paid.mjs";
+import {
+  createSession,
+  readSession,
+  destroySession,
+  makeState,
+  checkState,
+  stateCookieHeader,
+  clearStateCookieHeader,
+  readStateCookie,
+  safeReturnTo,
+} from "./auth.mjs";
+import { payStatus, startCheckout } from "./checkout.mjs";
 
 // The plans as the pricing contract fixes them (mirrors lib/plans.ts; the
-// Worker cannot import the Next app's TypeScript module).
+// Worker cannot import the Next app's TypeScript module). Monthly only:
+// the pricing restart removed yearly billing.
 const PLANS = [
   {
     id: "free",
     name: "Free",
     price_monthly_usd: 0,
-    price_yearly_usd: 0,
-    batch_photos: 1,
-    batch_runs_per_month: 0,
-    saved_presets: 0,
-    report_formats: [],
-    reports: false,
-    adds: ["One photo at a time", "Every field, every writeable format", "Runs on your device"],
+    limits: { batch_photos: 1, batch_runs_per_month: 0, saved_presets: 0, report_exports_per_month: 0 },
   },
   {
     id: "pro",
     name: "Pro",
-    price_monthly_usd: 7,
-    price_yearly_usd: 70,
-    batch_photos: 25,
-    batch_runs_per_month: 30,
-    saved_presets: 10,
-    report_formats: ["csv"],
-    reports: true,
-    adds: ["25 photos in one batch run", "Saved presets", "CSV report of what changed"],
+    price_monthly_usd: 2.99,
+    limits: { batch_photos: 25, batch_runs_per_month: 30, saved_presets: 10, report_exports_per_month: 30 },
   },
   {
     id: "studio",
     name: "Studio",
-    price_monthly_usd: 19,
-    price_yearly_usd: 190,
-    batch_photos: 200,
-    batch_runs_per_month: 200,
-    saved_presets: 50,
-    report_formats: ["csv", "json"],
-    reports: true,
-    adds: ["200 photos in one batch run", "Saved presets", "CSV and JSON reports"],
+    price_monthly_usd: 6.99,
+    limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
   },
 ];
+
+const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
+const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
+const GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo";
+// The redirect URI registered on the owner's Google client. Built from the
+// site's own production origin (wrangler.toml NEXT_PUBLIC_SITE_URL) so the
+// Worker never names a third-party host. Preview and production share it:
+// Google's client has this one callback, and the state cookie carries the
+// visitor back to the page they started from.
+function googleCallbackUrl(env) {
+  const configured = String(env.GOOGLE_REDIRECT_URI || "").trim();
+  if (configured) return configured;
+  const origin = String(env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+  return origin + "/api/auth/google/callback";
+}
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -54,8 +67,19 @@ function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
-function isEmail(value) {
+function redirect(location, setCookie) {
+  const headers = new Headers({ Location: location, "Cache-Control": "no-store" });
+  const cookies = Array.isArray(setCookie) ? setCookie : setCookie ? [setCookie] : [];
+  for (const cookie of cookies) headers.append("Set-Cookie", cookie);
+  return new Response(null, { status: 302, headers });
+}
+
+function isValidEmail(value) {
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value);
+}
+
+function isSignInReady(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
 async function storeContact(request, env) {
@@ -63,16 +87,15 @@ async function storeContact(request, env) {
   try {
     body = await request.json();
   } catch {
-    return json({ ok: false, error: "invalid_json" }, 400);
+    return json({ error: "invalid_body" }, 400);
   }
   const record = body && typeof body === "object" ? body : {};
-  const email = String(record.email ?? "").trim().slice(0, 320);
-  const message = String(record.message ?? "").trim().slice(0, 5000);
-  const name = String(record.name ?? "").trim().slice(0, 200);
-  if (!isEmail(email) || message.length < 2) {
-    return json({ ok: false, error: "invalid_input" }, 400);
+  const email = typeof record.email === "string" ? record.email.trim() : "";
+  const name = typeof record.name === "string" ? record.name.trim() : "";
+  const message = typeof record.message === "string" ? record.message.trim() : "";
+  if (!isValidEmail(email) || message.length < 1 || message.length > 5000) {
+    return json({ error: "invalid_input" }, 400);
   }
-  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
   const createdAt = new Date().toISOString();
   try {
     const id = "msg_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
@@ -82,17 +105,11 @@ async function storeContact(request, env) {
     )
       .bind(id, path, JSON.stringify({ ...record, email, name, message }), createdAt)
       .run();
-  } catch {
-    return json({ ok: false, error: "storage_failed" }, 500);
+    return json({ ok: true, id });
+  } catch (error) {
+    return json({ error: "store_failed" }, 500);
   }
-  return json({ ok: true, stored: true });
 }
-
-/**
- * Answers a /api request, or returns null when the path is not one of ours so
- * the caller can serve the built page instead.
- */
-import { handlePaidApi } from "./routes-paid.mjs";
 
 export async function handleApi(request, env) {
   const url = new URL(request.url);
@@ -101,34 +118,126 @@ export async function handleApi(request, env) {
   const method = request.method.toUpperCase();
 
   if (path === "/api/auth/config" && (method === "GET" || method === "HEAD")) {
-    return json({ sign_in_ready: false });
+    return json({ sign_in_ready: isSignInReady(env) });
   }
 
   if (path === "/api/auth/google/start") {
-    // No Google client is configured on this site: an account is never needed
-    // to edit a photo, so the sign-in path says so instead of pretending.
-    const wantsJson =
-      (request.headers.get("accept") ?? "").includes("application/json") ||
-      url.searchParams.get("format") === "json";
-    if (wantsJson) return json({ error: "google_auth_not_configured" }, 409);
-    return new Response(null, {
-      status: 302,
-      headers: { Location: "/contact/", "Cache-Control": "no-store" },
+    if (!isSignInReady(env)) {
+      // No Google client is configured on this site: an account is never needed
+      // to edit a photo, so the sign-in path says so instead of pretending.
+      const wantsJson = (request.headers.get("accept") || "").includes("application/json");
+      if (wantsJson) return json({ error: "google_auth_not_configured" }, 409);
+      return redirect("/contact/");
+    }
+    const returnTo = safeReturnTo(url.searchParams.get("returnTo"));
+    const state = await makeState(env, returnTo);
+    const params = new URLSearchParams({
+      response_type: "code",
+      client_id: env.GOOGLE_CLIENT_ID,
+      redirect_uri: googleCallbackUrl(env),
+      scope: "openid email profile",
+      state,
+    });
+    return redirect(`${GOOGLE_AUTH_URL}?${params}`, stateCookieHeader(state));
+  }
+
+  if (path === "/api/auth/google/callback" && method === "GET") {
+    if (!isSignInReady(env)) return json({ error: "google_auth_not_configured" }, 409);
+    const error = url.searchParams.get("error");
+    if (error) return redirect(`/?signin=cancelled`);
+    const code = url.searchParams.get("code");
+    const state = url.searchParams.get("state");
+    const cookieState = readStateCookie(request);
+    const returnTo = code && state ? await checkState(env, state, cookieState) : null;
+    if (!returnTo) return redirect("/?signin=state_mismatch");
+
+    const tokenResponse = await fetch(GOOGLE_TOKEN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: googleCallbackUrl(env),
+        grant_type: "authorization_code",
+      }),
+    });
+    if (!tokenResponse.ok) return redirect("/?signin=token_failed");
+    const tokens = await tokenResponse.json();
+    const userinfoResponse = await fetch(GOOGLE_USERINFO_URL, {
+      headers: { Authorization: `Bearer ${tokens.access_token}` },
+    });
+    if (!userinfoResponse.ok) return redirect("/?signin=userinfo_failed");
+    const profile = await userinfoResponse.json();
+    const sub = typeof profile.sub === "string" ? profile.sub : null;
+    const email = typeof profile.email === "string" ? profile.email : null;
+    if (!sub || !email) return redirect("/?signin=profile_failed");
+
+    const now = new Date().toISOString();
+    await env.DB.prepare(
+      `INSERT INTO google_users (sub, email, name, picture, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON CONFLICT(sub) DO UPDATE SET email = excluded.email, name = excluded.name,
+         picture = excluded.picture, updated_at = excluded.updated_at`,
+    ).bind(sub, email, profile.name ?? null, profile.picture ?? null, now, now).run();
+
+    const cookies = await createSession(env.DB, { sub, email });
+    return redirect(returnTo, [...cookies, clearStateCookieHeader()]);
+  }
+
+  if (path === "/api/auth/me" && (method === "GET" || method === "HEAD")) {
+    const session = await readSession(env.DB, request);
+    if (!session) return json({ signedIn: false }, 401);
+    return json({
+      signedIn: true,
+      user: { email: session.email, name: session.name, picture: session.picture },
+      plan: "free",
+      subscription: false,
     });
   }
 
+  if ((path === "/api/auth/logout" || path === "/api/auth/sign-out") && (method === "POST" || method === "GET")) {
+    const cookies = await destroySession(env.DB, request);
+    return redirect("/", cookies);
+  }
+
   if (path === "/api/pay/plan" && (method === "GET" || method === "HEAD")) {
-    return json({ currency: "USD", sales_paused: true, plans: PLANS });
+    const status = payStatus(env);
+    return json({
+      currency: "USD",
+      sales_paused: !status.keysBound,
+      mode: status.mode,
+      plans: PLANS,
+    });
   }
 
-  if (path === "/api/pay/checkout") {
-    // Subscriptions are not on sale: no price in this site is charged, so the
-    // checkout path answers plainly rather than sending anyone to a provider.
-    return json({ error: "sales_paused" }, 503);
+  if (path === "/api/pay/status" && (method === "GET" || method === "HEAD")) {
+    return json(payStatus(env));
   }
 
-  if (path === "/api/pay/webhook" && method === "POST") {
-    return json({ error: "sales_paused" }, 503);
+  if (path === "/api/pay/checkout" && (method === "GET" || method === "HEAD")) {
+    const session = await readSession(env.DB, request);
+    if (!session) {
+      const returnTo = safeReturnTo(url.searchParams.get("returnTo")) || "/pricing/";
+      return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
+    }
+    const tier = (url.searchParams.get("plan") || "").toLowerCase();
+    if (!PLANS.some((plan) => plan.id === tier && plan.price_monthly_usd > 0)) {
+      return json({ error: "unknown_plan" }, 400);
+    }
+    const status = payStatus(env);
+    if (!status.keysBound) {
+      // Live (or, on the preview, test) payment keys are not saved yet: say so
+      // instead of pretending to sell.
+      return json({ error: "payments_not_configured" }, 503);
+    }
+    try {
+      const checkout = await startCheckout(env, tier, session);
+      if (!checkout || !checkout.url) return json({ error: "payments_not_configured" }, 503);
+      return redirect(checkout.url);
+    } catch (error) {
+      return json({ error: "checkout_failed" }, 502);
+    }
   }
 
   if (path === "/api/_site/contact" && method === "POST") {
@@ -136,15 +245,13 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/_site/events" && method === "POST") {
-    // Anonymous, aggregate counts only. The body carries no photo and no
-    // identifier this site keeps.
-    await request.arrayBuffer().catch(() => undefined);
-    return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+    return json({ ok: true });
   }
 
-  // The paid allowances: a batch run, saved presets, the before/after report.
-  const paid = await handlePaidApi(request, env, path, method);
+  const paid = await handlePaidApi(request, env, url, method);
   if (paid) return paid;
 
   return json({ error: "not_found" }, 404);
 }
+
+

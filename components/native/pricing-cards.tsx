@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { toolStrings } from "../../lib/tool-strings";
-import { yearlySavingPercent, type PlanTier } from "../../lib/plans";
+import { type PlanTier } from "../../lib/plans";
 
 const whole = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -22,63 +21,36 @@ function money(value: number): string {
 }
 
 /**
- * The three plan cards and the monthly/yearly switch. Every figure comes from
- * lib/plans.ts, which is the pricing contract's own data: the big number is
- * what the buyer pays today (a yearly plan shows its monthly equivalent and
- * the amount billed once a year).
- *
- * The site launches free first (lib/site-config.json freeFirstLaunch): the
- * paid tiers are shown and compared but nothing on this page takes money
- * yet, so no card carries a checkout link — its button opens the comparison
- * table instead, and says in words that the tier is not on sale.
+ * The three plan cards. Every figure comes from lib/plans.ts, which is the
+ * pricing contract's own data. Monthly billing only: the buy button goes
+ * straight to the hosted checkout for that tier
+ * (/api/pay/checkout?plan=<tier id>); a visitor who is not signed in is
+ * redirected through Google sign-in first by the Worker.
  */
 export default function PricingCards({
   tiers,
   t,
-  compareHref,
 }: {
   tiers: PlanTier[];
   t: UiStrings;
-  compareHref: string;
 }) {
-  const [period, setPeriod] = useState<"month" | "year">("month");
-  const yearly = period === "year";
-
   return (
     <div className="price-block">
-      <div className="price-period" role="group" aria-label={t.billingLabel}>
-        <button type="button" className="chip" aria-pressed={!yearly} onClick={() => setPeriod("month")}>
-          {t.billingMonthly}
-        </button>
-        <button type="button" className="chip" aria-pressed={yearly} onClick={() => setPeriod("year")}>
-          {t.billingYearly}
-        </button>
-      </div>
-
       <div className="plans">
         {tiers.map((tier) => {
           const free = tier.monthly === 0;
-          const perMonth = yearly && !free ? tier.yearly / 12 : tier.monthly;
           return (
             <article key={tier.id} className={`plan plan--${tier.id}`}>
               <div className="plan-head">
                 <h2 className="plan-name">{tier.name}</h2>
                 {tier.id === "pro" ? (
                   <span className="plan-badge">{toolStrings.planRecommended}</span>
-                ) : free ? null : (
-                  <span className="plan-badge plan-badge--quiet">{toolStrings.planComingSoon}</span>
-                )}
+                ) : null}
               </div>
               <p className="plan-price">
-                <span className="plan-figure">{money(perMonth)}</span>
+                <span className="plan-figure">{money(tier.monthly)}</span>
                 <span className="plan-per">{free ? t.planFreeUnit : t.planPerMonth}</span>
               </p>
-              {yearly && !free ? (
-                <>
-                  <p className="plan-then">{formatMessage(t.planBilledYearly, { price: money(tier.yearly) })}</p>
-                  <p className="plan-then">{formatMessage(t.planSave, { percent: yearlySavingPercent(tier) })}</p>
-                </>
-              ) : null}
               <ul className="plan-adds">
                 {tier.adds.map((line) => (
                   <li key={line}>{line}</li>
@@ -89,19 +61,22 @@ export default function PricingCards({
                   {t.openEditor}
                 </a>
               ) : (
-                <>
-                  <a className="btn btn--outline plan-cta" href={compareHref}>
-                    {formatMessage(toolStrings.planComingSoonCta, { plan: tier.name })}
-                  </a>
-                  <p className="plan-coming-soon-note">
-                    {formatMessage(tier.id === "studio" ? toolStrings.planComingSoonNoteAlt : toolStrings.planComingSoonNote, { plan: tier.name })}
-                  </p>
-                </>
+                <a
+                  className="btn btn--primary plan-cta"
+                  href={`/api/pay/checkout?plan=${tier.id}`}
+                  data-shipsite-checkout="true"
+                  data-product={tier.id}
+                >
+                  {formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
+                </a>
               )}
             </article>
           );
         })}
       </div>
+      {process.env.NEXT_PUBLIC_BUILD_ENV !== "production" ? (
+        <p className="plan-test-note">Test checkout — no real charge yet.</p>
+      ) : null}
     </div>
   );
 }

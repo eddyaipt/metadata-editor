@@ -1457,9 +1457,9 @@
   "footerNote": "Metadata Editor is an independent site run by its owner and is not affiliated with, endorsed by or operated by ExifTool, IPTC, C2PA or any camera maker. Photos are read and rewritten in your browser; the before and after table is the record of what changed in the file you downloaded.",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "accounts_missing",
+    "reason": "live_keys_missing",
     "deferred": [
-      "google_sign_in"
+      "live_payment_keys"
     ]
   },
   "analyticsTags": {

@@ -10,8 +10,8 @@
 // A missing pair answers `payments_unavailable` instead of pretending to sell.
 
 const PRICES = {
-  pro: { monthly: 7, yearly: 70 },
-  studio: { monthly: 19, yearly: 190 },
+  pro: { monthly: 2.99 },
+  studio: { monthly: 6.99 },
 };
 
 const JSON_HEADERS = {
@@ -41,9 +41,8 @@ export function paymentKeys(env) {
   return merchantId && privateKey ? { merchantId, privateKey, mode: "test" } : null;
 }
 
-function productId(env, tier, period) {
-  const suffix = period === "year" ? "YEARLY" : "MONTHLY";
-  return env[`WAFFO_PRODUCT_${tier.toUpperCase()}_${suffix}`] || "";
+function productId(env, tier) {
+  return env[`WAFFO_PRODUCT_${tier.toUpperCase()}_MONTHLY`] || "";
 }
 
 async function client(env) {
@@ -65,8 +64,8 @@ export async function payCheckout(request, env, url) {
   if (!Object.prototype.hasOwnProperty.call(PRICES, tier)) {
     return redirect(`${siteOrigin(env)}/pricing/?error=unknown_plan`);
   }
-  const period = url.searchParams.get("period") === "year" ? "year" : "month";
-  const id = productId(env, tier, period);
+  const period = "month";
+  const id = productId(env, tier);
   if (!id) return redirect(`${siteOrigin(env)}/pricing/?error=payments_unavailable`);
   try {
     const api = await client(env);
