@@ -50,7 +50,7 @@ export const toolStrings = {
   reportGate: "The before/after report is part of Pro (CSV) and Studio (CSV and JSON).",
   // Plan gate
   gateTitle: "That is a paid plan's job",
-  gateBody: "Free edits one photo at a time. Pro: 25 photos per batch, 10 saved presets and a CSV report, $7 a month. Studio: 200 photos per batch, 50 presets, CSV and JSON reports, $19 a month.",
+  gateBody: "Free edits one photo at a time. Pro: 25 photos per batch, 10 saved presets and a CSV report, $2.99 a month or $29 a year. Studio: 200 photos per batch, 50 presets, CSV and JSON reports, $6.99 a month or $69 a year.",
   gateNote: "Paid plans add batch runs and report exports — see the pricing page.",
   gateCta: "See the plans",
   gateClose: "Not now",

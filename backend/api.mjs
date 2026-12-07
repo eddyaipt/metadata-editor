@@ -18,28 +18,45 @@ import {
   safeReturnTo,
 } from "./auth.mjs";
 import { payStatus, startCheckout } from "./checkout.mjs";
+import { payWebhook } from "./payments.mjs";
 
-// The plans as the pricing contract fixes them (mirrors lib/plans.ts; the
-// Worker cannot import the Next app's TypeScript module). Prices mirror lib/plans.ts.
-// pricing contract's own data. Prices mirror lib/plans.ts: Pro $7/month or
-// $70/year, Studio $19/month or $190/year.
+// The plans as the owner's price decision fixes them (mirrors lib/plans.ts;
+// the Worker cannot import the Next app's TypeScript module). Prices mirror
+// lib/plans.ts: Pro $2.99/month or $29/year, Studio $6.99/month or $69/year.
 const PLANS = [
   {
     id: "free",
     name: "Free",
     price_monthly_usd: 0,
+    price_yearly_usd: 0,
     limits: { batch_photos: 1, batch_runs_per_month: 0, saved_presets: 0, report_exports_per_month: 0 },
   },
   {
     id: "pro",
     name: "Pro",
     price_monthly_usd: 2.99,
+    price_yearly_usd: 0,
+    limits: { batch_photos: 25, batch_runs_per_month: 30, saved_presets: 10, report_exports_per_month: 30 },
+  },
+  {
+    id: "pro-annual",
+    name: "Pro (yearly)",
+    price_monthly_usd: 0,
+    price_yearly_usd: 29,
     limits: { batch_photos: 25, batch_runs_per_month: 30, saved_presets: 10, report_exports_per_month: 30 },
   },
   {
     id: "studio",
     name: "Studio",
     price_monthly_usd: 6.99,
+    price_yearly_usd: 0,
+    limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
+  },
+  {
+    id: "studio-annual",
+    name: "Studio (yearly)",
+    price_monthly_usd: 0,
+    price_yearly_usd: 69,
     limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
   },
 ];
@@ -193,17 +210,38 @@ export async function handleApi(request, env) {
   if (path === "/api/auth/me" && (method === "GET" || method === "HEAD")) {
     const session = await readSession(env.DB, request);
     if (!session) return json({ signedIn: false }, 401);
+    // The plan is the backend's answer, never the page's own guess: read the
+    // buyer's live subscription (granted by the payment webhook) by email.
+    let plan = "free";
+    let subscription = false;
+    try {
+      const row = await env.DB.prepare(
+        "SELECT tier, status FROM shipsite_subscriptions WHERE email = ? AND status IN ('active','trialing','past_due','canceling') ORDER BY updated_at DESC LIMIT 1",
+      )
+        .bind(String(session.email).toLowerCase())
+        .first();
+      if (row && row.tier) {
+        plan = String(row.tier).replace(/-annual$/, "");
+        subscription = true;
+      }
+    } catch {
+      // No subscriptions table yet: the free answer stands.
+    }
     return json({
       signedIn: true,
       user: { email: session.email, name: session.name, picture: session.picture },
-      plan: "free",
-      subscription: false,
+      plan,
+      subscription,
     });
   }
 
   if ((path === "/api/auth/logout" || path === "/api/auth/sign-out") && (method === "POST" || method === "GET")) {
     const cookies = await destroySession(env.DB, request);
     return redirect("/", cookies);
+  }
+
+  if (path === "/api/pay/webhook" && method === "POST") {
+    return payWebhook(request, env);
   }
 
   if (path === "/api/pay/plan" && (method === "GET" || method === "HEAD")) {
@@ -228,7 +266,11 @@ export async function handleApi(request, env) {
       return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
     }
     const tier = (url.searchParams.get("plan") || "").toLowerCase();
-    if (!PLANS.some((plan) => plan.id === tier && plan.price_monthly_usd > 0)) {
+    if (
+      !PLANS.some(
+        (plan) => plan.id === tier && (plan.price_monthly_usd > 0 || plan.price_yearly_usd > 0),
+      )
+    ) {
       return json({ error: "unknown_plan" }, 400);
     }
     const status = payStatus(env);

@@ -6,10 +6,10 @@ import { toolStrings } from "../../lib/tool-strings";
 import { type PlanTier } from "../../lib/plans";
 
 /**
- * Whether checkout is open, read from the Worker. Test mode counts: the
- * owner has bound the Waffo test keys, so a Pro or Studio card offers its
- * real checkout button (a test charge, no real money moves). Only a Worker
- * with no keys bound at all keeps the cards buttonless.
+ * Which mode the Worker's payment keys run in, read for the test-checkout
+ * note. The buy links themselves are always in the server HTML: every paid
+ * tier (monthly and yearly alike) gets its own checkout anchor, and the
+ * Worker answers a visitor whose keys are not bound with a plain message.
  */
 type PayStatus = { mode: "unknown" | "test" | "live"; keysBound: boolean };
 
@@ -54,10 +54,12 @@ function money(value: number): string {
 
 /**
  * The three plan cards. Every figure comes from lib/plans.ts, which is the
- * pricing contract's own data: Free $0; Pro $2.99 a month; Studio $6.99 a
- * month, each billed monthly. The buy button goes straight to the hosted
- * checkout for that tier (/api/pay/checkout?plan=<tier id>); a visitor who
- * is not signed in is redirected through Google sign-in first by the Worker.
+ * pricing contract's own data: Free $0; Pro $2.99 a month or $29 a year;
+ * Studio $6.99 a month or $69 a year. Each paid tier's buy button goes
+ * straight to the hosted checkout for that tier
+ * (/api/pay/checkout?plan=<tier id>), the monthly and the yearly tier alike;
+ * a visitor who is not signed in is redirected through Google sign-in first
+ * by the Worker.
  */
 export default function PricingCards({
   tiers,
@@ -72,7 +74,6 @@ export default function PricingCards({
       <div className="plans">
         {tiers.map((tier) => {
           const free = tier.monthly === 0;
-          const checkoutOpen = pay.keysBound;
           return (
             <article key={tier.id} className={`plan plan--${tier.id}`}>
               <div className="plan-head">
@@ -99,21 +100,27 @@ export default function PricingCards({
                 <a className="btn btn--primary plan-cta" href="/#editor">
                   {t.openEditor}
                 </a>
-              ) : checkoutOpen ? (
-                <a
-                  className="btn btn--primary plan-cta"
-                  href={`/api/pay/checkout?plan=${tier.id}`}
-                  data-shipsite-checkout="true"
-                  data-product={tier.id}
-                >
-                  {formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
-                </a>
               ) : (
-                <p className="plan-soon-note">
-                  {tier.id === "pro"
-                    ? toolStrings.planCheckoutSoonPro
-                    : toolStrings.planCheckoutSoonStudio}
-                </p>
+                <>
+                  <a
+                    className="btn btn--primary plan-cta"
+                    href={`/api/pay/checkout?plan=${tier.id}`}
+                    data-shipsite-checkout="true"
+                    data-product={tier.id}
+                  >
+                    {formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
+                  </a>
+                  {tier.yearly > 0 ? (
+                    <a
+                      className="plan-cta plan-cta--yearly"
+                      href={`/api/pay/checkout?plan=${tier.id}-annual`}
+                      data-shipsite-checkout="true"
+                      data-product={`${tier.id}-annual`}
+                    >
+                      {formatMessage(t.planBilledYearly, { price: money(tier.yearly) })}
+                    </a>
+                  ) : null}
+                </>
               )}
             </article>
           );
