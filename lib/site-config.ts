@@ -202,7 +202,7 @@ export type SiteConfig = {
   /** Public analytics identifiers (owner-accounts.md), never secrets; rendered on production only. */
   analyticsTags?: {
     plausible?: { src?: string; domain?: string };
-    cloudflare?: { token?: string };
+    cloudflare?: string | { token?: string };
     ga4?: string;
     clarity?: string;
     gtm?: string;

@@ -94,6 +94,7 @@ GOOGLE_REDIRECT_URI = "https://meta-data-editor.app/api/auth/google/callback"
 SHIPSITE_MAIL_FORWARD_SHA256 = "27d6c28440e59dca6de924ab58afa99e7157f204bfaa279e8b748c662496e9d8"
 # Waffo product ids, live mode, at the owner's prices (Pro $2.99/month,
 # Studio $6.99/month, Pro $29/year, Studio $69/year).
+WAFFO_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
 WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5KLPkPWPPQqiFVOrHwSB6Z"
 WAFFO_PRODUCT_PRO_ANNUAL = "PROD_0eetXETxFtqk5CQbP86t1o"
 WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_6KAATiDpV6jXblxojJ5zqU"

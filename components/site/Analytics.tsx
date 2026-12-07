@@ -62,10 +62,15 @@ export function Analytics() {
         w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
         addScript(`https://www.googletagmanager.com/gtm.js?id=${analyticsTags.gtm}`, {});
       }
-      // Cloudflare Web Analytics: the beacon with its token attribute.
-      if (analyticsTags.cloudflare?.token) {
+      // Cloudflare Web Analytics: the beacon with its token attribute. The
+      // config may hold the token as a plain string or as { token }.
+      const cloudflareToken =
+        typeof analyticsTags.cloudflare === "string"
+          ? analyticsTags.cloudflare
+          : analyticsTags.cloudflare?.token;
+      if (cloudflareToken) {
         addScript("https://static.cloudflareinsights.com/beacon.min.js", {
-          "data-cf-beacon": JSON.stringify({ token: analyticsTags.cloudflare.token }),
+          "data-cf-beacon": JSON.stringify({ token: cloudflareToken }),
         });
       }
       // Plausible: the owner-configured script with its site domain.
