@@ -126,6 +126,12 @@ export default function PricingCards({
           );
         })}
       </div>
+      <p className="plan-manage">
+        <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+          Manage or cancel your subscription
+        </a>{" "}
+        — sign in with the account you paid with and Waffo's billing portal opens.
+      </p>
       {pay.mode === "test" && pay.keysBound ? (
         <p className="plan-test-note">Test checkout — no real charge yet.</p>
       ) : null}

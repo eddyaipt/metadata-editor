@@ -38,7 +38,7 @@
     {
       "id": "cancel",
       "title": "Cancelling a plan",
-      "body": "Cancelling stops the next renewal. The plan and its allowance stay available until the period you paid for ends.",
+      "body": "Cancelling stops the next renewal. The plan and its allowance stay available until the period you paid for ends. You cancel from the Manage or cancel link on the [pricing page](/pricing/), which opens Waffo's billing portal for the account you paid with.",
       "items": [
         {
           "title": "No cancellation fee",
@@ -46,7 +46,7 @@
         },
         {
           "title": "Deleting the account too",
-          "body": "Deleting the account cancels the subscription first. Invoice records that the [privacy policy](/privacy/) says must be kept stay with Stripe."
+          "body": "Deleting the account cancels the subscription first. Invoice records that the [privacy policy](/privacy/) says must be kept stay with Waffo."
         }
       ],
       "steps": [
@@ -56,7 +56,7 @@
         },
         {
           "title": "Choose cancel and confirm",
-          "body": "Stripe records the cancellation as soon as it is confirmed, and a confirmation reaches the email address on the account."
+          "body": "Waffo records the cancellation as soon as it is confirmed, and a confirmation reaches the email address on the account."
         },
         {
           "title": "Use the plan until the period ends",
@@ -75,11 +75,11 @@
         },
         {
           "title": "What happens next",
-          "body": "We reply to confirm whether the refund is approved and when it was submitted. Money returns to the payment method on the card, on Stripe's usual timing for your bank."
+          "body": "We reply to confirm whether the refund is approved and when it was submitted. Money returns to the payment method on the card, on Waffo's usual timing for your bank."
         },
         {
           "title": "If a charge looks unknown",
-          "body": "Look for the Stripe receipt sent to your email before disputing a charge; a chargeback on a charge we could refund directly takes longer for you."
+          "body": "Look for the Waffo receipt sent to your email before disputing a charge; a chargeback on a charge we could refund directly takes longer for you."
         }
       ]
     },
@@ -114,7 +114,7 @@
     },
     {
       "question": "How is the money returned?",
-      "answer": "Through Stripe, to the payment method used for the charge. We submit the refund and confirm it by email; your bank's timing then decides when it appears."
+      "answer": "Through Waffo, to the payment method used for the charge. We submit the refund and confirm it by email; your bank's timing then decides when it appears."
     },
     {
       "question": "Can I switch from one plan to another and get the difference back?",

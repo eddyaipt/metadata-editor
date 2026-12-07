@@ -193,6 +193,39 @@ export function payStatus(env) {
   };
 }
 
+/** Builds the Waffo customer portal link for one signed-in buyer: the buyer
+ * manages and cancels their subscription there. Identity comes from the
+ * Worker's own session, never from request parameters. */
+export async function startPortal(env, email) {
+  const keys = paymentKeys(env);
+  if (!keys) return { error: "payments_not_connected" };
+  const { WaffoPancake } = await import("@waffo/pancake-ts");
+  const client = new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
+  let storeId = "";
+  try {
+    storeId = await storeIdFor(client, env);
+  } catch (error) {
+    return { error: error && error.code ? error.code : "portal_store_lookup_failed", provider_message: error && error.message ? error.message : "" };
+  }
+  if (!storeId) return { error: "payments_not_connected" };
+  let result = null;
+  try {
+    result = await waffoCall("portal_link", () =>
+      client.auth.createCustomerPortalLink({ storeId, buyerIdentity: email }));
+  } catch (error) {
+    return {
+      error: error && error.code ? error.code : "portal_link_failed",
+      provider_message: error && error.message ? error.message : "Waffo portal link failed",
+    };
+  }
+  const url = result && (result.portalUrl || result.url);
+  if (!url) {
+    console.error("waffo portal_link returned no portal url", JSON.stringify(result).slice(0, 500));
+    return { error: "portal_link_failed", provider_message: "portal_link: Waffo returned no portal url" };
+  }
+  return { url };
+}
+
 /** Starts the hosted checkout for one tier. Answers the URL to send the buyer to. */
 export async function startCheckout(env, tierId, buyer) {
   const tier = TIERS[tierId];

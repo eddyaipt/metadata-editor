@@ -165,7 +165,7 @@
     },
     {
       "question": "How do I cancel a paid plan?",
-      "answer": "[Cancel](/contact/) your plan from [your account](/) at any time. The plan stays active for the rest of the period you paid for, and the free single-photo tool carries on working afterwards without an account."
+      "answer": "Use the Manage or cancel link on the [pricing page](/pricing/): sign in with the account you paid with and Waffo's billing portal opens, where you cancel in one step. The plan stays active for the rest of the period you paid for, and the free single-photo tool carries on working afterwards without an account."
     },
     {
       "question": "What does the refund policy say?",
@@ -233,7 +233,7 @@
             "name": "How do I cancel a paid plan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel from your account at any time. The plan stays active for the rest of the period you paid for, and the free single-photo tool carries on working afterwards."
+              "text": "Use the Manage or cancel link on the pricing page: sign in with the account you paid with and Waffo's billing portal opens. The plan stays active for the rest of the period you paid for, and the free single-photo tool carries on working afterwards."
             }
           },
           {
