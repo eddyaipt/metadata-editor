@@ -289,9 +289,14 @@ export async function handleApi(request, env) {
     }
     try {
       const checkout = await startCheckout(env, tier, session);
-      if (!checkout || !checkout.url) return json({ error: "payments_not_configured" }, 503);
-      return redirect(checkout.url);
+      if (checkout && checkout.url) return redirect(checkout.url);
+      if (checkout && checkout.error) {
+        console.error("startCheckout failed", checkout.error, checkout.provider_message || "");
+        return json({ error: checkout.error, provider_message: checkout.provider_message || "" }, 502);
+      }
+      return json({ error: "payments_not_configured" }, 503);
     } catch (error) {
+      console.error("checkout handler error", String(error && error.message ? error.message : error));
       return json({ error: "checkout_failed" }, 502);
     }
   }

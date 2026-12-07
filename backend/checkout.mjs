@@ -45,7 +45,9 @@ const TAG = "shipsite_tier_id";
 async function storeIdFor(client, env) {
   const named = env.WAFFO_STORE_ID || env.PAYMENT_STORE_ID;
   if (named) return named;
-  const { data } = await client.graphql.query({ query: "query { stores { id name status } }" });
+  const { data } = await graphqlCall("product_lookup", client, {
+    query: "query { stores { id name status } }",
+  });
   const stores = (data && Array.isArray(data.stores) ? data.stores : []).filter((s) => s.status === "active");
   return stores[0] ? stores[0].id : "";
 }
@@ -57,7 +59,7 @@ async function storeIdFor(client, env) {
 async function findProduct(client, env, tierId, tier) {
   const storeId = await storeIdFor(client, env);
   if (!storeId) return null;
-  const { data } = await client.graphql.query({
+  const { data } = await graphqlCall("product_lookup", client, {
     query: `query ($storeId: String!) {
       subscriptionProducts(storeId: $storeId) {
         id name billingPeriod status metadata
@@ -90,7 +92,8 @@ async function productIdFor(client, env, tierId, tier) {
   if (!existing && !storeId) return "";
   let product = existing;
   if (!product) {
-    const created = await client.subscriptionProducts.create({
+    const created = await waffoCall("product_create", () =>
+      client.subscriptionProducts.create({
       storeId,
       name: tier.name,
       billingPeriod: tier.billingPeriod,
@@ -103,11 +106,81 @@ async function productIdFor(client, env, tierId, tier) {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
         [TAG]: tierId,
       },
-    });
+      }),
+    );
     product = created && (created.product || created);
   }
   const id = product && product.id;
   return id || "";
+}
+
+// One Waffo API failure must name the step it failed at, on the server log
+// and in the answer the pricing page can read — never as raw provider output.
+const TRANSIENT = (error) => {
+  const status = error && typeof error.status === "number" ? error.status : 0;
+  return !status || status === 429 || status >= 500;
+};
+
+/** Short, non-sensitive description of a Waffo failure: step, HTTP status,
+ * first provider message. Never keys, buyer data or full response bodies. */
+function providerMessage(step, error) {
+  const status = error && typeof error.status === "number" ? error.status : "network";
+  const first =
+    error &&
+    Array.isArray(error.errors) &&
+    error.errors[0] &&
+    typeof error.errors[0].message === "string"
+      ? error.errors[0].message.slice(0, 140)
+      : error && typeof error.message === "string"
+        ? error.message.slice(0, 140)
+        : "";
+  return `${step}: status ${status}${first ? `: ${first}` : ""}`;
+}
+
+/** Runs one Waffo GraphQL query: logs a failure with its step, HTTP status and
+ * response body server-side, retries once on a transient failure (network
+ * error, 5xx/429 or an errors[] envelope), then throws a step-tagged error. */
+async function graphqlCall(step, client, params) {
+  return waffoCall(step, async () => {
+    const result = await client.graphql.query(params);
+    const failed =
+      (result && typeof result.status === "number" && (result.status < 200 || result.status >= 300)) ||
+      (result && Array.isArray(result.errors) && result.errors.length > 0);
+    if (failed) {
+      const error = new Error("graphql query failed");
+      error.status = result && typeof result.status === "number" ? result.status : 0;
+      error.errors = result && result.errors;
+      throw error;
+    }
+    return result;
+  });
+}
+
+/** Runs one Waffo call, logs a failure with its step, HTTP status and response
+ * body server-side, retries once on a transient failure (network error or
+ * 5xx/429), then throws a step-tagged error. */
+async function waffoCall(step, fn) {
+  const fail = (error, attempt) => {
+    console.error(
+      `waffo ${step} failed (attempt ${attempt})`,
+      error && typeof error.status === "number" ? `status ${error.status}` : "network error",
+      JSON.stringify(error && error.errors ? error.errors : String(error && error.message ? error.message : error)).slice(0, 800),
+    );
+    const tagged = new Error(providerMessage(step, error));
+    tagged.code = `${step}_failed`;
+    throw tagged;
+  };
+  try {
+    return await fn();
+  } catch (error) {
+    if (!TRANSIENT(error)) return fail(error, 1);
+    console.error(`waffo ${step} transient failure, retrying once`);
+    try {
+      return await fn();
+    } catch (retryError) {
+      return fail(retryError, 2);
+    }
+  }
 }
 
 /** Which key pair this environment charges with, and whether it is bound. */
@@ -133,22 +206,38 @@ export async function startCheckout(env, tierId, buyer) {
   let productId = "";
   try {
     productId = await productIdFor(client, env, tierId, tier);
-  } catch {
-    return { error: "checkout_failed" };
+  } catch (error) {
+    return { error: error && error.code ? error.code : "product_lookup_failed", provider_message: error && error.message ? error.message : "Waffo product lookup failed" };
   }
   if (!productId) return { error: "payments_not_connected" };
-  const result = await client.checkout.anonymous.create({
-    productId,
-    currency: "USD",
-    buyerEmail: buyer.email || undefined,
-    successUrl: `${origin}/?checkout=success&plan=${tierId}`,
-    metadata: {
-      shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
-      shipsite_tier_id: tierId,
-      email: buyer.email || "",
-    },
-  });
-  const url = result && result.checkoutUrl;
-  if (!url) return { error: "checkout_failed" };
+  let result = null;
+  try {
+    result = await waffoCall("checkout_create", () =>
+      client.checkout.anonymous.create({
+        productId,
+        currency: "USD",
+        buyerEmail: buyer.email || undefined,
+        successUrl: `${origin}/?checkout=success&plan=${tierId}`,
+        metadata: {
+          shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
+          shipsite_tier_id: tierId,
+          email: buyer.email || "",
+        },
+      }));
+  } catch (error) {
+    return {
+      error: error && error.code ? error.code : "checkout_create_failed",
+      provider_message:
+        error && error.message ? error.message : "Waffo checkout creation failed",
+    };
+  }
+  const url = result && (result.checkoutUrl || result.url);
+  if (!url) {
+    console.error("waffo checkout_create returned no checkout url", JSON.stringify(result).slice(0, 500));
+    return {
+      error: "checkout_create_failed",
+      provider_message: "checkout_create: Waffo returned no checkout url",
+    };
+  }
   return { url };
 }
