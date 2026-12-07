@@ -83,10 +83,12 @@ async function findProduct(client, env, tierId, tier) {
 
 /** The product id checkout charges: the environment's recorded id for the
  * tier (set when the products were created on the platform), else a matching
- * tagged product, else one created now. */
-async function productIdFor(client, env, tierId, tier) {
+ * tagged product, else one created now. `fresh` skips the recorded id, for
+ * the fallback when a recorded id turns out not to be active in this
+ * environment. */
+async function productIdFor(client, env, tierId, tier, fresh) {
   const recorded = env[tier.productEnv] || "";
-  if (recorded) return recorded;
+  if (recorded && !fresh) return recorded;
   const existing = await findProduct(client, env, tierId, tier);
   const storeId = existing ? "" : await storeIdFor(client, env);
   if (!existing && !storeId) return "";
@@ -203,6 +205,15 @@ export async function startCheckout(env, tierId, buyer) {
   if (!origin) return { error: "site_url_missing" };
   const { WaffoPancake } = await import("@waffo/pancake-ts");
   const client = new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
+  // True when the provider refuses the product: HTTP 404 or a message saying
+  // the product is not found or not active in this environment.
+  const productNotFound = (error) => {
+    const status = error && typeof error.status === "number" ? error.status : 0;
+    if (status === 404) return true;
+    const message = error && error.message ? String(error.message) : "";
+    return /product (not found|.*not active)/i.test(message);
+  };
+  let recordedId = env[tier.productEnv] || "";
   let productId = "";
   try {
     productId = await productIdFor(client, env, tierId, tier);
@@ -210,11 +221,10 @@ export async function startCheckout(env, tierId, buyer) {
     return { error: error && error.code ? error.code : "product_lookup_failed", provider_message: error && error.message ? error.message : "Waffo product lookup failed" };
   }
   if (!productId) return { error: "payments_not_connected" };
-  let result = null;
-  try {
-    result = await waffoCall("checkout_create", () =>
+  const createCheckout = (id) =>
+    waffoCall("checkout_create", () =>
       client.checkout.anonymous.create({
-        productId,
+        productId: id,
         currency: "USD",
         buyerEmail: buyer.email || undefined,
         successUrl: `${origin}/?checkout=success&plan=${tierId}`,
@@ -224,12 +234,41 @@ export async function startCheckout(env, tierId, buyer) {
           email: buyer.email || "",
         },
       }));
+  let result = null;
+  try {
+    result = await createCheckout(productId);
   } catch (error) {
-    return {
-      error: error && error.code ? error.code : "checkout_create_failed",
-      provider_message:
-        error && error.message ? error.message : "Waffo checkout creation failed",
-    };
+    // The recorded product id can go stale (archived or created in another
+    // environment). When checkout_create refuses it, look up or create a
+    // matching tagged product in the environment we are charging and retry
+    // once with that id. A retry that also fails still names checkout_create.
+    if (recordedId && productId === recordedId && productNotFound(error)) {
+      console.error(`waffo checkout_create: recorded ${tier.productEnv} id not usable, falling back to find/create`);
+      let fallbackId = "";
+      try {
+        fallbackId = await productIdFor(client, env, tierId, tier, true);
+      } catch (fallbackError) {
+        return { error: fallbackError && fallbackError.code ? fallbackError.code : "product_lookup_failed", provider_message: fallbackError && fallbackError.message ? fallbackError.message : "Waffo product lookup failed" };
+      }
+      if (fallbackId) {
+        try {
+          result = await createCheckout(fallbackId);
+        } catch (retryError) {
+          return {
+            error: retryError && retryError.code ? retryError.code : "checkout_create_failed",
+            provider_message:
+              retryError && retryError.message ? retryError.message : "Waffo checkout creation failed",
+          };
+        }
+      }
+    }
+    if (!result) {
+      return {
+        error: error && error.code ? error.code : "checkout_create_failed",
+        provider_message:
+          error && error.message ? error.message : "Waffo checkout creation failed",
+      };
+    }
   }
   const url = result && (result.checkoutUrl || result.url);
   if (!url) {
