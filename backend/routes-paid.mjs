@@ -74,12 +74,17 @@ async function requireAccount(request, env) {
   if (!env.DB) return { response: json({ error: "storage_unavailable" }, 503) };
   let plan = "free";
   try {
-    const row = await env.DB.prepare(
-      "SELECT plan FROM shipsite_subscriptions WHERE user_sub = ? AND status IN ('trialing','active','past_due','canceling') ORDER BY current_period_end DESC LIMIT 1",
-    )
-      .bind(user.id)
-      .first();
-    if (row && typeof row.plan === "string" && PLAN_LIMITS[row.plan]) plan = row.plan;
+    // The webhook grants by email (backend/payments.mjs), so read tier by the
+    // session's email, the same shape /api/auth/me answers with.
+    if (user.email) {
+      const row = await env.DB.prepare(
+        "SELECT tier FROM shipsite_subscriptions WHERE email = ? AND status IN ('active','trialing','past_due','canceling') ORDER BY current_period_end DESC LIMIT 1",
+      )
+        .bind(String(user.email).toLowerCase())
+        .first();
+      const tier = row && typeof row.tier === "string" ? row.tier.replace(/-annual$/, "") : null;
+      if (tier && PLAN_LIMITS[tier]) plan = tier;
+    }
   } catch {
     return { response: json({ error: "storage_unavailable" }, 503) };
   }
