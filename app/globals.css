@@ -107,7 +107,7 @@ ul,ol{margin:0;padding:0}
 /* ---- hero ---- */
 .hero{padding-block:clamp(20px,3.4vw,40px) clamp(16px,2vw,24px);max-width:940px}
 .hero h1{font-size:var(--t-display);letter-spacing:-.01em}
-.hero-lead{margin-top:14px;color:var(--muted);font-size:1.125rem;line-height:1.5;max-width:62ch}
+.hero-lead{margin-top:14px;color:var(--muted);font-size:1.125rem;line-height:1.5;max-width:64ch}
 
 /* ---- the tool card ---- */
 .tool-section{position:relative;padding-bottom:clamp(20px,3vw,36px)}
@@ -230,7 +230,7 @@ ul,ol{margin:0;padding:0}
 .section{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:var(--s-seam);align-items:start;border-top:0}
 .section+.section{padding-top:0;margin-top:var(--s-seam)}
 .section-head h2{font-size:var(--t-h2)}
-.section-head .section-note{margin-top:10px;color:var(--muted);font-size:var(--t-small);max-width:34ch}
+.section-head .section-note{margin-top:10px;color:var(--muted);font-size:var(--t-small);max-width:64ch}
 .section-body{max-width:72ch}
 .section-body>*+*{margin-top:16px}
 .prose p+p{margin-top:14px}
@@ -295,7 +295,7 @@ td:first-child{color:var(--text);font-weight:500}
 /* ---- pricing ---- */
 .pricing-hero{padding-block:clamp(28px,4vw,48px) 10px}
 .pricing-hero h1{font-size:clamp(2rem,3.4vw,3rem)}
-.pricing-hero p{margin-top:12px;color:var(--muted);max-width:62ch}
+.pricing-hero p{margin-top:12px;color:var(--muted);max-width:64ch}
 .toggle{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border-radius:999px;margin-top:18px}
 .toggle button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:var(--t-small);font-weight:600;cursor:pointer}
 .toggle button[aria-pressed=true]{background:var(--accent);color:var(--ink-on-accent)}
@@ -728,7 +728,7 @@ a{color:inherit}
 /* ---- inner page headers ---- */
 .page-hero{padding:clamp(26px,3.4vw,44px) 0 clamp(16px,2vw,24px)}
 .page-hero h1{margin:0 0 12px;max-width:22ch;font-size:clamp(1.9rem,1.2rem + 2.2vw,2.9rem)}
-.page-lede{margin:0;max-width:60ch;color:var(--ink-soft);font-size:clamp(1rem,1.15vw,1.12rem)}
+.page-lede{margin:0;max-width:64ch;color:var(--ink-soft);font-size:clamp(1rem,1.15vw,1.12rem)}
 .page-hero-action{margin:18px 0 0}
 
 /* ---- section rhythm: one seam for the whole site ---- */

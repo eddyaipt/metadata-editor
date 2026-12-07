@@ -30,6 +30,7 @@ const PLANS = [
     price_monthly_usd: 0,
     price_yearly_usd: 0,
     limits: { batch_photos: 1, batch_runs_per_month: 0, saved_presets: 0, report_exports_per_month: 0 },
+    report_formats: [],
   },
   {
     id: "pro",
@@ -37,6 +38,7 @@ const PLANS = [
     price_monthly_usd: 2.99,
     price_yearly_usd: 0,
     limits: { batch_photos: 25, batch_runs_per_month: 30, saved_presets: 10, report_exports_per_month: 30 },
+    report_formats: ["CSV"],
   },
   {
     id: "pro-annual",
@@ -44,6 +46,7 @@ const PLANS = [
     price_monthly_usd: 0,
     price_yearly_usd: 29,
     limits: { batch_photos: 25, batch_runs_per_month: 30, saved_presets: 10, report_exports_per_month: 30 },
+    report_formats: ["CSV"],
   },
   {
     id: "studio",
@@ -51,6 +54,7 @@ const PLANS = [
     price_monthly_usd: 6.99,
     price_yearly_usd: 0,
     limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
+    report_formats: ["CSV", "JSON"],
   },
   {
     id: "studio-annual",
@@ -58,6 +62,7 @@ const PLANS = [
     price_monthly_usd: 0,
     price_yearly_usd: 69,
     limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
+    report_formats: ["CSV", "JSON"],
   },
 ];
 
@@ -259,20 +264,23 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/pay/checkout" && (method === "GET" || method === "HEAD")) {
-    const session = await readSession(env.DB, request);
-    if (!session) {
-      const rawReturnTo = url.searchParams.get("returnTo");
-      const returnTo = rawReturnTo ? safeReturnTo(rawReturnTo) : "/pricing/";
-      return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
-    }
-    const tier = (url.searchParams.get("plan") || "").toLowerCase();
-    if (
-      !PLANS.some(
-        (plan) => plan.id === tier && (plan.price_monthly_usd > 0 || plan.price_yearly_usd > 0),
-      )
-    ) {
-      return json({ error: "unknown_plan" }, 400);
-    }
+      const session = await readSession(env.DB, request);
+      const tier = (url.searchParams.get("plan") || "").toLowerCase();
+      if (
+        !PLANS.some(
+          (plan) => plan.id === tier && (plan.price_monthly_usd > 0 || plan.price_yearly_usd > 0),
+        )
+      ) {
+        return json({ error: "unknown_plan" }, 400);
+      }
+      if (!session) {
+        // Carry the checkout itself through sign-in: after Google returns the
+        // visitor to /api/pay/checkout?plan=<same tier>, the now signed-in
+        // buyer goes on to that plan's hosted checkout instead of landing on
+        // the pricing page with nothing to press.
+        const returnTo = `/api/pay/checkout?plan=${encodeURIComponent(tier)}`;
+        return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
+      }
     const status = payStatus(env);
     if (!status.keysBound) {
       // Live (or, on the preview, test) payment keys are not saved yet: say so
