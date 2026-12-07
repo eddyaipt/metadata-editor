@@ -999,9 +999,9 @@
       "After download, re-read the exported bytes and show a field-by-field before/after table, marking the result verified only when every cleared field is absent and every edited field holds its new value."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1456,12 +1456,6 @@
   ],
   "footerNote": "Metadata Editor is an independent site run by its owner and is not affiliated with, endorsed by or operated by ExifTool, IPTC, C2PA or any camera maker. Photos are read and rewritten in your browser; the before and after table is the record of what changed in the file you downloaded.",
   "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "live_keys_missing",
-    "deferred": [
-      "live_payment_keys"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-ZFJ4XCQ56Z",
     "clarity": "zobiirmrya",
