@@ -1,17 +1,17 @@
 // Subscriptions for this site, on the owner's payment platform (Waffo/MoR).
 //
 // Nothing here receives a photo: the editor works in the visitor's browser, so
-// the only things this module moves are a checkout redirect and the provider's
-// webhook. Prices are the pricing contract's own numbers (lib/plans.ts mirrors
-// them for the pages; the Worker cannot import the Next app's TypeScript).
+// the only things this module moves are the checkout redirect (in
+// checkout.mjs, whose TIERS table is the one catalog of what the site sells)
+// and the provider's webhook below.
 //
 // Keys are picked by the environment the Worker runs in, never by which keys it
 // finds: preview charges with the test pair, production with the live pair.
 // A missing pair answers `payments_unavailable` instead of pretending to sell.
 
 const PRICES = {
-  pro: { monthly: 7, yearly: 70 },
-  studio: { monthly: 19, yearly: 190 },
+  pro: { monthly: 2.99 },
+  studio: { monthly: 6.99 },
 };
 
 const JSON_HEADERS = {
@@ -57,37 +57,6 @@ export async function payStatus(env) {
   return json({ keysBound: Boolean(keys), mode: keys ? keys.mode : "test" });
 }
 
-/** Creates the provider's hosted checkout and sends the buyer to it. */
-export async function payCheckout(request, env, url) {
-  if (!siteOrigin(env)) return json({ ok: false, error: "site_url_missing" }, 500);
-  const tier = (url.searchParams.get("plan") || "").toLowerCase();
-  if (!Object.prototype.hasOwnProperty.call(PRICES, tier)) {
-    return redirect(`${siteOrigin(env)}/pricing/?error=unknown_plan`);
-  }
-  const period = "month";
-  const id = productId(env, tier);
-  if (!id) return redirect(`${siteOrigin(env)}/pricing/?error=payments_unavailable`);
-  try {
-    const api = await client(env);
-    if (!api) return redirect(`${siteOrigin(env)}/pricing/?error=payments_unavailable`);
-    const result = await api.checkout.anonymous.create({
-      productId: id,
-      currency: "USD",
-      successUrl: `${siteOrigin(env)}/?checkout=success&plan=${tier}`,
-      cancelUrl: `${siteOrigin(env)}/pricing/?checkout=cancelled`,
-    });
-    const target =
-      result?.checkoutUrl || result?.session?.checkoutUrl || result?.checkout?.url || result?.url || "";
-    if (!target) return redirect(`${siteOrigin(env)}/pricing/?error=checkout_failed`);
-    return new Response(null, {
-      status: 302,
-      headers: { Location: target, "Cache-Control": "no-store" },
-    });
-  } catch {
-    return redirect(`${siteOrigin(env)}/pricing/?error=checkout_failed`);
-  }
-}
-
 /** The provider's signed events: the order is kept, the buyer's plan granted. */
 export async function payWebhook(request, env) {
   const raw = await request.text();
@@ -112,11 +81,13 @@ export async function payWebhook(request, env) {
     return json({ ok: false, error: "invalid_signature" }, 401);
   }
   const body = event || {};
-  const type = String(body.type || body.event || "");
+  const type = String(body.eventType || body.type || body.event || "");
   const data = body.data && typeof body.data === "object" ? body.data : body;
-  const tier = String(data.metadata?.shipsite_tier_id || data.tierId || "").toLowerCase();
-  const orderId = String(data.id || data.orderId || "");
-  const amount = Number(data.amountUsd ?? data.amount ?? 0);
+  const metadata = data.orderMetadata || data.metadata || {};
+  const tier = String(metadata.shipsite_tier_id || data.tierId || "").toLowerCase();
+  const email = String(data.buyerEmail || metadata.email || "").toLowerCase();
+  const orderId = String(data.orderId || data.id || "");
+  const amount = Number(data.total ?? data.amountUsd ?? data.amount ?? 0);
   if (env.DB && orderId) {
     try {
       await env.DB.prepare(
@@ -126,6 +97,29 @@ export async function payWebhook(request, env) {
         .run();
     } catch {
       // A missing table must not make the provider retry forever.
+    }
+  }
+  // Grant the plan: a paid event upserts the buyer's subscription, a cancel
+  // or refund marks it canceled. The row is what the session endpoints read.
+  const grants = ["order.completed", "subscription.activated", "subscription.renewed", "subscription.payment_succeeded", "subscription.recovered"];
+  const cancels = ["subscription.canceled", "refund.succeeded"];
+  if (env.DB && email && tier && (grants.includes(type) || cancels.includes(type))) {
+    const status = cancels.includes(type) ? "canceled" : "active";
+    const periodEnd =
+      typeof data.currentPeriodEnd === "string" && data.currentPeriodEnd
+        ? data.currentPeriodEnd
+        : null;
+    try {
+      await env.DB.prepare(
+        `INSERT INTO shipsite_subscriptions (email, tier, status, provider, current_period_end, updated_at)
+         VALUES (?, ?, ?, 'waffo', ?, ?)
+         ON CONFLICT(email) DO UPDATE SET tier = excluded.tier, status = excluded.status,
+           current_period_end = excluded.current_period_end, updated_at = excluded.updated_at`,
+      )
+        .bind(email, tier, status, periodEnd, new Date().toISOString())
+        .run();
+    } catch {
+      // The provider's retry brings the same event again; nothing is lost.
     }
   }
   return json({ ok: true });

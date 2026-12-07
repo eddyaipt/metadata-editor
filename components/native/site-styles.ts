@@ -66,7 +66,7 @@ ul,ol{margin:0;padding:0}
 /* ---- hero ---- */
 .hero{padding-block:clamp(20px,3.4vw,40px) clamp(16px,2vw,24px);max-width:940px}
 .hero h1{font-size:var(--t-display);letter-spacing:-.01em}
-.hero-lead{margin-top:14px;color:var(--muted);font-size:1.125rem;line-height:1.5;max-width:62ch}
+.hero-lead{margin-top:14px;color:var(--muted);font-size:1.125rem;line-height:1.5;max-width:64ch}
 
 /* ---- the tool card ---- */
 .tool-section{position:relative;padding-bottom:clamp(20px,3vw,36px)}
@@ -77,9 +77,11 @@ ul,ol{margin:0;padding:0}
 .tool-local{flex:none;color:var(--muted);font-size:var(--t-micro);text-align:right;max-width:190px}
 
 /* drop zone */
-.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:230px;padding:24px;background:var(--surface-2);border:2px dashed var(--field-edge);border-radius:var(--r-card);text-align:center;position:relative;transition:background-color .15s ease,border-color .15s ease}
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:260px;padding:28px;background:var(--surface-2);border:3px dashed var(--accent);border-radius:var(--r-card);text-align:center;position:relative;transition:background-color .15s ease,border-color .15s ease}
 .dropzone.is-over{background:#2E6E5F;border-color:var(--accent)}
-.dropzone-title{font-size:1.125rem;font-weight:600}
+.dropzone.is-arrived{outline:3px solid var(--accent);outline-offset:4px;animation:dz-arrive 1.6s ease-in-out 2}
+@keyframes dz-arrive{0%,100%{outline-color:var(--accent)}50%{outline-color:transparent}}
+.dropzone-title{font-size:1.375rem;font-weight:700}
 .dropzone-sub{color:#CFDFD9;font-size:var(--t-small);max-width:46ch}
 .dz-mark{width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--accent);flex:none}
 .dz-mark svg{width:24px;height:24px}
@@ -185,7 +187,7 @@ ul,ol{margin:0;padding:0}
 .section{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:var(--s-seam);align-items:start;border-top:0}
 .section+.section{padding-top:0;margin-top:var(--s-seam)}
 .section-head h2{font-size:var(--t-h2)}
-.section-head .section-note{margin-top:10px;color:var(--muted);font-size:var(--t-small);max-width:34ch}
+.section-head .section-note{margin-top:10px;color:var(--muted);font-size:var(--t-small);max-width:64ch}
 .section-body{max-width:72ch}
 .section-body>*+*{margin-top:16px}
 .prose p+p{margin-top:14px}
@@ -219,7 +221,9 @@ td:first-child{color:var(--text);font-weight:500}
 .faq-item summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;font-size:1rem;display:flex;gap:10px;align-items:center;min-height:44px}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary::before{content:"+";color:var(--accent);font-weight:700;width:14px;flex:none}
-.faq-item[open] summary::before{content:"−"}
+.acct-center{align-items:center}
+.acct-grid{place-items:center}
+.faq-item[open] summary::before{content:"+";transform:rotate(45deg)}
 .faq-body .faq-list,.section-body .faq-list{margin:0}
 .faq-item p{padding:0;color:var(--muted);font-size:var(--t-small);max-width:64ch}
 .faq-item .faq-answer{padding:0 16px 16px}
@@ -252,7 +256,7 @@ td:first-child{color:var(--text);font-weight:500}
 /* ---- pricing ---- */
 .pricing-hero{padding-block:clamp(28px,4vw,48px) 10px}
 .pricing-hero h1{font-size:clamp(2rem,3.4vw,3rem)}
-.pricing-hero p{margin-top:12px;color:var(--muted);max-width:62ch}
+.pricing-hero p{margin-top:12px;color:var(--muted);max-width:64ch}
 .toggle{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border-radius:999px;margin-top:18px}
 .toggle button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:var(--t-small);font-weight:600;cursor:pointer}
 .toggle button[aria-pressed=true]{background:var(--accent);color:var(--ink-on-accent)}

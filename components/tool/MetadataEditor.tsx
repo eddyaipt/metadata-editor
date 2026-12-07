@@ -607,6 +607,23 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
     }
   };
 
+  // Arriving through an anchor link (/#editor from other pages): put the
+  // visitor's hand on the choose-file control and light the drop zone. A
+  // browser refuses a programmatically opened file picker without a click,
+  // so focus plus a highlighted border is the graceful fallback.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!window.location.hash.includes("editor")) return;
+    const label = document.querySelector<HTMLElement>("#photo-editor .dropzone");
+    label?.classList.add("is-arrived");
+    const clear = window.setTimeout(() => label?.classList.remove("is-arrived"), 6000);
+    label?.focus();
+    return () => {
+      window.clearTimeout(clear);
+      label?.classList.remove("is-arrived");
+    };
+  }, []);
+
   return (
     <div
       className="tool"
@@ -641,6 +658,7 @@ export default function MetadataEditor({ t, plan = "free" }: ToolProps) {
       {!doc ? (
         <label
           className={`dropzone${dragOver ? " is-over" : ""}`}
+          tabIndex={-1}
           onDragEnter={(e) => {
             e.preventDefault();
             setDragOver(true);

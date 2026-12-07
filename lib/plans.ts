@@ -1,7 +1,7 @@
-// The plans the site publishes, in the numbers the pricing contract fixes.
+// The plans the site publishes, in the numbers the owner set on 2026-12:
+// Free $0; Pro $2.99/month or $29/year; Studio $6.99/month or $69/year.
 // Shared by the pricing page and the Worker's /api/pay/plan so a page and the
-// server can never disagree about a price: Free $0; Pro $7/month or $70/year;
-// Studio $19/month or $190/year.
+// server can never disagree about a price.
 
 export type PlanTier = {
   id: "free" | "pro" | "studio";
@@ -35,8 +35,8 @@ export const PLAN_TIERS: PlanTier[] = [
   {
     id: "pro",
     name: "Pro",
-    monthly: 7,
-    yearly: 70,
+    monthly: 2.99,
+    yearly: 29,
     batch: 25,
     reports: ["CSV"],
     adds: [
@@ -48,8 +48,8 @@ export const PLAN_TIERS: PlanTier[] = [
   {
     id: "studio",
     name: "Studio",
-    monthly: 19,
-    yearly: 190,
+    monthly: 6.99,
+    yearly: 69,
     batch: 200,
     reports: ["CSV", "JSON"],
     adds: [
@@ -69,7 +69,7 @@ export function planContract() {
   return {
     currency: "USD",
     selling: true,
-    billing: "monthly and yearly",
+    billing: "monthly",
     plans: PLAN_TIERS.map((tier) => ({
       id: tier.id,
       name: tier.name,

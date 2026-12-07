@@ -5,16 +5,38 @@
 // answers that it is not connected rather than pretending to sell.
 //
 // A product id the environment already holds (WAFFO_PRODUCT_PRO_MONTHLY /
-// WAFFO_PRODUCT_STUDIO_MONTHLY) is reused. Otherwise checkout creates the
-// monthly subscription product in the merchant's store, tagged so a later run
-// finds the same one, and remembers its id in KV when KV is bound. Billing is
-// per the pricing contract.
+// WAFFO_PRODUCT_STUDIO_MONTHLY and the yearly pairs) is reused. Otherwise
+// checkout creates the tier's subscription product in the merchant's store,
+// tagged so a later run finds the same one. Prices are the owner's decision
+// of 2026-12: Pro $2.99/month or $29/year, Studio $6.99/month or $69/year.
 
 import { paymentKeys } from "./payments.mjs";
 
 const TIERS = {
-  pro: { productEnv: "WAFFO_PRODUCT_PRO_MONTHLY", name: "Metadata Editor Pro", amount: 7 },
-  studio: { productEnv: "WAFFO_PRODUCT_STUDIO_MONTHLY", name: "Metadata Editor Studio", amount: 19 },
+  pro: {
+    productEnv: "WAFFO_PRODUCT_PRO_MONTHLY",
+    name: "Metadata Editor Pro",
+    amount: 2.99,
+    billingPeriod: "monthly",
+  },
+  "pro-annual": {
+    productEnv: "WAFFO_PRODUCT_PRO_ANNUAL",
+    name: "Metadata Editor Pro (yearly)",
+    amount: 29,
+    billingPeriod: "yearly",
+  },
+  studio: {
+    productEnv: "WAFFO_PRODUCT_STUDIO_MONTHLY",
+    name: "Metadata Editor Studio",
+    amount: 6.99,
+    billingPeriod: "monthly",
+  },
+  "studio-annual": {
+    productEnv: "WAFFO_PRODUCT_STUDIO_ANNUAL",
+    name: "Metadata Editor Studio (yearly)",
+    amount: 69,
+    billingPeriod: "yearly",
+  },
 };
 
 const TAG = "shipsite_tier_id";
@@ -29,10 +51,10 @@ async function storeIdFor(client, env) {
 }
 
 /** A subscription product already tagged for this tier, in this environment,
- * whose USD price matches the tier's contract amount. A tagged product at a
- * different price (a price changed since) is never charged: a new product is
- * created instead. */
-async function findProduct(client, env, tierId, amount) {
+ * whose USD price matches the tier's contract amount and whose billing period
+ * matches the tier's (monthly or yearly). A tagged product at a different
+ * price or period is never charged: a new product is created instead. */
+async function findProduct(client, env, tierId, tier) {
   const storeId = await storeIdFor(client, env);
   if (!storeId) return null;
   const { data } = await client.graphql.query({
@@ -50,16 +72,20 @@ async function findProduct(client, env, tierId, amount) {
     const meta = product && product.metadata;
     if (!meta || meta[TAG] !== tierId) return false;
     if (project && meta.shipsite_project_id && meta.shipsite_project_id !== project) return false;
-    if (product.status !== "active" || product.billingPeriod !== "monthly") return false;
+    if (product.status !== "active" || product.billingPeriod !== tier.billingPeriod) return false;
     const price = product.prices && product.prices.find((p) => p.currency === "USD");
     const value = price && Number(price.priceInfo && price.priceInfo.amount);
-    return Number.isFinite(value) && Math.abs(value - amount) < 0.001;
+    return Number.isFinite(value) && Math.abs(value - tier.amount) < 0.001;
   }) || null;
 }
 
-/** The product id checkout charges: a matching tagged product, else one created now. */
+/** The product id checkout charges: the environment's recorded id for the
+ * tier (set when the products were created on the platform), else a matching
+ * tagged product, else one created now. */
 async function productIdFor(client, env, tierId, tier) {
-  const existing = await findProduct(client, env, tierId, tier.amount);
+  const recorded = env[tier.productEnv] || "";
+  if (recorded) return recorded;
+  const existing = await findProduct(client, env, tierId, tier);
   const storeId = existing ? "" : await storeIdFor(client, env);
   if (!existing && !storeId) return "";
   let product = existing;
@@ -67,9 +93,12 @@ async function productIdFor(client, env, tierId, tier) {
     const created = await client.subscriptionProducts.create({
       storeId,
       name: tier.name,
-      billingPeriod: "monthly",
+      billingPeriod: tier.billingPeriod,
       prices: { USD: { amount: tier.amount.toFixed(2), taxCategory: "saas" } },
-      description: `${tier.name}, billed every month.`,
+      description:
+        tier.billingPeriod === "yearly"
+          ? `${tier.name}, billed once a year.`
+          : `${tier.name}, billed every month.`,
       metadata: {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
         [TAG]: tierId,
