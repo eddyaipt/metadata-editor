@@ -17,7 +17,7 @@ import {
   readStateCookie,
   safeReturnTo,
 } from "./auth.mjs";
-import { payStatus, startCheckout } from "./checkout.mjs";
+import { payStatus, startCheckout, startPortal } from "./checkout.mjs";
 import { payWebhook } from "./payments.mjs";
 
 // The plans as the owner's price decision fixes them (mirrors lib/plans.ts;
@@ -251,12 +251,75 @@ export async function handleApi(request, env) {
 
   if (path === "/api/pay/plan" && (method === "GET" || method === "HEAD")) {
     const status = payStatus(env);
+    // The limits answer every caller's own plan, the free one included: the
+    // page shows allowances from this answer, never from its own copy. The
+    // plan is the subscription the webhook granted (or free), and the numbers
+    // are the same PLANS the checkout and the paid routes enforce.
+    let plan = "free";
+    try {
+      const session = await readSession(env.DB, request);
+      if (session) {
+        const row = await env.DB.prepare(
+          "SELECT tier FROM shipsite_subscriptions WHERE email = ? AND status IN ('active','trialing','past_due','canceling') ORDER BY updated_at DESC LIMIT 1",
+        )
+          .bind(String(session.email).toLowerCase())
+          .first();
+        if (row && row.tier) plan = String(row.tier).replace(/-annual$/, "");
+      }
+    } catch {
+      // No session or no subscriptions table yet: the free answer stands.
+    }
+    const own = PLANS.find((p) => p.id === plan) || PLANS[0];
     return json({
       currency: "USD",
       sales_paused: !status.keysBound,
       mode: status.mode,
+      plan,
+      limits: own.limits,
+      report_formats: own.report_formats,
       plans: PLANS,
     });
+  }
+
+  if (path === "/api/pay/portal" && (method === "GET" || method === "HEAD")) {
+    // The place a buyer manages or cancels their subscription: Waffo's own
+    // customer portal. Identity comes from the session, never a parameter.
+    const wantsJson = (request.headers.get("accept") || "").includes("application/json");
+    const session = await readSession(env.DB, request);
+    if (!session) {
+      if (wantsJson) return json({ error: "sign_in_required" }, 401);
+      const returnTo = "/api/pay/portal";
+      return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
+    }
+    let active = false;
+    try {
+      const row = await env.DB.prepare(
+        "SELECT tier FROM shipsite_subscriptions WHERE email = ? AND status IN ('active','trialing','past_due','canceling') LIMIT 1",
+      )
+        .bind(String(session.email).toLowerCase())
+        .first();
+      active = Boolean(row);
+    } catch {
+      active = false;
+    }
+    if (!active) {
+      if (wantsJson) return json({ error: "no_subscription" }, 404);
+      return redirect("/pricing/");
+    }
+    const status = payStatus(env);
+    if (!status.keysBound) {
+      if (wantsJson) return json({ error: "payments_not_configured" }, 503);
+      return redirect("/pricing/");
+    }
+    try {
+      const portal = await startPortal(env, String(session.email).toLowerCase());
+      if (portal && portal.url) return redirect(portal.url);
+      console.error("portal handler failed", portal && portal.error, portal && portal.provider_message || "");
+    } catch (error) {
+      console.error("portal handler error", String(error && error.message ? error.message : error));
+    }
+    if (wantsJson) return json({ error: "portal_failed" }, 502);
+    return redirect("/pricing/");
   }
 
   if (path === "/api/pay/status" && (method === "GET" || method === "HEAD")) {

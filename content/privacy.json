@@ -50,7 +50,7 @@
         },
         {
           "title": "If you subscribe",
-          "body": "Payments run through Stripe. It processes your card details; we receive your email address, plan name, billing period and subscription status, never a full card number."
+          "body": "Payments run through Waffo. It processes your card details; we receive your email address, plan name, billing period and subscription status, never a full card number."
         },
         {
           "title": "Usage counts",
@@ -65,7 +65,7 @@
       "items": [
         {
           "title": "Services we use",
-          "body": "Stripe for billing and our hosting provider for delivery and logs. We do not sell personal data and do not share it for advertising."
+          "body": "Waffo for billing and our hosting provider for delivery and logs. We do not sell personal data and do not share it for advertising."
         },
         {
           "title": "What we never do",
@@ -73,7 +73,7 @@
         },
         {
           "title": "Access and deletion",
-          "body": "Write through the [form on the contact page](/contact/) to ask for a copy of your account data, a correction, or deletion of the account and its usage counts. Deleting an account removes the email address and subscription record we hold; Stripe keeps the invoice records it is legally required to keep, and we say so rather than promise otherwise."
+          "body": "Write through the [form on the contact page](/contact/) to ask for a copy of your account data, a correction, or deletion of the account and its usage counts. Deleting an account removes the email address and subscription record we hold; Waffo keeps the invoice records it is legally required to keep, and we say so rather than promise otherwise."
         },
         {
           "title": "Children and changes",
@@ -103,7 +103,7 @@
     },
     {
       "question": "What data do you hold if I subscribe?",
-      "answer": "Your email address, plan name, billing period and subscription status, plus monthly counters for batch runs and report exports. Card details stay with Stripe; we never receive the full number."
+      "answer": "Your email address, plan name, billing period and subscription status, plus monthly counters for batch runs and report exports. Card details stay with Waffo; we never receive the full number."
     },
     {
       "question": "Do you use analytics or advertising cookies?",

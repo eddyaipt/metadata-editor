@@ -54,7 +54,7 @@
         },
         {
           "title": "Payment pages",
-          "body": "Checkout opens on Stripe's own pages, and Stripe sets its cookies there under its own policy. We set none on your card details."
+          "body": "Checkout opens on Waffo's own pages, and Waffo sets its cookies there under its own policy. We set none on your card details."
         },
         {
           "title": "Your photos",
@@ -89,7 +89,7 @@
     },
     {
       "question": "Are there cookies on the checkout page?",
-      "answer": "Checkout runs on Stripe's pages under Stripe's own cookie policy. Those cookies are set while you pay and are not ours to change or read."
+      "answer": "Checkout runs on Waffo's pages under Waffo's own cookie policy. Those cookies are set while you pay and are not ours to change or read."
     }
   ],
   "schema": {
