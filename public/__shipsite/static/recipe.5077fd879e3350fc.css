@@ -75,6 +75,14 @@ th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--edge-soft)
 th{font-family:var(--display);font-weight:500;font-size:1rem}
 .faq dt{font-family:var(--display);font-size:1.15rem;margin-top:var(--s3)}
 .faq dd{margin:6px 0 0;max-width:var(--measure);color:var(--ink)}
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-item{background:var(--sheet);border-radius:var(--r);margin:0}
+.faq-question{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:12px 16px;margin:0;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:1rem;line-height:1.4;text-align:left;cursor:pointer}
+.faq-question:hover{color:var(--red)}
+.faq-question-text{flex:1;text-align:left}
+.faq-mark{flex:none;font-weight:600;line-height:1}
+.faq-answer{padding:0 16px 14px;text-align:left}
+.faq-answer p{margin:0 0 8px;color:var(--ink);font-size:15px;max-width:var(--measure);text-align:left}
 .site-footer{background:var(--deep);color:var(--on-deep);margin-top:var(--s6);padding-block:var(--s5)}
 .site-footer a{color:var(--on-deep);text-decoration:none}
 .site-footer a:hover{text-decoration:underline}

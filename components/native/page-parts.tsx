@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FaqRow } from "./faq-row";
 
 // The pieces every inner page is composed from. They render the approved copy
 // in the order content/<page>.json puts it in: a page maps over `sections`, so
@@ -291,12 +292,7 @@ export function Faq({
       <div className="section-body faq-body">
         <div className="faq-list">
           {entries.map((entry, i) => (
-            <details className="faq-item" key={i}>
-              <summary>{entry.question}</summary>
-              <div className="faq-answer">
-                <Paragraphs text={entry.answer} />
-              </div>
-            </details>
+            <FaqRow key={i} entry={entry} />
           ))}
         </div>
       </div>

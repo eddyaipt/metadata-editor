@@ -1,40 +1,6 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { toolStrings } from "../../lib/tool-strings";
 import { type PlanTier } from "../../lib/plans";
-
-/**
- * Which mode the Worker's payment keys run in, read for the test-checkout
- * note. The buy links themselves are always in the server HTML: every paid
- * tier (monthly and yearly alike) gets its own checkout anchor, and the
- * Worker answers a visitor whose keys are not bound with a plain message.
- */
-type PayStatus = { mode: "unknown" | "test" | "live"; keysBound: boolean };
-
-function usePayStatus(): PayStatus {
-  const [status, setStatus] = useState<PayStatus>({ mode: "unknown", keysBound: false });
-  useEffect(() => {
-    let alive = true;
-    fetch("/api/pay/status", { headers: { accept: "application/json" } })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((next: { mode?: string; keysBound?: boolean }) => {
-        if (alive)
-          setStatus({
-            mode: next && next.mode === "live" ? "live" : "test",
-            keysBound: Boolean(next && next.keysBound),
-          });
-      })
-      .catch(() => {
-        if (alive) setStatus({ mode: "test", keysBound: false });
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
-  return status;
-}
 
 const whole = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -68,7 +34,6 @@ export default function PricingCards({
   tiers: PlanTier[];
   t: UiStrings;
 }) {
-  const pay = usePayStatus();
   return (
     <div className="price-block">
       <div className="plans">
@@ -132,9 +97,6 @@ export default function PricingCards({
         </a>{" "}
         — sign in with the account you paid with and Waffo's billing portal opens.
       </p>
-      {pay.mode === "test" && pay.keysBound ? (
-        <p className="plan-test-note">Test checkout — no real charge yet.</p>
-      ) : null}
     </div>
   );
 }

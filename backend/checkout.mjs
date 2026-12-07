@@ -71,8 +71,16 @@ async function findProduct(client, env, tierId, tier) {
   const products = data && Array.isArray(data.subscriptionProducts) ? data.subscriptionProducts : [];
   const project = env.SHIPSITE_PROJECT_ID || "";
   return products.find((product) => {
-    const meta = product && product.metadata;
-    if (!meta || meta[TAG] !== tierId) return false;
+    // Waffo returns metadata as a JSON string, not an object.
+    let meta = product && product.metadata;
+    if (typeof meta === "string") {
+      try {
+        meta = JSON.parse(meta);
+      } catch {
+        meta = null;
+      }
+    }
+    if (!meta || typeof meta !== "object" || meta[TAG] !== tierId) return false;
     if (project && meta.shipsite_project_id && meta.shipsite_project_id !== project) return false;
     if (product.status !== "active" || product.billingPeriod !== tier.billingPeriod) return false;
     const price = product.prices && product.prices.find((p) => p.currency === "USD");
@@ -81,13 +89,22 @@ async function findProduct(client, env, tierId, tier) {
   }) || null;
 }
 
-/** The product id checkout charges: the environment's recorded id for the
- * tier (set when the products were created on the platform), else a matching
- * tagged product, else one created now. */
-async function productIdFor(client, env, tierId, tier) {
+/** The product id checkout charges: a matching tagged product — active in
+ * this environment, at the tier's contract price and period — else one
+ * created now. A product id merely recorded in the environment
+ * (WAFFO_PRODUCT_*) is never charged on trust: when a price changes the old
+ * product is archived, and checkout_create with an archived id answers 404
+ * "Product not found or not active for this environment" (the owner's
+ * checkout failure, 2026-12). The recorded id only selects, it never
+ * overrides what the store actually holds. */
+export async function productIdFor(client, env, tierId, tier) {
   const recorded = env[tier.productEnv] || "";
-  if (recorded) return recorded;
   const existing = await findProduct(client, env, tierId, tier);
+  if (existing && recorded && existing.id !== recorded) {
+    console.warn(
+      `waffo product: recorded ${tier.productEnv}=${recorded} is not the active ${tier.billingPeriod} product at $${tier.amount}; charging ${existing.id} instead`,
+    );
+  }
   const storeId = existing ? "" : await storeIdFor(client, env);
   if (!existing && !storeId) return "";
   let product = existing;
