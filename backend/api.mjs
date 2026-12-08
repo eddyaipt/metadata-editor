@@ -22,7 +22,8 @@ import { payWebhook } from "./payments.mjs";
 
 // The plans as the owner's price decision fixes them (mirrors lib/plans.ts;
 // the Worker cannot import the Next app's TypeScript module). Prices mirror
-// lib/plans.ts: Pro $2.99/month or $29/year, Studio $6.99/month or $69/year.
+// lib/plans.ts: both paid plans are billed monthly only — Pro $2.99/month,
+// Studio $6.99/month.
 const PLANS = [
   {
     id: "free",
@@ -41,26 +42,10 @@ const PLANS = [
     report_formats: ["CSV"],
   },
   {
-    id: "pro-annual",
-    name: "Pro (yearly)",
-    price_monthly_usd: 0,
-    price_yearly_usd: 29,
-    limits: { batch_photos: 25, batch_runs_per_month: 30, saved_presets: 10, report_exports_per_month: 30 },
-    report_formats: ["CSV"],
-  },
-  {
     id: "studio",
     name: "Studio",
     price_monthly_usd: 6.99,
     price_yearly_usd: 0,
-    limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
-    report_formats: ["CSV", "JSON"],
-  },
-  {
-    id: "studio-annual",
-    name: "Studio (yearly)",
-    price_monthly_usd: 0,
-    price_yearly_usd: 69,
     limits: { batch_photos: 200, batch_runs_per_month: 200, saved_presets: 50, report_exports_per_month: 200 },
     report_formats: ["CSV", "JSON"],
   },

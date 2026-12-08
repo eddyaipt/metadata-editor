@@ -240,7 +240,9 @@ td{color:var(--muted)}
 td:first-child{color:var(--text);font-weight:500}
 .faq-list{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .faq-item{background:var(--surface);border-radius:var(--r-card);padding:0}
-.faq-item summary,.faq-question{cursor:pointer;list-style:none;padding:14px 16px;font-weight:600;font-size:1rem;display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:44px;width:100%;background:transparent;border:0;color:inherit;text-align:left;font-family:inherit}
+.chip--sample{cursor:pointer;min-height:40px;padding:6px 16px;background:var(--surface-2);color:var(--text);border:1px solid var(--line,rgba(0,0,0,.18))}
+.chip--sample:hover{border-color:var(--accent);color:var(--accent-deep)}
+.faq-item summary,.faq-question{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;font-size:1rem;display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:56px;width:100%;background:transparent;border:0;color:inherit;text-align:left;font-family:inherit}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-question-text{flex:1;text-align:left}
 .faq-mark{color:var(--accent);font-weight:700;width:14px;flex:none;line-height:1;text-align:center}

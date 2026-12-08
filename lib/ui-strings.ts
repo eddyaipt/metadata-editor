@@ -153,10 +153,8 @@ const primary = {
   // Pricing page
   billingLabel: "Billing period",
   billingMonthly: "Monthly",
-  billingYearly: "Yearly",
   planPerMonth: "a month",
   planFreeUnit: "no charge",
-  planBilledYearly: "Billed {price} a year",
   planSave: "Save {percent}% against paying monthly",
   planNotOnSale:
     "Subscriptions are not on sale at the moment. Editing one photo at a time in the editor is free.",

@@ -36,7 +36,7 @@ export const PLAN_TIERS: PlanTier[] = [
     id: "pro",
     name: "Pro",
     monthly: 2.99,
-    yearly: 29,
+    yearly: 0,
     batch: 25,
     reports: ["CSV"],
     adds: [
@@ -49,7 +49,7 @@ export const PLAN_TIERS: PlanTier[] = [
     id: "studio",
     name: "Studio",
     monthly: 6.99,
-    yearly: 69,
+    yearly: 0,
     batch: 200,
     reports: ["CSV", "JSON"],
     adds: [

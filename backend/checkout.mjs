@@ -5,10 +5,10 @@
 // answers that it is not connected rather than pretending to sell.
 //
 // A product id the environment already holds (WAFFO_PRODUCT_PRO_MONTHLY /
-// WAFFO_PRODUCT_STUDIO_MONTHLY and the yearly pairs) is reused. Otherwise
-// checkout creates the tier's subscription product in the merchant's store,
-// tagged so a later run finds the same one. Prices are the owner's decision
-// of 2026-12: Pro $2.99/month or $29/year, Studio $6.99/month or $69/year.
+// WAFFO_PRODUCT_STUDIO_MONTHLY) is reused. Otherwise checkout creates the
+// tier's subscription product in the merchant's store, tagged so a later run
+// finds the same one. Prices are the owner's decision of 2026-12: both plans
+// are billed monthly only — Pro $2.99/month, Studio $6.99/month.
 
 import { paymentKeys } from "./payments.mjs";
 
@@ -19,23 +19,11 @@ const TIERS = {
     amount: 2.99,
     billingPeriod: "monthly",
   },
-  "pro-annual": {
-    productEnv: "WAFFO_PRODUCT_PRO_ANNUAL",
-    name: "Metadata Editor Pro (yearly)",
-    amount: 29,
-    billingPeriod: "yearly",
-  },
   studio: {
     productEnv: "WAFFO_PRODUCT_STUDIO_MONTHLY",
     name: "Metadata Editor Studio",
     amount: 6.99,
     billingPeriod: "monthly",
-  },
-  "studio-annual": {
-    productEnv: "WAFFO_PRODUCT_STUDIO_ANNUAL",
-    name: "Metadata Editor Studio (yearly)",
-    amount: 69,
-    billingPeriod: "yearly",
   },
 };
 

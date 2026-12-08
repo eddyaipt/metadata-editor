@@ -20,12 +20,11 @@ function money(value: number): string {
 
 /**
  * The three plan cards. Every figure comes from lib/plans.ts, which is the
- * pricing contract's own data: Free $0; Pro $2.99 a month or $29 a year;
- * Studio $6.99 a month or $69 a year. Each paid tier's buy button goes
- * straight to the hosted checkout for that tier
- * (/api/pay/checkout?plan=<tier id>), the monthly and the yearly tier alike;
- * a visitor who is not signed in is redirected through Google sign-in first
- * by the Worker.
+ * pricing contract's own data, billed monthly only: Free $0; Pro $2.99 a
+ * month; Studio $6.99 a month. Each paid tier's buy button goes straight to
+ * the hosted checkout for that tier (/api/pay/checkout?plan=<tier id>); a
+ * visitor who is not signed in is redirected through Google sign-in first by
+ * the Worker.
  */
 export default function PricingCards({
   tiers,
@@ -51,11 +50,6 @@ export default function PricingCards({
                 <span className="plan-figure">{money(tier.monthly)}</span>
                 <span className="plan-per">{free ? t.planFreeUnit : t.planPerMonth}</span>
               </p>
-              {free ? null : tier.yearly > 0 ? (
-                <p className="plan-yearly">
-                  or {money(tier.yearly)} a year, billed yearly
-                </p>
-              ) : null}
               <ul className="plan-adds">
                 {tier.adds.map((line) => (
                   <li key={line}>{line}</li>
@@ -75,16 +69,6 @@ export default function PricingCards({
                   >
                     {formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
                   </a>
-                  {tier.yearly > 0 ? (
-                    <a
-                      className="plan-cta plan-cta--yearly"
-                      href={`/api/pay/checkout?plan=${tier.id}-annual`}
-                      data-shipsite-checkout="true"
-                      data-product={`${tier.id}-annual`}
-                    >
-                      {formatMessage(t.planBilledYearly, { price: money(tier.yearly) })}
-                    </a>
-                  ) : null}
                 </>
               )}
             </article>
