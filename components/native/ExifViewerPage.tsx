@@ -1,8 +1,8 @@
-import MetadataEditor from "../tool/MetadataEditor";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import MetadataEditor from "../tool/MetadataEditor.tsx";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
 import { uiStringsFor } from "../../lib/ui-strings";
-import type { PageRendererProps } from "./types";
-import { Faq, Inline, Sections, pageBody } from "./page-parts";
+import type { PageRendererProps } from "./types.ts";
+import { Faq, Inline, Sections, pageBody } from "./page-parts.tsx";
 
 // The viewer: the same editor as the home, opened read-only. Every field is
 // listed with its value and nothing is editable — that is what the viewer

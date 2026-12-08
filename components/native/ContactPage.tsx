@@ -1,7 +1,7 @@
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import ContactForm from "../tool/ContactForm";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import ContactForm from "../tool/ContactForm.tsx";
 import {
   Faq,
   Inline,
@@ -10,7 +10,7 @@ import {
   Sections,
   pageBody,
   type PageSection,
-} from "./page-parts";
+} from "./page-parts.tsx";
 
 // The contact page: the form is where the eye lands and the approved copy sits
 // beside it, so a visitor writes once with what a reply needs. The first

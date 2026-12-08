@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { trackPageView } from "../native/site-events";
-import { Analytics } from "./Analytics";
-import { AccountArea } from "../AccountArea";
+import { trackPageView } from "../native/site-events.ts";
+import { Analytics } from "./Analytics.tsx";
+import { AccountArea } from "../AccountArea.tsx";
 
 // The site's own header and footer. The platform writes no chrome: everything
 // here is this site's code, drawn in the design system's tokens.
@@ -172,11 +172,6 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <p className="footer-updated">
           {t.footerUpdated}{" "}
           <time dateTime="2026-12-03">{t.footerUpdatedDate}</time>
-        </p>
-        <p>
-          <a href="https://shipsite.ai" rel="noreferrer">
-            {t.footerBuiltWith}
-          </a>
         </p>
       </div>
     </footer>

@@ -1,8 +1,8 @@
-import MetadataEditor from "../tool/MetadataEditor";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import MetadataEditor from "../tool/MetadataEditor.tsx";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
 import { uiStringsFor } from "../../lib/ui-strings";
-import type { PageRendererProps } from "./types";
-import { Faq, Inline, Sections, pageBody } from "./page-parts";
+import type { PageRendererProps } from "./types.ts";
+import { Faq, Inline, Sections, pageBody } from "./page-parts.tsx";
 
 // The remover: the same editor as the home, opened with the removal preset
 // (privacy, dates and source switches already on). The page's arc is the arc

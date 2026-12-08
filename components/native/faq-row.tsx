@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Paragraphs, type FaqEntry } from "./page-parts";
+import { Paragraphs, type FaqEntry } from "./page-parts.tsx";
 
 // One FAQ row: the question is a real button covering the whole row, the
 // answer stays in the server HTML (hidden until opened), and the mark is a

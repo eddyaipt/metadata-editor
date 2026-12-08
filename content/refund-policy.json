@@ -68,7 +68,7 @@
     {
       "id": "how-it-works",
       "title": "How a refund is processed",
-      "body": "We reply to every request within two business days. Approved refunds go back to the original payment method; your payment provider usually posts the money within 5 to 10 business days of our submission. Cancelling stops the next renewal and keeps your plan active until the end of the period you already paid for; it does not by itself trigger a refund. If you cancel and ask for a refund in the same message, we treat it as one request.",
+      "body": "We reply to every request within two business days. Approved refunds go back to the original payment method; Waffo, the payment provider we use, usually posts the money within 5 to 10 business days of our submission. Cancelling stops the next renewal and keeps your plan active until the end of the period you already paid for; it does not by itself trigger a refund. If you cancel and ask for a refund in the same message, we treat it as one request.",
       "steps": [
         {
           "title": "You write",

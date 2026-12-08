@@ -1,6 +1,6 @@
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
 import {
   BackToTool,
   Faq,
@@ -8,8 +8,8 @@ import {
   Sections,
   pageBody,
   type PageTable,
-} from "./page-parts";
-import { BeforeAfterFigure } from "./standards-figures";
+} from "./page-parts.tsx";
+import { BeforeAfterFigure } from "./standards-figures.tsx";
 
 // The comparison page: which block of a JPEG holds which fact, who reads it and
 // what to edit or delete. The words are content/metadata-standards.json, in its

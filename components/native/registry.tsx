@@ -4,16 +4,16 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import HomePage from "./HomePage";
-import ContactPage from "./ContactPage";
-import CookiesPage from "./CookiesPage";
-import ExifViewerPage from "./ExifViewerPage";
-import MetadataStandardsPage from "./MetadataStandardsPage";
-import PricingPage from "./PricingPage";
-import PrivacyPage from "./PrivacyPage";
-import RefundPolicyPage from "./RefundPolicyPage";
-import RemoveMetadataPage from "./RemoveMetadataPage";
-import TermsPage from "./TermsPage";
+import HomePage from "./HomePage.tsx";
+import ContactPage from "./ContactPage.tsx";
+import CookiesPage from "./CookiesPage.tsx";
+import ExifViewerPage from "./ExifViewerPage.tsx";
+import MetadataStandardsPage from "./MetadataStandardsPage.tsx";
+import PricingPage from "./PricingPage.tsx";
+import PrivacyPage from "./PrivacyPage.tsx";
+import RefundPolicyPage from "./RefundPolicyPage.tsx";
+import RemoveMetadataPage from "./RemoveMetadataPage.tsx";
+import TermsPage from "./TermsPage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.

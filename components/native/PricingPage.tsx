@@ -1,9 +1,9 @@
 import type { SiteConfig } from "../../lib/site-config";
 import { PLAN_TIERS } from "../../lib/plans";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import PricingCards from "./pricing-cards";
-import { Faq, PageHero, Paragraphs, Sections, pageBody, type PageSection } from "./page-parts";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import PricingCards from "./pricing-cards.tsx";
+import { Faq, PageHero, Paragraphs, Sections, pageBody, type PageSection } from "./page-parts.tsx";
 
 // The pricing page: what each plan costs today, what it includes, one
 // comparison table and the questions buyers ask before paying. The numbers

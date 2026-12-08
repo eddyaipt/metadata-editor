@@ -1,7 +1,7 @@
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { Faq, PageHero, Sections, pageBody } from "./page-parts";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import { Faq, PageHero, Sections, pageBody } from "./page-parts.tsx";
 
 // A legal page (privacy, terms, cookies, refunds): the policy in the approved
 // order, set in one reading column, with the way back into the editor at the

@@ -1,1 +1,5 @@
-<svg viewBox="-25.6 -13.6 563.2 563.2" xmlns="http://www.w3.org/2000/svg"><path d="M104 128 L104 408 M104 128 L256 296 L408 128 M408 128 L408 408" fill="none" stroke="#EAF0F2" stroke-width="56" stroke-linecap="square"/><rect x="176" y="396" width="160" height="40" fill="#D91A3C"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" role="img" aria-label="Metadata Editor logo">
+  <rect x="1" y="1" width="28" height="28" rx="7" fill="#12191C"/>
+  <circle cx="15" cy="15" r="9.5" fill="none" stroke="#D91A3C" stroke-width="2.6"/>
+  <circle cx="15" cy="15" r="3.4" fill="#D91A3C"/>
+</svg>

@@ -664,4 +664,15 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
   .fig-value{grid-column:2;grid-row:1}
   .fig-block{grid-column:1/-1}
 }
+/* closing action: a text link aligned with the content edge (a button's padding put its label 18px inside the shared edge) */
+.back-to-tool .section-body{max-width:none}
+.back-link{display:inline-flex;align-items:center;min-height:24px;font-size:var(--t-h3,20px);font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.back-link:hover{color:var(--accent-hover,var(--accent));text-underline-offset:6px}
+.back-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+/* the header's sign-in area overflows a 390px screen; the phone menu carries the list layout */
+.nav-account--mobile{display:none}
+@media (max-width:720px){
+  .nav-account--desktop{display:none}
+  .nav-drawer[data-open="1"] .nav-account--mobile{display:block}
+}
 `;

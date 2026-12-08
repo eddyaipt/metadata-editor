@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FaqRow } from "./faq-row";
+import { FaqRow } from "./faq-row.tsx";
 
 // The pieces every inner page is composed from. They render the approved copy
 // in the order content/<page>.json puts it in: a page maps over `sections`, so
@@ -305,7 +305,7 @@ export function BackToTool({ href, label }: { href: string; label: string }) {
   return (
     <section className="section back-to-tool">
       <div className="section-body">
-        <a className="btn btn--primary" href={href}>
+        <a className="back-link" href={href}>
           {label}
         </a>
       </div>

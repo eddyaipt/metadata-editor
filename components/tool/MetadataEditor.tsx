@@ -23,7 +23,7 @@ import {
 } from "../../lib/metadata/fields";
 import { editPhoto, readPhoto, FORMAT_LABEL, type Change, type PhotoFacts } from "../../lib/metadata/engine";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { trackEvent } from "../native/site-events";
+import { trackEvent } from "../native/site-events.ts";
 
 type DocStatus = "ready" | "saving" | "saved" | "error";
 
@@ -226,6 +226,15 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
 
   const pendingSave = useRef(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
+
+  // A visitor's file picker (or a test driver) can set files on the input
+  // before React has attached its change listener. On mount, pick up whatever
+  // is already in the input so the photo still loads.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (el?.files?.length) void loadFiles(el.files);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (doc && pendingSave.current) {
