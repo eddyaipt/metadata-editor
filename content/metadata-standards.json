@@ -8,18 +8,13 @@
       "label": "Edit your photo's metadata",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "See the field list",
-      "href": "/fields/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "answer",
       "title": "The four standards at a glance",
-      "body": "One photo, four records that mostly do not overlap. The table shows who writes each one and what job it does. Field-by-field detail lives in the [fields hub](/fields/).",
+      "body": "One photo, four records that mostly do not overlap. The table shows who writes each one and what job it does. Field-by-field detail lives in the [fields hub](/metadata-standards/).",
       "table": {
         "caption": "EXIF, IPTC, XMP and C2PA compared",
         "columns": [
@@ -97,7 +92,7 @@
     {
       "id": "iptc",
       "title": "IPTC: description and rights",
-      "body": "IPTC fields were built for newsrooms: a caption that explains the picture, keywords that make it findable, a creator line and a copyright notice that states who may use it. Nothing writes them automatically — a person adds them in editing software, which is why a photo with no IPTC data is normal and a photo with clean IPTC data is a sign someone cared. If you publish or sell images, the copyright field is the one worth filling: it travels inside the file wherever the image goes. This site's editor writes IPTC fields the same way, and the [copyright guide](/add-copyright-to-photos/) walks through a rights line that holds up."
+      "body": "IPTC fields were built for newsrooms: a caption that explains the picture, keywords that make it findable, a creator line and a copyright notice that states who may use it. Nothing writes them automatically — a person adds them in editing software, which is why a photo with no IPTC data is normal and a photo with clean IPTC data is a sign someone cared. If you publish or sell images, the copyright field is the one worth filling: it travels inside the file wherever the image goes. This site's editor writes IPTC fields the same way, and the [copyright guide](/metadata-standards/) walks through a rights line that holds up."
     },
     {
       "id": "xmp",
@@ -112,7 +107,7 @@
     {
       "id": "faq",
       "title": "Standards questions",
-      "body": "Answers to the questions the table above raises in practice. For field-by-field detail, browse the [fields hub](/fields/); to edit or strip what you have read, open the [editor](/)."
+      "body": "Answers to the questions the table above raises in practice. For field-by-field detail, browse the [fields hub](/metadata-standards/); to edit or strip what you have read, open the [editor](/)."
     }
   ],
   "faq": [

@@ -1,34 +1,35 @@
 {
   "title": "Cookie Policy — Metadata Editor",
-  "description": "What Metadata Editor sets in your browser: essential cookies only, no advertising or tracking cookies, and how to control them.",
+  "description": "Cookie Policy for Metadata Editor: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This page lists the cookies Metadata Editor sets and the ones it does not.",
+  "heroText": "This page states the cookie policy for Metadata Editor. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What the site sets",
-      "body": "The site sets only essential cookies: a short-lived session entry that keeps the site working during your visit and, after sign-in, keeps you logged in. Nothing on this site tracks you across other sites."
+      "id": "strictly-necessary-cookies-listed",
+      "title": "Strictly Necessary Cookies Listed",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "checkout-cookies",
-      "title": "Cookies during checkout",
-      "body": "If you start a checkout for a paid plan, the payment provider sets its own cookies to process the payment securely. Those cookies are governed by the provider's own policy, not this one."
+      "id": "no-functional-analytics-or-advertising-cookies",
+      "title": "No Functional, Analytics Or Advertising Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "managing-cookies",
-      "title": "Controlling cookies",
-      "body": "Your browser can block or delete cookies at any time; blocking the essential ones may break sign-in. Questions about this page go through the [contact form](/contact/), and the [privacy policy](/privacy/) covers the data itself."
+      "id": "how-consent-would-be-requested-if-a-non-essentia",
+      "title": "How Consent Would Be Requested If A Non-Essential Cookie Is Added",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Metadata Editor",
-      "url": "https://meta-data-editor.app/"
-    }
+    "dateModified": "2026-12-08"
   }
 }

@@ -2,7 +2,7 @@
   "title": "Refund policy — Metadata Editor",
   "description": "Metadata Editor's refund policy: what a paid plan covers, how to ask for a refund, and how quickly we reply.",
   "h1": "Refund policy",
-  "heroText": "Metadata Editor sells two monthly plans for editing photo metadata in your browser: removing GPS coordinates, changing captions and copyright notices, or cleaning ID3 tags from audio files. If a paid feature does not work as described on this site, write to us through the contact page and we will make it right.",
+  "heroText": "Metadata Editor sells paid plans for editing photo metadata in your browser: removing GPS coordinates, changing captions and copyright notices, or stripping metadata in batches. If a paid feature does not work as described on this site, write to us through the contact page and we will make it right.",
   "ctas": [
     {
       "label": "Read the pricing page",
@@ -19,7 +19,7 @@
     {
       "id": "what-plans-cover",
       "title": "What a paid plan covers",
-      "body": "Each plan covers the tools this site runs: the browser-based photo metadata editor, its batch removal jobs, and the field reference that documents where each value lives. Pro costs $2.99 a month and Studio costs $6.99 a month.",
+      "body": "Each plan covers the tools this site runs: the browser-based photo metadata editor, its batch removal jobs, and the field reference that documents where each value lives. Pro costs $2.99 a month and Studio costs $6.99 a month; both are also sold as yearly plans, at $29 a year for Pro and $69 a year for Studio.",
       "items": [
         {
           "title": "Pro",

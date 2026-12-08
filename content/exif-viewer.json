@@ -235,7 +235,7 @@
     {
       "id": "faq",
       "title": "EXIF viewer questions",
-      "body": "Short answers to what people ask before and after reading their first file. The full field reference lives on the [fields hub](/fields/), and the guide explains [what metadata is](/what-is-metadata/) in depth."
+      "body": "Short answers to what people ask before and after reading their first file. The full field reference lives on the [fields hub](/metadata-standards/), and the guide explains [what metadata is](/metadata-standards/) in depth."
     }
   ],
   "faq": [

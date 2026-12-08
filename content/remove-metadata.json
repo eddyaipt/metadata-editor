@@ -38,7 +38,7 @@
     {
       "id": "what-gets-removed",
       "title": "What gets removed",
-      "body": "Three standards carry most of what a photo leaks. Here is what each holds, and who can read it. The [field index](/fields/) lists them one by one.",
+      "body": "Three standards carry most of what a photo leaks. Here is what each holds, and who can read it. The [field index](/metadata-standards/) lists them one by one.",
       "items": [
         {
           "title": "EXIF",

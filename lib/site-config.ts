@@ -201,6 +201,14 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** Public analytics identifiers (owner-accounts.md), never secrets; rendered on production only. */
+  analyticsTags?: {
+    plausible?: { src?: string; domain?: string };
+    cloudflare?: string | { token?: string };
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

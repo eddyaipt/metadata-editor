@@ -69,7 +69,7 @@
         },
         {
           "title": "Copyright",
-          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information that news agencies and image libraries rely on. If you sell images, these are the fields you set, not remove. This [guide to adding copyright fields](/add-copyright-to-photos/) walks through setting them."
+          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information that news agencies and image libraries rely on. If you sell images, these are the fields you set, not remove. This [guide to adding copyright fields](/metadata-standards/) walks through setting them."
         }
       ]
     },
@@ -84,7 +84,7 @@
         },
         {
           "title": "Photos only",
-          "body": "Audio tags and the document properties inside PDF and Office files are a different job, and this tool does not take them on. The [ID3 tag editor](/id3-tag-editor/) covers audio separately."
+          "body": "Audio tags and the document properties inside PDF and Office files are a different job, and this tool does not take them on."
         }
       ],
       "table": {

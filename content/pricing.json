@@ -29,7 +29,7 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Two paid plans, billed monthly",
+      "title": "Two paid plans, billed monthly or yearly",
       "body": "Both plans add the same four things — bigger batches, more batch runs, saved presets and report exports — and differ only in how much of each you get. Start on Pro; move to Studio when your batches outgrow it. Not ready to pay? Open the [editor](/) and work free.",
       "items": [
         {
@@ -55,7 +55,7 @@
     {
       "id": "comparison",
       "title": "What each plan includes",
-      "body": "Every number below is a monthly allowance on a monthly billing cycle.",
+      "body": "Every number below is a monthly allowance, on monthly and yearly plans alike.",
       "table": {
         "caption": "Plan limits side by side",
         "columns": [
@@ -120,7 +120,7 @@
     },
     {
       "question": "How does billing work?",
-      "answer": "Pro costs $2.99 a month and Studio costs $6.99 a month, both billed monthly by card through Stripe. Your plan's allowances reset at the start of each billing cycle, and you can change plans whenever your batch sizes change."
+      "answer": "Pro costs $2.99 a month or $29 a year, and Studio costs $6.99 a month or $69 a year. Monthly plans are charged each month and yearly plans once a year, by card through Waffo. Your plan's allowances reset at the start of each month, and you can change plans whenever your batch sizes change."
     },
     {
       "question": "Can I cancel my plan?",
@@ -158,7 +158,7 @@
             "name": "How does billing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro costs $2.99 a month and Studio costs $6.99 a month, both billed monthly by card through Stripe. Your plan's allowances reset at the start of each billing cycle."
+              "text": "Pro costs $2.99 a month or $29 a year, and Studio costs $6.99 a month or $69 a year, charged by card through Waffo. Your plan's allowances reset at the start of each month."
             }
           },
           {
