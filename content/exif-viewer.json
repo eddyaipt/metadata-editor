@@ -1,0 +1,336 @@
+{
+  "title": "EXIF Viewer — Read Photo EXIF Data Online",
+  "description": "Read the EXIF data a photo carries — date taken, camera, GPS and more — in your browser. View IPTC and XMP fields free, with nothing uploaded.",
+  "h1": "EXIF viewer — see what your photo carries",
+  "heroText": "Every photo carries a hidden record of how it was made: the date taken, the camera and lens, often the exact GPS spot where you pressed the shutter. This EXIF viewer reads that record in your browser and shows it in plain English, free and without uploading the file anywhere. When something in the record should not travel with the photo, the same site removes or edits it.",
+  "ctas": [
+    {
+      "label": "View a photo's EXIF data",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Remove what you find",
+      "href": "/remove-metadata/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Read EXIF in three steps",
+      "body": "The viewer reads the file on your device, so the photo never leaves it and nothing is stored. When a field should change rather than just be read, the same [metadata editor](/) writes the edit back.",
+      "steps": [
+        {
+          "title": "Pick a photo",
+          "body": "Drop in a JPG, PNG, WebP, HEIC or TIFF from your computer or phone. Large files are fine because the reading happens locally."
+        },
+        {
+          "title": "Read the record",
+          "body": "The viewer lists every EXIF, IPTC and XMP field it finds: the date taken, exposure settings, camera and lens, GPS coordinates and any caption or copyright line."
+        },
+        {
+          "title": "Decide what stays",
+          "body": "Keep the photo as it is, or send it to the metadata remover to strip the fields you would rather not share before you post or send the file."
+        }
+      ]
+    },
+    {
+      "id": "what-exif-holds",
+      "title": "What EXIF holds",
+      "body": "EXIF is the technical block a camera writes into the file at the moment of capture. A phone or a DSLR fills it automatically, and photo apps keep adding to it.",
+      "items": [
+        {
+          "title": "Date taken",
+          "body": "When the shutter fired, down to the second, plus the time zone some cameras record."
+        },
+        {
+          "title": "Camera and lens",
+          "body": "The make and model that took the photo and, on cameras with interchangeable lenses, the lens used."
+        },
+        {
+          "title": "Exposure settings",
+          "body": "Shutter speed, aperture, ISO and focal length: the settings behind the look of the shot."
+        },
+        {
+          "title": "GPS location",
+          "body": "Coordinates of where the photo was taken, when location services were on. This is the field most people strip first."
+        },
+        {
+          "title": "Copyright and credits",
+          "body": "Creator, rights line and usage terms, usually written by editing software rather than the camera."
+        }
+      ]
+    },
+    {
+      "id": "fields-by-group",
+      "title": "Fields the viewer reads, by group",
+      "body": "Photos carry more than one standard, so the viewer groups what it finds by the standard that defines each field.",
+      "table": {
+        "caption": "Common photo metadata fields and the standard each belongs to",
+        "columns": [
+          "Field",
+          "Standard",
+          "What it tells you"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Date taken",
+              "EXIF",
+              "When the photo was captured"
+            ],
+            "status": "working",
+            "recordKey": "field-date-taken",
+            "evidenceRefs": [
+              "ev_052"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadata2go.com/"
+          },
+          {
+            "cells": [
+              "Camera",
+              "EXIF",
+              "Make and model of the camera"
+            ],
+            "status": "working",
+            "recordKey": "field-camera",
+            "evidenceRefs": [
+              "ev_052"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadata2go.com/"
+          },
+          {
+            "cells": [
+              "Lens",
+              "EXIF",
+              "The lens the photo was shot with"
+            ],
+            "status": "working",
+            "recordKey": "field-lens",
+            "evidenceRefs": [
+              "ev_052"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadata2go.com/"
+          },
+          {
+            "cells": [
+              "Shutter speed",
+              "EXIF",
+              "How long the sensor was exposed"
+            ],
+            "status": "working",
+            "recordKey": "field-shutter-speed",
+            "evidenceRefs": [
+              "ev_052"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadata2go.com/"
+          },
+          {
+            "cells": [
+              "Aperture",
+              "EXIF",
+              "How wide the lens opened"
+            ],
+            "status": "working",
+            "recordKey": "field-aperture",
+            "evidenceRefs": [
+              "ev_052"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadata2go.com/"
+          },
+          {
+            "cells": [
+              "ISO",
+              "EXIF",
+              "How sensitive the sensor was set"
+            ],
+            "status": "working",
+            "recordKey": "field-iso",
+            "evidenceRefs": [
+              "ev_052"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadata2go.com/"
+          },
+          {
+            "cells": [
+              "GPS location",
+              "EXIF",
+              "Where the photo was taken"
+            ],
+            "status": "working",
+            "recordKey": "field-gps",
+            "evidenceRefs": [
+              "ev_052"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadata2go.com/"
+          },
+          {
+            "cells": [
+              "Title",
+              "XMP for photos",
+              "What the file is about"
+            ],
+            "status": "working",
+            "recordKey": "field-title",
+            "evidenceRefs": [
+              "ev_054"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadatakit.com/"
+          },
+          {
+            "cells": [
+              "Caption",
+              "XMP for photos",
+              "Descriptive text for the image"
+            ],
+            "status": "working",
+            "recordKey": "field-caption",
+            "evidenceRefs": [
+              "ev_054"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadatakit.com/"
+          },
+          {
+            "cells": [
+              "Keywords",
+              "IPTC / XMP",
+              "Search and catalogue terms"
+            ],
+            "status": "working",
+            "recordKey": "field-keywords",
+            "evidenceRefs": [
+              "ev_054"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadatakit.com/"
+          },
+          {
+            "cells": [
+              "Copyright",
+              "IPTC / XMP",
+              "Rights line and creator credit"
+            ],
+            "status": "working",
+            "recordKey": "field-copyright",
+            "evidenceRefs": [
+              "ev_054"
+            ],
+            "observedAt": "2026-12-03",
+            "sourceUrl": "https://metadatakit.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "EXIF viewer questions",
+      "body": "Short answers to what people ask before and after reading their first file. The full field reference lives on the [fields hub](/fields/), and the guide explains [what metadata is](/what-is-metadata/) in depth."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is an EXIF viewer the same as a metadata viewer?",
+      "answer": "EXIF is one of several metadata standards a photo can carry. A full metadata viewer like this one reads EXIF plus the IPTC and XMP fields that sit beside it — see [how the standards differ](/metadata-standards/) — so you see the whole record in one pass."
+    },
+    {
+      "question": "Does viewing metadata change my photo?",
+      "answer": "No. Reading is a look at the bytes the file already contains, and the file is never uploaded or rewritten. The photo you started with is exactly the photo you keep."
+    },
+    {
+      "question": "Why does my photo have no date taken?",
+      "answer": "Screenshots, images saved from apps and files that passed through some messaging services lose their EXIF block along the way. If the date taken is missing, the record was stripped before the file reached you, not hidden by the viewer."
+    },
+    {
+      "question": "Can I see where a photo was taken?",
+      "answer": "Yes, when the camera recorded GPS coordinates and location services were on. The viewer shows them as coordinates you can paste into any map. If privacy worries you, the [metadata remover](/remove-metadata/) strips GPS in one pass."
+    },
+    {
+      "question": "Is this EXIF viewer free?",
+      "answer": "Yes. Reading metadata runs in your browser at no cost and with no account. Paid plans on this site only add bigger batches, saved presets and report exports for people who edit metadata at volume."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://meta-data-editor.app/#exif-viewer-app",
+        "name": "Metadata Editor EXIF Viewer",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://meta-data-editor.app/exif-viewer/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@id": "https://meta-data-editor.app/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://meta-data-editor.app/#org",
+        "name": "Metadata Editor",
+        "url": "https://meta-data-editor.app/"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://meta-data-editor.app/exif-viewer/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is an EXIF viewer the same as a metadata viewer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "EXIF is one of several metadata standards a photo can carry. A full metadata viewer like this one reads EXIF plus the IPTC and XMP fields that sit beside it, so you see the whole record in one pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does viewing metadata change my photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Reading is a look at the bytes the file already contains, and the file is never uploaded or rewritten."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my photo have no date taken?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Screenshots, images saved from apps and files that passed through some messaging services lose their EXIF block along the way. The record was stripped before the file reached you, not hidden by the viewer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I see where a photo was taken?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, when the camera recorded GPS coordinates and location services were on. The viewer shows them as coordinates you can paste into any map."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this EXIF viewer free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Reading metadata runs in your browser at no cost and with no account. Paid plans only add bigger batches, saved presets and report exports."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

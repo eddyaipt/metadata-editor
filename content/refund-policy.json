@@ -1,137 +1,105 @@
 {
-  "title": "Refund and Cancellation Policy — Metadata Editor",
-  "description": "How to cancel a Metadata Editor plan and when a refund is available: the window, the conditions, one-time packs and how to request the money back.",
-  "h1": "Refund and cancellation policy",
-  "heroText": "Plans on Metadata Editor renew until you cancel, and a charge you did not mean to make should be answerable. This page states the window, the conditions and the steps, so you can decide before checkout rather than after.",
+  "title": "Refund policy — Metadata Editor",
+  "description": "Metadata Editor's refund policy: what a paid plan covers, how to ask for a refund, and how quickly we reply.",
+  "h1": "Refund policy",
+  "heroText": "Metadata Editor sells two monthly plans for editing photo metadata in your browser: removing GPS coordinates, changing captions and copyright notices, or cleaning ID3 tags from audio files. If a paid feature does not work as described on this site, write to us through the contact page and we will make it right.",
   "ctas": [
     {
-      "label": "Request a refund through the contact form",
-      "href": "/contact/",
+      "label": "Read the pricing page",
+      "href": "/pricing/",
       "primary": true
     },
     {
-      "label": "Compare the plans",
-      "href": "/pricing/",
+      "label": "Contact us",
+      "href": "/contact/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "window",
-      "title": "The refund window",
-      "body": "Every purchase below can be refunded in full inside 14 days of the charge; what differs is how much of the plan must stay unused.",
+      "id": "what-plans-cover",
+      "title": "What a paid plan covers",
+      "body": "Each plan covers the tools this site runs: the browser-based photo metadata editor, its batch removal jobs, and the field reference that documents where each value lives. Pro costs $2.99 a month and Studio costs $6.99 a month.",
       "items": [
         {
-          "title": "First monthly subscription charge",
-          "body": "14 days after the charge, requested before the plan is used beyond a single photo at a time."
+          "title": "Pro",
+          "body": "$2.99 a month: 25 files per batch, 30 batch runs per month, 10 saved presets, 30 report exports per month."
         },
         {
-          "title": "Renewal charge",
-          "body": "14 days after the charge, requested before the new period is used."
-        },
-        {
-          "title": "A cancellation that did not stop the renewal",
-          "body": "The whole amount, with no window. We check the cancellation in the billing record and confirm the stop."
+          "title": "Studio",
+          "body": "$6.99 a month: 200 files per batch, 200 batch runs per month, 50 saved presets, 200 report exports per month."
         }
       ]
     },
     {
-      "id": "cancel",
-      "title": "Cancelling a plan",
-      "body": "Cancelling stops the next renewal. The plan and its allowance stay available until the period you paid for ends. You cancel from the Manage or cancel link on the [pricing page](/pricing/), which opens Waffo's billing portal for the account you paid with.",
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "A refund is not a judgment call about your taste. You are covered when one of these is true, and we ask only that you tell us which:",
       "items": [
         {
-          "title": "No cancellation fee",
-          "body": "Cancelling costs nothing and carries no notice period."
+          "title": "The tool failed on your file",
+          "body": "A paid batch run dropped or corrupted your files' metadata — for example it stripped the date taken you asked to keep, or wrote GPS coordinates it was told to remove — and re-running it did not fix the result."
         },
         {
-          "title": "Deleting the account too",
-          "body": "Deleting the account cancels the subscription first. Invoice records that the [privacy policy](/privacy/) says must be kept stay with Waffo."
+          "title": "A plan feature is missing",
+          "body": "You bought a plan because this site described a limit or export it does not actually give you. That is our error, not yours."
+        },
+        {
+          "title": "You were charged twice",
+          "body": "A duplicate charge, or a renewal you cancelled before its date. We refund the extra charge in full."
+        },
+        {
+          "title": "A free trial of your judgement",
+          "body": "If you subscribed, ran a few batches, and the plans simply do not fit how you work, write to us within 14 days of the charge and we will refund it. You do not need to prove a defect."
         }
-      ],
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include in a request",
+      "body": "Send your request through the form on the contact page. Include the email address you paid with, the date and amount of the charge, and one sentence on what went wrong. For a failed result, attach or describe one affected file — its format, and the metadata you expected before and after, such as a caption that vanished or provenance fields that were overwritten. The more specific the description, the faster we can reproduce it and the more useful your report is to us.",
+      "image": {
+        "src": "/images/typing-message.png",
+        "alt": "A person typing a message on a laptop",
+        "credit": "Christina Morillo via Pexels",
+        "sourceUrl": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a refund is processed",
+      "body": "We reply to every request within two business days. Approved refunds go back to the original payment method; your payment provider usually posts the money within 5 to 10 business days of our submission. Cancelling stops the next renewal and keeps your plan active until the end of the period you already paid for; it does not by itself trigger a refund. If you cancel and ask for a refund in the same message, we treat it as one request.",
       "steps": [
         {
-          "title": "Open billing from your account",
-          "body": "The account you signed in with holds your subscription. No email or phone call is needed to stop it."
+          "title": "You write",
+          "body": "One message through the contact page with the charge details and what went wrong."
         },
         {
-          "title": "Choose cancel and confirm",
-          "body": "Waffo records the cancellation as soon as it is confirmed, and a confirmation reaches the email address on the account."
+          "title": "We check",
+          "body": "We reproduce the result on our side where the report allows it, within two business days."
         },
         {
-          "title": "Use the plan until the period ends",
-          "body": "Batch runs, saved presets and report exports continue at your plan's allowance until the period ends, then the account returns to free single-photo use."
+          "title": "We refund or fix",
+          "body": "An approved refund goes back to your original payment method. Where the problem is a bug instead, we fix it and tell you when it is fixed, and the refund remains yours to take."
         }
       ]
     },
     {
-      "id": "how-to-ask",
-      "title": "Asking for a refund",
-      "body": "Send one message through the [contact form](/contact/) and the owner answers it. Tell us the email on the account, the date of the charge and what went wrong, and we can act the same day.",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "The account email, the charge date and amount, and the plan name."
-        },
-        {
-          "title": "What happens next",
-          "body": "We reply to confirm whether the refund is approved and when it was submitted. Money returns to the payment method on the card, on Waffo's usual timing for your bank."
-        },
-        {
-          "title": "If a charge looks unknown",
-          "body": "Look for the Waffo receipt sent to your email before disputing a charge; a chargeback on a charge we could refund directly takes longer for you."
-        }
-      ]
-    },
-    {
-      "id": "when-not",
-      "title": "When a refund is not given",
-      "body": "Some requests fall outside the window, and it is fairer to name them than to decide each one privately.",
-      "items": [
-        {
-          "title": "A period already used",
-          "body": "A plan used past the single-photo baseline, asked for after the 14 days, is not refunded for that period."
-        },
-        {
-          "title": "Renewals already used",
-          "body": "A renewal whose new period has been spent cannot be refunded; cancel before the renewal date to avoid the charge."
-        },
-        {
-          "title": "Repeated requests",
-          "body": "Repeated refunds on the same account, or a plan bought to clear one large batch and refunded each time, ends the refund option for that account."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "How long do I have to ask for a refund?",
-      "answer": "14 days from the charge. On a first monthly charge, the plan must not be used beyond a single photo at a time; on a renewal, the new period must not be used at all. What to include when you ask is listed in the section above."
-    },
-    {
-      "question": "Does cancelling refund the current period?",
-      "answer": "No. Cancelling stops the next renewal and leaves the current period running with its allowance. A refund of the current period is a separate request, made inside the window."
-    },
-    {
-      "question": "How is the money returned?",
-      "answer": "Through Waffo, to the payment method used for the charge. We submit the refund and confirm it by email; your bank's timing then decides when it appears."
-    },
-    {
-      "question": "Can I switch from one plan to another and get the difference back?",
-      "answer": "The change applies from your next monthly period. A partly used period is refunded only through a normal request inside the 14 days."
+      "id": "what-refunds-do-not-cover",
+      "title": "What refunds do not cover",
+      "body": "Two things sit outside this policy. A result that is technically correct but not the edit you wanted — the tool wrote exactly what you asked it to write. And usage you consumed before a request: a refund of a period returns what you paid for it, not a re-run of every batch you already finished. Nothing here affects rights your local consumer law gives you, which this policy does not limit."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund and Cancellation Policy — Metadata Editor",
+    "name": "Refund policy — Metadata Editor",
     "url": "https://meta-data-editor.app/refund-policy/",
-    "inLanguage": "en",
+    "description": "What a Metadata Editor plan covers, when we refund, and how a refund is processed.",
     "publisher": {
       "@type": "Organization",
       "name": "Metadata Editor",
       "url": "https://meta-data-editor.app/"
-    },
-    "dateModified": "2026-12-04"
+    }
   }
 }

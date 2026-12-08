@@ -1,0 +1,233 @@
+{
+  "title": "Remove Metadata from a Photo — Strip EXIF, GPS & XMP",
+  "description": "Clear EXIF, GPS location, camera model and more from a photo in your browser, then download a clean copy. Free, no sign-up, nothing leaves your device.",
+  "h1": "Remove metadata from a photo",
+  "heroText": "Before a photo goes to a client, a marketplace or a public feed, decide what it should reveal. This page loads the same editor already set for removal: it reads the EXIF, IPTC and XMP fields your photo carries, clears the ones you select, and writes a clean copy you download. The work runs in your browser, the free editor takes a single file with no sign-up, and you can read the downloaded file back to confirm what is gone.",
+  "ctas": [
+    {
+      "label": "Remove metadata now",
+      "href": "/remove-metadata/",
+      "primary": true
+    },
+    {
+      "label": "See what a photo reveals first",
+      "href": "/exif-viewer/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The remover",
+      "body": "Same editor, preset for removal. Drop the photo in, review what it carries, select what to clear, download.",
+      "steps": [
+        {
+          "title": "Drop the photo in",
+          "body": "The editor lists every field it finds, grouped the same way as on the [home page](/), so a GPS coordinate never hides between copyright lines."
+        },
+        {
+          "title": "Select what to clear",
+          "body": "Remove everything, or pick groups and single fields. A photo you sell keeps its copyright fields while its location data goes; a family snapshot can lose everything."
+        },
+        {
+          "title": "Download the clean copy",
+          "body": "The remover writes a new file in the original format. Before you publish it, it reads that downloaded file back and shows which fields remain."
+        }
+      ]
+    },
+    {
+      "id": "what-gets-removed",
+      "title": "What gets removed",
+      "body": "Three standards carry most of what a photo leaks. Here is what each holds, and who can read it. The [field index](/fields/) lists them one by one.",
+      "items": [
+        {
+          "title": "EXIF",
+          "body": "The camera record: camera model, lens, serial numbers in some models, exposure settings, timestamps, and GPS coordinates. This is the group that identifies where and with what a photo was made."
+        },
+        {
+          "title": "IPTC and XMP",
+          "body": "Caption, keywords, creator, credit line, licence and editing history. Newsrooms and image libraries read these; so can anyone you send the file to."
+        },
+        {
+          "title": "Editing traces",
+          "body": "The software field records which applications opened and saved the file, and XMP history can log every processing step. Removal takes the whole trail out with the file."
+        }
+      ]
+    },
+    {
+      "id": "gps-and-location",
+      "title": "GPS and location, the quiet leak",
+      "body": "A phone photo usually carries coordinates precise enough to place the shot on a street. Anyone with the file can map them in seconds, no technical skill needed.",
+      "items": [
+        {
+          "title": "What coordinates expose",
+          "body": "Street-level position for every photo taken with location on: your home, your client's address, a child's school. Marketplace listings and social uploads have both shown this leak in practice."
+        },
+        {
+          "title": "Some platforms strip it for you",
+          "body": "Facebook, Instagram and Twitter remove location data on upload, but they are not a policy: email, cloud links and direct file transfer pass the coordinates through untouched. Removing them before sending is the only step you control."
+        },
+        {
+          "title": "Check before and after",
+          "body": "[ExifTool's GPS tag reference](https://exiftool.org/TagNames/GPS.html) documents the coordinate fields a photo can carry, and the [EXIF viewer](/exif-viewer/) on this site reads them back from the cleaned file so you can confirm the location data is gone."
+        }
+      ]
+    },
+    {
+      "id": "originals-untouched",
+      "title": "Your original stays untouched",
+      "body": "The remover never edits the file you picked. Every cleared field lives in a new downloaded copy, so if a removal went too far, the untouched original is still on your device. Archive the original with its full metadata for your own records, and send the clean copy out."
+    },
+    {
+      "id": "formats-and-limits",
+      "title": "Formats and limits",
+      "body": "The free remover handles one photo at a time and keeps the original format. For shoots of many files, the paid plan runs batches with a saved preset so every file gets the same clearing rules.",
+      "table": {
+        "caption": "What the remover clears, by format",
+        "columns": [
+          "Format",
+          "Fields cleared",
+          "Original preserved"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "JPEG",
+              "EXIF, IPTC, XMP — selected or all",
+              "yes, as a separate download"
+            ],
+            "status": "working",
+            "recordKey": "rm-jpeg",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "HEIC",
+              "EXIF, IPTC, XMP — selected or all",
+              "yes, as a separate download"
+            ],
+            "status": "working",
+            "recordKey": "rm-heic",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "PNG",
+              "EXIF, IPTC, XMP — selected or all",
+              "yes, as a separate download"
+            ],
+            "status": "working",
+            "recordKey": "rm-png",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "WebP / TIFF",
+              "EXIF, IPTC, XMP — selected or all",
+              "yes, as a separate download"
+            ],
+            "status": "working",
+            "recordKey": "rm-webp-tiff",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Removal questions",
+      "body": "The things visitors check before they send a file out."
+    },
+    {
+      "id": "get-started",
+      "title": "Clean a photo now",
+      "body": "One drop, one download, and the file says only what you let it say. The remover is at the top of this page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does removing metadata change image quality?",
+      "answer": "No. The remover rewrites the metadata containers inside the file and leaves the image data alone. Pixels, resolution and compression stay as they were, and the file keeps its original format."
+    },
+    {
+      "question": "Do I still need this if Instagram strips metadata?",
+      "answer": "Yes, whenever the photo travels any other way. Large social platforms commonly drop location fields on upload, but email, direct messages, cloud links and buyer files pass metadata through. Strip it before sending and the route stops mattering."
+    },
+    {
+      "question": "Can I remove metadata from a whole shoot at once?",
+      "answer": "Not on the free tier, which clears one photo per session. The paid plan runs batches of files with a saved preset and returns a before/after report. Details are on the pricing page."
+    },
+    {
+      "question": "How do I verify the metadata is really gone?",
+      "answer": "The remover reads the downloaded file back and shows what remains. For a second opinion outside this site, the open-source ExifTool command prints every field a file carries."
+    },
+    {
+      "question": "Does removal also erase the Content Credentials history?",
+      "answer": "It can. C2PA provenance data records where an image came from, and clearing metadata takes that record with it. Where the history matters, remove only the privacy fields and keep the provenance ones."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Metadata Editor — photo metadata remover",
+        "url": "https://meta-data-editor.app/remove-metadata/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Free single-photo metadata removal, no account required"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does removing metadata change image quality?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The remover rewrites the metadata containers inside the file and leaves the image data alone. Pixels, resolution and compression stay as they were."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I still need this if Instagram strips metadata?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, whenever the photo travels any other way. Email, direct messages, cloud links and buyer files pass metadata through; strip it before sending and the route stops mattering."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I remove metadata from a whole shoot at once?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not on the free tier, which clears one photo per session. The paid plan runs batches of files with a saved preset and returns a before/after report."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I verify the metadata is really gone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The remover reads the downloaded file back and shows what remains. For a second opinion, the open-source ExifTool command prints every field a file carries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does removal also erase the Content Credentials history?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It can. C2PA provenance data records where an image came from, and clearing metadata takes that record with it. Where the history matters, remove only the privacy fields."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

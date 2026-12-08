@@ -1,123 +1,34 @@
 {
   "title": "Terms of Use — Metadata Editor",
-  "description": "The terms for using Metadata Editor: what the tool does and does not do to a photo, what you may edit, who owns the file, and how paid plans and liability work.",
-  "h1": "Terms of use for editing and removing photo metadata",
-  "heroText": "These terms cover the edits Metadata Editor makes on your behalf and the limits that come with them. Using the tool means accepting them, so read the parts that apply to you: free use, a paid plan, or a batch you output for a client.",
-  "ctas": [
-    {
-      "label": "Open the metadata editor",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "description": "The terms that govern use of Metadata Editor: tool provided as is, your responsibility for the files you edit, and how paid plans are billed.",
+  "h1": "Terms of Use",
+  "heroText": "These terms govern your use of Metadata Editor. By using the site you accept them.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-the-service-does",
-      "title": "What the service does",
-      "body": "The editor reads the EXIF, IPTC and XMP blocks of a JPEG, PNG, WebP, TIFF, HEIC or AVIF file and returns the same format with only the segments of your checked fields rewritten.",
-      "items": [
-        {
-          "title": "Verification is a reading, not a guarantee",
-          "body": "The before/after table marks a result verified when every cleared field is absent from the exported bytes and every edited field holds its new value. It cannot see what another app does to the file afterwards."
-        },
-        {
-          "title": "Formats outside the list",
-          "body": "Files the editor cannot parse, including many RAW formats and the video and audio containers that carry [ID3 tags](/metadata-standards/), are declined rather than half-edited."
-        },
-        {
-          "title": "Your own backup",
-          "body": "Download the edited file and keep the original if you need it. We hold no copy to restore you from."
-        }
-      ]
+      "id": "using-the-tool",
+      "title": "Using the tool",
+      "body": "The tool is provided as is, without a warranty of any particular result. You are responsible for the files you edit and for having the right to edit them. Removing an entry from a file does not change who owns the work in it."
     },
     {
-      "id": "acceptable-use",
-      "title": "What you may edit",
-      "body": "You may remove or change metadata in photos you own or are authorized to handle, such as your own work or a client deliverable you were hired to prepare.",
-      "items": [
-        {
-          "title": "Keep elsewhere what the law needs",
-          "body": "A copyright notice, licence terms or a provenance record may have to survive your delivery. Removing them is your decision, made where you have the right to make it. Rewriting a [copyright notice](/metadata-standards/) to name someone other than the holder is not permitted."
-        },
-        {
-          "title": "No false authorship",
-          "body": "Do not use the editor to attribute a photo to a person or organization that did not make it, and do not use it to hide that an image was altered where a platform or buyer requires content credentials."
-        },
-        {
-          "title": "No unlawful use",
-          "body": "The tool may not be used to hide evidence of a crime, to misrepresent a document you present as certified, or to break the rules of a platform you upload to."
-        }
-      ]
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Paid plans add larger batch limits and are billed as shown on [pricing](/pricing/), with the refund terms stated on the [refund policy](/refund-policy/) page. A subscription can be cancelled at any time and stays active to the end of the paid period."
     },
     {
-      "id": "plans-and-payment",
-      "title": "Plans, payment and cancellation",
-      "body": "The editor is free for one photo at a time. Paid plans add larger batches, monthly runs, saved presets and report exports; the [pricing page](/pricing/) lists every allowance by plan.",
-      "items": [
-        {
-          "title": "Charging",
-          "body": "A subscription renews each month at the price shown at checkout until cancelled. Processing is handled by the checkout named on the pricing page."
-        },
-        {
-          "title": "Cancelling and refunds",
-          "body": "Cancelling and refunds follow the [refund and cancellation policy](/refund-policy/), which is part of these terms. You manage or cancel a subscription yourself from the Manage or cancel link on the [pricing page](/pricing/), which opens Waffo's billing portal for the account you paid with."
-        },
-        {
-          "title": "Changing plans",
-          "body": "A change takes effect with the subscription you hold, and the allowance of the new plan starts with the next billing period."
-        }
-      ]
-    },
-    {
-      "id": "ownership-liability",
-      "title": "Ownership, availability and liability",
-      "body": "You own your images and the metadata written in them; editing them here transfers no rights to us. We claim no licence over the files you process.",
-      "items": [
-        {
-          "title": "Availability",
-          "body": "We aim to keep the site available but promise no uninterrupted service. Editing that runs in the browser continues while parts of the site that need a server are down."
-        },
-        {
-          "title": "Liability",
-          "body": "To the extent the law allows, we are not liable for indirect loss from a metadata edit, including a file shared with information you chose to keep. Nothing here limits liability that cannot be limited."
-        },
-        {
-          "title": "Changes to these terms",
-          "body": "Terms are updated when the tool, the plans or the law change, and the current version stands on this page. Continued use after a change accepts it."
-        }
-      ]
-    },
-    {
-      "id": "affiliation",
-      "title": "An independent site",
-      "body": "Metadata Editor is an independent tool run by its owner. It is not affiliated with, endorsed by or sponsored by any camera maker, photo application or standards body, and the brands named in [our guide to the standards](/metadata-standards/) appear only to describe formats a photo can carry."
-    }
-  ],
-  "faq": [
-    {
-      "question": "Does editing metadata transfer rights to Metadata Editor?",
-      "answer": "No. You keep every right in your images and the fields written in them. We take no licence and keep no copy of the file, because the editing happens in your browser."
-    },
-    {
-      "question": "Who is responsible for metadata I chose to keep?",
-      "answer": "You are. The editor removes only what you check, so a camera model, a [date taken](/metadata-standards/) or a document property left unticked stays in the file you share."
-    },
-    {
-      "question": "Do these terms change how a disputed charge is handled?",
-      "answer": "Charges follow the [refund and cancellation policy](/refund-policy/), which is part of these terms. That policy states when a refund is available and how to ask for one."
+      "id": "independence-and-liability",
+      "title": "Independence and liability",
+      "body": "Metadata Editor is an independent site run by its owner. It is not affiliated with camera makers, photo platforms or other metadata tools, and no brand named on this site endorses it. To the extent the law allows, the owner is not liable for losses that follow from use of the tool."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Use — Metadata Editor",
-    "url": "https://meta-data-editor.app/terms/",
-    "inLanguage": "en",
+    "name": "Terms of Use",
     "publisher": {
       "@type": "Organization",
       "name": "Metadata Editor",
       "url": "https://meta-data-editor.app/"
-    },
-    "dateModified": "2026-12-04"
+    }
   }
 }

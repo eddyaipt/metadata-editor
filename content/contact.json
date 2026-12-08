@@ -1,120 +1,52 @@
 {
-  "title": "Contact Metadata Editor: support, billing and privacy requests",
-  "description": "Write to Metadata Editor about a wrong result, a missing feature, billing, or deleting your data. What to include so a message can be acted on.",
+  "title": "Contact Metadata Editor",
+  "description": "Write to the owner of Metadata Editor through the message form: a result that looks wrong, a missing field, a billing question, or a privacy request.",
   "h1": "Contact Metadata Editor",
-  "heroText": "Write through the form on this page; the message is kept for the person who runs Metadata Editor and answered there. Say which photo, which field and which result you expected, and the reply can be specific.",
-  "ctas": [
-    {
-      "label": "Go to the tool",
-      "href": "/",
-      "primary": false
-    }
-  ],
+  "heroText": "The form below goes straight to the owner of this independent site. Tell us what you need in a sentence or two; a reply comes to the address you leave in the form. Everything the site does happens in your browser, so most tool questions are answered fastest on the tool pages themselves.",
+  "ctas": [],
   "sections": [
     {
-      "id": "wrong-result",
-      "title": "Wrong result",
-      "body": "A photo that still shows a location after you cleared it, or a download that will not open in an app, is a bug worth fixing quickly. Send what a reader needs to reproduce it: the format (JPEG, PNG, WebP, TIFF, HEIC or AVIF), the field you checked, the value that came out and what you expected, plus which app refused the download.",
+      "id": "what-to-write",
+      "title": "What visitors write about",
+      "body": "Pick the kind of message below and include the details listed with it, so the answer can be specific.",
       "items": [
         {
-          "title": "A photo you can share",
-          "body": "A copy with no private content helps, because it can be read the same way your original was. Never send a file you are not allowed to share."
-        }
-      ]
-    },
-    {
-      "id": "missing-feature",
-      "title": "Missing feature",
-      "body": "Tell us what you tried and where it stopped: the file type, the app that wrote it, and the field you wanted to see or clear. A note on the job it blocks is enough; you do not need to work out how it would be built. Messages about a format the tool does not read shape what gets built next.",
-      "items": [
-        {
-          "title": "What counts as a missing format",
-          "body": "A photo the tool refuses to open, or a field that exists in the file but never appears in the list. Name the app that wrote it."
-        }
-      ]
-    },
-    {
-      "id": "billing",
-      "title": "Billing",
-      "body": "Billing questions go through the same form: a charge you did not expect, an invoice, a plan change, or a refund request. The [pricing page](/pricing/) shows what each plan includes, and the [refund and cancellation policy](/refund-policy/) states the window. Say the email address used at checkout, the plan name (Pro or Studio) and the date of the charge.",
-      "items": [
-        {
-          "title": "For a refund",
-          "body": "Say which billing period the request covers, so the right charge is matched."
-        }
-      ]
-    },
-    {
-      "id": "privacy",
-      "title": "Privacy",
-      "body": "Photos are read in your browser and never uploaded, so there is no photo copy to delete on this side. What can be deleted is the account. The [privacy policy](/privacy/) sets out what a paid plan stores. Write from the account's email address with delete in the subject; billing records the law requires are kept, everything else is removed.",
-      "items": [
-        {
-          "title": "Deleting reports",
-          "body": "Report exports are generated in your browser and downloaded there, so no copy of a report is held on the site."
-        }
-      ]
-    },
-    {
-      "id": "cannot-help",
-      "title": "Cannot help",
-      "body": "Some questions belong elsewhere, and saying so saves you a wait.",
-      "items": [
-        {
-          "title": "Recovering a damaged photo",
-          "body": "If the image data inside a file is corrupt, clearing metadata will not repair it. A file-repair tool is the right place to start."
+          "title": "A result that looks wrong",
+          "body": "Say which field you read or changed, what the file type was, and what you expected to see. A screenshot link helps but is not required."
         },
         {
-          "title": "Reading metadata from a video or an MP3 file",
-          "body": "Video containers and ID3 tags in MP3 files are outside what this tool reads; only photo formats are supported. The [metadata standards page](/metadata-standards/) explains what sits in other file types and why."
+          "title": "A missing field or format",
+          "body": "Name the field you need and the file type it comes from. The tool reads EXIF, IPTC and XMP from photos today; requests shape what is added next."
         },
         {
-          "title": "Official help from a camera maker",
-          "body": "Questions about a camera model's settings or a manufacturer's app go to that manufacturer. Metadata Editor is independent and not affiliated with any camera brand."
+          "title": "A paid plan or billing question",
+          "body": "Include the plan name, the date of the charge and the email on the account. Plan limits and prices are listed on [pricing](/pricing/); refunds follow the refund policy."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you asked to have deleted and how you used the site. What the site keeps at all is described on the [privacy policy](/privacy/) page."
         }
       ]
     },
     {
-      "id": "reply",
-      "title": "Reply",
-      "body": "One message, one subject, and the details above are enough. Keep it short: a few sentences beat a long report, and the person reading it can ask for more."
+      "id": "response-time",
+      "title": "When to expect an answer",
+      "body": "The owner reads every message personally and usually replies within a few business days. Messages about a wrong result take longer only when a sample file is needed to reproduce it."
+    },
+    {
+      "id": "not-covered",
+      "title": "What this site cannot help with",
+      "body": "Three things fall outside what the site can do, said once here. The site cannot recover metadata that was already stripped from a file before it reached you, because the data no longer exists in that file. It cannot remove metadata from files you do not own or have the right to edit, and it does not take part in copyright disputes or give legal advice."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ContactPage",
-        "@id": "https://meta-data-editor.app/contact/#webpage",
-        "name": "Contact Metadata Editor",
-        "url": "https://meta-data-editor.app/contact/",
-        "description": "Write to Metadata Editor about a wrong result, a missing feature, billing, or deleting your data.",
-        "isPartOf": {
-          "@type": "WebSite",
-          "@id": "https://meta-data-editor.app/#website",
-          "name": "Metadata Editor",
-          "url": "https://meta-data-editor.app/"
-        },
-        "inLanguage": "en"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://meta-data-editor.app/contact/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Metadata Editor",
-            "item": "https://meta-data-editor.app/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Contact",
-            "item": "https://meta-data-editor.app/contact/"
-          }
-        ]
-      }
-    ]
+    "@type": "ContactPage",
+    "name": "Contact Metadata Editor",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Metadata Editor",
+      "url": "https://meta-data-editor.app/"
+    }
   }
 }

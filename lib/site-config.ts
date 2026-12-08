@@ -199,14 +199,8 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
-  /** Public analytics identifiers (owner-accounts.md), never secrets; rendered on production only. */
-  analyticsTags?: {
-    plausible?: { src?: string; domain?: string };
-    cloudflare?: string | { token?: string };
-    ga4?: string;
-    clarity?: string;
-    gtm?: string;
-  };
+  /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
+  googleSiteVerification?: string | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

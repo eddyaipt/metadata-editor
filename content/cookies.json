@@ -1,108 +1,34 @@
 {
-  "title": "Cookies — What Metadata Editor Stores in Your Browser",
-  "description": "The short list of what Metadata Editor stores on your device: a session for sign-in, a plan choice, and the editor's working state. No advertising cookies.",
-  "h1": "Cookies and local storage at Metadata Editor",
-  "heroText": "Most of what Metadata Editor needs lives in the page while it runs and disappears when you close the tab. A small amount is kept on your device so a sign-in, a plan choice or a half-finished edit survives a refresh. This page names each item.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    },
-    {
-      "label": "Contact us about your data",
-      "href": "/contact/",
-      "primary": false
-    }
-  ],
+  "title": "Cookie Policy — Metadata Editor",
+  "description": "What Metadata Editor sets in your browser: essential cookies only, no advertising or tracking cookies, and how to control them.",
+  "h1": "Cookie Policy",
+  "heroText": "This page lists the cookies Metadata Editor sets and the ones it does not.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored on your device",
-      "body": "These four items are the whole list. None of them carries your image, and none is used to follow you to other sites. First comes the session cookie, which only signed-in use needs; the other three are optional.",
-      "items": [
-        {
-          "title": "Session cookie",
-          "body": "A sign-in token so the site knows which account is open. It lasts until you sign out or the session expires, and only signed-in use needs it."
-        },
-        {
-          "title": "Plan preference",
-          "body": "Which billing period you last viewed on the pricing page. It lasts a few months and is optional."
-        },
-        {
-          "title": "Editor working state",
-          "body": "The field list of the photo you have open, kept for the tab so a refresh does not lose your selection. It is not written to a cookie and not sent anywhere."
-        },
-        {
-          "title": "Offer notice dismissal",
-          "body": "That you closed the notice about how the site's plans work. The cookie lasts until you clear it and is optional. There is no launch offer or intro price."
-        },
-        {
-          "title": "Removing them",
-          "body": "Clearing site data in your browser removes all four. You keep using the tool; you simply sign in again."
-        }
-      ]
+      "id": "what-we-set",
+      "title": "What the site sets",
+      "body": "The site sets only essential cookies: a short-lived session entry that keeps the site working during your visit and, after sign-in, keeps you logged in. Nothing on this site tracks you across other sites."
     },
     {
-      "id": "what-is-not-stored",
-      "title": "What is not set",
-      "body": "There are no advertising cookies, no cross-site identifiers and no third-party scripts that build a profile of you.",
-      "items": [
-        {
-          "title": "No analytics cookie",
-          "body": "Page views are not tracked with a cookie. A server log line records the address a page was served to, not what you did inside the editor."
-        },
-        {
-          "title": "Payment pages",
-          "body": "Checkout opens on Waffo's own pages, and Waffo sets its cookies there under its own policy. We set none on your card details."
-        },
-        {
-          "title": "Your photos",
-          "body": "The [metadata you read and rewrite](/) never enters a cookie or local storage: the file stays in the tab's memory."
-        }
-      ]
+      "id": "checkout-cookies",
+      "title": "Cookies during checkout",
+      "body": "If you start a checkout for a paid plan, the payment provider sets its own cookies to process the payment securely. Those cookies are governed by the provider's own policy, not this one."
     },
     {
-      "id": "control",
-      "title": "Your choice",
-      "body": "A browser that blocks non-essential items still lets you read and download a photo, because the editor needs no cookie for that.",
-      "items": [
-        {
-          "title": "If you block the session cookie",
-          "body": "Sign-in stops working and paid allowances cannot be counted. Free single-photo editing is unaffected."
-        },
-        {
-          "title": "Ask us",
-          "body": "A question about a stored item, or a request to delete your account data, goes through the [contact form](/contact/), which reaches the owner."
-        }
-      ]
-    }
-  ],
-  "faq": [
-    {
-      "question": "Do you use cookies to track me across other websites?",
-      "answer": "No. Nothing this site sets is read by another site, and no advertising or profiling script is loaded. The four items listed above are the complete list."
-    },
-    {
-      "question": "Does clearing cookies delete the photo I was editing?",
-      "answer": "It closes the session and forgets your selections; keep the original file and load it again. A download you already made stays on your disk, not in the browser."
-    },
-    {
-      "question": "Are there cookies on the checkout page?",
-      "answer": "Checkout runs on Waffo's pages under Waffo's own cookie policy. Those cookies are set while you pay and are not ours to change or read."
+      "id": "managing-cookies",
+      "title": "Controlling cookies",
+      "body": "Your browser can block or delete cookies at any time; blocking the essential ones may break sign-in. Questions about this page go through the [contact form](/contact/), and the [privacy policy](/privacy/) covers the data itself."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookies — What Metadata Editor Stores in Your Browser",
-    "url": "https://meta-data-editor.app/cookies/",
-    "inLanguage": "en",
+    "name": "Cookie Policy",
     "publisher": {
       "@type": "Organization",
       "name": "Metadata Editor",
       "url": "https://meta-data-editor.app/"
-    },
-    "dateModified": "2026-12-04"
+    }
   }
 }

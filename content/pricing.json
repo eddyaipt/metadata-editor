@@ -1,105 +1,65 @@
 {
-  "title": "Metadata Editor pricing: free single photo, Pro and Studio",
-  "description": "Metadata Editor is free for one photo at a time. Pro and Studio add batch runs, saved presets and report exports for photographers and studios.",
+  "title": "Metadata Editor pricing — Pro and Studio plans",
+  "description": "Metadata Editor pricing: edit photo metadata free in your browser, or go Pro at $2.99/mo and Studio at $6.99/mo for bigger batches, presets and report exports.",
   "h1": "Metadata Editor pricing",
-  "heroText": "One photo at a time is free and needs no account. The plans are for people who clean whole shoots: batch runs and report exports on a paid plan, billed monthly or yearly.",
+  "heroText": "The editor runs free in your browser, with no account and nothing uploaded. The Pro and Studio plans are for people who edit metadata at volume: bigger batches, saved presets you can reuse, and report exports that document what changed.",
   "ctas": [
     {
-      "label": "Start with one free photo",
+      "label": "Edit metadata free",
       "href": "/",
-      "primary": true
+      "primary": false
+    },
+    {
+      "label": "Get Pro — $2.99/mo",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio — $6.99/mo",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Three ways in: the free single photo, Pro for a photographer finishing one shoot at a time, Studio for a studio clearing several shoots a week. Each paid plan is billed monthly or yearly, the yearly price being ten months' worth.",
+      "title": "Two paid plans, billed monthly",
+      "body": "Both plans add the same four things — bigger batches, more batch runs, saved presets and report exports — and differ only in how much of each you get. Start on Pro; move to Studio when your batches outgrow it. Not ready to pay? Open the [editor](/) and work free.",
       "items": [
         {
-          "title": "Free — try one photo",
-          "body": "One photo at a time, in your browser, with no account. Clearing the location, the camera model, the date taken and the copyright notice from a single file costs nothing."
+          "title": "Free — the whole editor, $0",
+          "body": "Edit and remove metadata in your browser at no cost, with no account and nothing uploaded. No batches, presets or report exports: volume work is what the paid plans add."
         },
         {
-          "title": "Pro — for a photographer finishing one shoot at a time",
-          "body": "$2.99 a month, billed monthly, or $29 a year. A shoot of a few hundred frames takes ten batch runs, and 10 saved presets hold the fields you clear on every job, so a contract shoot is cleared and re-read before you send it."
+          "title": "Pro — for regular solo work",
+          "body": "$2.99 a month. 25 files per batch, 30 batch runs per month, 10 saved presets, 30 report exports per month."
         },
         {
-          "title": "Studio — for a team clearing several shoots a week",
-          "body": "$6.99 a month, billed monthly, or $69 a year. Ten shoots of two hundred frames still leave half the monthly runs for rework. 50 saved presets let each photographer in a studio keep their own clear list."
+          "title": "Studio — for teams and heavy batches",
+          "body": "$6.99 a month. 200 files per batch, 200 batch runs per month, 50 saved presets, 200 report exports per month."
         }
       ],
-      "table": {
-        "caption": "What each plan costs and how it is billed",
-        "columns": [
-          "Plan",
-          "Price",
-          "Billing"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Free",
-              "$0",
-              "no account, no card"
-            ],
-            "status": "working",
-            "recordKey": "free",
-            "observedAt": "2026-12-06T00:00:00.000Z"
-          },
-          {
-            "cells": [
-              "Pro, monthly",
-              "$2.99",
-              "every month"
-            ],
-            "status": "working",
-            "recordKey": "pro-monthly",
-            "observedAt": "2026-12-06T00:00:00.000Z"
-          },
-          {
-            "cells": [
-              "Pro, yearly",
-              "$29",
-              "every year"
-            ],
-            "status": "working",
-            "recordKey": "pro-annual",
-            "observedAt": "2026-12-06T00:00:00.000Z"
-          },
-          {
-            "cells": [
-              "Studio, monthly",
-              "$6.99",
-              "every month"
-            ],
-            "status": "working",
-            "recordKey": "studio-monthly",
-            "observedAt": "2026-12-06T00:00:00.000Z"
-          },
-          {
-            "cells": [
-              "Studio, yearly",
-              "$69",
-              "every year"
-            ],
-            "status": "working",
-            "recordKey": "studio-annual",
-            "observedAt": "2026-12-06T00:00:00.000Z"
-          }
-        ],
-        "lastCheckedAt": "2026-12-06T00:00:00.000Z"
+      "image": {
+        "src": "/images/desk-daylight.png",
+        "alt": "A freelancer working at a laptop in daylight",
+        "credit": "Michael Burrows via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/female-freelancer-sitting-at-table-and-working-on-laptop-7147695/"
       }
     },
     {
       "id": "comparison",
-      "title": "What separates the plans",
-      "body": "One row per limit that differs.",
+      "title": "What each plan includes",
+      "body": "Every number below is a monthly allowance on a monthly billing cycle.",
       "table": {
-        "caption": "Limits by plan",
+        "caption": "Plan limits side by side",
         "columns": [
-          "Limit",
-          "Free",
+          "Included",
           "Pro",
           "Studio"
         ],
@@ -107,122 +67,87 @@
           {
             "cells": [
               "Files per batch",
-              "1",
               "25",
               "200"
-            ],
-            "status": "working",
-            "recordKey": "files-per-batch",
-            "observedAt": "2026-12-06T00:00:00.000Z"
+            ]
           },
           {
             "cells": [
               "Batch runs per month",
-              "—",
               "30",
               "200"
-            ],
-            "status": "working",
-            "recordKey": "batch-runs-per-month",
-            "observedAt": "2026-12-06T00:00:00.000Z"
+            ]
           },
           {
             "cells": [
               "Saved presets",
-              "—",
               "10",
               "50"
-            ],
-            "status": "working",
-            "recordKey": "saved-presets",
-            "observedAt": "2026-12-06T00:00:00.000Z"
+            ]
           },
           {
             "cells": [
               "Report exports per month",
-              "—",
               "30",
               "200"
-            ],
-            "status": "working",
-            "recordKey": "report-exports-per-month",
-            "observedAt": "2026-12-06T00:00:00.000Z"
+            ]
+          },
+          {
+            "cells": [
+              "Price",
+              "$2.99/mo",
+              "$6.99/mo"
+            ]
           }
         ],
-        "lastCheckedAt": "2026-12-06T00:00:00.000Z"
+        "lastCheckedAt": "2026-12-03"
       }
     },
     {
       "id": "faq",
-      "title": "Billing, cancelling and refunds",
-      "body": "Short answers to the money questions; the [refund and cancellation policy](/refund-policy/) covers a request already made."
+      "title": "Billing questions",
+      "body": "How the plans bill, cancel and refund. The terms page carries the full legal text; the refund policy page carries the refund rules in full."
     }
   ],
   "faq": [
     {
-      "question": "How is a paid plan billed?",
-      "answer": "Pro is $2.99 a month or $29 a year, and Studio is $6.99 a month or $69 a year, each billed until cancelled. The yearly price is ten months' worth: about $2.42 a month on Pro and $5.75 a month on Studio."
+      "question": "Do you offer refunds?",
+      "answer": "Refunds follow the [refund policy](/refund-policy/) published on this site. If a charge went through in error or the plan did not do what you needed, write to us through the [contact page](/contact/) and we will sort it out against that policy."
     },
     {
-      "question": "How do I cancel a paid plan?",
-      "answer": "Use the Manage or cancel link on the [pricing page](/pricing/): sign in with the account you paid with and Waffo's billing portal opens, where you cancel in one step. The plan stays active for the rest of the period you paid for, and the free single-photo tool carries on working afterwards without an account."
+      "question": "Who do I ask before paying?",
+      "answer": "If you are unsure which plan fits your workload, tell us through the [contact page](/contact/) how many files you handle per batch and per month, and we will point you at the right plan — Pro for regular solo work, Studio for heavy batches."
     },
     {
-      "question": "What does the refund policy say?",
-      "answer": "Refunds for a paid plan are covered by the [refund and cancellation policy](/refund-policy/). It states the window and how to ask, and a request goes through the form on the [contact page](/contact/)."
+      "question": "How does billing work?",
+      "answer": "Pro costs $2.99 a month and Studio costs $6.99 a month, both billed monthly by card through Stripe. Your plan's allowances reset at the start of each billing cycle, and you can change plans whenever your batch sizes change."
     },
     {
-      "question": "Is there an offer on the first month?",
-      "answer": "No. Pro is $2.99 a month and Studio is $6.99 a month, billed monthly, from the first charge, with the same limits either way, and no intro price to watch for."
+      "question": "Can I cancel my plan?",
+      "answer": "Yes, at any time. Cancelling stops future charges, and your plan stays active until the end of the period you have already paid for. Your saved presets stay available while the plan is active."
+    },
+    {
+      "question": "What stays free?",
+      "answer": "Editing and removing metadata in the browser stays free with no account: open the editor, change the fields you pick, and download the result. The paid plans exist for volume work — large batches, reusable presets and exportable reports."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "@id": "https://meta-data-editor.app/pricing/#product",
+        "@type": "WebPage",
+        "@id": "https://meta-data-editor.app/pricing/#page",
+        "url": "https://meta-data-editor.app/pricing/",
+        "name": "Metadata Editor pricing",
+        "publisher": {
+          "@id": "https://meta-data-editor.app/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://meta-data-editor.app/#org",
         "name": "Metadata Editor",
-        "description": "Edit or remove EXIF, IPTC and XMP metadata from photos in the browser. Free for one photo at a time; Pro and Studio add batch runs, saved presets and report exports.",
-        "brand": {
-          "@type": "Organization",
-          "@id": "https://meta-data-editor.app/#organization",
-          "name": "Metadata Editor"
-        },
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Free",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "url": "https://meta-data-editor.app/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro monthly",
-            "price": "2.99",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "url": "https://meta-data-editor.app/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "29",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "url": "https://meta-data-editor.app/pricing/"
-          },
-          {
-            "@type": "Offer",
-            "name": "Studio yearly",
-            "price": "69",
-            "priceCurrency": "USD",
-            "availability": "https://schema.org/InStock",
-            "url": "https://meta-data-editor.app/pricing/"
-          }
-        ]
+        "url": "https://meta-data-editor.app/"
       },
       {
         "@type": "FAQPage",
@@ -230,18 +155,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I cancel a paid plan?",
+            "name": "How does billing work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Use the Manage or cancel link on the pricing page: sign in with the account you paid with and Waffo's billing portal opens. The plan stays active for the rest of the period you paid for, and the free single-photo tool carries on working afterwards."
+              "text": "Pro costs $2.99 a month and Studio costs $6.99 a month, both billed monthly by card through Stripe. Your plan's allowances reset at the start of each billing cycle."
             }
           },
           {
             "@type": "Question",
-            "name": "What does the refund policy say?",
+            "name": "Can I cancel my plan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Refunds for a paid plan are covered by the refund and cancellation policy. It states the window and how to ask."
+              "text": "Yes, at any time. Cancelling stops future charges, and your plan stays active until the end of the period you have already paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you offer refunds?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds follow the refund policy published on this site. If a charge went through in error, write to us through the contact page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What stays free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Editing and removing metadata in the browser stays free with no account. The paid plans exist for volume work — large batches, reusable presets and exportable reports."
             }
           }
         ]

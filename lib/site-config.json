@@ -1,377 +1,574 @@
 {
-  "title": "Metadata Editor — Edit or Remove Photo Metadata in Your Browser",
-  "description": "See every EXIF, IPTC and XMP field a photo carries, clear the ones that reveal your location, camera or time, and download the file in its original format.",
+  "title": "Metadata Editor — edit photo metadata in your browser",
+  "description": "Edit or remove EXIF, IPTC and XMP on a photo in your browser. The file never uploads. Download a copy that keeps only the fields you chose.",
   "brandName": "Metadata Editor",
   "domain": "meta-data-editor.app",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Metadata Editor — Remove Photo Metadata Free",
-      "description": "Free metadata editor for JPEG, PNG, WebP, TIFF, HEIC and AVIF: see every EXIF, IPTC, XMP and C2PA field, clear or change what you choose, then check the download.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Editor",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:3838ae33ddb1704b8cd7feea0ae6a066308d432ebac3cb89e08cd6a498d2eba3",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-06"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Metadata Editor pricing: free single photo, Pro and Studio",
-      "description": "Metadata Editor is free for one photo at a time. Pro and Studio add batch runs, saved presets and report exports for photographers and studios.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "9af244309eaa883b02cb45fb70b3a630933a7cf57a48b4e06b29286a8394dda5",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:fa8f9c9d535744e5a6090cae85a6fa454a60c5fb716ea1412dc6fb1bacc23bc5",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-04"
-    },
-    {
-      "path": "/metadata-standards/",
-      "contentKey": "metadata-standards",
-      "title": "EXIF vs IPTC vs XMP: which photo metadata holds what",
-      "description": "EXIF records the camera and GPS, IPTC the caption and rights, XMP can hold both, and C2PA Content Credentials sign the edit history. Compare all four.",
-      "index": true,
-      "canonical": "/metadata-standards/",
-      "navLabel": "Metadata standards",
-      "role": "article",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/metadata-standards/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "5dd88158293846054c879748432fad1c2db7987cb3389fa09d60579ad70fd787",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:7d0e10c221fa0fab11a4f9fc20962d319c3a72342975670c7deff60a3f90f7b9",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-04"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Metadata Editor: support, billing and privacy requests",
-      "description": "Write to Metadata Editor about a wrong result, a missing feature, billing, or deleting your data. What to include so a message can be acted on.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "592e5ee5a29fc3d0740a60ad881e361d1de43e6ef373268dc2328a65684ed640",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:5ba8c9ffb56a56f33efd4677a251850a52d30682bda76524c3deb0fac7f01cb8",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-04"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — Metadata Editor",
-      "description": "How Metadata Editor handles your files, your metadata and your account. Photo metadata is read and rewritten in your browser; only your account and billing reach us.",
-      "index": true,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:5828cfa174ae05ad10f89c3511ee796143696843ca14d52335da08809c50dc3f",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-04"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use — Metadata Editor",
-      "description": "The terms for using Metadata Editor: what the tool does and does not do to a photo, what you may edit, who owns the file, and how paid plans and liability work.",
-      "index": true,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:838a16c5befb4d2daa37b9a544a0ab6a947b1f048ed8602bdfdd8a9d699dcdcf",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-04"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookies — What Metadata Editor Stores in Your Browser",
-      "description": "The short list of what Metadata Editor stores on your device: a session for sign-in, a plan choice, and the editor's working state. No advertising cookies.",
-      "index": true,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:cd5e039376d5b79f8890fcc0fa2bff417a69cb650e5928961498dc4b84f649e5",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-04"
-    },
-    {
-      "path": "/refund-policy/",
-      "contentKey": "refund-policy",
-      "title": "Refund and Cancellation Policy — Metadata Editor",
-      "description": "How to cancel a Metadata Editor plan and when a refund is available: the window, the conditions, one-time packs and how to request the money back.",
-      "index": true,
-      "canonical": "/refund-policy/",
-      "navLabel": "Refund policy",
-      "role": "legal",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:f656c2e44594053f57f678994a13e2c86bd8dbc264e4ba75e329bcc17e7802f5",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-04"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Metadata Editor — Edit EXIF, IPTC & XMP Photo Metadata Online",
+    "description": "Edit or remove photo metadata in your browser. Read EXIF, IPTC and XMP, change the fields you pick, then download the file. Free, no sign-up, nothing uploaded.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Editor",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:e69d18332c5be5c2ef7782a0a70ad085e82176cae4308d2da33aa73b8f0ac4c6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/remove-metadata/",
+    "contentKey": "remove-metadata",
+    "title": "Remove Metadata from a Photo — Strip EXIF, GPS & XMP",
+    "description": "Clear EXIF, GPS location, camera model and more from a photo in your browser, then download a clean copy. Free, no sign-up, nothing leaves your device.",
+    "index": true,
+    "canonical": "/remove-metadata/",
+    "navLabel": "Remove metadata",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/remove-metadata/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f646e7bd0a3df3ee14adda590c2bb1539059dbd90e44280a9c17a12468208830",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b5c184fc1746cce733f1e5a87a0b5b03c2d323211d826a7aee4a8b721c75dd3a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/exif-viewer/",
+    "contentKey": "exif-viewer",
+    "title": "EXIF Viewer — Read Photo EXIF Data Online",
+    "description": "Read the EXIF data a photo carries — date taken, camera, GPS and more — in your browser. View IPTC and XMP fields free, with nothing uploaded.",
+    "index": true,
+    "canonical": "/exif-viewer/",
+    "navLabel": "EXIF viewer",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/exif-viewer/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e1d3e8b9d17b76a9fa9858042f9a79ad5affc2fc6f938d1556acbf1011034bbd",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:23f639b9e441c4e0e9015c50e7c83cb03a6fd2b84245fd4e06e6c337eec68a78",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Metadata Editor pricing — Pro and Studio plans",
+    "description": "Metadata Editor pricing: edit photo metadata free in your browser, or go Pro at $2.99/mo and Studio at $6.99/mo for bigger batches, presets and report exports.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "820cef2b96020810d09c788f1c5ded8c6db0922d35171e0b7369631326a7520d",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:cf8e636f5741fa3fa19bc37d9c378369c2a5ea69bb67b990c8304404110caa1e",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/metadata-standards/",
+    "contentKey": "metadata-standards",
+    "title": "EXIF vs IPTC vs XMP, and C2PA — Metadata Editor",
+    "description": "EXIF, IPTC, XMP and C2PA in plain words: what each photo metadata standard stores, who writes it, and when to edit it or remove it before sharing.",
+    "index": true,
+    "canonical": "/metadata-standards/",
+    "navLabel": "Standards",
+    "role": "guide",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/metadata-standards/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "258a1b24e053663517e6e68a1d7529d8d2a8f05627eebdf4f069ce841205afef",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:e578e1475f6f4db1be581ee3a263b2be8bc1e63c253946b87c24eec07d4c065c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Metadata Editor",
+    "description": "Write to the owner of Metadata Editor through the message form: a result that looks wrong, a missing field, a billing question, or a privacy request.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "e7b794f31d33bd8276606da00b126da4df14339f75a9162503ce0225991fe2c3",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:f9b86636f0456414b9c04138e20e1b5fda5f4353f72784106646531005b5fe25",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Metadata Editor",
+    "description": "How Metadata Editor handles your data: photos are processed in your browser and never uploaded, and the site keeps only form messages and account data.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "51d22bc7ce43f98470f95cb608281ce6f89d77a55a4d63546aa35aa457342738",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b3e2f103faa3d9ada85610fad12b81f9e33f6252050c46c44f03e695a88d4588",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use — Metadata Editor",
+    "description": "The terms that govern use of Metadata Editor: tool provided as is, your responsibility for the files you edit, and how paid plans are billed.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "a10cf3dedf0298abd8b669ae742f55d96d19e24824978a683225590945966396",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b14a43de37fcbd0b3a35088939b9dee628245b514f6cda7e4d2f6654f4ab5e38",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Metadata Editor",
+    "description": "What Metadata Editor sets in your browser: essential cookies only, no advertising or tracking cookies, and how to control them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "909618bcfa38652192da93599018d0a1593b4471629c30959e2f2985caa09555",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:740eb9940af79668a8da9d89398cfa3350078112fb89220c6d2c2d94b4751b03",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund policy — Metadata Editor",
+    "description": "Metadata Editor's refund policy: what a paid plan covers, how to ask for a refund, and how quickly we reply.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "20fd2df09e8cc2ddde6ba9754ff69e197d5fbbacf4520614e5ff29ad23f6645a",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:90cf4dee156d53bbc3e44bea5f83f43ce028dac46df211e80a6114c85d3557f4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-08"
+  }
+],
   "nav": [
-    {
-      "label": "Editor",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "Metadata standards",
-      "href": "/metadata-standards/"
-    }
-  ],
-  "navGroups": [],
+  {
+    "label": "Editor",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Remove metadata",
+        "href": "/remove-metadata/"
+      },
+      {
+        "label": "EXIF viewer",
+        "href": "/exif-viewer/"
+      },
+      {
+        "label": "Standards",
+        "href": "/metadata-standards/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#edeeea",
-    "surface": "#ffffff",
-    "text": "#161a18",
-    "accent": "#ce1a10",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#12191c",
+  "surface": "#1c262a",
+  "text": "#eaf0f2",
+  "accent": "#d91a3c",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One 1200px container with one left edge: every page opens wi",
-    "navigationModel": "Short header: mark and wordmark at the left, four links grou",
-    "heroComposition": "Headline left across seven columns, the lede under it at 62c",
-    "radiusFamily": "2px on cards, controls and the stamp; only the progress bar",
-    "buttonGeometry": "Rectangular, 44px tall, 20px side padding, 2px radius. Exact",
-    "surfaceTreatment": "White sheet on print-grey ground, one tone step, no resting",
-    "backgroundTexture": "None: the ground is one flat cool grey. The only marks on th",
-    "dataDisplay": "Field rows read tick, tag name in mono at 13px, value; a gro",
-    "iconLanguage": "Almost none: the square tick box, a 1.5px padlock in the lab",
-    "sectionSequence": [
-      "tool-the-specimen-card-full-width",
-      "about-this-tool-why-the-work-happens-on-the-device-with-the-desk-photograph",
-      "fields-by-group-the-three-groups-with-the-street-photograph",
-      "formats-and-limits-the-format-table-with-the-contact-sheet-photograph",
-      "faq-the-six-questions",
-      "closing-action-back-to-tool",
-      "footer"
-    ],
-    "density": "compact",
-    "motion": "subtle",
-    "motionMotifs": [
-      "the red strike draws across a value in 180ms when a row is t",
-      "the receipt's stamp settles from 1.06 to 1 at -6 degrees in",
-      "the reading bar advances once and never backwards, beside th"
-    ],
-    "typeScale": 1.3,
-    "headingWeight": 500,
-    "headingCase": "none",
-    "contentMeasure": 68,
-    "maxWidth": 1200,
-    "colors": {
-      "background": "#edeeea",
-      "surface": "#ffffff",
-      "text": "#161a18",
-      "accent": "#ce1a10",
-      "secondary": "#22312e",
-      "gradient": {
-        "angle": 195,
-        "from": "#e9d5d0",
-        "to": "#e4aea9"
-      },
-      "font": "'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif",
-      "headingFont": "'Newsreader', Georgia, 'Times New Roman', serif"
+  "layoutArchetype": "one container wide on every page: a short headline row, the",
+  "navigationModel": "header with the wordmark left, the four tool links grouped c",
+  "heroComposition": "display headline and one lede left, a small bounded photo pa",
+  "radiusFamily": "drafted, not bubbly: 10px cards, 8px controls",
+  "buttonGeometry": "one solid red primary at 48px with 8px corners; quiet action",
+  "surfaceTreatment": "panels are one tone step above the ink ground, hairline bord",
+  "backgroundTexture": "none — the ground is one committed ink field; the red strike",
+  "dataDisplay": "field manifests: mono tag code, old value struck through in",
+  "iconLanguage": "no icon set: field rows, format chips and the red bar carry",
+  "sectionSequence": [
+    "tool",
+    "about-this-tool",
+    "fields-by-group",
+    "formats-and-limits",
+    "faq",
+    "get-started"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "manifest rows enter in place when the read-back lands (opaci",
+    "the primary button's label says the stage running now while",
+    "a cleared field's red strike bar draws across the old value"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 78,
+  "maxWidth": 1160,
+  "colors": {
+    "background": "#12191c",
+    "surface": "#1c262a",
+    "text": "#eaf0f2",
+    "accent": "#d91a3c",
+    "secondary": "#7fb6de",
+    "gradient": {
+      "angle": 195,
+      "from": "#2a1920",
+      "to": "#4e1926"
     },
-    "variantDefaults": {
-      "hero": "statement band: headline left, one lede at 62ch, one specime",
-      "tool": "specimen sheet: red label strip, a two-column field area of",
-      "cards": "facts as heading plus one sentence on the container's grid,",
-      "faq": "question in the display face at 1.25rem, answer at 68ch, sep"
-    },
-    "aestheticDirection": "contact-sheet register: a cool photographic grey ground, ink",
-    "customDialect": {
-      "space": {
-        "related": 0.9,
-        "group": 1,
-        "section": 1.15
-      },
-      "displayFloorBoost": 1.1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.6,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Remove or edit photo metadata before you send it",
-      "lede": "See the location, camera, date and credit a photo carries, tick what must not travel with it, then read the file you get back."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Gantari','Segoe UI',sans-serif",
+    "headingFont": "'Gabarito','Avenir Next','Segoe UI',sans-serif"
   },
+  "variantDefaults": {
+    "hero": "left-aligned display headline, one lede sentence, no eyebrow",
+    "tool": "one bounded card on the ink ground: drop zone, format chips,",
+    "faq": "question as heading, one-paragraph answer"
+  },
+  "aestheticDirection": "redaction sheet",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Every photo tells on itself.",
+    "lede": "Read, change or clear the fields your photo carries, and download it in its original format — nothing leaves your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "variant": "three plain steps in one short paragraph each, no numbering",
+                "source": "tool"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "small bounded 3:2 panel of the listing photo, palette-desatu",
+                "source": "hero"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "tool",
+            "variant": "one bounded card: dashed drop zone with Choose-a-photo butto",
+            "span": 12,
+            "capability": "photo-metadata-editor"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "three labelled items set as running text with their titles a",
+                "source": "about-this-tool"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "daylight desk photo, rounded 10px, captioned under",
+                "source": "about-this-tool"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "three tone-step panels, no icons, each headed by its group n",
+                "source": "fields-by-group"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "media",
+                "variant": "contact-sheet photo, tall crop with a red strike bar motif i",
+                "source": "fields-by-group"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "table",
+            "variant": "full-width manifest table, mono format column, mobile collap",
+            "source": "formats-and-limits",
+            "span": 12,
+            "mobilePresentation": "cards"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "faq",
+                "variant": "question as heading, one-paragraph answer, plus marker",
+                "source": "faq"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "flatbed-scan photo beside the closing block",
+                "source": "get-started"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "one closing line and one red button that scrolls to the edit",
+        "source": "get-started",
+        "label": "Start with your own photo"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/remove-metadata/": {
     "root": {
       "type": "shell",
       "children": [
         {
           "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "statement band: h1 across seven columns at display size, the",
-          "emphasis": "lead",
-          "motion": "the print settles in from 6px below over 320ms; text does no"
-        },
-        {
-          "type": "group",
-          "variant": "the specimen card, full width: red label strip, a two-column",
-          "children": [
-            {
-              "type": "tool",
-              "label": "Stage 1 — open the photo and list its fields",
-              "capability": "photo-metadata-read"
-            },
-            {
-              "type": "tool",
-              "label": "Stage 2 — tick to clear, overtype to rewrite",
-              "capability": "photo-metadata-rewrite"
-            },
-            {
-              "type": "tool",
-              "label": "Stage 3 — re-read the download",
-              "capability": "photo-metadata-verify"
-            }
-          ]
         },
         {
           "type": "row",
@@ -381,85 +578,72 @@
               "span": 7,
               "children": [
                 {
-                  "type": "cards",
-                  "variant": "two facts across, heading and one sentence each, no icon til",
-                  "source": "about-this-tool"
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "tool"
                 }
               ]
             },
             {
-              "type": "aside",
+              "type": "group",
               "span": 5,
               "children": [
                 {
-                  "type": "media",
-                  "source": "about-this-tool"
+                  "type": "tool",
+                  "variant": "the same editor card preset for removal: manifest rows carry",
+                  "capability": "photo-metadata-editor"
                 }
               ]
             }
           ]
         },
         {
-          "type": "row",
+          "type": "group",
+          "span": 7,
           "children": [
             {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "three groups stated as what they expose, not as which standa",
-                  "source": "fields-by-group"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "source": "fields-by-group"
-                }
-              ]
+              "type": "prose",
+              "source": "gps-and-location"
             }
           ]
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "table",
-                  "source": "formats-and-limits",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "source": "formats-and-limits"
-                }
-              ]
-            }
-          ]
+          "type": "media",
+          "variant": "street photo as the coordinates' face, captioned",
+          "source": "gps-and-location",
+          "span": 5
+        },
+        {
+          "type": "cards",
+          "variant": "three tone-step panels",
+          "source": "what-gets-removed",
+          "span": 12
+        },
+        {
+          "type": "table",
+          "variant": "manifest table, mobile row cards",
+          "source": "formats-and-limits",
+          "span": 12,
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "prose",
+          "source": "originals-untouched",
+          "span": 12
         },
         {
           "type": "faq",
-          "variant": "question and answer set as one reading column at 68ch, quest",
-          "source": "faq"
+          "source": "faq",
+          "span": 12
         },
         {
           "type": "actions",
-          "variant": "closing line: one sentence and one underlined action back to",
-          "label": "Clear a photo's fields now"
+          "source": "get-started",
+          "label": "Clean a photo now",
+          "span": 12
         },
         {
           "type": "footer"
@@ -467,1003 +651,1220 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short statement: h1 and one sentence, no picture"
-          },
-          {
-            "type": "group",
-            "variant": "three plan columns side by side with the monthly/yearly togg",
-            "children": [
-              {
-                "type": "cards",
-                "source": "plans"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "table",
-                    "source": "plans",
-                    "mobilePresentation": "cards"
-                  },
-                  {
-                    "type": "table",
-                    "source": "comparison",
-                    "mobilePresentation": "cards"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "plans"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "label": "Start with one free photo"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/metadata-standards/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "long-read opening: h1 across nine columns, the lead paragrap"
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "prose",
-                "source": "answer"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "prose",
-                "source": "exif"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "prose",
-                "source": "iptc"
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "xmp"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "check"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "prose",
-                "source": "c2pa"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "children": [
-              {
-                "type": "prose",
-                "source": "check"
-              }
-            ]
-          },
-          {
-            "type": "actions",
-            "label": "See your photo's fields in Metadata Editor"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "short statement with the message form reachable from the fir"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "wrong-result"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "missing-feature"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "billing"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "privacy"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "cannot-help"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "sticky": true,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "reply"
-                  },
-                  {
-                    "type": "actions",
-                    "label": "Send the message"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/exif-viewer/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "source": "tool"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "the editor card in read-only preset: manifest rows show valu",
+                  "capability": "photo-metadata-editor"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-exif-holds",
+          "span": 12
+        },
+        {
+          "type": "cards",
+          "variant": "three tone-step panels",
+          "source": "fields-by-group",
+          "span": 12
+        },
+        {
+          "type": "faq",
+          "source": "faq",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "three tier cards side by side, Pro highlighted with the red",
+          "source": "plans",
+          "span": 12
+        },
+        {
+          "type": "table",
+          "variant": "one comparison table, mobile row cards",
+          "source": "comparison",
+          "span": 12,
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/metadata-standards/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column with the page index as a quiet aside",
+          "source": "answer",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "exif",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "iptc",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "xmp",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "c2pa",
+          "span": 12
+        },
+        {
+          "type": "faq",
+          "source": "faq",
+          "span": 12
+        },
+        {
+          "type": "actions",
+          "variant": "one link into the editor",
+          "label": "Edit your photo now",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "form",
+          "variant": "the working message form with its sent status line",
+          "span": 7,
+          "capability": "contact-message",
+          "children": [
+            {
+              "type": "input",
+              "label": "Your email",
+              "name": "email",
+              "required": true,
+              "inputType": "email"
+            },
+            {
+              "type": "textarea",
+              "label": "What happened",
+              "name": "message",
+              "required": true
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "what-to-write",
+          "span": 5
+        },
+        {
+          "type": "media",
+          "variant": "typing photo beside the form guidance",
+          "source": "what-to-write",
+          "span": 5
+        },
+        {
+          "type": "prose",
+          "source": "response-time",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "not-covered",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "files-in-your-browser",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "what-we-store",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "changes-and-contact",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "using-the-tool",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "paid-plans",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "independence-and-liability",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-set",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "checkout-cookies",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "managing-cookies",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "what-plans-cover",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "when-we-refund",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "what-to-include",
+          "span": 12
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works",
+          "span": 12
+        },
+        {
+          "type": "prose",
+          "source": "what-refunds-do-not-cover",
+          "span": 12
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "photo-metadata-read",
-      "title": "Read a photo's metadata into three groups",
-      "jtbd": "Read the EXIF, IPTC and XMP blocks of a JPEG, PNG, WebP, TIFF, HEIC or AVIF photo and list every field found with its value, grouped as privacy, rights or provenance.",
-      "inputs": [
-        {
-          "id": "photo",
-          "kind": "file",
-          "label": "Photo to read",
-          "required": true,
-          "typical": {
-            "kind": "photo",
-            "profile": "a 12 MP phone JPEG of a listing photo, 3-6 MB"
-          }
+  {
+    "id": "photo-metadata-editor",
+    "title": "Photo metadata editor",
+    "jtbd": "Read EXIF, IPTC and XMP from a photo in the browser, change or remove the fields the visitor selects, write the same container back, and show a before/after read from the downloaded bytes.",
+    "inputs": [
+      {
+        "id": "photo",
+        "kind": "file",
+        "label": "Choose a photo",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a 12 MP phone JPEG, 3-6 MB"
         }
-      ],
-      "output": {
-        "label": "Every field the photo carries, grouped as privacy, rights and provenance",
-        "description": "A file-facts strip (name, format, bytes, pixel dimensions) above three group bands; each row shows the tag name, its value and a tick box [data-field-tick], and the panel root [data-tool] carries data"
-      },
-      "acceptance": [
-        {
-          "id": "reads-an-uploaded-png",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "PNG"
-            },
-            {
-              "kind": "contains",
-              "value": "Privacy"
-            }
-          ],
-          "actions": [
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "marked",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "PNG"
-            }
-          ],
-          "files": {
-            "photo": {
-              "name": "one-pixel.png",
-              "mimeType": "image/png",
-              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-            }
-          }
-        },
-        {
-          "id": "sample-photo-lists-gps",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "Try the sample photo"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "marked",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "GPS"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Rights"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The photo is read in the visitor's tab by the page's own parsers; no byte of it is sent anywhere and the page states this on its label strip."
-    },
-    {
-      "id": "photo-metadata-rewrite",
-      "title": "Rewrite only the segments that hold the ticked fields",
-      "jtbd": "Rewrite only the segments that hold the checked fields — clearing a field removes it, editing a field replaces its value — and return the same format with every byte outside those segments unchanged.",
-      "inputs": [
-        {
-          "id": "photo",
-          "kind": "file",
-          "label": "Photo to rewrite",
-          "required": true,
-          "typical": {
-            "kind": "photo",
-            "profile": "a 12 MP phone JPEG of a listing photo, 3-6 MB"
-          }
-        }
-      ],
-      "output": {
-        "label": "The same photo in its original format, with the ticked fields gone and the edite",
-        "description": "One download action whose label carries the change count ('2 of 8 fields will be cleared'); the file keeps its format and every byte outside the rewritten segments. Rows that will change are marked [d"
-      },
-      "acceptance": [
-        {
-          "id": "rewrite-returns-the-same-format",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "PNG"
-            }
-          ],
-          "actions": [
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "marked",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "PNG"
-            }
-          ],
-          "files": {
-            "photo": {
-              "name": "one-pixel.png",
-              "mimeType": "image/png",
-              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-            }
-          }
-        },
-        {
-          "id": "clears-one-ticked-field",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "Try the sample photo"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "marked",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "click",
-              "target": "[data-field-tick]",
-              "nth": [
-                0
-              ]
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "will be cleared"
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "removed"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The rewrite happens on the bytes held in the tab; the original file on disk is never modified and nothing is uploaded."
-    },
-    {
-      "id": "photo-metadata-verify",
-      "title": "Re-read the download and show it field by field",
-      "jtbd": "After download, re-read the exported bytes and show a field-by-field before/after table, marking the result verified only when every cleared field is absent and every edited field holds its new value.",
-      "inputs": [
-        {
-          "id": "photo",
-          "kind": "file",
-          "label": "Photo whose export is checked",
-          "required": true,
-          "typical": {
-            "kind": "photo",
-            "profile": "a 12 MP phone JPEG of a listing photo, 3-6 MB"
-          }
-        }
-      ],
-      "output": {
-        "label": "A before/after table read back from the downloaded bytes, with the result marked",
-        "description": "The receipt [data-tool-output] shows the exported file name, its byte size, one row per changed field (before → after), the word Verified only when every cleared field is absent and every edited field"
-      },
-      "acceptance": [
-        {
-          "id": "receipt-reads-the-uploaded-file",
-          "given": {},
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "actions": [
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "marked",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "bytes"
-            }
-          ],
-          "files": {
-            "photo": {
-              "name": "one-pixel.png",
-              "mimeType": "image/png",
-              "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
-            }
-          }
-        },
-        {
-          "id": "receipt-says-verified",
-          "given": {},
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "Try the sample photo"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "marked",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "click",
-              "target": "[data-field-tick]",
-              "nth": [
-                0
-              ]
-            },
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "Verified"
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "bytes"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The check reads the bytes the browser just produced, in the tab; the table is built from that read, not from a promise about the edit."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Read the EXIF, IPTC and XMP blocks of a JPEG, PNG, WebP, TIFF, HEIC or AVIF photo and list every field found with its value, grouped as privacy, rights or provenance.",
-      "Rewrite only the segments that hold the checked fields — clearing a field removes it, editing a field replaces its value — and return the same format with every byte outside those segments unchanged.",
-      "After download, re-read the exported bytes and show a field-by-field before/after table, marking the result verified only when every cleared field is absent and every edited field holds its new value."
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
+    "output": {
+      "label": "Edited photo and a before/after manifest",
+      "description": "The original container rewritten with the visitor's changes, downloadable in its original format, plus a field-by-field old → new list read back out of the downloaded bytes."
+    },
+    "acceptance": [
+      {
+        "id": "add-copyright",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "photo",
+            "fixture": "image-png"
+          },
+          {
+            "do": "click",
+            "target": "[data-add-field]"
+          },
+          {
+            "do": "type",
+            "target": "[data-field-value='Copyright']",
+            "text": "© 2026 QA"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "assert-text",
+            "target": "[data-tool-output]",
+            "contains": "Copyright"
+          },
+          {
+            "do": "download",
+            "target": "Download edited photo",
+            "minBytes": 1000,
+            "type": "image/png"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "sample-photo.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABwCAIAAABRk9G9AAAAFklEQVR4nO3BAQ0AAADCoPdMbQ8HFAAAAPQaLQAAAQAD0QAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "clear-and-download",
+        "given": {},
+        "expect": [],
+        "actions": [
+          {
+            "do": "upload",
+            "target": "photo",
+            "fixture": "image-png"
+          },
+          {
+            "do": "click",
+            "target": "[data-remove-all]"
+          },
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "download",
+            "target": "Download edited photo",
+            "minBytes": 1000,
+            "type": "image/png"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "sample-photo.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAEAAAABwCAIAAABRk9G9AAAAFklEQVR4nO3BAQ0AAADCoPdMbQ8HFAAAAPQaLQAAAQAD0QAAAABJRU5ErkJggg=="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The photo is opened, edited and written entirely in the visitor's browser tab; no upload request exists at any step."
   },
+  {
+    "id": "contact-message",
+    "title": "Message the owner",
+    "jtbd": "Send the visitor's message and reply-to address from the contact form to the site owner, and confirm on the page that it was sent.",
+    "inputs": [
+      {
+        "id": "email",
+        "kind": "text",
+        "label": "Your email",
+        "placeholder": "you@example.com",
+        "required": true
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "What happened",
+        "placeholder": "Tell us what went wrong or what you need",
+        "required": true,
+        "multiline": true
+      }
+    ],
+    "output": {
+      "label": "Confirmation the message was sent",
+      "description": "A status line on the contact page confirming the message reached the owner."
+    },
+    "acceptance": [
+      {
+        "id": "send-ok",
+        "given": {
+          "email": "reader@example.com",
+          "message": "A field came back wrong after editing."
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ]
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "Only the message text and reply address are stored, so the owner can answer; photos are never part of a contact message."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"toolPromises":["Read EXIF, IPTC and XMP from a photo in the browser, change or remove the fields the visitor selects, write the same container back, and show a before/after read from the downloaded bytes."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "c7a03af229df4ba2464dd841769c5ef3512400fbd5a43b71b0552cba6db3b24c",
   "assetPlan": [
-    {
-      "path": "/images/hero-listing-photo.png",
-      "subject": "A person photographing an orange handbag on a white table for an online listing",
-      "purpose": "",
-      "alt": "A person aims a camera at an orange handbag set on a white table, framing it for a listing photo.",
-      "source": "https://images.pexels.com/photos/5717973/pexels-photo-5717973.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-woman-in-white-long-sleeve-shirt-5717973/",
-      "license": "pexels-license",
-      "attribution": "kaboompics via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "",
-      "shape": "square-cornered 4:3 print",
-      "caption": "Taken on a kitchen table minutes before the listing goes up; the file still records the street and the minute."
-    },
-    {
-      "path": "/images/gps-street.png",
-      "subject": "A quiet residential street of two-storey houses under a clear sky",
-      "purpose": "",
-      "alt": "A residential street of two-storey houses with tidy front gardens under a clear blue sky.",
-      "source": "https://images.pexels.com/photos/19443316/pexels-photo-19443316.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/houses-along-empty-street-19443316/",
-      "license": "pexels-license",
-      "attribution": "David Brown via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "fields-by-group",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "",
-      "shape": "square-cornered 3:2 print",
-      "caption": "Coordinates in a phone photo resolve to a street like this one, not to a dot on a map."
-    },
-    {
-      "path": "/images/batch-contact-sheet.png",
-      "subject": "Film strips and a contact sheet hanging from a wire under red light",
-      "purpose": "",
-      "alt": "Film strips and a contact sheet hang from a wire with pegs, lit red against a dark background.",
-      "source": "https://images.pexels.com/photos/7206568/pexels-photo-7206568.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/printed-photograph-hanging-on-the-clothesline-7206568/",
-      "license": "pexels-license",
-      "attribution": "Tima Miroshnichenko via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "formats-and-limits",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "",
-      "shape": "square-cornered 4:5 print",
-      "caption": "A contact sheet is the print a photographer marks up; here the marks land on fields."
-    },
-    {
-      "path": "/images/desk-daylight.png",
-      "subject": "A person typing on a laptop that shows a grid of photos, at a bright desk",
-      "purpose": "",
-      "alt": "A person types on a laptop showing a grid of photographs, a book and a mug beside it in daylight.",
-      "source": "https://images.pexels.com/photos/7147695/pexels-photo-7147695.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/female-freelancer-sitting-at-table-and-working-on-laptop-7147695/",
-      "license": "pexels-license",
-      "attribution": "Michael Burrows via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "about-this-tool",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "",
-      "shape": "square-cornered 3:2 print",
-      "caption": "The reader, the writer and the file all stay on this machine."
-    },
-    {
-      "path": "/images/flatbed-scan.png",
-      "subject": "A person lifting the lid of a flatbed scanner beside prints and a mug",
-      "purpose": "",
-      "alt": "A person in a white shirt lifts the lid of a flatbed scanner, prints and a mug on the desk.",
-      "source": "https://images.pexels.com/photos/7014408/pexels-photo-7014408.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-preparing-paper-for-printing-photos-7014408/",
-      "license": "pexels-license",
-      "attribution": "George Milton via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "plans",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "",
-      "shape": "square-cornered 3:2 print",
-      "caption": "A shoot of scans is the kind of set a batch run clears in one pass."
-    },
-    {
-      "path": "/images/typing-message.png",
-      "subject": "Two hands typing on a laptop, black and white, the screen bright and blank",
-      "purpose": "",
-      "alt": "Two hands type on a laptop keyboard in black and white, the screen a bright blank.",
-      "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
-      "license": "pexels-license",
-      "attribution": "Christina Morillo via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/metadata-standards/",
-      "sectionId": "check",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "",
-      "shape": "square-cornered 4:3 print",
-      "caption": "The field list is read back from the file itself, not from a promise."
-    },
-    {
-      "path": "/images/entities/jpeg.svg",
-      "subject": "JPEG",
-      "purpose": "",
-      "alt": "JPEG",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "jpeg",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/png.svg",
-      "subject": "PNG",
-      "purpose": "",
-      "alt": "PNG",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "png",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/webp.svg",
-      "subject": "WebP",
-      "purpose": "",
-      "alt": "WebP",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "webp",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/tiff.svg",
-      "subject": "TIFF",
-      "purpose": "",
-      "alt": "TIFF",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "tiff",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/heic.svg",
-      "subject": "HEIC",
-      "purpose": "",
-      "alt": "HEIC",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "heic",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/avif.svg",
-      "subject": "AVIF",
-      "purpose": "",
-      "alt": "AVIF",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "avif",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pro.svg",
-      "subject": "Pro",
-      "purpose": "",
-      "alt": "Pro",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pro",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pro-2.svg",
-      "subject": "Pro",
-      "purpose": "",
-      "alt": "Pro",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pro-2",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/studio.svg",
-      "subject": "Studio",
-      "purpose": "",
-      "alt": "Studio",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "studio",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/studio-2.svg",
-      "subject": "Studio",
-      "purpose": "",
-      "alt": "Studio",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "studio-2",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/files-per-batch.svg",
-      "subject": "Files per batch",
-      "purpose": "",
-      "alt": "Files per batch",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "files-per-batch",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/batch-runs-per-month.svg",
-      "subject": "Batch runs per month",
-      "purpose": "",
-      "alt": "Batch runs per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "batch-runs-per-month",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/saved-presets.svg",
-      "subject": "Saved presets",
-      "purpose": "",
-      "alt": "Saved presets",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "saved-presets",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/report-exports-per-month.svg",
-      "subject": "Report exports per month",
-      "purpose": "",
-      "alt": "Report exports per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "report-exports-per-month",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--paper:#EDEEEA;--sheet:#FFFFFF;--ink:#161A18;--muted:#5A625E;--red:#CE1A10;--red-hover:#B3160C;--red-press:#8F1109;--red-wash:#FBEDEB;--edge:#8E958F;--edge-soft:#D3D6D2;--deep:#22312E;--on-deep:#EDEEEA;--dim-fill:#E2E3DF;--dim-ink:#4A504C;--r:2px;--r-pill:999px;--s1:6px;--s2:12px;--s3:20px;--s4:32px;--s5:56px;--s6:88px;--container:1200px;--measure:68ch;--ease:cubic-bezier(.3,0,.2,1);--dur:.18s;--display:'Newsreader',Georgia,'Times New Roman',serif;--body:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace}\n*,*::before,*::after{box-sizing:border-box}\nhtml{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.55;-webkit-text-size-adjust:100%}\nbody{margin:0;font-variant-numeric:tabular-nums;text-rendering:optimizeLegibility}\n.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\nh1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.015em;text-wrap:balance;margin:0}\nh1{font-size:clamp(2.15rem,3.5vw,3.25rem);line-height:1.06}\nh2{font-size:clamp(1.5rem,2.1vw,1.95rem);line-height:1.15}\nh3{font-size:1.1rem;line-height:1.25}\np,li{text-wrap:pretty}\n.prose{max-width:var(--measure)}\np{margin:0 0 var(--s2)}\na{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}\na:hover{color:var(--red)}\n:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:var(--r)}\n::selection{background:var(--red);color:#fff}\n.site-header{padding-block:12px;background:var(--paper)}\n.site-header .container{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap}\n.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:600;text-decoration:none}\n.brand svg{width:28px;height:28px;display:block}\n.nav-links{display:flex;gap:2px;list-style:none;margin:0;padding:0}\n.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--r);text-decoration:none;color:var(--muted)}\n.nav-links a:hover{color:var(--ink);background:var(--sheet)}\n.nav-links a[aria-current=page]{color:var(--ink)}\n.header-action{margin-left:auto}\n.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:var(--r);font:inherit;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease)}\n.btn--primary{background:var(--red);color:#fff}\n.btn--primary:hover{background:var(--red-hover)}\n.btn--primary:active{background:var(--red-press)}\n.btn--primary[aria-disabled=true],.btn--primary:disabled{background:var(--dim-fill);color:var(--dim-ink);cursor:not-allowed}\n.btn--outline{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--edge)}\n.btn--outline:hover{background:var(--sheet);box-shadow:inset 0 0 0 2px var(--ink)}\n.btn--outline:active{background:var(--paper);box-shadow:inset 0 0 0 2px var(--ink)}\n.btn--quiet{background:none;border:0;padding:0 4px;min-height:44px;color:var(--ink);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}\n.btn--quiet:hover{color:var(--red)}\n.specimen{background:var(--sheet);border-radius:var(--r);overflow:hidden;margin-block:var(--s4) var(--s6)}\n.specimen-strip{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;background:var(--red);color:#fff;padding:10px 16px;font-size:14px}\n.specimen-strip .strip-facts{margin-left:auto;color:#fff}\n.specimen-body{padding:clamp(16px,2.4vw,24px)}\n.drop{display:grid;place-items:center;gap:10px;min-height:236px;padding:24px;border:2px dashed var(--edge);border-radius:var(--r);text-align:center;transition:border-color var(--dur) var(--ease),background-color var(--dur) var(--ease)}\n.drop:hover,.drop.is-over{border-color:var(--red);background:var(--red-wash)}\n.drop-title{font-family:var(--display);font-size:1.5rem;margin:0}\n.drop-sub{color:var(--muted);font-size:15px;margin:0}\n.field-group{padding:var(--s2) 0;border-top:1px solid var(--edge-soft)}\n.field-group:first-child{border-top:0;padding-top:0}\n.field-group-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 6px}\n.field-group-head b{font-family:var(--display);font-size:1.15rem;font-weight:500}\n.field-group-head span{color:var(--muted);font-size:14px}\n.field-row{display:grid;grid-template-columns:26px minmax(120px,190px) minmax(0,1fr);align-items:center;gap:12px;min-height:44px;padding:4px 6px;border-radius:var(--r)}\n.field-row:hover{background:var(--paper)}\n.field-row[data-changed=true]{background:var(--red-wash);box-shadow:inset 3px 0 0 var(--red)}\n.field-name{font-family:var(--mono);font-size:13px;color:var(--muted)}\n.field-value{font-size:15px}\n.field-value.is-struck{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--muted)}\n.tick{appearance:none;width:22px;height:22px;border:2px solid var(--edge);border-radius:3px;background:transparent;cursor:pointer}\n.tick:hover{border-color:var(--ink)}\n.tick:checked{background:var(--red);border-color:var(--red)}\n.specimen-foot{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;padding:14px clamp(16px,2.4vw,24px);border-top:1px solid var(--edge-soft)}\n.specimen-count{margin-right:auto;color:var(--muted);font-size:14px}\n.specimen-count strong{color:var(--ink)}\n.progress{height:6px;border-radius:var(--r-pill);background:var(--paper);overflow:hidden}\n.progress>i{display:block;height:100%;background:var(--red);transition:width var(--dur) var(--ease)}\n.receipt{background:var(--sheet)}\n.receipt-head{display:flex;gap:var(--s3);align-items:flex-start;flex-wrap:wrap}\n.stamp{margin-left:auto;transform:rotate(-6deg);border:3px solid var(--red);color:var(--red);border-radius:var(--r);padding:6px 12px;font-family:var(--display);font-size:1.05rem;letter-spacing:.04em}\n.diff{list-style:none;margin:var(--s2) 0 0;padding:0}\n.diff li{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:12px;padding:8px 6px;border-top:1px solid var(--edge-soft);font-size:15px}\n.diff .from{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--red)}\n.card-grid{display:grid;gap:var(--s3) 1fr}\nfigure.specimen-print{margin:0}\nfigure.specimen-print img{display:block;width:100%;height:auto;border:2px solid var(--sheet);background:var(--edge-soft)}\nfigcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:46ch}\ntable{border-collapse:collapse;width:100%;font-size:15px}\nth,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--edge-soft);vertical-align:top}\nth{font-family:var(--display);font-weight:500;font-size:1rem}\n.faq dt{font-family:var(--display);font-size:1.15rem;margin-top:var(--s3)}\n.faq dd{margin:6px 0 0;max-width:var(--measure);color:var(--ink)}\n.site-footer{background:var(--deep);color:var(--on-deep);margin-top:var(--s6);padding-block:var(--s5)}\n.site-footer a{color:var(--on-deep);text-decoration:none}\n.site-footer a:hover{text-decoration:underline}\n@media (max-width:900px){.field-row{grid-template-columns:26px minmax(0,1fr);gap:4px 10px;padding:8px 4px}.field-row .field-value{grid-column:2}.specimen-foot{position:sticky;bottom:0;background:var(--sheet)}.card-grid{grid-template-columns:1fr}}\n@media (max-width:430px){h1{font-size:2rem}.specimen-body{padding:14px}.drop{min-height:200px;padding:16px}.btn--primary{width:100%}.diff li{grid-template-columns:1fr}}\n@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}",
+  {
+    "path": "/images/hero-listing-photo.png",
+    "subject": "A woman in a white top photographs an orange handbag on a white table for an online listing",
+    "purpose": "",
+    "alt": "A person photographing a handbag on a table, preparing a marketplace listing",
+    "source": "https://images.pexels.com/photos/5717973/pexels-photo-5717973.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-woman-in-white-long-sleeve-shirt-5717973/",
+    "license": "pexels-license",
+    "attribution": "kaboompics via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "A small bounded 3:2 panel right of the headline, cropped to the hands and the object, sitting at one tone under the ink ground — never competing with the editor",
+    "caption": "The moment before the photo goes out: the listing shot that carries more fields than its seller knows."
+  },
+  {
+    "path": "/images/desk-daylight.png",
+    "subject": "Hands typing on a laptop at a daylight desk",
+    "purpose": "",
+    "alt": "A person working on a laptop at a bright desk in daylight",
+    "source": "https://images.pexels.com/photos/7147695/pexels-photo-7147695.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/female-freelancer-sitting-at-table-and-working-on-laptop-7147695/",
+    "license": "pexels-license",
+    "attribution": "Michael Burrows via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "about-this-tool",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded 10px panel beside the about prose, daylight warmth as the one warm note on the ink ground",
+    "caption": "The whole job runs at a desk like this one — the file is read and written on the device, not on a server."
+  },
+  {
+    "path": "/images/batch-contact-sheet.png",
+    "subject": "Red-lit photographic film strips and a contact sheet hung from a wire",
+    "purpose": "",
+    "alt": "Film strips and a contact sheet hanging red-lit in a darkroom",
+    "source": "https://images.pexels.com/photos/7206568/pexels-photo-7206568.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/printed-photograph-hanging-on-the-clothesline-7206568/",
+    "license": "pexels-license",
+    "attribution": "Tima Miroshnichenko via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "fields-by-group",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Tall crop with the red strike-bar motif in the frame margin; its reds anchor the accent",
+    "caption": "Every frame a roll produces carries a written record — the digital file's fields are the same habit, only hidden."
+  },
+  {
+    "path": "/images/flatbed-scan.png",
+    "subject": "A person opening a white flatbed scanner lid at a desk",
+    "purpose": "",
+    "alt": "A person opening a flatbed scanner at a tidy desk",
+    "source": "https://images.pexels.com/photos/7014408/pexels-photo-7014408.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-preparing-paper-for-printing-photos-7014408/",
+    "license": "pexels-license",
+    "attribution": "George Milton via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "get-started",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Quiet greys beside the closing action, rounded panel",
+    "caption": "Photos enter and leave the tool one file at a time, exactly as they came."
+  },
+  {
+    "path": "/images/gps-street.png",
+    "subject": "A residential street with two-story houses under a clear blue sky",
+    "purpose": "",
+    "alt": "A quiet residential street lined with houses",
+    "source": "https://images.pexels.com/photos/19443316/pexels-photo-19443316.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/houses-along-empty-street-19443316/",
+    "license": "pexels-license",
+    "attribution": "David Brown via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/remove-metadata/",
+    "sectionId": "gps-and-location",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "The blue-sky frame is the one wide-open colour on the removal page, captioned as the coordinates' face",
+    "caption": "GPS coordinates in a photo can point to a street like this one — no technical skill needed to map them."
+  },
+  {
+    "path": "/images/typing-message.png",
+    "subject": "Close view of two hands typing a message on a laptop",
+    "purpose": "",
+    "alt": "Hands typing a message on a laptop keyboard",
+    "source": "https://images.pexels.com/photos/1181644/pexels-photo-1181644.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/grayscale-photography-of-a-woman-working-in-front-of-laptop-1181644/",
+    "license": "pexels-license",
+    "attribution": "Christina Morillo via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "what-to-write",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Grayscale close-up matching the ink ground, beside the what-to-write guidance",
+    "caption": "One specific message — the format, the field, what you expected — gets answered fastest."
+  },
+  {
+    "path": "/images/entities/fmt-jpeg.svg",
+    "subject": "JPEG",
+    "purpose": "",
+    "alt": "JPEG",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-jpeg",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-heic.svg",
+    "subject": "HEIC",
+    "purpose": "",
+    "alt": "HEIC",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-heic",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-png.svg",
+    "subject": "PNG",
+    "purpose": "",
+    "alt": "PNG",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-png",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-webp.svg",
+    "subject": "WebP",
+    "purpose": "",
+    "alt": "WebP",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-webp",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fmt-tiff.svg",
+    "subject": "TIFF",
+    "purpose": "",
+    "alt": "TIFF",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fmt-tiff",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rm-jpeg.svg",
+    "subject": "JPEG",
+    "purpose": "",
+    "alt": "JPEG",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rm-jpeg",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rm-heic.svg",
+    "subject": "HEIC",
+    "purpose": "",
+    "alt": "HEIC",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rm-heic",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rm-png.svg",
+    "subject": "PNG",
+    "purpose": "",
+    "alt": "PNG",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rm-png",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rm-webp-tiff.svg",
+    "subject": "WebP / TIFF",
+    "purpose": "",
+    "alt": "WebP / TIFF",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rm-webp-tiff",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-date-taken.svg",
+    "subject": "Date taken",
+    "purpose": "",
+    "alt": "Date taken",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-date-taken",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-camera.svg",
+    "subject": "Camera",
+    "purpose": "",
+    "alt": "Camera",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-camera",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-lens.svg",
+    "subject": "Lens",
+    "purpose": "",
+    "alt": "Lens",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-lens",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-shutter-speed.svg",
+    "subject": "Shutter speed",
+    "purpose": "",
+    "alt": "Shutter speed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-shutter-speed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-aperture.svg",
+    "subject": "Aperture",
+    "purpose": "",
+    "alt": "Aperture",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-aperture",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-iso.svg",
+    "subject": "ISO",
+    "purpose": "",
+    "alt": "ISO",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-iso",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-gps.svg",
+    "subject": "GPS location",
+    "purpose": "",
+    "alt": "GPS location",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-gps",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-title.svg",
+    "subject": "Title",
+    "purpose": "",
+    "alt": "Title",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-title",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-caption.svg",
+    "subject": "Caption",
+    "purpose": "",
+    "alt": "Caption",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-caption",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-keywords.svg",
+    "subject": "Keywords",
+    "purpose": "",
+    "alt": "Keywords",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-keywords",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/field-copyright.svg",
+    "subject": "Copyright",
+    "purpose": "",
+    "alt": "Copyright",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "field-copyright",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/files-per-batch.svg",
+    "subject": "Files per batch",
+    "purpose": "",
+    "alt": "Files per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Files per batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/batch-runs-per-month.svg",
+    "subject": "Batch runs per month",
+    "purpose": "",
+    "alt": "Batch runs per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Batch runs per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-presets.svg",
+    "subject": "Saved presets",
+    "purpose": "",
+    "alt": "Saved presets",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saved presets",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/report-exports-per-month.svg",
+    "subject": "Report exports per month",
+    "purpose": "",
+    "alt": "Report exports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Report exports per month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/std-exif.svg",
+    "subject": "EXIF",
+    "purpose": "",
+    "alt": "EXIF",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "std-exif",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/std-iptc.svg",
+    "subject": "IPTC",
+    "purpose": "",
+    "alt": "IPTC",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "std-iptc",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/std-xmp.svg",
+    "subject": "XMP",
+    "purpose": "",
+    "alt": "XMP",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "std-xmp",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/std-c2pa.svg",
+    "subject": "C2PA",
+    "purpose": "",
+    "alt": "C2PA",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "std-c2pa",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#12191C;--surface:#1C262A;--surface-2:#242F34;--text:#EAF0F2;--text-quiet:#A9B7BE;--accent:#D91A3C;--accent-deep:#B4122F;--accent-press:#960E27;--accent-ink:#FFFFFF;--secondary:#7FB6DE;--line:#2E3A40;--radius-card:10px;--radius-control:8px;--font-display:'Gabarito','Avenir Next','Segoe UI',sans-serif;--font-body:'Gantari','Segoe UI',sans-serif;--font-code:'JetBrains Mono','SFMono-Regular',monospace;--container:1160px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}\nbody{margin:0}\nimg,svg,table{max-width:100%}\nh1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.15;text-wrap:balance;letter-spacing:-0.01em}\n.lead{text-wrap:balance}\np,li,figcaption{text-wrap:pretty}\na{color:var(--secondary);text-decoration-thickness:1px;text-underline-offset:3px}\n.button-primary{background:var(--accent);color:var(--accent-ink);font-family:var(--font-body);font-weight:600;font-size:16.5px;border:2px solid var(--accent);border-radius:var(--radius-control);padding:12px 28px;min-height:48px;cursor:pointer}\n.button-primary:hover{background:var(--accent-deep);border-color:var(--accent-deep)}\n.button-primary:active{background:var(--accent-press)}\n.button-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed}\n.button-quiet{background:transparent;color:var(--text);border:2px solid var(--line);border-radius:var(--radius-control);padding:12px 24px;min-height:48px;cursor:pointer}\n.button-quiet:hover{border-color:var(--text)}\n.button-quiet[aria-disabled='true']{opacity:.45;cursor:not-allowed}\n.link-quiet{background:none;border:none;color:var(--secondary);text-decoration:underline;text-underline-offset:3px;font-family:var(--font-body);font-size:15.5px;cursor:pointer;padding:8px 4px;min-height:24px}\n.dropzone{border:2px dashed var(--line);border-radius:var(--radius-card);background:var(--background);padding:48px;text-align:center;cursor:pointer;transition:border-color .16s ease,background .16s ease}\n.dropzone:hover,.dropzone.is-dragover{border-color:var(--accent);background:var(--surface-2)}\ninput[type=text],input[type=email],input[type=search],select,textarea{background:var(--surface);color:var(--text);border:1.5px solid var(--line);border-radius:var(--radius-control);padding:10px 14px;font-family:var(--font-body);font-size:16px}\ninput[type=text]:hover,input[type=email]:hover,select:hover,textarea:hover{border-color:var(--text-quiet)}\ninput[type=range]{appearance:none;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius-control);height:8px}\ninput[type=range]::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);cursor:pointer}\ninput[type=checkbox],input[type=radio]{accent-color:var(--accent);width:20px;height:20px}\ninput:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,.dropzone:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}\ninput:disabled,select:disabled,textarea:disabled,button:disabled{opacity:.45;cursor:not-allowed}\n.card,.tool-card{background:var(--surface);border-radius:var(--radius-card)}\n.table-wrap{overflow-x:auto;border-radius:var(--radius-card);-webkit-overflow-scrolling:touch}\ntable{width:100%;border-collapse:collapse;font-size:16px}\nth{text-align:left;color:var(--text-quiet);font-weight:600;font-size:14.5px}\nth,td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left}\n.tag-code{font-family:var(--font-code);font-size:14px;color:var(--secondary)}\n.chip{font-family:var(--font-body);font-size:13px;color:var(--text-quiet);background:var(--surface-2);border-radius:999px;padding:4px 12px}\n.strike-old{color:var(--text-quiet);text-decoration:line-through;text-decoration-color:var(--accent);text-decoration-thickness:2px}\n.verified{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-size:14.5px;background:var(--surface-2);border-radius:999px;padding:6px 14px}\n.verified::before{content:'';width:10px;height:10px;background:var(--secondary);border-radius:2px}\n@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}\n@media (max-width:900px){.tool-card,.dropzone{padding:20px}.button-primary,.button-quiet{width:100%}.frow{grid-template-columns:1fr;gap:4px}.intro{grid-template-columns:1fr}.duo{grid-template-columns:1fr}.cards3{grid-template-columns:1fr}.footcols{grid-template-columns:1fr 1fr}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "photo-metadata-read",
-      "photo-metadata-rewrite",
-      "photo-metadata-verify"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Newsreader:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "photo-metadata-editor",
+    "contact-message"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Gantari:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Gabarito:wght@400;700&display=swap"],
   "ogImage": "/images/hero-listing-photo.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "The editor",
-      "links": [
-        {
-          "label": "Editor",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Learn",
-      "links": [
-        {
-          "label": "Metadata standards",
-          "href": "/metadata-standards/"
-        }
-      ]
-    },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        },
-        {
-          "label": "Refund policy",
-          "href": "/refund-policy/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Metadata Editor is an independent site run by its owner and is not affiliated with, endorsed by or operated by ExifTool, IPTC, C2PA or any camera maker. Photos are read and rewritten in your browser; the before and after table is the record of what changed in the file you downloaded.",
-  "attribution": false,
-  "analyticsTags": {
-    "ga4": "G-ZFJ4XCQ56Z",
-    "clarity": "zobiirmrya",
-    "cloudflare": "b52fc01c8d0c4da4915b1bfe4627d444",
-    "gtm": "GTM-59XHZJML",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "meta-data-editor.app"
-    }
+  {
+    "title": "Tools",
+    "links": [
+      {
+        "label": "Editor",
+        "href": "/"
+      },
+      {
+        "label": "Remove metadata",
+        "href": "/remove-metadata/"
+      },
+      {
+        "label": "EXIF viewer",
+        "href": "/exif-viewer/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Learn",
+    "links": [
+      {
+        "label": "Standards",
+        "href": "/metadata-standards/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund policy",
+        "href": "/refund-policy/"
+      }
+    ]
   }
+],
+  "footerNote": "Metadata Editor is an independent site run by its owner, not affiliated with camera makers or other metadata tools. Photos are processed in your browser and never uploaded."
 }
