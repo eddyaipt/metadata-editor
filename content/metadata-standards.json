@@ -5,8 +5,8 @@
   "heroText": "A photo can carry up to four kinds of metadata, written by different hands at different moments. EXIF records how the shot was made, IPTC and XMP describe and license it, and C2PA content credentials vouch for where it came from. Knowing which standard holds what tells you exactly which fields to edit for credit, catalogue or privacy — and which to leave alone.",
   "ctas": [
     {
-      "label": "Edit your photo's metadata",
-      "href": "/",
+      "label": "View your photo's fields in Metadata Editor",
+      "href": "/#editor",
       "primary": true
     }
   ],
