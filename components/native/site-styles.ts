@@ -112,6 +112,11 @@ ul,ol{margin:0;padding:0}
 .dz-button:hover{background:var(--accent-hover)}
 .dz-formats{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:var(--t-micro);font-weight:600;line-height:1.5}
+button.chip{cursor:pointer;min-height:40px;padding:8px 16px}
+.lede{margin-top:14px;color:var(--muted);font-size:1.0625rem;line-height:1.55;max-width:64ch}
+.plan-adds{margin:16px 0 0;padding-left:18px;display:grid;gap:10px}
+.plan-adds li{color:var(--muted);font-size:var(--t-small);line-height:1.5}
+@media (max-width:900px){button.chip{min-height:44px;padding:11px 18px;font-size:14px}}
 .chip--write{background:var(--accent-deep);color:var(--text)}
 .chip--read{background:var(--surface-2);color:var(--muted)}
 .chip small{font-weight:400;opacity:.85}

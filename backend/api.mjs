@@ -17,7 +17,7 @@ import {
   readStateCookie,
   safeReturnTo,
 } from "./auth.mjs";
-import { payStatus, startCheckout, startPortal } from "./checkout.mjs";
+import { grantFromProvider, payStatus, startCheckout, startPortal } from "./checkout.mjs";
 import { payWebhook } from "./payments.mjs";
 
 // The plans as the owner's price decision fixes them (mirrors lib/plans.ts;
@@ -247,6 +247,43 @@ export async function handleApi(request, env) {
 
   if (path === "/api/pay/webhook" && method === "POST") {
     return payWebhook(request, env);
+  }
+
+  if (path === "/api/pay/confirm" && (method === "GET" || method === "HEAD")) {
+    // Called when the buyer returns from a successful checkout: asks the
+    // provider for their own order and grants the plan the webhook may have
+    // missed. Identity comes from the session, never a parameter. Never a 5xx.
+    let granted = false;
+    let plan = "free";
+    try {
+      const session = await readSession(env.DB, request);
+      if (session) {
+        const grant = await grantFromProvider(env, String(session.email).toLowerCase());
+        granted = Boolean(grant.granted);
+        plan = grant.plan || "free";
+      }
+    } catch {
+      granted = false;
+    }
+    if (!granted) {
+      try {
+        const session = await readSession(env.DB, request);
+        if (session) {
+          const row = await env.DB.prepare(
+            "SELECT tier FROM shipsite_subscriptions WHERE email = ? AND status IN ('active','trialing','past_due','canceling') LIMIT 1",
+          )
+            .bind(String(session.email).toLowerCase())
+            .first();
+          if (row && row.tier) {
+            granted = true;
+            plan = String(row.tier).replace(/-annual$/, "");
+          }
+        }
+      } catch {
+        // The free answer stands.
+      }
+    }
+    return json({ granted, plan });
   }
 
   if (path === "/api/pay/plan" && (method === "GET" || method === "HEAD")) {

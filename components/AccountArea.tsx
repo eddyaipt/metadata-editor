@@ -61,7 +61,25 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
   };
 }
 
+/** After a paid checkout the buyer comes back with ?checkout=success: ask the
+ * Worker to confirm the grant with the provider, then clean the URL so a
+ * reload does not confirm again. Runs before the session read so the plan the
+ * header and the tool show is the one just paid for. */
+async function confirmReturn(): Promise<void> {
+  if (typeof window === "undefined" || !window.location.search.includes("checkout=success")) return;
+  try {
+    await fetch("/api/pay/confirm", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
+  } catch { /* the session read below still shows whatever the site holds */ }
+  try {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("checkout");
+    url.searchParams.delete("plan");
+    window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+  } catch { /* leave the URL as it is */ }
+}
+
 async function readAccount(): Promise<void> {
+  await confirmReturn();
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
   if (hasSessionHint()) {
@@ -213,14 +231,14 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   );
   if (layout === "list") {
     return (
-      <div ref={root} className={className} data-shipsite-account="signed-in" style={look.list}>
+      <div ref={root} className={className} data-shipsite-account="signed-in" data-shipsite-plan={plan} style={look.list}>
         <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Avatar user={user} /><span style={look.name}>{displayName(user)}</span></span>
         {items}
       </div>
     );
   }
   return (
-    <div ref={root} className={className} data-shipsite-account="signed-in" style={look.area}>
+    <div ref={root} className={className} data-shipsite-account="signed-in" data-shipsite-plan={plan} style={look.area}>
       <button type="button" aria-expanded={open} aria-controls={menuId} aria-label={`${words.account}: ${displayName(user)}`} onClick={() => setOpen((was) => !was)} style={look.trigger}>
         <Avatar user={user} />
         <span style={look.name}>{displayName(user)}</span>

@@ -291,3 +291,130 @@ export async function startCheckout(env, tierId, buyer) {
   }
   return { url };
 }
+
+const TIER_RANK = { pro: 1, "pro-annual": 1, studio: 2, "studio-annual": 2 };
+const ORDER_STATUS_OK = ["active", "paid", "completed", "trialing"];
+
+/**
+ * After a paid checkout, asks the provider for the buyer's own order and
+ * grants the plan from it. The webhook is the primary grant path; this covers
+ * the case where the webhook is late or missed while the buyer is already
+ * back on the site (the owner's report: payment succeeded, plan stayed Free).
+ * Identity comes from the Worker's own session, never a request parameter. */
+export async function grantFromProvider(env, email) {
+  const result = { granted: false, plan: null, status: null };
+  const keys = paymentKeys(env);
+  if (!keys || !email || !env.DB) return result;
+  const lower = String(email).toLowerCase();
+  try {
+    const { WaffoPancake } = await import("@waffo/pancake-ts");
+    const client = new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
+    let storeId = "";
+    try {
+      storeId = await storeIdFor(client, env);
+    } catch {
+      return result;
+    }
+    if (!storeId) return result;
+
+    // tier -> product id: the environment's recorded ids first, then the
+    // store's tagged products, so a grant works whatever path recorded them.
+    const tierByProduct = new Map();
+    for (const [tierId, tier] of Object.entries(TIERS)) {
+      const recorded = env[tier.productEnv] || "";
+      if (recorded) tierByProduct.set(recorded, tierId);
+    }
+    try {
+      const { data } = await graphqlCall("grant_products", client, {
+        query: `query ($storeId: String!) {
+          subscriptionProducts(storeId: $storeId) { id metadata }
+        }`,
+        variables: { storeId },
+      });
+      const products = data && Array.isArray(data.subscriptionProducts) ? data.subscriptionProducts : [];
+      for (const product of products) {
+        let meta = product && product.metadata;
+        if (typeof meta === "string") {
+          try {
+            meta = JSON.parse(meta);
+          } catch {
+            meta = null;
+          }
+        }
+        if (meta && typeof meta === "object" && typeof meta[TAG] === "string") {
+          if (TIERS[meta[TAG]]) tierByProduct.set(product.id, meta[TAG]);
+        }
+      }
+    } catch {
+      // The product map stays at the recorded ids; the order lookup decides.
+    }
+
+    // The buyer's own subscription orders, newest first is not guaranteed, so
+    // scan all and keep the best active order for this email.
+    let orders = [];
+    try {
+      const { data } = await graphqlCall("grant_orders", client, {
+        query: `query ($storeId: String!) {
+          subscriptionOrders(storeId: $storeId) {
+            id buyerEmail status subscriptionProduct { id }
+          }
+        }`,
+        variables: { storeId },
+      });
+      orders = data && Array.isArray(data.subscriptionOrders) ? data.subscriptionOrders : [];
+    } catch {
+      return result;
+    }
+
+    let best = null;
+    for (const order of orders) {
+      if (!order) continue;
+      const status = String(order.status || "").toLowerCase();
+      if (!ORDER_STATUS_OK.includes(status)) continue;
+      const buyer = String(order.buyerEmail || "").toLowerCase();
+      if (!buyer || buyer !== lower) continue;
+      const productId = order.subscriptionProduct && order.subscriptionProduct.id;
+      const tierId = productId && tierByProduct.get(productId);
+      if (!tierId) continue;
+      if (!best || (TIER_RANK[tierId] || 0) > (TIER_RANK[best] || 0)) best = tierId;
+    }
+    if (!best) return result;
+
+    // Upsert the grant, keeping a row that already names a higher tier.
+    const now = new Date().toISOString();
+    const existing = await env.DB.prepare(
+      "SELECT tier, status FROM shipsite_subscriptions WHERE email = ?",
+    )
+      .bind(lower)
+      .first();
+    if (
+      existing &&
+      existing.status &&
+      String(existing.status).toLowerCase() === "active" &&
+      (TIER_RANK[existing.tier] || 0) >= (TIER_RANK[best] || 0)
+    ) {
+      result.granted = true;
+      result.plan = String(existing.tier).replace(/-annual$/, "");
+      result.status = String(existing.status);
+      return result;
+    }
+    await env.DB.prepare(
+      `INSERT INTO shipsite_subscriptions (email, tier, status, provider, current_period_end, updated_at)
+       VALUES (?, ?, 'active', 'waffo', ?, ?)
+       ON CONFLICT(email) DO UPDATE SET tier = excluded.tier, status = excluded.status,
+         provider = 'waffo', updated_at = excluded.updated_at`,
+    )
+      .bind(lower, best, now, now)
+      .run();
+    result.granted = true;
+    result.plan = String(best).replace(/-annual$/, "");
+    result.status = "active";
+    return result;
+  } catch (error) {
+    console.error(
+      "grant_from_provider failed",
+      String(error && error.message ? error.message : error).slice(0, 300),
+    );
+    return result;
+  }
+}
