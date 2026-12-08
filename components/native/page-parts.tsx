@@ -5,7 +5,13 @@ import { FaqRow } from "./faq-row.tsx";
 // in the order content/<page>.json puts it in: a page maps over `sections`, so
 // the owner can reorder them from the Studio without touching this code.
 
-export type Cta = { label: string; href: string; primary?: boolean };
+export type Cta = {
+  label: string;
+  href: string;
+  primary?: boolean;
+  action?: string;
+  product?: string;
+};
 export type ListEntry = string | { title?: string; body?: string };
 export type PageTableRow =
   | (string | number)[]
@@ -111,7 +117,13 @@ export function PageHero({
       ) : null}
       {cta ? (
         <p className="page-hero-action">
-          <a className={`btn ${cta.primary ? "btn--primary" : "btn--outline"}`} href={cta.href}>
+          <a
+            className={`btn ${cta.primary ? "btn--primary" : "btn--outline"}`}
+            href={cta.action === "checkout" && cta.product ? `/api/pay/checkout?plan=${cta.product}` : cta.href}
+            {...(cta.action === "checkout" && cta.product
+              ? { "data-shipsite-checkout": "true", "data-product": cta.product }
+              : {})}
+          >
             {cta.label}
           </a>
         </p>

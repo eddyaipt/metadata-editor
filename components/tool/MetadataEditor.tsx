@@ -51,8 +51,8 @@ type ToolProps = {
   /** The visitor's plan; free unless the page says otherwise. */
   plan?: "free" | "pro" | "studio";
   /** editor: the home editor; remove: preset for stripping fields (privacy,
-      dates and source switches already on); viewer: read-only listing of what
-      the photo carries, no edit controls. */
+      dates and source switches already on); viewer: the same editor reached
+      from the EXIF viewer page. */
   variant?: "editor" | "remove" | "viewer";
 };
 
@@ -123,8 +123,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   const tierName = String(tier.name ?? tier.id);
   const doc = docs[active];
   const readOnly = !!doc && !doc.facts.writable;
-  const viewer = variant === "viewer";
-  const ro = viewer || readOnly;
+  const ro = readOnly;
 
   useEffect(
     () => () => {
@@ -274,7 +273,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   // Clear one group in one step: the same tick-to-clear logic the global
   // erase uses, but only for the group whose header carries the button.
   const clearGroup = (group: (typeof FIELD_GROUPS)[number]) => {
-    if (!doc || readOnly || viewer) return;
+    if (!doc || readOnly) return;
     const present = FIELDS.filter((f) => f.group === group.id && (doc.values[f.key] ?? "") !== "").map(
       (f) => f.key,
     );
@@ -287,7 +286,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   // Clear every populated field in one step (the tool spec's data-remove-all):
   // the group-clear logic applied to all groups at once.
   const removeAll = () => {
-    if (!doc || readOnly || viewer) return;
+    if (!doc || readOnly) return;
     const present = FIELDS.filter((f) => (doc.values[f.key] ?? "") !== "").map((f) => f.key);
     const draft = { ...doc.draft };
     for (const k of present) draft[k] = "";
