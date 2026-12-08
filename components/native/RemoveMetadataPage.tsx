@@ -44,6 +44,12 @@ export default function RemoveMetadataPage({ content, config }: PageRendererProp
                     {secondary.label}
                   </a>
                 ) : null}
+                <a
+                  className="quiet-link"
+                  href="/how-to-remove-metadata-from-photos/"
+                >
+                  How to remove metadata from photos: the step-by-step guide
+                </a>
               </div>
             </section>
           ) : null}

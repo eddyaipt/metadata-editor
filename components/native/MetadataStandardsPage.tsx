@@ -83,6 +83,7 @@ function FieldTable() {
 // sits beside. The links name their destination, as the site's link rule asks.
 const RELATED: { href: string; label: string }[] = [
   { href: "/", label: "Metadata Editor: read, change and save the fields" },
+  { href: "/how-to-remove-metadata-from-photos/", label: "How to remove metadata from photos: the step-by-step guide" },
   { href: "/pricing/", label: "Pricing: what a paid plan adds for whole sets" },
   { href: "/contact/", label: "Contact: ask about a field or a format" },
 ];

@@ -1,0 +1,105 @@
+{
+  "title": "How to Remove Metadata from Photos (EXIF, GPS, XMP)",
+  "description": "Strip EXIF, GPS and XMP from a photo in your browser, step by step, and verify the result with a real before/after field readout before you share it.",
+  "h1": "How to Remove Metadata from Photos",
+  "heroText": "Photo metadata is the hidden record inside every image file: EXIF fields written by your camera (date taken, camera model, often GPS coordinates), IPTC and XMP fields added by editing software, and sometimes signed C2PA content credentials. The short answer: you can remove exactly the fields you choose in your browser with this site's editor — no upload, no sign-in — and the page below walks through the whole thing, ending with proof you can check yourself.",
+  "ctas": [
+    {
+      "label": "Remove metadata now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "The working entry point",
+      "body": "Drop a photo in below — or open the full editor page — and the fields appear grouped by what they expose. Everything happens on your device; the file never leaves your browser."
+    },
+    {
+      "id": "steps",
+      "title": "Remove metadata in three steps",
+      "body": "The whole job is three moves, and you never leave the page while doing them.",
+      "items": [
+        {
+          "title": "1. Drag the photo in",
+          "body": "The editor reads the file on your device and lists every field it finds — no upload step, no waiting on a server."
+        },
+        {
+          "title": "2. Decide field by field",
+          "body": "Fields are grouped by what they expose: privacy (GPS coordinates, date taken, serial numbers), provenance (camera and lens, editing history), and copyright (creator, notice, usage terms). Delete or edit anything in any group — the removals and the values you set both stick."
+        },
+        {
+          "title": "3. Download in the original format",
+          "body": "You get the same JPEG, PNG or TIFF back, same pixels, only the fields changed. Nothing is re-encoded or re-compressed."
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "title": "Verify with a real before/after readout",
+      "body": "Trust should come from the file, not the promise. After you download, the tool reads the downloaded file back and shows which fields are gone and which remain, side by side with the original. That readback is your verification: if GPS coordinates and the camera model show as removed in the after column, they are gone from the file you are about to share. If a field you meant to delete still appears, you fix it in one click and download again — before anyone else sees the photo."
+    },
+    {
+      "id": "platforms",
+      "title": "Browser tool vs built-in OS actions",
+      "body": "Both routes work; they just do different jobs. Name the trade-offs before you start so the choice is yours, not an accident.",
+      "items": [
+        {
+          "title": "The browser tool on this site",
+          "body": "Removes or edits any single field you pick across EXIF, IPTC and XMP, writes the result back in the original format, and gives you the before/after readout to prove it."
+        },
+        {
+          "title": "Built-in OS actions",
+          "body": "macOS, Windows and iOS/Android can strip location and sometimes all EXIF from a photo — quick, but coarse. They typically cannot edit individual IPTC or XMP fields, add a copyright notice back, or show you exactly what survived."
+        },
+        {
+          "title": "Formats the browser cannot write back",
+          "body": "The editor reads and displays HEIC, AVIF and RAW files in full, but it cannot write metadata back into those formats — it says so up front rather than after you have done the work. For write-back, use a standard format like JPEG, PNG or TIFF. MP3 audio uses the same editing flow for ID3 tags."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Before you share: the quick leak check",
+      "body": "A minute here closes the gaps that matter most when a photo leaves your hands.",
+      "items": [
+        {
+          "title": "GPS coordinates",
+          "body": "The single sharpest leak: a home photo can carry coordinates precise enough to place it. Strip GPS from anything posted publicly — every time."
+        },
+        {
+          "title": "Camera model and date taken",
+          "body": "Not sensitive for everyone, but they tell a stranger what gear you own and when you were where. Decide deliberately rather than by default."
+        },
+        {
+          "title": "Copyright notice",
+          "body": "Removal is only half the job: if you publish or sell images, the IPTC/XMP creator and copyright fields are what state your rights inside the file itself. Removing privacy fields and keeping copyright is the normal combination — see the guide to EXIF, IPTC, XMP and C2PA for what each standard carries ([metadata standards](/metadata-standards/))."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "After your first verified result",
+      "body": "Once you have downloaded a cleaned file and checked the readout, you have used the free tier exactly as designed: single-file editing, as many times as you like, no account. If this becomes a routine — a batch of product shots before every listing, the same fields set every week — that is the upgrade moment: batch processing for many files at once, saved field presets so the same decisions apply themselves, and exportable verification reports for the before/after readout. Plans and pricing are on the site; nothing here is metered on the free path."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does removing metadata change image quality?",
+      "answer": "No. The editor writes fields back into the original file without re-encoding the image, so the pixels come out exactly as they went in — the same format, the same compression."
+    },
+    {
+      "question": "Which fields survive social platforms?",
+      "answer": "Most major platforms strip or rewrite metadata on upload, but which fields survive differs by platform and changes without notice — and the file you send by email, messaging app or direct transfer keeps everything. Treat platform stripping as a bonus, not a guarantee: clean the file before it leaves your hands."
+    },
+    {
+      "question": "Can GPS really identify where a photo was taken?",
+      "answer": "Yes. GPS EXIF fields store latitude and longitude, which any map application converts into a location — often precise to a building. This is why stripping GPS from public photos is the one habit this guide recommends without exception."
+    },
+    {
+      "question": "Does removal affect C2PA content credentials?",
+      "answer": "If a file carries signed C2PA content credentials, removing or altering metadata breaks the signature — that is by design, since the signature exists to detect tampering. Most everyday photos carry no C2PA data at all; when present, decide whether proving the file's history matters more than hiding its fields."
+    }
+  ]
+}
