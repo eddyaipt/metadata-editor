@@ -296,6 +296,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/how-to-remove-metadata-from-photos/",
+      "contentKey": "how-to-remove-metadata-from-photos",
+      "role": "guide",
+      "title": "How to Remove Metadata from Photos (EXIF, GPS, XMP)",
+      "description": "Strip EXIF, GPS and XMP from a photo in your browser, step by step, and verify the result with a real before/after field readout before you share it.",
+      "index": true,
+      "navLabel": "Remove metadata guide",
+      "lastModified": "2026-12-08",
+      "canonical": "/how-to-remove-metadata-from-photos/"
     }
   ],
   "nav": [
@@ -315,6 +326,10 @@
         {
           "label": "Remove metadata",
           "href": "/remove-metadata/"
+        },
+        {
+          "label": "Remove metadata guide",
+          "href": "/how-to-remove-metadata-from-photos/"
         },
         {
           "label": "EXIF viewer",
@@ -1844,6 +1859,10 @@
     {
       "title": "Learn",
       "links": [
+        {
+          "label": "Remove metadata guide",
+          "href": "/how-to-remove-metadata-from-photos/"
+        },
         {
           "label": "Standards",
           "href": "/metadata-standards/"
