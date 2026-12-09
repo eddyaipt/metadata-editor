@@ -42,7 +42,7 @@
       "copyContractRef": "copy:e69d18332c5be5c2ef7782a0a70ad085e82176cae4308d2da33aa73b8f0ac4c6",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/remove-metadata/",
@@ -1901,6 +1901,7 @@
     }
   ],
   "footerNote": "Metadata Editor is an independent site run by its owner, not affiliated with camera makers or other metadata tools. Photos are processed in your browser and never uploaded.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-ZFJ4XCQ56Z",
     "clarity": "zobiirmrya",

@@ -1,8 +1,8 @@
 {
   "title": "Metadata Editor — Edit EXIF, IPTC & XMP Photo Metadata Online",
   "description": "Edit or remove photo metadata in your browser. Read EXIF, IPTC and XMP, change the fields you pick, then download the file. Free, no sign-up, nothing uploaded.",
-  "h1": "Photo metadata editor that runs in your browser",
-  "heroText": "A photo carries fields you never see: the camera model, the exact time and place it was taken, the software that touched it, sometimes your copyright. Metadata Editor reads those fields, lets you change or clear the ones you pick, and hands the file back in its original format. Everything happens in your browser, nothing is uploaded, and the free single-file editor needs no account.",
+  "h1": "Metadata Editor — Remove & Edit Photo Metadata Online",
+  "heroText": "Open a photo, see and edit its EXIF, IPTC and XMP metadata — and remove metadata from photos, strip GPS and more, all in your browser. Photos never leave your device.",
   "ctas": [
     {
       "label": "Edit a photo now",
