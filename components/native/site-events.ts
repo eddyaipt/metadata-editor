@@ -7,6 +7,12 @@
 //   task_complete the tool handed back a result
 //   tool_job    once per job, after the visitor's first action on a fine or failed result
 
+declare global {
+  interface Window {
+    clarity?: (...args: unknown[]) => void;
+  }
+}
+
 // One page_view per page load; the first on a fresh session carries entrance=true so the
 // owner can tell a visitor who arrived from outside from one moving between pages.
 export function trackPageView(): void {
@@ -39,6 +45,10 @@ function clean(props: Props): Record<string, string | number | boolean> {
 export function trackEvent(name: string, props: Props = {}): void {
   if (typeof window === "undefined") return;
   const body = JSON.stringify({ name, path: window.location.pathname, props: clean(props) });
+  // Clarity tagging (owner-accounts.md, Analytics): name every recorded event so the owner can
+  // open Clarity's recordings of one funnel step from Studio's data view.
+  window.clarity?.("event", name);
+  window.clarity?.("set", "funnel_step", name);
   try {
     if (navigator.sendBeacon) {
       const blob = new Blob([body], { type: "application/json" });
