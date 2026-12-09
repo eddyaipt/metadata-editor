@@ -1,6 +1,6 @@
 {
   "title": "Terms of Use — Metadata Editor",
-  "description": "The terms that govern use of Metadata Editor: tool provided as is, your responsibility for the files you edit, and how paid plans are billed.",
+  "description": "The terms that govern use of Metadata Editor: tool provided as is, your responsibility for the files you edit, how paid plans auto-renew, how to cancel through Waffo's billing portal, and what happens on misuse.",
   "h1": "Terms of Use",
   "heroText": "These terms govern your use of Metadata Editor. By using the site you accept them.",
   "ctas": [],
@@ -12,8 +12,18 @@
     },
     {
       "id": "paid-plans",
-      "title": "Paid plans",
-      "body": "Paid plans add larger batch limits and are billed as shown on [pricing](/pricing/): Pro at $2.99 a month and Studio at $6.99 a month, charged by card through Waffo. A subscription can be cancelled at any time and stays active to the end of the paid period; refunds follow the [refund policy](/refund-policy/) page."
+      "title": "Paid plans and automatic renewal",
+      "body": "Paid plans add larger batch limits and are billed as shown on [pricing](/pricing/): Pro at $2.99 a month and Studio at $6.99 a month, charged by card through Waffo. Subscriptions renew automatically at the end of each monthly billing period at the same price unless cancelled before the renewal date; the renewed period stays active until the end of the paid month."
+    },
+    {
+      "id": "cancellation",
+      "title": "Cancelling a subscription",
+      "body": "You may cancel at any time: sign in to Metadata Editor with the Google account you paid with and open Waffo's billing portal, where you can turn off automatic renewal. Cancelling stops future renewals; your plan stays active to the end of the current paid period. Refunds follow the [refund policy](/refund-policy/) page."
+    },
+    {
+      "id": "misuse-and-account-actions",
+      "title": "Misuse and account actions",
+      "body": "You may not use the tool to infringe others' rights or laws, to commit fraud, to abuse payment methods, or to reverse a legitimate charge (for example through a chargeback). If you break these terms, the owner may warn you, suspend or terminate your account and subscription, and withhold the service, without refund for the period already paid, to the extent the law allows."
     },
     {
       "id": "independence-and-liability",
