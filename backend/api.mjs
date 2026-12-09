@@ -54,16 +54,22 @@ const PLANS = [
 const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo";
-// The redirect URI registered on the owner's Google client. Built from the
-// site's own production origin (wrangler.toml NEXT_PUBLIC_SITE_URL) so the
-// Worker never names a third-party host. Preview and production share it:
-// Google's client has this one callback, and the state cookie carries the
-// visitor back to the page they started from.
-function googleCallbackUrl(env) {
+// The redirect URI registered on the owner's Google client, derived from the
+// origin the visitor is actually on: both the preview and the production
+// callback are registered there. An env-set GOOGLE_REDIRECT_URI or the
+// NEXT_PUBLIC_SITE_URL production origin is only a fallback for requests
+// whose origin cannot be read.
+function googleCallbackUrl(request, env) {
+  try {
+    const origin = new URL(request.url).origin;
+    if (origin && origin !== "null") return origin.replace(/\/$/, "") + "/api/auth/google/callback";
+  } catch {
+    // fall through to the env-based value
+  }
   const configured = String(env.GOOGLE_REDIRECT_URI || "").trim();
   if (configured) return configured;
-  const origin = String(env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
-  return origin + "/api/auth/google/callback";
+  const siteOrigin = String(env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+  return siteOrigin + "/api/auth/google/callback";
 }
 
 const JSON_HEADERS = {
@@ -146,7 +152,7 @@ export async function handleApi(request, env) {
     const params = new URLSearchParams({
       response_type: "code",
       client_id: env.GOOGLE_CLIENT_ID,
-      redirect_uri: googleCallbackUrl(env),
+      redirect_uri: googleCallbackUrl(request, env),
       scope: "openid email profile",
       state,
     });
@@ -170,7 +176,7 @@ export async function handleApi(request, env) {
         code,
         client_id: env.GOOGLE_CLIENT_ID,
         client_secret: env.GOOGLE_CLIENT_SECRET,
-        redirect_uri: googleCallbackUrl(env),
+        redirect_uri: googleCallbackUrl(request, env),
         grant_type: "authorization_code",
       }),
     });
