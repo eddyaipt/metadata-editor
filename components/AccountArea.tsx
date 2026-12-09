@@ -61,7 +61,33 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
   };
 }
 
+/** A checkout landing (?checkout=success&plan=…) grants the paid plan here
+ * without waiting only on the provider's webhook: one POST to
+ * /api/pay/confirm (identity is the Worker session's), then the address is
+ * cleaned. Signed out, nothing is called — the sign-in flow's returnTo brings
+ * the visitor back to this address, and this runs then. */
+let confirmAttempted = false;
+async function confirmCheckoutLanding(): Promise<void> {
+  if (confirmAttempted || typeof location === "undefined") return;
+  if (new URLSearchParams(location.search).get("checkout") !== "success") return;
+  if (!hasSessionHint()) return;
+  confirmAttempted = true;
+  try {
+    const response = await fetch("/api/pay/confirm", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { accept: "application/json", "x-requested-with": "fetch" },
+    });
+    const body = response.ok ? await response.json().catch(() => null) : null;
+    if (body && body.ok === true) {
+      // The order was found and the plan granted: clean the address.
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+  } catch { /* the webhook still carries the grant */ }
+}
+
 async function readAccount(): Promise<void> {
+  await confirmCheckoutLanding();
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
     .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
   if (hasSessionHint()) {

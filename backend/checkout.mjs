@@ -289,3 +289,87 @@ export async function startCheckout(env, tierId, buyer, origin = "") {
   }
   return { url };
 }
+
+/** Finds the signed-in buyer's newest completed paid order for a paid tier
+ * (pro or studio) at the tier's contract amount, so a completed checkout can
+ * grant the plan without relying only on the webhook (the preview's test
+ * purchases may not fire it). Identity is the Worker's session email only —
+ * never a request parameter. Answers { tier, orderId, periodEnd }, or
+ * { tier: null } when no matching order exists. Never charges anything. */
+export async function confirmCheckout(env, email) {
+  const keys = paymentKeys(env);
+  if (!keys) return { tier: null };
+  const buyer = String(email || "").trim().toLowerCase();
+  if (!buyer) return { tier: null };
+  const { WaffoPancake } = await import("@waffo/pancake-ts");
+  const client = new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
+  let storeId = "";
+  try {
+    storeId = await storeIdFor(client, env);
+  } catch (error) {
+    console.error("waffo confirm_store_lookup failed", error && error.message ? error.message : error);
+    return { tier: null };
+  }
+  if (!storeId) return { tier: null };
+  let result = null;
+  try {
+    result = await graphqlCall("confirm_orders", client, {
+      query: `query ($storeId: String!) {
+        subscriptionOrders(storeId: $storeId) {
+          id buyerEmail status billingPeriod createdAt
+          priceSnapshot {
+            currency
+            regularPhase { total }
+            specialPhase { total }
+          }
+          currentPeriodEnd
+        }
+      }`,
+      variables: { storeId },
+    });
+  } catch (error) {
+    console.error("waffo confirm_orders failed", error && error.message ? error.message : error);
+    return { tier: null };
+  }
+  const data = result && result.data;
+  const orders = data && Array.isArray(data.subscriptionOrders) ? data.subscriptionOrders : [];
+  const PAID_STATUSES = new Set(["completed", "complete", "paid", "succeeded", "active"]);
+  const candidates = orders
+    .filter((order) => {
+      if (!order) return false;
+      const orderEmail = String(order.buyerEmail || "").trim().toLowerCase();
+      if (!orderEmail || orderEmail !== buyer) return false;
+      if (!PAID_STATUSES.has(String(order.status || "").toLowerCase())) return false;
+      // The order's charge must match one of the paid tiers' contract amounts.
+      const snapshot = order.priceSnapshot || {};
+      const raw = (snapshot.regularPhase && snapshot.regularPhase.total) ??
+        (snapshot.specialPhase && snapshot.specialPhase.total);
+      const amount = Number(raw);
+      return Object.keys(TIERS).some(
+        (tierId) =>
+          TIERS[tierId].billingPeriod === order.billingPeriod &&
+          snapshot.currency === "USD" &&
+          Number.isFinite(amount) &&
+          Math.abs(amount - TIERS[tierId].amount) < 0.001,
+      );
+    })
+    .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+  const order = candidates[0];
+  if (!order) return { tier: null };
+  const amount = Number(
+    (order.priceSnapshot && order.priceSnapshot.regularPhase && order.priceSnapshot.regularPhase.total) ||
+      (order.priceSnapshot && order.priceSnapshot.specialPhase && order.priceSnapshot.specialPhase.total),
+  );
+  const tier = Object.keys(TIERS).find(
+    (tierId) =>
+      TIERS[tierId].billingPeriod === order.billingPeriod &&
+      Number.isFinite(amount) &&
+      Math.abs(amount - TIERS[tierId].amount) < 0.001,
+  );
+  if (!tier) return { tier: null };
+  return {
+    tier,
+    orderId: order.id,
+    periodEnd: order.currentPeriodEnd || "",
+  };
+}

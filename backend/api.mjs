@@ -17,7 +17,7 @@ import {
   readStateCookie,
   safeReturnTo,
 } from "./auth.mjs";
-import { payStatus, startCheckout, startPortal } from "./checkout.mjs";
+import { payStatus, startCheckout, startPortal, confirmCheckout } from "./checkout.mjs";
 import { payWebhook } from "./payments.mjs";
 
 // The plans as the owner's price decision fixes them (mirrors lib/plans.ts;
@@ -238,6 +238,48 @@ export async function handleApi(request, env) {
 
   if (path === "/api/pay/webhook" && method === "POST") {
     return payWebhook(request, env);
+  }
+
+  if (path === "/api/pay/confirm" && method === "POST") {
+    // A completed checkout grants the plan here, without waiting only on the
+    // provider's webhook: the signed-in buyer's newest completed paid order
+    // for a paid tier (at the tier's contract amount) upserts the same
+    // shipsite_subscriptions row the webhook writes. Identity comes from the
+    // Worker's session, never from request parameters.
+    const session = await readSession(env.DB, request);
+    if (!session) return json({ error: "sign_in_required" }, 401);
+    const email = String(session.email).toLowerCase();
+    let found = null;
+    try {
+      found = await confirmCheckout(env, email);
+    } catch (error) {
+      console.error("pay confirm lookup failed", String(error && error.message ? error.message : error));
+    }
+    if (!found || !found.tier) return json({ ok: false, tier: null });
+    try {
+      const now = new Date().toISOString();
+      await env.DB.prepare(
+        `INSERT INTO shipsite_subscriptions (email, tier, status, provider, current_period_end, updated_at)
+         VALUES (?, ?, ?, 'waffo', ?, ?)
+         ON CONFLICT(email) DO UPDATE SET tier = excluded.tier, status = excluded.status,
+           current_period_end = excluded.current_period_end, updated_at = excluded.updated_at`,
+      )
+        .bind(email, found.tier, "active", found.periodEnd || null, now)
+        .run();
+      if (found.orderId) {
+        const price = PLANS.find((plan) => plan.id === found.tier)?.price_monthly_usd ?? null;
+        await env.DB.prepare(
+          "INSERT OR REPLACE INTO shipsite_orders (id, tier_id, event_type, amount_usd, created_at) VALUES (?, ?, ?, ?, ?)",
+        )
+          .bind(found.orderId, found.tier, "checkout.confirm", price, now)
+          .run();
+      }
+    } catch (error) {
+      // A missing table (or any DB failure) never fails the response: the
+      // webhook and the provider's retry still carry the grant.
+      console.error("pay confirm db write failed", String(error && error.message ? error.message : error));
+    }
+    return json({ ok: true, tier: found.tier });
   }
 
   if (path === "/api/pay/plan" && (method === "GET" || method === "HEAD")) {
