@@ -341,8 +341,9 @@ export async function handleApi(request, env) {
       // instead of pretending to sell.
       return json({ error: "payments_not_configured" }, 503);
     }
+    const requestOrigin = new URL(request.url).origin;
     try {
-      const checkout = await startCheckout(env, tier, session);
+      const checkout = await startCheckout(env, tier, session, requestOrigin);
       if (checkout && checkout.url) return redirect(checkout.url);
       if (checkout && checkout.error) {
         console.error("startCheckout failed", checkout.error, checkout.provider_message || "");

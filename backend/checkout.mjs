@@ -232,13 +232,23 @@ export async function startPortal(env, email) {
 }
 
 /** Starts the hosted checkout for one tier. Answers the URL to send the buyer to. */
-export async function startCheckout(env, tierId, buyer) {
+export async function startCheckout(env, tierId, buyer, origin = "") {
   const tier = TIERS[tierId];
   if (!tier) return { error: "unknown_plan" };
   const keys = paymentKeys(env);
   if (!keys) return { error: "payments_not_connected" };
-  const origin = String(env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, "");
-  if (!origin) return { error: "site_url_missing" };
+  // The success redirect goes back to the origin the buyer is actually on
+  // (request.url, passed by the route) so the preview's checkout returns to
+  // the preview and production's to production; NEXT_PUBLIC_SITE_URL is only
+  // a fallback for requests whose origin cannot be read.
+  const base = String(origin || "").trim() || String(env.NEXT_PUBLIC_SITE_URL || "");
+  let originBase = "";
+  try {
+    originBase = new URL(base).origin;
+  } catch {
+    originBase = "";
+  }
+  if (!originBase || originBase === "null") return { error: "site_url_missing" };
   const { WaffoPancake } = await import("@waffo/pancake-ts");
   const client = new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
   let productId = "";
@@ -255,7 +265,7 @@ export async function startCheckout(env, tierId, buyer) {
         productId,
         currency: "USD",
         buyerEmail: buyer.email || undefined,
-        successUrl: `${origin}/?checkout=success&plan=${tierId}`,
+        successUrl: `${originBase}/?checkout=success&plan=${tierId}`,
         metadata: {
           shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
           shipsite_tier_id: tierId,
