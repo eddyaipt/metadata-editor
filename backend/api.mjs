@@ -135,6 +135,48 @@ export async function handleApi(request, env) {
     return json({ ok: true });
   }
 
+  // The editor's anonymous download counter: the visitor's browser pings once
+  // per completed edit download (a count, never a photo or an identifier) so
+  // the pricing page can show the real number of results of the last 7 days.
+  if (path === "/api/usage/result" && method === "POST") {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      // A bodyless ping still counts as one download.
+    }
+    let n = Number(body && body.n);
+    if (!Number.isFinite(n) || n < 1) n = 1;
+    n = Math.min(Math.round(n), 1000);
+    const day = new Date().toISOString().slice(0, 10);
+    try {
+      await env.DB.prepare(
+        "INSERT INTO usage_results (day, downloads) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET downloads = downloads + excluded.downloads",
+      )
+        .bind(day, n)
+        .run();
+      return json({ ok: true });
+    } catch {
+      return json({ error: "store_failed" }, 500);
+    }
+  }
+
+  // The real, never-estimated results count the pricing page shows.
+  if (path === "/api/stats/results" && (method === "GET" || method === "HEAD")) {
+    let count = 0;
+    try {
+      const row = await env.DB.prepare(
+        "SELECT COALESCE(SUM(downloads), 0) AS total FROM usage_results WHERE day >= ?",
+      )
+        .bind(new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10))
+        .first();
+      count = Number(row && row.total ? row.total : 0);
+    } catch {
+      // No table yet: the honest answer is zero, not an error page.
+    }
+    return json({ windowDays: 7, count });
+  }
+
   if (path === "/api/auth/config" && (method === "GET" || method === "HEAD")) {
     return json({ sign_in_ready: isSignInReady(env) });
   }

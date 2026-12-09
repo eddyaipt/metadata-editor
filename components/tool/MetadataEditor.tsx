@@ -553,6 +553,22 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
     setStatus("");
   };
 
+  // Count one completed edit download at the Worker (a number only — the
+  // photo and its fields stay in the browser), for the pricing page's real
+  // weekly-results figure.
+  const countDownload = () => {
+    try {
+      void fetch("/api/usage/result", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ n: 1 }),
+        keepalive: true,
+      });
+    } catch {
+      // The download itself never depends on the counter.
+    }
+  };
+
   const downloadUrl = useMemo(() => {
     if (!doc || !doc.out) return "";
     return URL.createObjectURL(new Blob([doc.out as unknown as BlobPart], { type: doc.facts.mime }));
@@ -1154,6 +1170,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
                         className="btn btn--quiet"
                         href={item.outUrl}
                         download={downloadName(item.name, item.facts)}
+                        onClick={countDownload}
                         data-batch-download
                       >
                         Download
@@ -1233,7 +1250,12 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
               ) : null}
               <p className="result-note">{t.resultNote}</p>
               <div className="result-actions">
-                <a className="btn btn--primary" href={downloadUrl} download={downloadName(doc.name, doc.facts)}>
+                <a
+                  className="btn btn--primary"
+                  href={downloadUrl}
+                  download={downloadName(doc.name, doc.facts)}
+                  onClick={countDownload}
+                >
                   {t.download}
                 </a>
                 <button

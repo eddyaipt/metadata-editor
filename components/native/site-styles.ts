@@ -316,6 +316,12 @@ td:first-child{color:var(--text);font-weight:500}
 .compare{margin-top:clamp(28px,4vw,44px)}
 .compare h2{font-size:var(--t-h2)}
 .plan-note{color:var(--muted);font-size:var(--t-micro);margin-top:10px}
+/* the refund/cancel promise sits beside the offer: right under the paid CTA */
+.plan-refund{color:var(--muted);font-size:var(--t-micro);margin-top:0}
+.plan-refund a{color:inherit;text-decoration:underline}
+/* the real results figure under the plans grid */
+.weekly-results{color:var(--muted);font-size:var(--t-small);margin-top:4px}
+.weekly-results strong{color:var(--text)}
 
 /* ---- contact ---- */
 .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);padding-block:10px var(--s-seam);align-items:start}

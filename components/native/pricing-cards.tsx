@@ -1,6 +1,7 @@
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { toolStrings } from "../../lib/tool-strings";
 import { type PlanTier } from "../../lib/plans";
+import WeeklyResults from "./WeeklyResults";
 
 const whole = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -69,6 +70,11 @@ export default function PricingCards({
                   >
                     {formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
                   </a>
+                  <p className="plan-refund">
+                    Full refund within 14 days of a charge — just ask via the{" "}
+                    <a href="/contact/">contact page</a>. Cancel any time from Waffo's
+                    billing portal; the plan runs to the end of the period you paid for.
+                  </p>
                 </>
               )}
             </article>
@@ -81,6 +87,7 @@ export default function PricingCards({
         </a>{" "}
         — sign in with the account you paid with and Waffo's billing portal opens.
       </p>
+      <WeeklyResults />
     </div>
   );
 }
