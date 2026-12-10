@@ -77,6 +77,63 @@ const JSON_HEADERS = {
   "Cache-Control": "no-store",
 };
 
+const SERVER_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+/** Writes one payment event the Worker's own code observed (never a browser
+ * POST). The id is "evs_" plus 16 hex characters, the form Shipsite counts. */
+export async function recordServerEvent(env, name, path, props) {
+  if (!env || !env.DB) return;
+  const id = "evs_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+  const body = props && typeof props === "object" ? JSON.stringify(props).slice(0, 2000) : "";
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+    )
+      .bind(id, name, path || "", body, "", new Date().toISOString())
+      .run();
+  } catch (error) {
+    console.error("server event write failed", String(error && error.message ? error.message : error));
+  }
+}
+
+/** Stores one visitor event from POST /api/_site/events. The body is
+ * {name, path, props, sid}. A payment name is refused (400, nothing stored):
+ * only the Worker's own code writes those, with an id of "evs_". */
+async function recordSiteEvent(request, env) {
+  let body = {};
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  const name = typeof body.name === "string" ? body.name.slice(0, 40) : "";
+  if (!name) return json({ error: "name_required" }, 400);
+  if (SERVER_EVENTS.has(name)) return json({ error: "server_event" }, 400);
+  const path = typeof body.path === "string" ? body.path.slice(0, 200) : "";
+  const sid = typeof body.sid === "string" && /^[a-f0-9]{16}$/.test(body.sid) ? body.sid : "";
+  let props = "";
+  if (body.props && typeof body.props === "object") {
+    try {
+      props = JSON.stringify(body.props).slice(0, 2000);
+    } catch {
+      props = "";
+    }
+  }
+  if (env.DB) {
+    const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+      )
+        .bind(id, name, path, props, sid, new Date().toISOString())
+        .run();
+    } catch (error) {
+      console.error("site event write failed", String(error && error.message ? error.message : error));
+    }
+  }
+  return json({ ok: true });
+}
+
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
@@ -298,6 +355,11 @@ export async function handleApi(request, env) {
       console.error("pay confirm lookup failed", String(error && error.message ? error.message : error));
     }
     if (!found || !found.tier) return json({ ok: false, tier: null });
+    await recordServerEvent(env, "purchase", "/api/pay/confirm", {
+      tier: found.tier,
+      amount_usd: PLANS.find((plan) => plan.id === found.tier)?.price_monthly_usd ?? 0,
+      order_id: found.orderId || "",
+    });
     try {
       const now = new Date().toISOString();
       await env.DB.prepare(
@@ -446,7 +508,7 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/_site/events" && method === "POST") {
-    return json({ ok: true });
+    return recordSiteEvent(request, env);
   }
 
   const paid = await handlePaidApi(request, env, url.pathname, method);

@@ -71,9 +71,10 @@ export function SiteHeader({
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const path = usePathname();
   useEffect(() => {
     trackPageView();
-  }, []);
+  }, [path]);
 
   return (
     <>

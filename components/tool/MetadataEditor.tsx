@@ -23,7 +23,7 @@ import {
 } from "../../lib/metadata/fields";
 import { editPhoto, readPhoto, FORMAT_LABEL, type Change, type PhotoFacts } from "../../lib/metadata/engine";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
-import { trackEvent } from "../native/site-events.ts";
+import { trackEvent, trackExport } from "../native/site-events.ts";
 
 type DocStatus = "ready" | "saving" | "saved" | "error";
 
@@ -557,6 +557,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   // photo and its fields stay in the browser), for the pricing page's real
   // weekly-results figure.
   const countDownload = () => {
+    trackExport("download");
     try {
       void fetch("/api/usage/result", {
         method: "POST",

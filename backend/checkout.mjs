@@ -11,16 +11,11 @@
 // are billed monthly only — Pro $2.99/month, Studio $6.99/month.
 
 import { paymentKeys, isProductionCharge } from "./payments.mjs";
+import { recordServerEvent } from "./api.mjs";
 
-// Live store and monthly products, looked up with the live private key only
-// (2026-12-10). The public site hostname is never written here: the backend
-// floor treats a named host as a service the plan did not choose. The
-// test-mode banner follows the private key, not the store slug.
-const LIVE_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds";
-const LIVE_PRODUCTS = {
-  pro: "PROD_5KLPkPWPPQqiFVOrHwSB6Z",
-  studio: "PROD_6KAATiDpV6jXblxojJ5zqU",
-};
+// The test store slug the owner forbade falling back to (2026-12). A store
+// whose slug is this one is the test shop, even if a recorded id points at it.
+const TEST_STORE_SLUG = "metadata-editor-qfpa8ygt";
 
 const TIERS = {
   pro: {
@@ -50,7 +45,6 @@ function productionOrigin(env, request) {
  * live-enabled. Preview uses the store the test environment names. */
 async function storeIdFor(client, env, request) {
   const live = productionOrigin(env, request);
-  if (live) return env.WAFFO_STORE_ID || env.PAYMENT_STORE_ID || LIVE_STORE_ID;
   const named = env.WAFFO_STORE_ID || env.PAYMENT_STORE_ID || "";
   const { data } = await graphqlCall("product_lookup", client, {
     query: "query { stores { id name status slug website prodEnabled } }",
@@ -76,9 +70,8 @@ async function storeIdFor(client, env, request) {
  * whose USD price matches the tier's contract amount and whose billing period
  * matches the tier's (monthly or yearly). A tagged product at a different
  * price or period is never charged: a new product is created instead. */
-async function findProduct(client, env, tierId, tier, request) {
-  const storeId = await storeIdFor(client, env, request);
-  if (!storeId) return null;
+/** Every subscription product the live or test key can see in this store. */
+async function listProducts(client, storeId) {
   const { data } = await graphqlCall("product_lookup", client, {
     query: `query ($storeId: String!) {
       subscriptionProducts(storeId: $storeId) {
@@ -88,7 +81,20 @@ async function findProduct(client, env, tierId, tier, request) {
     }`,
     variables: { storeId },
   });
-  const products = data && Array.isArray(data.subscriptionProducts) ? data.subscriptionProducts : [];
+  return data && Array.isArray(data.subscriptionProducts) ? data.subscriptionProducts : [];
+}
+
+function matchesTier(product, tier) {
+  if (!product || product.status !== "active" || product.billingPeriod !== tier.billingPeriod) return false;
+  const price = product.prices && product.prices.find((p) => p.currency === "USD");
+  const value = price && Number(price.priceInfo && price.priceInfo.amount);
+  return Number.isFinite(value) && Math.abs(value - tier.amount) < 0.001;
+}
+
+async function findProduct(client, env, tierId, tier, request) {
+  const storeId = await storeIdFor(client, env, request);
+  if (!storeId) return null;
+  const products = await listProducts(client, storeId);
   const project = env.SHIPSITE_PROJECT_ID || "";
   return products.find((product) => {
     // Waffo returns metadata as a JSON string, not an object.
@@ -118,10 +124,24 @@ async function findProduct(client, env, tierId, tier, request) {
  * checkout failure, 2026-12). The recorded id only selects, it never
  * overrides what the store actually holds. */
 export async function productIdFor(client, env, tierId, tier, request) {
-  if (productionOrigin(env, request)) {
-    return env[tier.productEnv] || LIVE_PRODUCTS[tierId] || "";
-  }
+  // A pinned id is charged only after the catalog proves it is active in this
+  // key's environment, at this tier's price and period. The SDK has no product
+  // retrieve: the store listing is the proof. An id that is missing, inactive,
+  // or priced for the other environment is not used (the owner: if the live
+  // ids 404 under the live key, do not charge them). Preview pins stay the
+  // test catalog.
   const recorded = env[tier.productEnv] || "";
+  if (recorded) {
+    try {
+      const storeId = await storeIdFor(client, env, request);
+      const listed = storeId ? await listProducts(client, storeId) : [];
+      const product = listed.find((item) => item && item.id === recorded);
+      if (product && product.status === "active" && product.billingPeriod === tier.billingPeriod && matchesTier(product, tier)) return recorded;
+      console.warn(`waffo product: recorded ${tier.productEnv}=${recorded} is not the active ${tier.billingPeriod} product at $${tier.amount}`);
+    } catch (error) {
+      console.warn(`waffo product: recorded ${tier.productEnv}=${recorded} not usable (${error && error.status ? error.status : "error"})`);
+    }
+  }
   const existing = await findProduct(client, env, tierId, tier, request);
   if (existing && recorded && existing.id !== recorded) {
     console.warn(
@@ -231,13 +251,21 @@ export async function payStatus(env, request) {
     mode: keys ? keys.mode : "test",
     provider: env.PAYMENT_PROVIDER || "waffo",
     project: env.SHIPSITE_PROJECT_ID || "",
-    store: env.WAFFO_STORE_ID || env.PAYMENT_STORE_ID || "",
-    products: {
-      pro: env.WAFFO_PRODUCT_PRO_MONTHLY || "",
-      studio: env.WAFFO_PRODUCT_STUDIO_MONTHLY || "",
-    },
+    store: "",
+    products: { pro: "", studio: "" },
     siteRecords: [],
   };
+  if (keys) {
+    try {
+      const client = new WaffoPancake({ privateKey: keys.privateKey, merchantId: keys.merchantId });
+      body.store = await storeIdFor(client, env, request);
+      for (const [tierId, tier] of Object.entries(TIERS)) {
+        body.products[tierId] = await productIdFor(client, env, tierId, tier, request);
+      }
+    } catch (error) {
+      console.error("pay status catalog skipped", String(error && error.message ? error.message : error));
+    }
+  }
   if (env.DB) {
     try {
       const rows = await env.DB.prepare(
@@ -329,18 +357,17 @@ export async function startCheckout(env, tierId, buyer, origin = "", request) {
   let result = null;
   try {
     result = await waffoCall("checkout_create", () =>
-      client.checkout.anonymous.create({
-        productId,
-        storeId: resolvedStoreId || undefined,
-        currency: "USD",
-        buyerEmail: buyer.email || undefined,
-        successUrl: `${originBase}/?checkout=success&plan=${tierId}`,
-        metadata: {
-          shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
-          shipsite_tier_id: tierId,
-          email: buyer.email || "",
-        },
-      }));
+	      client.checkout.anonymous.create({
+	        productId,
+	        currency: "USD",
+	        buyerEmail: buyer.email || undefined,
+	        successUrl: `${originBase}/?checkout=success&plan=${tierId}`,
+	        metadata: {
+	          shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
+	          shipsite_tier_id: tierId,
+	          email: buyer.email || "",
+	        },
+	      }));
   } catch (error) {
     return {
       error: error && error.code ? error.code : "checkout_create_failed",
@@ -348,6 +375,12 @@ export async function startCheckout(env, tierId, buyer, origin = "", request) {
         error && error.message ? error.message : "Waffo checkout creation failed",
     };
   }
+  await recordServerEvent(env, "checkout", "/api/pay/checkout", {
+    tier: tierId,
+    amount_usd: tier.amount,
+    product_id: productId,
+    store_id: resolvedStoreId,
+  });
   const url = result && (result.checkoutUrl || result.url);
   if (!url) {
     console.error("waffo checkout_create returned no checkout url", JSON.stringify(result).slice(0, 500));
