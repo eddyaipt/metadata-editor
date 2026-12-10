@@ -28,12 +28,12 @@ NEXT_PUBLIC_SITE_URL = "https://meta-data-editor.app"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_6b4c9066-d75"
 GOOGLE_REDIRECT_URI = "https://meta-data-editor.app/api/auth/google/callback"
-# Live store and monthly products (same as [env.production.vars]). A no-env
-# deploy reads these. Preview redeclares its own test product ids below.
-WAFFO_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
-PAYMENT_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
-WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5KLPkPWPPQqiFVOrHwSB6Z"
-WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_6KAATiDpV6jXblxojJ5zqU"
+	# Live catalog, verified under the live merchant key (2026-12-11): the only
+	# prodEnabled store, and the two monthly products that retrieve active there.
+	# Preview does not inherit these: it redeclares the test catalog below.
+	WAFFO_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
+	WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5KLPkPWPPQqiFVOrHwSB6Z"
+	WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_6KAATiDpV6jXblxojJ5zqU"
 
 # A named environment inherits from the top-level [vars], so the preview sets
 # its own assets/observability/version-metadata/workers_dev (never production's).
@@ -99,16 +99,15 @@ NEXT_PUBLIC_SITE_URL = "https://meta-data-editor.app"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_6b4c9066-d75"
 GOOGLE_REDIRECT_URI = "https://meta-data-editor.app/api/auth/google/callback"
-# SHA-256 of the owner's forwarding address (never the address itself, which
-# lives only in the SHIPSITE_MAIL_FORWARD_TO secret on this Worker).
+	# Same live catalog as the top-level vars. A named environment inherits
+	# [vars], but production restates the pins so a deploy that drops inherited
+	# vars still charges the live store, never the test shop.
+	WAFFO_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
+	WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5KLPkPWPPQqiFVOrHwSB6Z"
+	WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_6KAATiDpV6jXblxojJ5zqU"
+	# SHA-256 of the owner's forwarding address (never the address itself, which
+	# lives only in the SHIPSITE_MAIL_FORWARD_TO secret on this Worker).
 SHIPSITE_MAIL_FORWARD_SHA256 = "27d6c28440e59dca6de924ab58afa99e7157f204bfaa279e8b748c662496e9d8"
-# Live store and monthly products, looked up with the live private key only
-# (2026-12-10). This is the store Waffo has enabled for real charges
-# (prodEnabled). Preview keeps its own test-mode product ids.
-WAFFO_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
-PAYMENT_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
-WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5KLPkPWPPQqiFVOrHwSB6Z"
-WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_6KAATiDpV6jXblxojJ5zqU"
 
 [[env.production.d1_databases]]
 binding = "DB"

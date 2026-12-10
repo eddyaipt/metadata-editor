@@ -19,17 +19,45 @@ export function trackPageView(): void {
   if (typeof window === "undefined") return;
   let entrance = true;
   try {
+    const nav = performance.getEntriesByType("navigation")[0] as
+      | PerformanceNavigationTiming
+      | undefined;
     const fromSameSite =
       document.referrer !== "" && new URL(document.referrer).host === window.location.host;
-    if (fromSameSite || window.sessionStorage.getItem("shipsite-pv")) entrance = false;
-    window.sessionStorage.setItem("shipsite-pv", "1");
+    if (fromSameSite || nav?.type === "reload") entrance = false;
   } catch {
-    /* storage refused; count the visit as an arrival */
+    /* count the visit as an arrival */
   }
   trackEvent("page_view", { entrance });
 }
 
 type Props = Record<string, string | number | boolean | null | undefined>;
+
+const SID_KEY = "shipsite-sid";
+const SID_AT = "shipsite-sid-at";
+const SID_IDLE_MS = 30 * 60 * 1000;
+
+/** The visit's id: 16 random lowercase hex characters, kept in sessionStorage
+ * with the time of the tab's last event, made anew in a new tab or after 30
+ * minutes without an event. Never a cookie, never in localStorage. */
+function visitId(): string {
+  let id = "";
+  try {
+    const stored = window.sessionStorage.getItem(SID_KEY) || "";
+    const at = Number(window.sessionStorage.getItem(SID_AT) || "0");
+    const fresh = /^[a-f0-9]{16}$/.test(stored) && Date.now() - at < SID_IDLE_MS;
+    id = fresh
+      ? stored
+      : Array.from(crypto.getRandomValues(new Uint8Array(8)))
+          .map((byte) => byte.toString(16).padStart(2, "0"))
+          .join("");
+    window.sessionStorage.setItem(SID_KEY, id);
+    window.sessionStorage.setItem(SID_AT, String(Date.now()));
+  } catch {
+    id = "";
+  }
+  return id;
+}
 
 function clean(props: Props): Record<string, string | number | boolean> {
   const out: Record<string, string | number | boolean> = {};
@@ -42,9 +70,20 @@ function clean(props: Props): Record<string, string | number | boolean> {
   return out;
 }
 
+/** The visitor downloaded or copied the finished file. Called from the download
+ * and copy controls, never from page load. */
+export function trackExport(kind: string): void {
+  trackEvent("export", { kind });
+}
+
 export function trackEvent(name: string, props: Props = {}): void {
   if (typeof window === "undefined") return;
-  const body = JSON.stringify({ name, path: window.location.pathname, props: clean(props) });
+  const body = JSON.stringify({
+    name,
+    path: window.location.pathname,
+    props: clean(props),
+    sid: visitId(),
+  });
   // Clarity tagging (owner-accounts.md, Analytics): name every recorded event so the owner can
   // open Clarity's recordings of one funnel step from Studio's data view.
   window.clarity?.("event", name);

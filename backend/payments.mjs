@@ -14,6 +14,8 @@ const PRICES = {
   studio: { monthly: 6.99 },
 };
 
+import { recordServerEvent } from "./api.mjs";
+
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
@@ -63,19 +65,8 @@ async function client(env, request) {
 // orders). This export stays so an older import still fails closed rather
 // than reporting mode from a key it did not use.
 export async function payStatus(env, request) {
-  const keys = paymentKeys(env, request);
-  return {
-		keysBound: Boolean(keys),
-		mode: keys ? keys.mode : "test",
-		provider: env.PAYMENT_PROVIDER || "waffo",
-		project: env.SHIPSITE_PROJECT_ID || "",
-		store: env.WAFFO_STORE_ID || env.PAYMENT_STORE_ID || "",
-		products: {
-			pro: env.WAFFO_PRODUCT_PRO_MONTHLY || "",
-			studio: env.WAFFO_PRODUCT_STUDIO_MONTHLY || "",
-		},
-		siteRecords: [],
-	};
+  const { payStatus: status } = await import("./checkout.mjs");
+  return status(env, request);
 }
 
 /** The provider's signed events: the order is kept, the buyer's plan granted. */
@@ -124,6 +115,13 @@ export async function payWebhook(request, env) {
   // or refund marks it canceled. The row is what the session endpoints read.
   const grants = ["order.completed", "subscription.activated", "subscription.renewed", "subscription.payment_succeeded", "subscription.recovered"];
   const cancels = ["subscription.canceled", "refund.succeeded"];
+  if (grants.includes(type) || type === "refund.succeeded") {
+    await recordServerEvent(env, type === "refund.succeeded" ? "refund" : "purchase", "/api/pay/webhook", {
+      tier,
+      amount_usd: Number.isFinite(amount) ? amount : 0,
+      order_id: orderId,
+    });
+  }
   if (env.DB && email && tier && (grants.includes(type) || cancels.includes(type))) {
     const status = cancels.includes(type) ? "canceled" : "active";
     const periodEnd =
