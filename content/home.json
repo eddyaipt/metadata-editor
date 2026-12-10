@@ -2,7 +2,7 @@
   "title": "Metadata Editor — Edit EXIF, IPTC & XMP Photo Metadata Online",
   "description": "Edit or remove photo metadata in your browser. Read EXIF, IPTC and XMP, change the fields you pick, then download the file. Free, no sign-up, nothing uploaded.",
   "h1": "Metadata Editor — Remove & Edit Photo Metadata Online",
-  "heroText": "Open a photo, see and edit its EXIF, IPTC and XMP metadata — and remove metadata from photos, strip GPS and more, all in your browser. Photos never leave your device.",
+  "heroText": "Edit the EXIF, IPTC and XMP metadata in a photo, or strip GPS and camera fields, right in your browser.",
   "ctas": [
     {
       "label": "Edit a photo now",
@@ -23,34 +23,34 @@
       "steps": [
         {
           "title": "Drop in a photo",
-          "body": "Pick any photo from your device. The editor reads the EXIF, IPTC and XMP fields it carries and shows them grouped by what they mean for you: privacy, provenance and copyright."
+          "body": "Pick any photo from your device. The editor reads its EXIF, IPTC and XMP fields and groups them by what they mean for you: privacy, provenance and copyright."
         },
         {
           "title": "Change or clear the fields you pick",
-          "body": "Edit a wrong date, replace a caption, or select fields and remove them. You see each field's value before and after your change."
+          "body": "Edit a wrong date, replace a caption, or select fields and remove them — each change is shown before and after."
         },
         {
           "title": "Download and verify",
-          "body": "Download the file in its original format. The editor then reads the metadata back from the downloaded bytes and shows the before/after comparison, so you can see exactly what the published file carries."
+          "body": "Download in the original format. The editor then reads the metadata back from the downloaded bytes and shows the before/after comparison."
         }
       ]
     },
     {
       "id": "about-this-tool",
       "title": "What this tool is for",
-      "body": "People who publish photos need to control what each file reveals before it leaves their device. That is the whole job this site does, and it does it on one screen.",
+      "body": "People who publish photos need to control what each file reveals before it leaves their device. That is the whole job, on one screen.",
       "items": [
         {
           "title": "Who uses it",
-          "body": "Freelance photographers preparing client deliveries, stock contributors clearing fields before submission, and people selling second-hand items online who would rather not publish their home coordinates."
+          "body": "Freelance photographers on client deliveries, stock contributors clearing fields before submission, and anyone selling second-hand items online who would rather not publish their home coordinates."
         },
         {
           "title": "Where the work happens",
-          "body": "In your browser. The file is read and written on your own device, so an unpublished shoot or a personal address never reaches a server. Close the tab and nothing of your session remains anywhere but your own downloads folder."
+          "body": "In your browser. The file is read and written on your own device, so an unpublished shoot never reaches a server. Close the tab and nothing of the session remains."
         },
         {
           "title": "What free and paid cover",
-          "body": "Editing a single photo is free, with no sign-up. The paid plan adds batch runs over many files at once, saved field presets, and an exportable before/after report — the same single-file job, scaled up. Prices are on the [pricing page](/pricing/)."
+          "body": "Editing a single photo is free, with no sign-up. The paid plan adds batch runs over many files, saved field presets and an exportable before/after report. Prices are on the [pricing page](/pricing/)."
         }
       ]
     },
@@ -61,15 +61,15 @@
       "items": [
         {
           "title": "Privacy",
-          "body": "EXIF fields record how the photo was made: the camera model, the lens, exposure settings, and GPS coordinates down to street level. Anyone who receives the file can read them."
+          "body": "EXIF fields record how the photo was made: camera model, lens, exposure settings and GPS coordinates down to street level. Anyone who receives the file can read them."
         },
         {
           "title": "Provenance",
-          "body": "Newer provenance standards such as C2PA Content Credentials record where an image came from and whether AI played a part in it. [c2pa.org](https://c2pa.org/) publishes the specification. Removing these fields also removes the image's verifiable history, so decide before you clear them."
+          "body": "C2PA Content Credentials record where an image came from and whether AI played a part; [c2pa.org](https://c2pa.org/) publishes the specification. Removing them removes the image's verifiable history, so decide before you clear them."
         },
         {
           "title": "Copyright",
-          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information that news agencies and image libraries rely on. If you sell images, these are the fields you set, not remove. This [guide to adding copyright fields](/metadata-standards/) walks through setting them."
+          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information news agencies and image libraries rely on — the fields you set, not remove. The [guide to adding copyright fields](/metadata-standards/) walks through it."
         }
       ]
     },
@@ -160,11 +160,6 @@
         ],
         "lastCheckedAt": "2026-12-03"
       }
-    },
-    {
-      "id": "faq",
-      "title": "Questions people ask",
-      "body": "The things visitors check before they pick a file."
     },
     {
       "id": "get-started",

@@ -747,13 +747,13 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
           <div className="samples-row">
             {[
               { file: "phone-snapshot.jpg", title: "Try the sample photo" },
-              { file: "dog-portrait.jpg", title: "Desk, daylight" },
-              { file: "listing-camera.jpg", title: "Flatbed scan" },
+              { file: "dog-portrait.jpg", title: "Desk, daylight", quiet: true },
+              { file: "listing-camera.jpg", title: "Flatbed scan", quiet: true },
             ].map((sample) => (
               <button
                 key={sample.file}
                 type="button"
-                className="chip chip--sample"
+                className={sample.quiet ? "chip chip--sample chip--quiet" : "chip chip--sample"}
                 data-shipsite-example={sample.file}
                 onClick={async () => {
                   setState("working");

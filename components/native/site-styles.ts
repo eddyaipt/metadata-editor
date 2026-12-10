@@ -242,6 +242,18 @@ td:first-child{color:var(--text);font-weight:500}
 .faq-item{background:var(--surface);border-radius:var(--r-card);padding:0}
 .chip--sample{cursor:pointer;min-height:40px;padding:6px 16px;background:var(--surface-2);color:var(--text);border:1px solid var(--line,rgba(0,0,0,.18))}
 .chip--sample:hover{border-color:var(--accent);color:var(--accent-deep)}
+/* the extra samples are quiet text links on the same row: one clear main
+   path ("Try the sample photo"), the alternates kept visible but unobtrusive */
+.chip--quiet{background:transparent;border-color:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:24px;padding:2px 4px;font-size:var(--t-micro)}
+.chip--quiet:hover{color:var(--accent-deep);border-color:transparent}
+/* the aside beside the tool's how-it-works steps, so the two-column
+   section never leaves an empty half */
+.tool-aside{background:var(--surface);border:1px solid var(--line,rgba(0,0,0,.18));border-radius:var(--r-card);padding:16px 18px;display:grid;gap:10px;align-content:start}
+.tool-aside figcaption{font-size:var(--t-micro);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.tool-aside dl{display:grid;grid-template-columns:auto auto;gap:6px 14px;margin:0}
+.tool-aside dt{color:var(--muted);font-size:var(--t-small)}
+.tool-aside dd{margin:0;font-weight:700;text-align:right}
+.tool-aside > p{margin:0;color:var(--muted);font-size:var(--t-micro)}
 .faq-item summary,.faq-question{cursor:pointer;list-style:none;padding:18px 20px;font-weight:600;font-size:1rem;display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:56px;width:100%;background:transparent;border:0;color:inherit;text-align:left;font-family:inherit}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-question-text{flex:1;text-align:left}

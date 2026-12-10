@@ -30,8 +30,34 @@ export default function HomePage({ content, config }: PageRendererProps) {
             </div>
           </div>
 
-          <Sections sections={body.sections} checkedLabel={t.lastChecked} />
-          <Faq title="Questions before you start" entries={body.faq} id="home-faq" />
+          {/* An aside beside the tool's steps: the job in numbers, so the
+              two-column section never leaves an empty half. */}
+          <Sections
+            sections={body.sections}
+            checkedLabel={t.lastChecked}
+            after={{
+              tool: (
+                <figure className="tool-aside" aria-label="The job in numbers">
+                  <figcaption>The job in numbers</figcaption>
+                  <dl>
+                    <div>
+                      <dt>Field groups</dt>
+                      <dd>3</dd>
+                    </div>
+                    <div>
+                      <dt>Formats read &amp; written</dt>
+                      <dd>5</dd>
+                    </div>
+                    <div>
+                      <dt>Uploads to a server</dt>
+                      <dd>0</dd>
+                    </div>
+                  </dl>
+                  <p>Every edit is checked by reading the metadata back from the downloaded file.</p>
+                </figure>
+              ),
+            }}
+          />
 
           <section className="section contact-section" id="contact-message">
             <div className="section-body">
@@ -40,10 +66,12 @@ export default function HomePage({ content, config }: PageRendererProps) {
             </div>
           </section>
 
+          <Faq title="Questions people ask" entries={body.faq} id="home-faq" />
+
           {closing ? (
             <section className="section back-to-tool">
               <div className="section-body">
-                <a className="btn btn--primary" href="#editor">
+                <a className="back-link" href="#editor">
                   {closing.label}
                 </a>
               </div>
