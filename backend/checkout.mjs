@@ -258,6 +258,14 @@ export async function startCheckout(env, tierId, buyer, origin = "") {
     return { error: error && error.code ? error.code : "product_lookup_failed", provider_message: error && error.message ? error.message : "Waffo product lookup failed" };
   }
   if (!productId) return { error: "payments_not_connected" };
+  // Prove which store the checkout is built in (ids only, never keys).
+  let resolvedStoreId = "";
+  try {
+    resolvedStoreId = await storeIdFor(client, env);
+  } catch (error) {
+    console.error("waffo checkout_create store lookup for log failed", error && error.message ? error.message : error);
+  }
+  console.log(`waffo checkout_create: store=${resolvedStoreId || "auto"} product=${productId} tier=${tierId}`);
   let result = null;
   try {
     result = await waffoCall("checkout_create", () =>

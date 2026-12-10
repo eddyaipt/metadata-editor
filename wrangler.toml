@@ -92,13 +92,12 @@ GOOGLE_REDIRECT_URI = "https://meta-data-editor.app/api/auth/google/callback"
 # SHA-256 of the owner's forwarding address (never the address itself, which
 # lives only in the SHIPSITE_MAIL_FORWARD_TO secret on this Worker).
 SHIPSITE_MAIL_FORWARD_SHA256 = "27d6c28440e59dca6de924ab58afa99e7157f204bfaa279e8b748c662496e9d8"
-# Waffo product ids, live mode, at the owner's prices (Pro $2.99/month,
-# Studio $6.99/month, Pro $29/year, Studio $69/year).
-WAFFO_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
-WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5KLPkPWPPQqiFVOrHwSB6Z"
-WAFFO_PRODUCT_PRO_ANNUAL = "PROD_0eetXETxFtqk5CQbP86t1o"
-WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_6KAATiDpV6jXblxojJ5zqU"
-WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_6NTJRUL1H41K2Sss3ftwIl"
+# No WAFFO_STORE_ID or WAFFO_PRODUCT_* here: the ids once recorded were
+# created under the TEST keys, and pinning them made production resolve a
+# test-mode store while charging with the live keys. backend/checkout.mjs
+# now auto-discovers the first active store under the LIVE keys and charges
+# a matching live product at the tier's price (or creates one, tagged
+# shipsite_tier_id). The preview env keeps its test-mode ids.
 
 [[env.production.d1_databases]]
 binding = "DB"
