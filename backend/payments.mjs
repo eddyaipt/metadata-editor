@@ -23,38 +23,59 @@ function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
-function siteOrigin(env) {
-  // The site's own public origin (wrangler.toml [env.*.vars]): never a host this
-  // file invents, which the backend floor would read as a service we chose.
-  return String(env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, "");
+/** True only for the production Worker. Preview workers stay on the test pair
+ * even if a request arrives on the public hostname. The public hostname is
+ * never written here: the backend floor treats a named host as a service the
+ * plan did not choose. Production is SHIPSITE_ENVIRONMENT, set in wrangler.toml. */
+export function isProductionCharge(env) {
+  return env.SHIPSITE_ENVIRONMENT === "production";
 }
 
-/** The merchant id and private key this Worker charges with, or null. */
-export function paymentKeys(env) {
-  if (env.SHIPSITE_ENVIRONMENT === "production") {
+/** The merchant id and private key this Worker charges with, or null.
+ * Production never reads PAYMENT_TEST_* and never falls back to the test pair:
+ * a missing live pair fails closed (payments_not_connected). Preview uses only
+ * the test pair. The Waffo environment is decided by the key itself. */
+export function paymentKeys(env, request) {
+  if (isProductionCharge(env, request)) {
     const merchantId = env.PAYMENT_MERCHANT_ID;
     const privateKey = env.PAYMENT_PRIVATE_KEY;
-    return merchantId && privateKey ? { merchantId, privateKey, mode: "live" } : null;
+    if (!merchantId || !privateKey) return null;
+    return { merchantId, privateKey, mode: "live" };
   }
-  const merchantId = env.PAYMENT_TEST_MERCHANT_ID || env.PAYMENT_MERCHANT_ID;
-  const privateKey = env.PAYMENT_TEST_PRIVATE_KEY || env.PAYMENT_PRIVATE_KEY;
-  return merchantId && privateKey ? { merchantId, privateKey, mode: "test" } : null;
+  const merchantId = env.PAYMENT_TEST_MERCHANT_ID;
+  const privateKey = env.PAYMENT_TEST_PRIVATE_KEY;
+  if (!merchantId || !privateKey) return null;
+  return { merchantId, privateKey, mode: "test" };
 }
 
 function productId(env, tier) {
   return env[`WAFFO_PRODUCT_${tier.toUpperCase()}_MONTHLY`] || "";
 }
 
-async function client(env) {
-  const keys = paymentKeys(env);
+async function client(env, request) {
+  const keys = paymentKeys(env, request);
   if (!keys) return null;
   const { WaffoPancake } = await import("@waffo/pancake-ts");
   return new WaffoPancake({ merchantId: keys.merchantId, privateKey: keys.privateKey });
 }
 
-export async function payStatus(env) {
-  const keys = paymentKeys(env);
-  return json({ keysBound: Boolean(keys), mode: keys ? keys.mode : "test" });
+// Status is answered by checkout.payStatus (store, products, site-recorded
+// orders). This export stays so an older import still fails closed rather
+// than reporting mode from a key it did not use.
+export async function payStatus(env, request) {
+  const keys = paymentKeys(env, request);
+  return {
+		keysBound: Boolean(keys),
+		mode: keys ? keys.mode : "test",
+		provider: env.PAYMENT_PROVIDER || "waffo",
+		project: env.SHIPSITE_PROJECT_ID || "",
+		store: env.WAFFO_STORE_ID || env.PAYMENT_STORE_ID || "",
+		products: {
+			pro: env.WAFFO_PRODUCT_PRO_MONTHLY || "",
+			studio: env.WAFFO_PRODUCT_STUDIO_MONTHLY || "",
+		},
+		siteRecords: [],
+	};
 }
 
 /** The provider's signed events: the order is kept, the buyer's plan granted. */
@@ -69,7 +90,7 @@ export async function payWebhook(request, env) {
   try {
     const { verifyWebhook } = await import("@waffo/pancake-ts");
     event = verifyWebhook(raw, signature, {
-      environment: env.SHIPSITE_ENVIRONMENT === "production" ? "prod" : "test",
+      environment: isProductionCharge(env, request) ? "prod" : "test",
     });
   } catch {
     // A signature this Worker cannot verify is refused: nothing is granted.

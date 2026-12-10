@@ -293,7 +293,7 @@ export async function handleApi(request, env) {
     const email = String(session.email).toLowerCase();
     let found = null;
     try {
-      found = await confirmCheckout(env, email);
+      found = await confirmCheckout(env, email, request);
     } catch (error) {
       console.error("pay confirm lookup failed", String(error && error.message ? error.message : error));
     }
@@ -325,7 +325,7 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/pay/plan" && (method === "GET" || method === "HEAD")) {
-    const status = payStatus(env);
+    const status = await payStatus(env, request);
     // The limits answer every caller's own plan, the free one included: the
     // page shows allowances from this answer, never from its own copy. The
     // plan is the subscription the webhook granted (or free), and the numbers
@@ -381,13 +381,13 @@ export async function handleApi(request, env) {
       if (wantsJson) return json({ error: "no_subscription" }, 404);
       return redirect("/pricing/");
     }
-    const status = payStatus(env);
+    const status = await payStatus(env, request);
     if (!status.keysBound) {
       if (wantsJson) return json({ error: "payments_not_configured" }, 503);
       return redirect("/pricing/");
     }
     try {
-      const portal = await startPortal(env, String(session.email).toLowerCase());
+      const portal = await startPortal(env, String(session.email).toLowerCase(), request);
       if (portal && portal.url) return redirect(portal.url);
       console.error("portal handler failed", portal && portal.error, portal && portal.provider_message || "");
     } catch (error) {
@@ -398,7 +398,8 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/pay/status" && (method === "GET" || method === "HEAD")) {
-    return json(payStatus(env));
+    // payStatus returns the catalog object (store, products, mode, orders).
+    return json(await payStatus(env, request));
   }
 
   if (path === "/api/pay/checkout" && (method === "GET" || method === "HEAD")) {
@@ -419,7 +420,7 @@ export async function handleApi(request, env) {
         const returnTo = `/api/pay/checkout?plan=${encodeURIComponent(tier)}`;
         return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
       }
-    const status = payStatus(env);
+    const status = await payStatus(env, request);
     if (!status.keysBound) {
       // Live (or, on the preview, test) payment keys are not saved yet: say so
       // instead of pretending to sell.
@@ -427,7 +428,7 @@ export async function handleApi(request, env) {
     }
     const requestOrigin = new URL(request.url).origin;
     try {
-      const checkout = await startCheckout(env, tier, session, requestOrigin);
+      const checkout = await startCheckout(env, tier, session, requestOrigin, request);
       if (checkout && checkout.url) return redirect(checkout.url);
       if (checkout && checkout.error) {
         console.error("startCheckout failed", checkout.error, checkout.provider_message || "");

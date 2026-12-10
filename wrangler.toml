@@ -26,7 +26,14 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://meta-data-editor.app"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6b4c9066-d75"
 GOOGLE_REDIRECT_URI = "https://meta-data-editor.app/api/auth/google/callback"
+# Live store and monthly products (same as [env.production.vars]). A no-env
+# deploy reads these. Preview redeclares its own test product ids below.
+WAFFO_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
+PAYMENT_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
+WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5KLPkPWPPQqiFVOrHwSB6Z"
+WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_6KAATiDpV6jXblxojJ5zqU"
 
 # A named environment inherits from the top-level [vars], so the preview sets
 # its own assets/observability/version-metadata/workers_dev (never production's).
@@ -51,12 +58,14 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6b4c9066-d75-metadata-editor.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_6b4c9066-d75"
 # The callback registered on the owner's Google client. Preview and production
 # share it: Google has this one redirect URI, and the state cookie returns the
 # visitor to the page they started from.
 GOOGLE_REDIRECT_URI = "https://meta-data-editor.app/api/auth/google/callback"
-# Waffo product ids, test mode: one per sellable tier, at the owner's prices
-# (Pro $2.99/month, Studio $6.99/month, Pro $29/year, Studio $69/year).
+# Test-mode catalog only. The product ids override the top-level live pins.
+# The live store id is not redeclared here: preview discovers its own test
+# store under the test key (storeIdFor refuses a store the test key cannot see).
 WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5Ooa1W52OWKqZjlguTr2kN"
 WAFFO_PRODUCT_PRO_ANNUAL = "PROD_5fPXpThuZNHQi3a0NcTHot"
 WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_4gFWdBqAQAeQZ47ilB16Mk"
@@ -88,16 +97,18 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://meta-data-editor.app"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_6b4c9066-d75"
 GOOGLE_REDIRECT_URI = "https://meta-data-editor.app/api/auth/google/callback"
 # SHA-256 of the owner's forwarding address (never the address itself, which
 # lives only in the SHIPSITE_MAIL_FORWARD_TO secret on this Worker).
 SHIPSITE_MAIL_FORWARD_SHA256 = "27d6c28440e59dca6de924ab58afa99e7157f204bfaa279e8b748c662496e9d8"
-# No WAFFO_STORE_ID or WAFFO_PRODUCT_* here: the ids once recorded were
-# created under the TEST keys, and pinning them made production resolve a
-# test-mode store while charging with the live keys. backend/checkout.mjs
-# now auto-discovers the first active store under the LIVE keys and charges
-# a matching live product at the tier's price (or creates one, tagged
-# shipsite_tier_id). The preview env keeps its test-mode ids.
+# Live store and monthly products, looked up with the live private key only
+# (2026-12-10). This is the store Waffo has enabled for real charges
+# (prodEnabled). Preview keeps its own test-mode product ids.
+WAFFO_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
+PAYMENT_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds"
+WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5KLPkPWPPQqiFVOrHwSB6Z"
+WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_6KAATiDpV6jXblxojJ5zqU"
 
 [[env.production.d1_databases]]
 binding = "DB"
