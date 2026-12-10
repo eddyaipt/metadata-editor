@@ -7,6 +7,7 @@ import type { UiStrings } from "../../lib/ui-strings";
 // a message, a status line. It posts to the site's own Worker, which keeps the
 // message in D1 and answers whether it was stored.
 export default function ContactForm({ t }: { t: UiStrings }) {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "stored" | "failed">("idle");
@@ -14,7 +15,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!email.trim() || !message.trim()) {
+    if (!name.trim() || !email.trim() || !message.trim()) {
       setError(t.contactRequired);
       return;
     }
@@ -25,6 +26,7 @@ export default function ContactForm({ t }: { t: UiStrings }) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
+          name: name.trim(),
           email: email.trim(),
           message: message.trim(),
           path: typeof window === "undefined" ? "/contact/" : window.location.pathname,
@@ -53,6 +55,19 @@ export default function ContactForm({ t }: { t: UiStrings }) {
       onSubmit={onSubmit}
       noValidate
     >
+      <div className="field">
+        <label htmlFor="contact-name">{t.contactNameLabel}</label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autoComplete="name"
+          required
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder={t.contactNameHint}
+        />
+      </div>
       <div className="field">
         <label htmlFor="contact-email">{t.contactEmailLabel}</label>
         <input

@@ -47,8 +47,8 @@ export default function HomePage({ content, config }: PageRendererProps) {
                       <dd>4</dd>
                     </div>
                     <div>
-                      <dt>Uploads to a server</dt>
-                      <dd>0</dd>
+                      <dt>Nothing is uploaded</dt>
+                      <dd>Yes</dd>
                     </div>
                   </dl>
                   <p>Every edit is checked by reading the metadata back from the downloaded file.</p>

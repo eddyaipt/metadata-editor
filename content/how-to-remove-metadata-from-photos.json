@@ -5,7 +5,7 @@
   "heroText": "Photo metadata is the hidden record inside every image file: EXIF fields written by your camera (date taken, camera model, often GPS coordinates), IPTC and XMP fields added by editing software, and sometimes signed C2PA content credentials. The short answer: you can remove exactly the fields you choose in your browser with this site's editor — no upload, no sign-in — and the page below walks through the whole thing, ending with proof you can check yourself.",
   "ctas": [
     {
-      "label": "Remove metadata now",
+      "label": "Add one photo"
       "href": "/",
       "primary": true
     }
@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "The working entry point",
-      "body": "Drop a photo in below — or open the full editor page — and the fields appear grouped by what they expose. Everything happens on your device; the file never leaves your browser."
+      "body": "Drop a photo in below — or open the full editor page — and the fields appear grouped by what they expose. Everything happens in your browser, nothing is uploaded."
     },
     {
       "id": "steps",

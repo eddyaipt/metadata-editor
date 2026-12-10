@@ -2,7 +2,7 @@
   "title": "EXIF Viewer — Read Photo EXIF Data Online",
   "description": "Read the EXIF data a photo carries — date taken, camera, GPS and more — in your browser. View IPTC and XMP fields free, with nothing uploaded.",
   "h1": "EXIF viewer — see what your photo carries",
-  "heroText": "Every photo carries a hidden record of how it was made: the date taken, the camera and lens, often the exact GPS spot where you pressed the shutter. This EXIF viewer reads that record in your browser and shows it in plain English, free and without uploading the file anywhere. When something in the record should not travel with the photo, the same site removes or edits it.",
+  "heroText": "Read the date, camera and GPS a photo already carries, in your browser.",
   "ctas": [
     {
       "label": "View a photo's EXIF data",
@@ -245,7 +245,7 @@
     },
     {
       "question": "Does viewing metadata change my photo?",
-      "answer": "No. Reading is a look at the bytes the file already contains, and the file is never uploaded or rewritten. The photo you started with is exactly the photo you keep."
+      "answer": "No. Reading is a look at the bytes the file already contains. Nothing is uploaded, and the file is never rewritten. The photo you started with is exactly the photo you keep."
     },
     {
       "question": "Why does my photo have no date taken?",
@@ -302,7 +302,7 @@
             "name": "Does viewing metadata change my photo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Reading is a look at the bytes the file already contains, and the file is never uploaded or rewritten."
+              "text": "No. Reading is a look at the bytes the file already contains. Nothing is uploaded, and the file is never rewritten."
             }
           },
           {
