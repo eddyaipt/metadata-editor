@@ -1,0 +1,56 @@
+"use client";
+
+import { useState } from "react";
+
+/**
+ * The paid plan's buy control. It is a real link to /api/pay/checkout, so a
+ * visitor with JavaScript off still reaches checkout (and, when signed out,
+ * Google sign-in). With JavaScript it shows that the click was taken: the
+ * label changes to a loading line at once, and if the navigation has not left
+ * the page a few seconds later it says so and offers the same link again,
+ * instead of leaving the visitor on the pricing page with no sign the click
+ * did anything.
+ */
+export default function PlanCheckoutButton({
+  href,
+  label,
+  product,
+}: {
+  href: string;
+  label: string;
+  product: string;
+}) {
+  const [state, setState] = useState<"idle" | "opening" | "failed">("idle");
+
+  function openCheckout() {
+    setState("opening");
+    window.setTimeout(() => {
+      setState((current) => (current === "opening" ? "failed" : current));
+    }, 8000);
+  }
+
+  return (
+    <span className="plan-cta-wrap">
+      <a
+        className="btn btn--primary plan-cta"
+        href={href}
+        data-shipsite-checkout="true"
+        data-product={product}
+        aria-busy={state === "opening" ? "true" : undefined}
+        onClick={openCheckout}
+      >
+        {state === "opening" ? "Opening checkout…" : state === "failed" ? "Try checkout again" : label}
+      </a>
+      {state === "opening" ? (
+        <p className="plan-cta-status" role="status">
+          Opening checkout. If you are not signed in, Google sign-in opens first.
+        </p>
+      ) : null}
+      {state === "failed" ? (
+        <p className="plan-cta-status" role="alert">
+          Checkout did not open. Check your connection, or press the button again.
+        </p>
+      ) : null}
+    </span>
+  );
+}

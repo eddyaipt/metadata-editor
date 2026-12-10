@@ -335,6 +335,11 @@ td:first-child{color:var(--text);font-weight:500}
 /* the refund/cancel promise sits beside the offer: right under the paid CTA */
 .plan-refund{color:var(--muted);font-size:var(--t-micro);margin-top:0}
 .plan-refund a{color:inherit;text-decoration:underline}
+/* the buy button's own loading and failure line, under the button it belongs to */
+.plan-cta-wrap{display:grid;gap:8px;width:100%}
+.plan-cta-status{margin:0;font-size:var(--t-micro);line-height:1.4}
+.plan-cta-status[role="status"]{color:var(--text)}
+.plan-cta-status[role="alert"]{color:var(--accent)}
 /* the real results figure under the plans grid */
 .weekly-results{color:var(--muted);font-size:var(--t-small);margin-top:4px}
 .weekly-results strong{color:var(--text)}

@@ -2,6 +2,7 @@ import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { toolStrings } from "../../lib/tool-strings";
 import { type PlanTier } from "../../lib/plans";
 import WeeklyResults from "./WeeklyResults";
+import PlanCheckoutButton from "./PlanCheckoutButton";
 
 const whole = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -62,14 +63,11 @@ export default function PricingCards({
                 </a>
               ) : (
                 <>
-                  <a
-                    className="btn btn--primary plan-cta"
+                  <PlanCheckoutButton
                     href={`/api/pay/checkout?plan=${tier.id}`}
-                    data-shipsite-checkout="true"
-                    data-product={tier.id}
-                  >
-                    {formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
-                  </a>
+                    product={tier.id}
+                    label={formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
+                  />
                   <p className="plan-refund">
                     Full refund within 14 days of a charge — just ask via the{" "}
                     <a href="/contact/">contact page</a>. Cancel any time from Waffo's
