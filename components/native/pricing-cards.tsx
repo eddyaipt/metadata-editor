@@ -68,11 +68,6 @@ export default function PricingCards({
                     product={tier.id}
                     label={formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
                   />
-                  <p className="plan-refund">
-                    Full refund within 14 days of a charge — just ask via the{" "}
-                    <a href="/contact/">contact page</a>. Cancel any time from Waffo's
-                    billing portal; the plan runs to the end of the period you paid for.
-                  </p>
                 </>
               )}
             </article>

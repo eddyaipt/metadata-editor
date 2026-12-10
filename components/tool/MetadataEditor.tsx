@@ -686,12 +686,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
       {doc ? (
         <div className="tool-top">
           <h2 className="tool-title">{doc.name}</h2>
-
-          <span className="tool-local">{t.localNote}</span>
         </div>
-      ) : (
-        <p className="tool-local tool-local--top">{t.localNote}</p>
-      )}
+      ) : null}
 
       <p className="tool-status" data-tool-status role="status" aria-live="polite">
         {status}
@@ -745,6 +741,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
           <p className="samples-title">
               Or open a sample photo
             </p>
+          <p className="tool-local">{t.localNote}</p>
           <div className="samples-row">
             {[
               { file: "phone-snapshot.jpg", title: "Try the sample photo" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackEvent } from "./site-events.ts";
 
 /**
  * The paid plan's buy control. It is a real link to /api/pay/checkout, so a
@@ -23,6 +24,10 @@ export default function PlanCheckoutButton({
   const [state, setState] = useState<"idle" | "opening" | "failed">("idle");
 
   function openCheckout() {
+    // Record the buy press before navigation. The Worker only writes a
+    // checkout row after a signed-in session creates a provider checkout,
+    // and a signed-out press is redirected to Google first.
+    trackEvent("checkout", { plan: product });
     setState("opening");
     window.setTimeout(() => {
       setState((current) => (current === "opening" ? "failed" : current));

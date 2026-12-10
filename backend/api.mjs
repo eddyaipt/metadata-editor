@@ -86,11 +86,12 @@ export async function recordServerEvent(env, name, path, props) {
   const id = "evs_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
   const body = props && typeof props === "object" ? JSON.stringify(props).slice(0, 2000) : "";
   try {
-    await env.DB.prepare(
-      "INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-    )
-      .bind(id, name, path || "", body, "", new Date().toISOString())
-      .run();
+    const occurredAt = new Date().toISOString();
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (id, name, path, props, sid, created_at, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      )
+        .bind(id, name, path || "", body, "", occurredAt, occurredAt)
+        .run();
   } catch (error) {
     console.error("server event write failed", String(error && error.message ? error.message : error));
   }
@@ -121,12 +122,13 @@ async function recordSiteEvent(request, env) {
   }
   if (env.DB) {
     const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
-    try {
-      await env.DB.prepare(
-        "INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-      )
-        .bind(id, name, path, props, sid, new Date().toISOString())
-        .run();
+      const occurredAt = new Date().toISOString();
+      try {
+        await env.DB.prepare(
+          "INSERT INTO shipsite_events (id, name, path, props, sid, created_at, occurred_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        )
+          .bind(id, name, path, props, sid, occurredAt, occurredAt)
+          .run();
     } catch (error) {
       console.error("site event write failed", String(error && error.message ? error.message : error));
     }
@@ -176,7 +178,7 @@ async function storeContact(request, env) {
     )
       .bind(id, path, JSON.stringify({ ...record, email, name, message }), createdAt)
       .run();
-    return json({ ok: true, id });
+    return json({ ok: true, stored: true, id });
   } catch (error) {
     return json({ error: "store_failed" }, 500);
   }

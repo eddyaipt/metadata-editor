@@ -32,7 +32,7 @@ const primary = {
   chooseMore: "Add more photos",
   formatsWrite: "Editable: JPEG, PNG, WebP, TIFF",
   formatsRead: "Opens read-only: HEIC, AVIF, RAW",
-  localNote: "Nothing leaves your device.",
+  localNote: "Nothing is uploaded.",
   dropActive: "Release to add the photo",
 
   // Facts
@@ -132,6 +132,8 @@ const primary = {
   skippedFiles: "{count} more photos were left out: Free edits one photo at a time.",
 
   // Contact form
+  contactNameLabel: "Your name",
+  contactNameHint: "How we should address the reply.",
   contactEmailLabel: "Your email",
   contactEmailHint: "So we can reply to you.",
   contactMessageLabel: "Your message",
@@ -140,7 +142,7 @@ const primary = {
   contactSending: "Sending…",
   contactStored: "Message stored. We reply to the address you gave.",
   contactFailed: "The message did not reach us. Check your connection and send it again.",
-  contactRequired: "Add an email address and a message first.",
+  contactRequired: "Add your name, an email address and a message first.",
 
   // Shared bits
   backToTop: "Back to the editor",
