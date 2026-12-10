@@ -21,9 +21,7 @@ export default function HomePage({ content, config }: PageRendererProps) {
         <div className="container">
           <div className="first-screen">
             <h1 className="masthead">{body.h1}</h1>
-            <p className="lede">
-              <Inline text={body.heroText} />
-            </p>
+            <p className="lede">{body.heroText}</p>
 
             <div id="editor">
               <MetadataEditor t={t} />
@@ -46,7 +44,7 @@ export default function HomePage({ content, config }: PageRendererProps) {
                     </div>
                     <div>
                       <dt>Formats read &amp; written</dt>
-                      <dd>5</dd>
+                      <dd>4</dd>
                     </div>
                     <div>
                       <dt>Uploads to a server</dt>

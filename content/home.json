@@ -61,11 +61,11 @@
       "items": [
         {
           "title": "Privacy",
-          "body": "EXIF fields record how the photo was made: camera model, lens, exposure settings and GPS coordinates down to street level. Anyone who receives the file can read them."
+          "body": "EXIF and IPTC fields record where and when the photo was made: camera make and model, lens, body serial, the date taken and GPS coordinates down to street level, plus the city and country written into the file. Anyone who receives the file can read them."
         },
         {
           "title": "Provenance",
-          "body": "C2PA Content Credentials record where an image came from and whether AI played a part; [c2pa.org](https://c2pa.org/) publishes the specification. Removing them removes the image's verifiable history, so decide before you clear them."
+          "body": "The source group is the software that wrote the file, stored as the EXIF software field and the XMP creator tool. Clearing it removes the record of which application last saved the photo, so decide before you clear it."
         },
         {
           "title": "Copyright",
@@ -112,10 +112,10 @@
           {
             "cells": [
               "HEIC",
-              "read and write",
-              "read and write",
-              "read and write",
-              "same format, edited fields"
+              "read only",
+              "read only",
+              "read only",
+              "fields shown, file not rewritten"
             ],
             "status": "working",
             "recordKey": "fmt-heic",

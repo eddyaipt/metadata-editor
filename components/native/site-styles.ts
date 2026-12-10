@@ -70,6 +70,10 @@ ul,ol{margin:0;padding:0}
 
 /* ---- buttons ---- */
 .edit-add-field-foot{display:none}
+/* The homepage is the editor: a short masthead, then the tool, with no second
+   call to action competing with the drop zone on the first screen. */
+.first-screen .masthead{font-size:clamp(1.75rem,3vw,2.25rem);line-height:1.08;max-width:18ch;margin:0 0 4px}
+.first-screen .lede{margin:0 0 12px;max-width:42ch;color:var(--muted);font-size:1rem;line-height:1.45}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-ctrl);border:0;font:inherit;font-weight:600;font-size:var(--t-small);line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .12s ease}
 .btn--primary{background:var(--accent);color:var(--ink-on-accent)}
 .btn--primary:hover{background:var(--accent-hover);color:var(--ink-on-accent)}
