@@ -119,12 +119,21 @@ export function PageHero({
       {cta ? (
         <p className="page-hero-action">
           {cta.action === "checkout" && cta.product ? (
-            <PlanCheckoutButton
-              href={`/api/pay/checkout?plan=${cta.product}`}
-              label={cta.label}
-              product={cta.product}
-              ghost={!cta.primary}
-            />
+            <span className="hero-checkout">
+              <span className="field-hint">Free is 1 file. Pro is 25 files. Studio is 200 files.</span>
+              <PlanCheckoutButton
+                href={`/api/pay/checkout?plan=${cta.product}`}
+                label={
+                  cta.product === "pro"
+                    ? "Get Pro — $2.99/month"
+                    : cta.product === "studio"
+                      ? "Get Studio — $6.99/month"
+                      : cta.label
+                }
+                product={cta.product}
+                ghost={!cta.primary}
+              />
+            </span>
           ) : (
             <a className={`btn ${cta.primary ? "btn--primary" : "btn--outline"}`} href={cta.href}>
               {cta.label}

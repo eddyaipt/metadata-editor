@@ -128,7 +128,10 @@ async function recordSiteEvent(request, env) {
   // The browser records the buy press and a checkout that never left the page.
   // Opening the hosted page, the sign-in redirect, a paid order and fulfilment
   // stay server-only: a browser POST of those names stores nothing.
-  const CLIENT_FUNNEL = new Set(["buy_click", "checkout_click", "checkout_error"]);
+  // checkout_completed is recorded in the browser when /api/pay/confirm finds the
+  // order and grants the plan (AccountArea). It is not a server-only name: a
+  // webhook-only grant that never returns to the site is simply not counted.
+  const CLIENT_FUNNEL = new Set(["buy_click", "checkout_click", "checkout_error", "checkout_completed"]);
   if (SERVER_EVENTS.has(name) && !CLIENT_FUNNEL.has(name) && name !== "paid_plan_used" && name !== "first_paid_use") {
     return json({ error: "server_event" }, 400);
   }

@@ -450,8 +450,11 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
         paywallSeen.current = true;
         trackEvent("paywall_shown", { reason: "files_per_batch", files: docs.length, limit: batchLimit });
       }
+      setDocs((prev) => prev.slice(0, batchLimit));
+      setActive(0);
+      setState("error");
       setStatus(
-        `This plan saves ${batchLimit} photo${batchLimit === 1 ? "" : "s"} at a time. The first ${batchLimit} stay open; the rest wait until a plan that allows them.`,
+        `This plan saves ${batchLimit} photo${batchLimit === 1 ? "" : "s"} at a time. The extra files were set aside. Retry saves the ${batchLimit} that stayed open.`,
       );
       return;
     }
@@ -1169,7 +1172,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
               <div className="gate-actions">
                 <PlanCheckoutButton
                   href="/api/pay/checkout?plan=pro"
-                  label={`Sign in, then get Pro — $${proPlan.monthly.toFixed(2)}/mo`}
+                  label={`Get Pro — $${proPlan.monthly.toFixed(2)}/month`}
                   product="pro"
                 />
                 <a className="btn btn--outline" href="/pricing/">See the plans</a>
@@ -1304,11 +1307,14 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                 </div>
               ) : (
                 <div className="report-actions">
-                  <a className="btn btn--outline" href="/pricing/">
-                    See plans
-                  </a>
+                  <PlanCheckoutButton
+                    href="/api/pay/checkout?plan=pro"
+                    label={`Get Pro — $${proPlan.monthly.toFixed(2)}/month`}
+                    product="pro"
+                    ghost
+                  />
                   <span className="field-hint">
-                    The before/after file comes with Pro (CSV) and Studio (CSV and JSON). Nothing here is held back from what you saved.
+                    Free is 1 file and no report file. Pro is 25 files and a CSV report. Studio is 200 files and CSV plus JSON. Nothing here is held back from what you saved.
                   </span>
                 </div>
               )}
@@ -1477,6 +1483,15 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
               if (e.target.files) void loadFiles(e.target.files);
             }}
           />
+        </div>
+      ) : null}
+
+      {state === "error" && !doc ? (
+        <div className="tool-error" role="alert" data-tool-output data-state="error">
+          <p>{status || t.errorRead}</p>
+          <button type="button" className="btn btn--outline" onClick={() => inputRef.current?.click()}>
+            {t.retry}
+          </button>
         </div>
       ) : null}
       </div>

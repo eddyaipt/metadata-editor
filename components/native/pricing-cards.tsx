@@ -63,14 +63,17 @@ export default function PricingCards({
                 </a>
               ) : (
                 <>
+                  <p className="field-hint">
+                    Free is 1 file. Pro is 25 files. Studio is 200 files.
+                  </p>
                   <PlanCheckoutButton
                     href={`/api/pay/checkout?plan=${tier.id}`}
                     product={tier.id}
                     label={
                       tier.id === "pro"
-                        ? "Get Pro — $2.99/mo"
+                        ? "Get Pro — $2.99/month"
                         : tier.id === "studio"
-                          ? "Get Studio — $6.99/mo"
+                          ? "Get Studio — $6.99/month"
                           : `Get ${tier.name} — ${money(tier.monthly)}/mo`
                     }
                   />

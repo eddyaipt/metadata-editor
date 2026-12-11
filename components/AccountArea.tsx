@@ -23,6 +23,7 @@
 // marker), so signing out never leaves a raw {"ok":true} page on screen; a fetch keeps the JSON answer.
 
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { trackEvent } from "./native/site-events.ts";
 
 export type AccountUser = { email: string; name: string | null; picture: string | null };
 export type Account =
@@ -80,19 +81,23 @@ async function confirmCheckoutLanding(): Promise<void> {
     });
     const body = response.ok ? await response.json().catch(() => null) : null;
     if (body && body.ok === true) {
-      // A real paid order was confirmed. Count that the paid plan was used
-      // once the visitor is back on the site with that plan.
-      const plan = new URLSearchParams(location.search).get("plan") || body.tier || "";
-      void fetch("/api/_site/events", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          name: "first_paid_use",
-          path: location.pathname,
-          props: { plan, source: "checkout_confirm" },
-        }),
-      }).catch(() => undefined);
+      // Payment finished and the plan was granted. Count it once for this
+      // return; a reload of the cleaned address does not confirm again, and
+      // sessionStorage stops a second count if the query is still here.
+      const planId = typeof body.plan === "string" && body.plan
+        ? body.plan
+        : typeof body.tier === "string" && body.tier
+          ? body.tier
+          : "";
+      const onceKey = "checkout_completed:" + (planId || "paid");
+      let already = false;
+      try { already = sessionStorage.getItem(onceKey) === "1"; } catch { /* count this return */ }
+      if (!already) {
+        try { sessionStorage.setItem(onceKey, "1"); } catch { /* still send once this load */ }
+        const props: { plan?: string } = {};
+        if (planId === "pro" || planId === "studio") props.plan = planId;
+        trackEvent("checkout_completed", props);
+      }
       history.replaceState(null, "", location.pathname + location.hash);
     }
   } catch { /* the webhook still carries the grant */ }

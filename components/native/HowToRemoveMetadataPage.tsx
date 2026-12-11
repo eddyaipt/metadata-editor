@@ -85,9 +85,10 @@ function GuideTool() {
           <ul className="plan-adds">
             {paid.map((item) => (
               <li key={item.id}>
+                <p className="field-hint">Free is 1 file. Pro is 25 files. Studio is 200 files.</p>
                 <PlanCheckoutButton
                   href={`/api/pay/checkout?plan=${item.id}`}
-                  label={`Sign in, then get ${item.name} — ${priceLabel(item)}/mo`}
+                  label={item.id === "pro" ? "Get Pro — $2.99/month" : item.id === "studio" ? "Get Studio — $6.99/month" : `Get ${item.name} — $${item.monthly.toFixed(2)}/month`}
                   product={item.id}
                 />
               </li>

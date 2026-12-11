@@ -204,12 +204,13 @@ function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: Payw
   const product = offer.tierId || "";
   const signedLabel =
     product === "studio"
-      ? "Get Studio — $6.99/mo"
+      ? "Get Studio — $6.99/month"
       : product === "pro"
-        ? "Get Pro — $2.99/mo"
+        ? "Get Pro — $2.99/month"
         : offer.button;
   return (
     <>
+      <p className="field-hint">Free is 1 file. Pro is 25 files. Studio is 200 files.</p>
       <span {...ctaMarks(moment, offer, marks)}>
         <PlanCheckoutButton href={offer.href} label={signedLabel} product={product} />
       </span>

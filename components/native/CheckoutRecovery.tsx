@@ -59,12 +59,12 @@ export function CheckoutRecovery() {
     <section className="recovery" aria-label="Checkout you left">
       {left ? (
         <p className="recovery-left">
-          You left the {label(left.plan, left.amount_usd)} checkout.
+          You left the {label(left.plan, left.amount_usd)} checkout. Free is 1 file. Pro is 25 files. Studio is 200 files.
           <PlanCheckoutButton
             href={`/api/pay/checkout?plan=${left.plan}`}
             product={left.plan}
             ghost
-            label={left.plan === "studio" ? "Get Studio — $6.99/mo" : "Get Pro — $2.99/mo"}
+            label={left.plan === "studio" ? "Get Studio — $6.99/month" : "Get Pro — $2.99/month"}
           />
         </p>
       ) : null}
