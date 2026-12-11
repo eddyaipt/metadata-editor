@@ -77,9 +77,7 @@ export default function PricingCards({
                           : `Get ${tier.name} — ${money(tier.monthly)}/mo`
                     }
                     note={
-                      tier.id === "pro"
-                        ? "Sign in with Google first, then checkout."
-                        : "Studio adds 200 files a batch, 200 runs a month, 50 presets and 200 report exports."
+                      tier.id === "pro" ? "Sign in with Google first, then checkout." : undefined
                     }
                   />
                 </>
