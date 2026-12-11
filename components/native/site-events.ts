@@ -33,31 +33,8 @@ export function trackPageView(): void {
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 
-const SID_KEY = "shipsite-sid";
-const SID_AT = "shipsite-sid-at";
-const SID_IDLE_MS = 30 * 60 * 1000;
-
-/** The visit's id: 16 random lowercase hex characters, kept in sessionStorage
- * with the time of the tab's last event, made anew in a new tab or after 30
- * minutes without an event. Never a cookie, never in localStorage. */
-function visitId(): string {
-  let id = "";
-  try {
-    const stored = window.sessionStorage.getItem(SID_KEY) || "";
-    const at = Number(window.sessionStorage.getItem(SID_AT) || "0");
-    const fresh = /^[a-f0-9]{16}$/.test(stored) && Date.now() - at < SID_IDLE_MS;
-    id = fresh
-      ? stored
-      : Array.from(crypto.getRandomValues(new Uint8Array(8)))
-          .map((byte) => byte.toString(16).padStart(2, "0"))
-          .join("");
-    window.sessionStorage.setItem(SID_KEY, id);
-    window.sessionStorage.setItem(SID_AT, String(Date.now()));
-  } catch {
-    id = "";
-  }
-  return id;
-}
+// Aggregate mode (runtimePrivacy.analytics): a visit is an anonymous count.
+// Nothing is kept in the browser to measure, and no sid is sent.
 
 function clean(props: Props): Record<string, string | number | boolean> {
   const out: Record<string, string | number | boolean> = {};
@@ -82,7 +59,6 @@ export function trackEvent(name: string, props: Props = {}): void {
     name,
     path: window.location.pathname,
     props: clean(props),
-    sid: visitId(),
   });
   // Clarity tagging (owner-accounts.md, Analytics): name every recorded event so the owner can
   // open Clarity's recordings of one funnel step from Studio's data view.
