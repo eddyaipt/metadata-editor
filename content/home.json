@@ -17,6 +17,81 @@
   ],
   "sections": [
     {
+      "id": "sample-before-after",
+      "title": "A sample photo, before and after this metadata editor",
+      "body": "The sample above is a real JPEG with real EXIF, IPTC and XMP. Open it in this free metadata editor and the before column is what the file already carries. The after column is what the same bytes carry once you edit metadata or remove metadata and download.",
+      "items": [
+        {
+          "title": "Before: location, camera and caption",
+          "body": "The sample carries a GPS point, a camera make and model, a date taken, and an IPTC caption. Anyone who receives that file can read them without this image metadata editor."
+        },
+        {
+          "title": "After: only the fields you kept",
+          "body": "Clear the privacy fields, keep the caption, and download. The editor reads the downloaded file back and shows the comparison, so you see the metadata that left your device, not a done message."
+        }
+      ]
+    },
+    {
+      "id": "edit-or-clear",
+      "title": "Edit metadata, or clear the whole block",
+      "body": "This metadata editor online does both jobs on one screen. Edit metadata when a field is wrong and should stay. Remove metadata when the field should not travel with the photo at all.",
+      "items": [
+        {
+          "title": "Change one field",
+          "body": "A wrong date, a missing copyright line or a caption that names the wrong place is an edit. Type the new value, download, and the rest of the file stays as it was."
+        },
+        {
+          "title": "Clear a group, or all of it",
+          "body": "GPS, camera serial and lens are the usual remove. Copyright, creator and caption are the usual keep. The remove-metadata page is the shorter path when you want the privacy fields gone and nothing rewritten."
+        }
+      ]
+    },
+    {
+      "id": "versus-command-line",
+      "title": "How this differs from a command-line tool",
+      "body": "ExifTool on the command line is the reference for reading and writing photo tags. This image metadata editor is the same job for a person who has a photo open and does not want a terminal.",
+      "items": [
+        {
+          "title": "You see the field before you change it",
+          "body": "Each field is labelled by what it means — privacy, provenance or copyright — and the before and after values sit next to the control. A flag typed into a shell does not show that comparison."
+        },
+        {
+          "title": "The file never leaves the browser",
+          "body": "The read, the edit and the write happen on your device. There is no upload step and no account for one photo. A script on your machine can do the same; this page is how you do it without installing one."
+        }
+      ]
+    },
+    {
+      "id": "free-then-paid",
+      "title": "One photo is free. A batch is the paid plan.",
+      "body": "The free metadata editor takes one photo at a time: open it, edit metadata or remove metadata, and download, with no sign-up. A batch is where the free tier stops. Pro takes up to 25 files in one run. Studio takes up to 200. The price on each plan is the one the pricing page charges today.",
+      "items": [
+        {
+          "title": "What stays free",
+          "body": "One file, every field the format can write, and the before/after check on the download. That is the whole single-photo job, and it does not ask you to pay."
+        },
+        {
+          "title": "Where paying starts",
+          "body": "Drop a second file on the free plan and the editor stops that run and shows the plans. Open the plans, then check out, only if a batch is the job you actually have. Saved presets and a before/after report across many files sit on the same paid plans."
+        }
+      ]
+    },
+    {
+      "id": "clear-on-remove-page",
+      "title": "Stripping details lives on the remove page",
+      "body": "Editing a caption and stripping a GPS point are different decisions. This page is the metadata editor: change the fields you want to keep. When the job is only to remove metadata — location, camera, serial, the whole privacy set — use the remove page, which starts from that choice instead of a blank field list.",
+      "items": [
+        {
+          "title": "Stay here to rewrite",
+          "body": "Copyright, creator, caption, keywords and a corrected date are edits. Do them here, then download the same format back."
+        },
+        {
+          "title": "Go to remove metadata to strip",
+          "body": "The remove-metadata page selects the privacy fields first and writes a copy without them. Same browser, same rule: nothing is uploaded."
+        }
+      ]
+    },
+    {
       "id": "tool",
       "title": "How it works",
       "body": "Three moves, one screen. The editor runs beside this copy, and the result is a download you can send out right away.",
@@ -165,6 +240,11 @@
       "id": "get-started",
       "title": "Start with your own photo",
       "body": "One file is all it takes to see what your camera has been recording. Open the editor above, drop a photo in, and download a copy that carries only the fields you kept."
+    },
+    {
+      "id": "back-to-the-editor",
+      "title": "Back to the metadata editor",
+      "body": "The questions above are the usual ones. The work is still the editor at the top of this page: drop a photo in, edit metadata or remove metadata, and download the file. One photo stays free. A second file in the same run is the point where the plans open."
     }
   ],
   "faq": [

@@ -1,6 +1,9 @@
+import { useState } from "react";
 import MetadataEditor from "../tool/MetadataEditor.tsx";
+import { ToolFrame } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { PLAN_TIERS } from "../../lib/plans";
 import type { PageRendererProps } from "./types.ts";
 import { Faq, Inline, Sections, pageBody } from "./page-parts.tsx";
 import ContactForm from "../tool/ContactForm.tsx";
@@ -14,6 +17,11 @@ export default function HomePage({ content, config }: PageRendererProps) {
   const language = config.language || "en";
   const t = uiStringsFor(language);
   const closing = body.ctas?.find((cta) => cta.primary) ?? body.ctas?.[0];
+  const [frameState, setFrameState] = useState("empty");
+  // The kit reads ToolFrame's data-state as the tool's step. "ready" means a photo
+  // is open, not a finished result: only working, result and error are steps.
+  const frameForKit = frameState === "working" ? "working" : frameState === "result" ? "result" : frameState === "error" ? "error" : "idle";
+  const priced = PLAN_TIERS.filter((tier) => tier.monthly > 0);
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
@@ -24,7 +32,9 @@ export default function HomePage({ content, config }: PageRendererProps) {
             <p className="lede">{body.heroText}</p>
 
             <div id="editor">
-              <MetadataEditor t={t} />
+              <ToolFrame id="photo-editor" label="Photo metadata editor" state={frameForKit} error={frameState === "error" ? "write" : undefined}>
+                <MetadataEditor t={t} onFrameState={setFrameState} />
+              </ToolFrame>
             </div>
           </div>
 
@@ -34,6 +44,16 @@ export default function HomePage({ content, config }: PageRendererProps) {
             sections={body.sections}
             checkedLabel={t.lastChecked}
             after={{
+              "free-then-paid": (
+                <p className="plan-prices" data-plan-prices>
+                  {priced.map((tier) => (
+                    <span key={tier.id}>
+                      {tier.name} ${tier.monthly.toFixed(2)}/month, {tier.batch} photos a batch.{" "}
+                    </span>
+                  ))}
+                  <a href="/pricing/">Open the plans</a>
+                </p>
+              ),
               tool: (
                 <figure className="tool-aside" aria-label="The job in numbers">
                   <figcaption>The job in numbers</figcaption>

@@ -1,7 +1,7 @@
 "use client";
 
 import { loadPresets, removePreset, upsertPreset, type Preset } from "../../lib/metadata/presets";
-import { PLAN_TIERS } from "../../lib/plans";
+import { PLAN_TIERS, planById } from "../../lib/plans";
 
 const PRESET_CAP: Record<string, number> = { free: 0, pro: 10, studio: 50 };
 
@@ -18,6 +18,7 @@ import {
   FIELDS,
   FIELD_BY_KEY,
   FIELD_GROUPS,
+  fieldAdvisory,
   type FieldDef,
   type FieldGroupId,
 } from "../../lib/metadata/fields";
@@ -54,6 +55,8 @@ type ToolProps = {
       dates and source switches already on); viewer: the same editor reached
       from the EXIF viewer page. */
   variant?: "editor" | "remove" | "viewer";
+  /** The homepage frame records start and result from this state. */
+  onFrameState?: (state: string) => void;
 };
 
 const RAW_EXT = /\.(heic|heif|avif|dng|cr2|cr3|nef|arw|raf|orf|rw2|srw|pef)$/i;
@@ -73,7 +76,7 @@ function downloadName(name: string, facts: PhotoFacts): string {
   return `${base}.${facts.extension}`;
 }
 
-export default function MetadataEditor({ t, plan = "free", variant = "editor" }: ToolProps) {
+export default function MetadataEditor({ t, plan = "free", variant = "editor", onFrameState }: ToolProps) {
   const [docs, setDocs] = useState<Doc[]>([]);
   const [active, setActive] = useState(0);
   const [filter, setFilter] = useState("");
@@ -92,6 +95,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const [gate, setGate] = useState<null | "batch" | "presets" | "report">(null);
+  const paywallSeen = useRef(false);
   const [presetsOpen, setPresetsOpen] = useState(false);
   const [presetName, setPresetName] = useState("");
   const [presetNote, setPresetNote] = useState("");
@@ -99,9 +103,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   useEffect(() => {
     setPresets(loadPresets());
   }, []);
-  // Paid plans are not on sale yet (the site launches free first), so nothing
-  // here unlocks a paid allowance: the gate explains what a plan adds and the
-  // editor always runs at the free tier.
+  // The free tier stops at files_per_batch. Past that, the editor shows the
+  // plans and a checkout link. Prices come from the plan contract, not copy.
   const [preview] = useState<null | "pro" | "studio">(null);
   const [reportLinks, setReportLinks] = useState<
     null | { csv?: string; json?: string; name: string; nameJson: string; files: number }
@@ -117,6 +120,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   // photo work is on their own device either way — and the page's own plan
   // governs once an account is in play.
   const tier = PLAN_TIERS.find((item) => item.id === (preview ?? plan)) ?? PLAN_TIERS[0];
+  const proPlan = PLAN_TIERS.find((item) => item.id === "pro") ?? PLAN_TIERS[1];
+  const studioPlan = PLAN_TIERS.find((item) => item.id === "studio") ?? PLAN_TIERS[2];
   const limit = tier.batch;
   const presetCap = PRESET_CAP[tier.id] ?? 0;
   const reportFormats = tier.reports;
@@ -157,7 +162,6 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
       const skipped = list.length - take.length;
       const next: Doc[] = [];
       let failure = "";
-      trackEvent("task_start", { files: take.length });
       for (const file of take) {
         try {
           const buffer = new Uint8Array(await file.arrayBuffer());
@@ -197,14 +201,22 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
           failure = t.errorNotPhoto;
         }
       }
-      if (skipped > 0) setGate("batch");
+      if (skipped > 0) {
+      setGate("batch");
+      if (!paywallSeen.current) {
+        paywallSeen.current = true;
+        trackEvent("paywall_shown", { reason: "files_per_batch", files: list.length, limit });
+      }
+    }
       if (!next.length) {
         if (!skipped) {
           setState("error");
           setStatus(failure || t.errorNotPhoto);
+          trackEvent("task_error", { reason: failure ? "unsupported" : "corrupt" });
         }
         return;
       }
+      trackEvent("task_start", { files: next.length });
       setDocs((prev) => (append ? [...prev, ...next] : next));
       if (!append) {
         setActive(0);
@@ -362,6 +374,17 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
     };
   };
 
+  const rangeWarnings = useMemo(() => {
+    if (!doc) return [] as { key: string; warning: string; suggestion: string }[];
+    const out: { key: string; warning: string; suggestion: string }[] = [];
+    for (const key of Object.keys(doc.draft)) {
+      if (doc.removed.includes(key)) continue;
+      const note = fieldAdvisory(key, doc.draft[key] ?? "");
+      if (note) out.push({ key, ...note });
+    }
+    return out;
+  }, [doc]);
+
   const save = async () => {
     if (!doc) return;
     if (!doc.facts.writable) {
@@ -372,12 +395,15 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
     setStage(1);
     setProgress(38);
     setStatus("");
+    trackEvent("task_start", { files: 1 });
     try {
       setStage(2);
       setProgress(62);
       const saved = commit(doc);
       setProgress(100);
       setDocs((prev) => prev.map((d, i) => (i === active ? saved : d)));
+      // Stay on working for a frame so the kit records the start before the result.
+      await new Promise((resolve) => window.setTimeout(resolve, 50));
       setState("result");
       setStatus(
         saved.missing.length ? formatMessage(t.resultUnverified, { count: saved.missing.length }) : t.resultVerified,
@@ -399,11 +425,24 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
       await save();
       return;
     }
+    const batchLimit = planById(plan)?.batch ?? 1;
+    if (docs.length > batchLimit) {
+      setGate("batch");
+      if (!paywallSeen.current) {
+        paywallSeen.current = true;
+        trackEvent("paywall_shown", { reason: "files_per_batch", files: docs.length, limit: batchLimit });
+      }
+      setStatus(
+        `This plan saves ${batchLimit} photo${batchLimit === 1 ? "" : "s"} at a time. The first ${batchLimit} stay open; the rest wait until a plan that allows them.`,
+      );
+      return;
+    }
     setState("working");
     setStage(1);
     setProgress(6);
     setStatus("");
     setBatchSummary(null);
+    trackEvent("task_start", { files: docs.length });
     const setup = collectSetup(docs[active] ?? docs[0]);
     const working: Doc[] = docs.map((item) => ({ ...item, status: "ready" as Doc["status"] }));
     let done = 0;
@@ -432,8 +471,12 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
       setStage(i + 1 < working.length ? 2 : 3);
     }
     setBatchSummary({ files: working.length, saved: done, failed });
-    setState(failed === working.length ? "error" : "result");
+    await new Promise((resolve) => window.setTimeout(resolve, 50));
+    const allFailed = failed === working.length;
+    setState(allFailed ? "error" : "result");
     setStatus(`${done} of ${working.length} photos saved${failed ? `, ${failed} could not be` : ""}.`);
+    if (allFailed) trackEvent("task_error", { reason: "write", files: working.length });
+    else trackEvent("task_complete", { files: working.length, saved: done, failed });
   };
 
   // The before/after report, from what each save actually changed.
@@ -634,6 +677,11 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   const sampleState =
     state === "result" ? "success" : state === "ready" || state === "readonly" ? "marked" : state;
   const surfaceState = state === "result" ? "success" : state === "ready" || state === "readonly" ? "marked" : state;
+  // The measurement kit records tool_start and tool_result from the frame that
+  // wraps this editor. Report the visitor-facing state, not the sample alias.
+  useEffect(() => {
+    onFrameState?.(state === "readonly" ? "ready" : state);
+  }, [state, onFrameState]);
 
   const openSample = async (file: string) => {
     setState("working");
@@ -669,12 +717,13 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
   return (
     <div
       className="tool"
-      id="photo-editor"
       data-tool="photo-metadata-editor"
       data-capability="photo-metadata-editor"
+      data-state={sampleState}
+      data-error={state === "error" ? "write" : undefined}
+      data-tool-output={state === "result" ? "" : undefined}
       data-instrument
       data-operation="edit"
-      data-state={sampleState}
       data-readonly={ro ? "true" : undefined}
     >
       {/* One card, three jobs: read what the photo carries, rewrite what the
@@ -1045,7 +1094,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
 
 
           {gate ? (
-            <div className="plan-gate" role="group" aria-label="Plan needed" data-plan-gate>
+            <div className="plan-gate" role="group" aria-label="Plan needed" data-plan-gate data-shipsite-paywall="files_per_batch">
               <h3>
                 {gate === "presets"
                   ? "Saved presets come with Pro"
@@ -1065,10 +1114,13 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
                       </>}
               </p>
               <p className="field-hint">
-                These plans are not on sale yet. Everything you can do today happens on your own device and charges nothing.
+                {`Pro is $${proPlan.monthly.toFixed(2)} a month for ${proPlan.batch} files. Studio is $${studioPlan.monthly.toFixed(2)} a month for ${studioPlan.batch}. One photo stays free.`}
               </p>
               <div className="gate-actions">
-                <a className="btn btn--primary" href="/pricing/">See the plans</a>
+                <a className="btn btn--primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro">
+                  {`Get Pro — $${proPlan.monthly.toFixed(2)}/month`}
+                </a>
+                <a className="btn btn--outline" href="/pricing/">See the plans</a>
                 <button type="button" className="btn btn--quiet" onClick={() => setGate(null)}>
                   Not now
                 </button>
@@ -1170,6 +1222,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
                         download={downloadName(item.name, item.facts)}
                         onClick={countDownload}
                         data-batch-download
+                        data-shipsite-export="download"
                       >
                         Download
                       </a>
@@ -1253,6 +1306,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
                   href={downloadUrl}
                   download={downloadName(doc.name, doc.facts)}
                   onClick={countDownload}
+                  data-shipsite-export="download"
                 >
                   {t.download}
                 </a>
@@ -1297,6 +1351,16 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor" }:
           </div>
 
           <div className="tool-foot-wrap" data-edit-bar>
+            {rangeWarnings.length ? (
+              <div className="tool-note field-advisory" role="status" data-range-warning>
+                {rangeWarnings.map((note) => (
+                  <p key={note.key}>
+                    <strong>{FIELD_BY_KEY[note.key]?.label ?? note.key} may look or read off.</strong> {note.warning} {note.suggestion}
+                  </p>
+                ))}
+                <p>Save stays available. The editor will still write what you typed. Only a corrupt file or an unsupported format stops it.</p>
+              </div>
+            ) : null}
             <button
               type="button"
               className="btn btn--outline edit-add-field-foot"

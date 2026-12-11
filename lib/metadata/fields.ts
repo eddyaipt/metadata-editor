@@ -92,3 +92,69 @@ export const READ_ONLY_FORMATS = [
 ];
 
 export const DATE_FIELDS = new Set(["date.original", "date.digitized", "date.modified"]);
+
+/**
+ * A typed value the writer can store, but that is uncertain or outside the
+ * range photographers normally use. The editor warns and still lets the
+ * visitor save. Only a corrupt file or an unsupported format stops the tool.
+ */
+export function fieldAdvisory(key: string, value: string): { warning: string; suggestion: string } | null {
+  const raw = value.trim();
+  if (!raw) return null;
+  if (key === "gps.latitude" || key === "gps.longitude") {
+    const n = Number(raw);
+    const limit = key === "gps.latitude" ? 90 : 180;
+    const name = key === "gps.latitude" ? "Latitude" : "Longitude";
+    if (!Number.isFinite(n)) {
+      return {
+        warning: `${name} is not a decimal number, so the written coordinate may not place the photo.`,
+        suggestion: `Use a decimal degree between ${key === "gps.latitude" ? "-90 and 90" : "-180 and 180"}, such as ${key === "gps.latitude" ? "37.7749" : "-122.4194"}. The editor will still write the text you typed.`,
+      };
+    }
+    if (Math.abs(n) > limit) {
+      return {
+        warning: `${name} ${raw} is outside the range the earth uses (−${limit} to ${limit}). A map may place the photo nowhere, or wrap it.`,
+        suggestion: `A usable ${name.toLowerCase()} stays between −${limit} and ${limit}. The editor will still write ${raw}.`,
+      };
+    }
+    return null;
+  }
+  if (key === "gps.altitude") {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) {
+      return {
+        warning: "Altitude is not a number, so the written height may not read as metres.",
+        suggestion: "Use metres above sea level, such as 12. The editor will still write the text you typed.",
+      };
+    }
+    if (n < -500 || n > 9000) {
+      return {
+        warning: `Altitude ${raw} m is outside the range cameras usually record (about −500 m to 9,000 m). A viewer may show a height that does not match the place.`,
+        suggestion: "Use metres above sea level for the place the photo was taken. The editor will still write this number.",
+      };
+    }
+    return null;
+  }
+  if (DATE_FIELDS.has(key)) {
+    if (!/^\d{4}:\d{2}:\d{2}[ T]\d{2}:\d{2}:\d{2}/.test(raw) && !/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+      return {
+        warning: "This date is not in a form most cameras and viewers expect, so another program may show it blank or unchanged.",
+        suggestion: "Use YYYY:MM:DD HH:MM:SS, for example 2024:06:01 14:30:00. The editor will still write the text you typed.",
+      };
+    }
+    return null;
+  }
+  if (key === "exif.software" && raw.length > 64) {
+    return {
+      warning: "Software names longer than about 64 characters are often cut off by other programs.",
+      suggestion: "A short tool name, such as Metadata Editor, reads reliably. The editor will still write the full text.",
+    };
+  }
+  if (raw.length > 2000) {
+    return {
+      warning: "This value is very long. Some programs truncate IPTC text around 2,000 characters, so the saved copy may not show all of it.",
+      suggestion: "Shorten it if another program has to read the whole line. The editor will still write what you typed.",
+    };
+  }
+  return null;
+}

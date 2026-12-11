@@ -1,4 +1,6 @@
+import { useState } from "react";
 import MetadataEditor from "../tool/MetadataEditor.tsx";
+import { ToolFrame } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageRendererProps } from "./types.ts";
