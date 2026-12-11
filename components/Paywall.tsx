@@ -201,7 +201,7 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
-  const product = offer.product || "";
+  const product = offer.tierId || "";
   const signedLabel = /sign in, then/i.test(offer.button)
     ? offer.button
     : product === "studio"

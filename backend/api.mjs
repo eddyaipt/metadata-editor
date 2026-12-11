@@ -526,6 +526,10 @@ export async function handleApi(request, env) {
           reason: "checkout",
           plan: tier,
         });
+        await recordServerEvent(env, "checkout_abandoned", "/api/pay/checkout", {
+          plan: tier,
+          reason: "sign_in_required",
+        });
         return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
       }
     const status = await payStatus(env, request);
