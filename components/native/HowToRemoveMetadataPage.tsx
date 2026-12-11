@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
