@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import MetadataEditor from "../tool/MetadataEditor.tsx";
 import { ToolFrame } from "../Layout";
