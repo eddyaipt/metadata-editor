@@ -1,0 +1,87 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import PlanCheckoutButton from "./PlanCheckoutButton.tsx";
+
+/**
+ * One consented reminder for a checkout the visitor left, and the offer a
+ * returning signed-in visitor left. The buy buttons themselves are unchanged.
+ */
+export function CheckoutRecovery() {
+  const [plan, setPlan] = useState<"pro" | "studio" | null>(null);
+  const [email, setEmail] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [note, setNote] = useState("");
+  const [left, setLeft] = useState<{ plan: string; amount_usd: number } | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const abandoned = params.get("abandoned");
+    if (abandoned === "pro" || abandoned === "studio") setPlan(abandoned);
+    void fetch("/api/pay/left-offer")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((body) => {
+        if (body && (body.plan === "pro" || body.plan === "studio")) setLeft(body);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  if (!plan && !left) return null;
+
+  async function send(event: React.FormEvent) {
+    event.preventDefault();
+    if (!plan || !consent) return;
+    setNote("Saving the one reminder…");
+    const response = await fetch("/api/pay/recover", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, plan, consent: true }),
+    });
+    const body = await response.json().catch(() => ({}));
+    if (body.already) setNote("That reminder was already saved. We will not save another.");
+    else if (body.ok) setNote("Saved. When you come back, this plan is still here.");
+    else setNote("Could not save that. Try again.");
+  }
+
+  const label = (id: string, amount: number) =>
+    `${id === "studio" ? "Studio" : "Pro"} — $${amount.toFixed(2)}/mo`;
+
+  return (
+    <section className="recovery" aria-label="Checkout you left">
+      {left ? (
+        <p className="recovery-left">
+          You left the {label(left.plan, left.amount_usd)} checkout.
+          <PlanCheckoutButton
+            href={`/api/pay/checkout?plan=${left.plan}`}
+            product={left.plan}
+            ghost
+            label={left.plan === "studio" ? "Sign in, then get Studio — $6.99/mo" : "Sign in, then get Pro — $2.99/mo"}
+          />
+        </p>
+      ) : null}
+      {plan ? (
+        <form className="recovery-form" onSubmit={send}>
+          <p>You left checkout for {plan === "studio" ? "Studio" : "Pro"}. Save one reminder, only if you ask for it.</p>
+          <label>
+            Email
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              autoComplete="email"
+            />
+          </label>
+          <label>
+            <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /> Save this
+            plan so I see it when I come back. Once only.
+          </label>
+          <button type="submit" className="btn btn--outline" disabled={!consent}>
+            Save the one reminder
+          </button>
+          {note ? <p role="status">{note}</p> : null}
+        </form>
+      ) : null}
+    </section>
+  );
+}

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { PLAN_TIERS, priceLabel } from "../../lib/plans.ts";
+import PlanCheckoutButton from "./PlanCheckoutButton.tsx";
 import MetadataEditor from "../tool/MetadataEditor.tsx";
 import { ToolFrame } from "../Layout.tsx";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
@@ -84,14 +85,11 @@ function GuideTool() {
           <ul className="plan-adds">
             {paid.map((item) => (
               <li key={item.id}>
-                <a
-                  className="btn btn--primary"
+                <PlanCheckoutButton
                   href={`/api/pay/checkout?plan=${item.id}`}
-                  data-shipsite-checkout="true"
-                  data-product={item.id}
-                >
-                  {item.name} — {priceLabel(item)} a month
-                </a>
+                  label={`Sign in, then get ${item.name} — ${priceLabel(item)}/mo`}
+                  product={item.id}
+                />
               </li>
             ))}
           </ul>

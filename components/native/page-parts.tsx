@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { FaqRow } from "./faq-row.tsx";
+import PlanCheckoutButton from "./PlanCheckoutButton.tsx";
 
 // The pieces every inner page is composed from. They render the approved copy
 // in the order content/<page>.json puts it in: a page maps over `sections`, so
@@ -117,15 +118,18 @@ export function PageHero({
       ) : null}
       {cta ? (
         <p className="page-hero-action">
-          <a
-            className={`btn ${cta.primary ? "btn--primary" : "btn--outline"}`}
-            href={cta.action === "checkout" && cta.product ? `/api/pay/checkout?plan=${cta.product}` : cta.href}
-            {...(cta.action === "checkout" && cta.product
-              ? { "data-shipsite-checkout": "true", "data-product": cta.product }
-              : {})}
-          >
-            {cta.label}
-          </a>
+          {cta.action === "checkout" && cta.product ? (
+            <PlanCheckoutButton
+              href={`/api/pay/checkout?plan=${cta.product}`}
+              label={cta.label}
+              product={cta.product}
+              ghost={!cta.primary}
+            />
+          ) : (
+            <a className={`btn ${cta.primary ? "btn--primary" : "btn--outline"}`} href={cta.href}>
+              {cta.label}
+            </a>
+          )}
         </p>
       ) : null}
     </header>

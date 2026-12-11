@@ -278,6 +278,11 @@ export async function startCheckout(env, tierId, buyer, origin = "", request) {
     product_id: productId,
     store_id: resolvedStoreId,
   });
+  await recordServerEvent(env, "checkout_open", "/api/pay/checkout", {
+    tier: tierId,
+    amount_usd: tier.amount,
+    product_id: productId,
+  });
   const url = result && (result.checkoutUrl || result.url);
   if (!url) {
     console.error("waffo checkout_create returned no checkout url", JSON.stringify(result).slice(0, 500));

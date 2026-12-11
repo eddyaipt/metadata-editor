@@ -340,6 +340,7 @@ td:first-child{color:var(--text);font-weight:500}
 .plan-cta-status{margin:0;font-size:var(--t-micro);line-height:1.4}
 .plan-cta-status[role="status"]{color:var(--text)}
 .plan-cta-status[role="alert"]{color:var(--accent)}
+.plan-cta-note{margin:0;font-size:var(--t-micro);line-height:1.4;color:var(--muted)}
 /* the real results figure under the plans grid */
 .weekly-results{color:var(--muted);font-size:var(--t-small);margin-top:4px}
 .weekly-results strong{color:var(--text)}

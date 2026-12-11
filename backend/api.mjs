@@ -19,6 +19,7 @@ import {
 } from "./auth.mjs";
 import { payStatus, startCheckout, startPortal, confirmCheckout } from "./checkout.mjs";
 import { payWebhook } from "./payments.mjs";
+import { recoverAbandoned, leftOffer, recordFulfilment } from "./recovery.mjs";
 
 // The plans as the owner's price decision fixes them (mirrors lib/plans.ts;
 // the Worker cannot import the Next app's TypeScript module). Prices mirror
@@ -77,7 +78,18 @@ const JSON_HEADERS = {
   "Cache-Control": "no-store",
 };
 
-const SERVER_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const SERVER_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_open",
+  "checkout_error",
+  "sign_in_requested",
+  "checkout_abandoned",
+  "recovery_sent",
+  "fulfilment",
+]);
 
 /** Writes one payment event the Worker's own code observed (never a browser
  * POST). The id is "evs_" plus 16 hex characters, the form Shipsite counts. */
@@ -241,6 +253,15 @@ export async function handleApi(request, env) {
   }
 
   if (path === "/api/auth/google/start") {
+    const returnToRaw = url.searchParams.get("returnTo") || "";
+    if (returnToRaw.startsWith("/api/pay/checkout")) {
+      // A signed-out buy press is a sign-in request, recorded before Google.
+      const tier = new URLSearchParams(returnToRaw.split("?")[1] || "").get("plan") || "";
+      await recordServerEvent(env, "sign_in_requested", "/api/auth/google/start", {
+        reason: "checkout",
+        plan: tier,
+      });
+    }
     if (!isSignInReady(env)) {
       // No Google client is configured on this site: an account is never needed
       // to edit a photo, so the sign-in path says so instead of pretending.
@@ -357,6 +378,7 @@ export async function handleApi(request, env) {
       console.error("pay confirm lookup failed", String(error && error.message ? error.message : error));
     }
     if (!found || !found.tier) return json({ ok: false, tier: null });
+    await recordFulfilment(env);
     await recordServerEvent(env, "purchase", "/api/pay/confirm", {
       tier: found.tier,
       amount_usd: PLANS.find((plan) => plan.id === found.tier)?.price_monthly_usd ?? 0,
@@ -466,6 +488,24 @@ export async function handleApi(request, env) {
     return json(await payStatus(env, request));
   }
 
+  if (path === "/api/pay/left-offer" && (method === "GET" || method === "HEAD")) {
+    const session = await readSession(env.DB, request);
+    if (!session) return json({ plan: null });
+    const offer = await leftOffer(env, String(session.email).toLowerCase());
+    return json(offer || { plan: null });
+  }
+
+  if (path === "/api/pay/recover" && method === "POST") {
+    let body = {};
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "invalid_body" }, 400);
+    }
+    const result = await recoverAbandoned(env, request, body);
+    return json(result.body, result.status);
+  }
+
   if (path === "/api/pay/checkout" && (method === "GET" || method === "HEAD")) {
       const session = await readSession(env.DB, request);
       const tier = (url.searchParams.get("plan") || "").toLowerCase();
@@ -482,6 +522,10 @@ export async function handleApi(request, env) {
         // buyer goes on to that plan's hosted checkout instead of landing on
         // the pricing page with nothing to press.
         const returnTo = `/api/pay/checkout?plan=${encodeURIComponent(tier)}`;
+        await recordServerEvent(env, "sign_in_requested", "/api/pay/checkout", {
+          reason: "checkout",
+          plan: tier,
+        });
         return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
       }
     const status = await payStatus(env, request);
@@ -496,11 +540,23 @@ export async function handleApi(request, env) {
       if (checkout && checkout.url) return redirect(checkout.url);
       if (checkout && checkout.error) {
         console.error("startCheckout failed", checkout.error, checkout.provider_message || "");
+        await recordServerEvent(env, "checkout_error", "/api/pay/checkout", {
+          plan: tier,
+          error: checkout.error,
+        });
         return json({ error: checkout.error, provider_message: checkout.provider_message || "" }, 502);
       }
+      await recordServerEvent(env, "checkout_error", "/api/pay/checkout", {
+        plan: tier,
+        error: "payments_not_configured",
+      });
       return json({ error: "payments_not_configured" }, 503);
     } catch (error) {
       console.error("checkout handler error", String(error && error.message ? error.message : error));
+      await recordServerEvent(env, "checkout_error", "/api/pay/checkout", {
+        plan: tier,
+        error: "checkout_failed",
+      });
       return json({ error: "checkout_failed" }, 502);
     }
   }

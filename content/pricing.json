@@ -10,7 +10,7 @@
       "primary": false
     },
     {
-      "label": "Get Pro — $2.99/mo",
+      "label": "Sign in, then get Pro — $2.99/mo",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",
@@ -18,7 +18,7 @@
       "provider": "stripe"
     },
     {
-      "label": "Get Studio — $6.99/mo",
+      "label": "Sign in, then get Studio — $6.99/mo",
       "href": "/pricing/",
       "primary": true,
       "action": "checkout",

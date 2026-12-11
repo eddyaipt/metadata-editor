@@ -3,6 +3,7 @@ import { PLAN_TIERS } from "../../lib/plans";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
 import PricingCards from "./pricing-cards.tsx";
+import { CheckoutRecovery } from "./CheckoutRecovery.tsx";
 import { Faq, PageHero, Paragraphs, Sections, pageBody, type PageSection } from "./page-parts.tsx";
 
 // The pricing page: what each plan costs today, what it includes, one
@@ -33,6 +34,7 @@ export default function PricingPage({ config, content }: PricingPageProps) {
                   {section.title ? <h2>{section.title}</h2> : null}
                 </div>
                 <PricingCards tiers={PLAN_TIERS} t={t} />
+                <CheckoutRecovery />
                 {section.body ? (
                   <div className="plans-body">
                     <Paragraphs text={section.body} />

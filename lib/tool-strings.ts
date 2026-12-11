@@ -58,7 +58,7 @@ export const toolStrings = {
   planPreviewCta: "Preview {plan} in the editor",
   planComingSoon: "Coming soon",
   planRecommended: "Most popular",
-  planBuyCta: "Get {plan} — {price}",
+  planBuyCta: "Sign in, then get {plan} — {price}",
   planCheckoutSoonPro: "Pro checkout is starting — one moment.",
   planCheckoutSoonStudio: "Opening Studio checkout — one moment.",
   planNotBuyable: "Not on sale yet",

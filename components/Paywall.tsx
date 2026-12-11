@@ -34,6 +34,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import PlanCheckoutButton from "./native/PlanCheckoutButton.tsx";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
@@ -200,9 +201,19 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 }
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
+  const product = offer.product || "";
+  const signedLabel = /sign in, then/i.test(offer.button)
+    ? offer.button
+    : product === "studio"
+      ? "Sign in, then get Studio — $6.99/mo"
+      : product === "pro"
+        ? "Sign in, then get Pro — $2.99/mo"
+        : `Sign in, then ${offer.button.replace(/^get /i, "get ")}`;
   return (
     <>
-      <a href={offer.href} {...ctaMarks(moment, offer, marks)} style={look.button}>{offer.button}</a>
+      <span {...ctaMarks(moment, offer, marks)}>
+        <PlanCheckoutButton href={offer.href} label={signedLabel} product={product} />
+      </span>
       {offer.terms ? <p style={look.terms}>{offer.terms}</p> : null}
     </>
   );

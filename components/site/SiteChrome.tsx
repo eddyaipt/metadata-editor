@@ -7,6 +7,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { trackPageView } from "../native/site-events.ts";
 import { Analytics } from "./Analytics.tsx";
 import { AccountArea } from "../AccountArea.tsx";
+import { CheckoutRecovery } from "../native/CheckoutRecovery.tsx";
 
 // The site's own header and footer. The platform writes no chrome: everything
 // here is this site's code, drawn in the design system's tokens.
@@ -123,6 +124,7 @@ export function SiteHeader({
         <div className="nav-account nav-account--desktop">
           <AccountArea />
         </div>
+        <CheckoutRecovery />
         <button
           type="button"
           className="theme-toggle"

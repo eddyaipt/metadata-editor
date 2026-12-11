@@ -66,7 +66,13 @@ export default function PricingCards({
                   <PlanCheckoutButton
                     href={`/api/pay/checkout?plan=${tier.id}`}
                     product={tier.id}
-                    label={formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })}
+                    label={
+                      tier.id === "pro"
+                        ? "Sign in, then get Pro — $2.99/mo"
+                        : tier.id === "studio"
+                          ? "Sign in, then get Studio — $6.99/mo"
+                          : formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })
+                    }
                   />
                 </>
               )}

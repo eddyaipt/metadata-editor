@@ -23,6 +23,7 @@ import {
   type FieldGroupId,
 } from "../../lib/metadata/fields";
 import { editPhoto, readPhoto, FORMAT_LABEL, type Change, type PhotoFacts } from "../../lib/metadata/engine";
+import PlanCheckoutButton from "../native/PlanCheckoutButton.tsx";
 import { formatMessage, type UiStrings } from "../../lib/ui-strings";
 import { trackEvent, trackExport } from "../native/site-events.ts";
 
@@ -1162,9 +1163,11 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                 {`Pro is $${proPlan.monthly.toFixed(2)} a month for ${proPlan.batch} files. Studio is $${studioPlan.monthly.toFixed(2)} a month for ${studioPlan.batch}. One photo stays free.`}
               </p>
               <div className="gate-actions">
-                <a className="btn btn--primary" href="/api/pay/checkout?plan=pro" data-shipsite-checkout="true" data-product="pro">
-                  {`Get Pro — $${proPlan.monthly.toFixed(2)}/month`}
-                </a>
+                <PlanCheckoutButton
+                  href="/api/pay/checkout?plan=pro"
+                  label={`Sign in, then get Pro — $${proPlan.monthly.toFixed(2)}/mo`}
+                  product="pro"
+                />
                 <a className="btn btn--outline" href="/pricing/">See the plans</a>
                 <button type="button" className="btn btn--quiet" onClick={() => setGate(null)}>
                   Not now

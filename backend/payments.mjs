@@ -15,6 +15,7 @@ const PRICES = {
 };
 
 import { recordServerEvent } from "./api.mjs";
+import { recordFulfilment } from "./recovery.mjs";
 
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -115,6 +116,9 @@ export async function payWebhook(request, env) {
   // or refund marks it canceled. The row is what the session endpoints read.
   const grants = ["order.completed", "subscription.activated", "subscription.renewed", "subscription.payment_succeeded", "subscription.recovered"];
   const cancels = ["subscription.canceled", "refund.succeeded"];
+  if (grants.includes(type)) {
+    await recordFulfilment(env);
+  }
   if (grants.includes(type) || type === "refund.succeeded") {
     await recordServerEvent(env, type === "refund.succeeded" ? "refund" : "purchase", "/api/pay/webhook", {
       tier,
