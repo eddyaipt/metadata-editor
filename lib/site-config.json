@@ -47,8 +47,8 @@
     {
       "path": "/remove-metadata/",
       "contentKey": "remove-metadata",
-      "title": "Remove Metadata from a Photo — Strip EXIF, GPS & XMP",
-      "description": "Clear EXIF, GPS location, camera model and more from a photo in your browser, then download a clean copy. Free, no sign-up, nothing leaves your device.",
+      "title": "Remove Photo Metadata — Strip EXIF, GPS & XMP",
+      "description": "Clear GPS, camera model and EXIF from one photo in your browser, then download a clean copy. Free for one photo, nothing uploaded.",
       "index": true,
       "canonical": "/remove-metadata/",
       "navLabel": "Remove metadata",

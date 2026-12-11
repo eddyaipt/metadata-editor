@@ -62,8 +62,10 @@ function GuideTool() {
     if (reason) setFrameReason(reason);
     if (next === "paywall" && reason === "files_per_batch") setStopped(true);
   };
-  const frameForKit =
-    frameState === "working" ? "working" : frameState === "result" || frameState === "success" ? "success" : frameState === "error" ? "error" : "idle";
+  // The guide embeds the same remover so a reader can try the steps. Its funnel
+  // (start, result, export) is recorded only on /remove-metadata/, so this frame
+  // stays idle and never reports those steps.
+  const frameForKit = "idle" as const;
   const free = PLAN_TIERS.find((item) => item.id === "free");
   const paid = PLAN_TIERS.filter((item) => item.monthly > 0);
   return (

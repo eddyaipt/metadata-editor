@@ -158,7 +158,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       if (!list.length) return;
       // A viewer read is both the start and the result. Tell the frame the run
       // has started before the fields land, so the kit records a start and then
-      // a result rather than a result with no open run.
+      // a result rather than a result with no open run. The remover's start is
+      // the first readable photo, reported once that read succeeds below.
       if (variant === "viewer") onFrameState?.("working");
       setState("working");
       setStage(0);
@@ -169,7 +170,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       const next: Doc[] = [];
       let failure = "";
       const previewFor = (file: File, buffer: Uint8Array): string | undefined => {
-        if (variant !== "viewer") return undefined;
+        if (variant !== "viewer" && variant !== "remove") return undefined;
         const url = URL.createObjectURL(new Blob([buffer as unknown as BlobPart], { type: file.type || "application/octet-stream" }));
         urls.current.push(url);
         return url;
@@ -227,11 +228,23 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
         if (!skipped) {
           setState("error");
           setStatus(failure || t.errorNotPhoto);
-          trackEvent("task_error", { reason: failure ? "unsupported" : "corrupt" });
+          const reason = failure ? "unsupported" : "corrupt";
+          // Home records the failure itself. The remover's frame is the kit's
+          // record of /remove-metadata/, so a failed first photo opens and closes
+          // that run with a short reason. The how-to guide keeps its frame idle.
+          if (variant === "remove") {
+            onFrameState?.("working");
+            window.setTimeout(() => onFrameState?.("error", reason), 50);
+          } else {
+            trackEvent("task_error", { reason });
+          }
         }
         return;
       }
-      trackEvent("task_start", { files: next.length });
+      // The first readable photo is the remover's start. Other pages still
+      // record task_start themselves; the remover's frame does it once.
+      if (variant === "remove") onFrameState?.("working");
+      else trackEvent("task_start", { files: next.length });
       setDocs((prev) => (append ? [...prev, ...next] : next));
       if (!append) {
         setActive(0);
@@ -410,7 +423,9 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setStage(1);
     setProgress(38);
     setStatus("");
-    trackEvent("task_start", { files: 1 });
+    // The remover's start was already recorded when the photo was given. Home and
+    // the guide record this save as their own run.
+    if (variant !== "remove") trackEvent("task_start", { files: 1 });
     try {
       setStage(2);
       setProgress(62);
@@ -423,12 +438,14 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       setStatus(
         saved.missing.length ? formatMessage(t.resultUnverified, { count: saved.missing.length }) : t.resultVerified,
       );
-      trackEvent("task_complete", { format: saved.facts.format, changes: saved.changes.length });
+      if (variant === "remove") onFrameState?.("success");
+      else trackEvent("task_complete", { format: saved.facts.format, changes: saved.changes.length });
     } catch {
       updateDoc({ status: "error", error: t.errorWrite });
       setState("error");
       setStatus(t.errorWrite);
-      trackEvent("task_error", { reason: "write" });
+      if (variant === "remove") onFrameState?.("error", "write_failed");
+      else trackEvent("task_error", { reason: "write" });
     }
   };
 
@@ -458,7 +475,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setProgress(6);
     setStatus("");
     setBatchSummary(null);
-    trackEvent("task_start", { files: docs.length });
+    if (variant === "remove") onFrameState?.("working");
+    else trackEvent("task_start", { files: docs.length });
     const setup = collectSetup(docs[active] ?? docs[0]);
     const working: Doc[] = docs.map((item) => ({ ...item, status: "ready" as Doc["status"] }));
     let done = 0;
@@ -491,7 +509,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     const allFailed = failed === working.length;
     setState(allFailed ? "error" : "result");
     setStatus(`${done} of ${working.length} photos saved${failed ? `, ${failed} could not be` : ""}.`);
-    if (allFailed) trackEvent("task_error", { reason: "write", files: working.length });
+    if (variant === "remove") onFrameState?.(allFailed ? "error" : "success", allFailed ? "write_failed" : undefined);
+    else if (allFailed) trackEvent("task_error", { reason: "write", files: working.length });
     else trackEvent("task_complete", { files: working.length, saved: done, failed });
   };
 
@@ -615,8 +634,25 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   // Count one completed edit download at the Worker (a number only — the
   // photo and its fields stay in the browser), for the pricing page's real
   // weekly-results figure.
+  // The kit records every <a download> click as an export, on every page. The
+  // remover's clean file is a button instead, so only /remove-metadata/ marks
+  // that click as the export step. Home and the viewer still record it here.
+  const removerExport =
+    variant === "remove" &&
+    typeof window !== "undefined" &&
+    window.location.pathname.replace(/\/$/, "") === "/remove-metadata";
+
+  const saveBlob = (href: string, name: string) => {
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
   const countDownload = () => {
-    trackExport("download");
+    if (!removerExport) trackExport("download");
     try {
       void fetch("/api/usage/result", {
         method: "POST",
@@ -710,8 +746,11 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     } else if (variant === "viewer" && (state === "ready" || state === "readonly")) {
       // The read started in loadFiles. This is the result the kit records.
       next = "success";
-    }
-    else if (variant !== "viewer" && (state === "result" || state === "ready" || state === "readonly")) next = state === "readonly" ? "ready" : state;
+    } else if (variant === "remove") {
+      // The remover's start and result are reported in loadFiles and save, once
+      // each. Mapping "result" here would close the same run a second time.
+      next = "";
+    } else if (variant !== "viewer" && (state === "result" || state === "ready" || state === "readonly")) next = state === "readonly" ? "ready" : state;
     if (!next || next === frameStateRef.current) return;
     frameStateRef.current = next;
     onFrameState(next, reason);
@@ -908,7 +947,6 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                 href={doc.preview}
                 download={doc.name}
                 onClick={countDownload}
-                data-shipsite-export="download"
               >
                 {t.download}
               </a>
@@ -1261,16 +1299,30 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                           : "Ready"}
                     </span>
                     {item.outUrl ? (
-                      <a
-                        className="btn btn--quiet"
-                        href={item.outUrl}
-                        download={downloadName(item.name, item.facts)}
-                        onClick={countDownload}
-                        data-batch-download
-                        data-shipsite-export="download"
-                      >
-                        Download
-                      </a>
+                      {variant === "remove" ? (
+                        <button
+                          type="button"
+                          className="btn btn--quiet"
+                          data-batch-download
+                          {...(removerExport ? { "data-shipsite-export": "download" } : {})}
+                          onClick={() => {
+                            countDownload();
+                            if (item.outUrl) saveBlob(item.outUrl, downloadName(item.name, item.facts));
+                          }}
+                        >
+                          Download
+                        </button>
+                      ) : (
+                        <a
+                          className="btn btn--quiet"
+                          href={item.outUrl}
+                          download={downloadName(item.name, item.facts)}
+                          onClick={countDownload}
+                          data-batch-download
+                        >
+                          Download
+                        </a>
+                      )}
                     ) : null}
                   </li>
                 ))}
@@ -1346,15 +1398,28 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
               ) : null}
               <p className="result-note">{t.resultNote}</p>
               <div className="result-actions">
-                <a
-                  className="btn btn--primary"
-                  href={downloadUrl}
-                  download={downloadName(doc.name, doc.facts)}
-                  onClick={countDownload}
-                  data-shipsite-export="download"
-                >
-                  {t.download}
-                </a>
+                {variant === "remove" ? (
+                  <button
+                    type="button"
+                    className="btn btn--primary"
+                    {...(removerExport ? { "data-shipsite-export": "download" } : {})}
+                    onClick={() => {
+                      countDownload();
+                      if (downloadUrl) saveBlob(downloadUrl, downloadName(doc.name, doc.facts));
+                    }}
+                  >
+                    {t.download}
+                  </button>
+                ) : (
+                  <a
+                    className="btn btn--primary"
+                    href={downloadUrl}
+                    download={downloadName(doc.name, doc.facts)}
+                    onClick={countDownload}
+                  >
+                    {t.download}
+                  </a>
+                )}
                 <button
                   type="button"
                   className="btn btn--outline"

@@ -1,8 +1,8 @@
 {
-  "title": "Remove Metadata from a Photo — Strip EXIF, GPS & XMP",
-  "description": "Clear EXIF, GPS location, camera model and more from a photo in your browser, then download a clean copy. Free, no sign-up, nothing leaves your device.",
-  "h1": "Remove metadata from a photo",
-  "heroText": "Clear the EXIF, GPS and XMP fields you select, then download a clean copy.",
+  "title": "Remove Photo Metadata — Strip EXIF, GPS & XMP",
+  "description": "Clear GPS, camera model and EXIF from one photo in your browser, then download a clean copy. Free for one photo, nothing uploaded.",
+  "h1": "Remove photo metadata",
+  "heroText": "Clear GPS, camera model and EXIF from one photo in your browser, then download a clean copy.",
   "ctas": [
     {
       "label": "Add one photo",
@@ -17,32 +17,13 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "The remover",
-      "body": "Same editor, preset for removal. Drop the photo in, review what it carries, select what to clear, download.",
-      "steps": [
-        {
-          "title": "Drop the photo in",
-          "body": "The editor lists every field it finds, grouped the same way as on the [home page](/), so a GPS coordinate never hides between copyright lines."
-        },
-        {
-          "title": "Select what to clear",
-          "body": "Remove everything, or pick groups and single fields. A photo you sell keeps its copyright fields while its location data goes; a family snapshot can lose everything."
-        },
-        {
-          "title": "Download the clean copy",
-          "body": "The remover writes a new file in the original format. Before you publish it, it reads that downloaded file back and shows which fields remain."
-        }
-      ]
-    },
-    {
-      "id": "what-gets-removed",
-      "title": "What gets removed",
-      "body": "Three standards carry most of what a photo leaks. Here is what each holds, and who can read it. The [field index](/metadata-standards/) lists them one by one.",
+      "id": "what-this-page-clears",
+      "title": "What this page clears",
+      "body": "This photo metadata remover clears the three standards that carry most of what a photo leaks: EXIF, IPTC and XMP. It keeps the original format and writes a new file, so the photo you picked stays on your device exactly as it was. The field index lists each tag one by one.",
       "items": [
         {
           "title": "EXIF",
-          "body": "The camera record: camera model, lens, serial numbers in some models, exposure settings, timestamps, and GPS coordinates. This is the group that identifies where and with what a photo was made."
+          "body": "The camera record: camera model, lens, serial numbers on some models, exposure settings, timestamps, and GPS coordinates. This is the group that identifies where and with what a photo was made."
         },
         {
           "title": "IPTC and XMP",
@@ -52,12 +33,85 @@
           "title": "Editing traces",
           "body": "The software field records which applications opened and saved the file, and XMP history can log every processing step. Removal takes the whole trail out with the file."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the remover clears, by format",
+        "columns": ["Format", "Fields cleared", "Original preserved"],
+        "rows": [
+          {
+            "cells": ["JPEG", "EXIF, IPTC, XMP — selected or all", "yes, as a separate download"],
+            "status": "working",
+            "recordKey": "rm-jpeg",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["HEIC", "EXIF, IPTC, XMP — selected or all", "yes, as a separate download"],
+            "status": "working",
+            "recordKey": "rm-heic",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["PNG", "EXIF, IPTC, XMP — selected or all", "yes, as a separate download"],
+            "status": "working",
+            "recordKey": "rm-png",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["WebP / TIFF", "EXIF, IPTC, XMP — selected or all", "yes, as a separate download"],
+            "status": "working",
+            "recordKey": "rm-webp-tiff",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
     },
     {
-      "id": "gps-and-location",
-      "title": "GPS and location, the quiet leak",
-      "body": "A phone photo usually carries coordinates precise enough to place the shot on a street. Anyone with the file can map them in seconds, no technical skill needed.",
+      "id": "before-and-after",
+      "title": "Before and after on a real photo",
+      "body": "The sample above is a real JPEG with real EXIF, including GPS. The left column is what the file carried when it was dropped in. The right column is what remains after a full clear and a re-read of the downloaded copy. Pixels are unchanged; only the metadata containers are rewritten.",
+      "table": {
+        "caption": "One real JPEG, before the clear and after the download is read back",
+        "columns": ["Field", "Before", "After the clean copy"],
+        "rows": [
+          {
+            "cells": ["GPS latitude / longitude", "street-level coordinates", "absent"],
+            "status": "working",
+            "recordKey": "ba-gps",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Camera make and model", "present", "absent"],
+            "status": "working",
+            "recordKey": "ba-camera",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Date taken", "present", "absent"],
+            "status": "working",
+            "recordKey": "ba-date",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Software / XMP history", "present", "absent"],
+            "status": "working",
+            "recordKey": "ba-software",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Image pixels and format", "JPEG, original pixels", "same JPEG, same pixels"],
+            "status": "working",
+            "recordKey": "ba-pixels",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "gps-camera-keep",
+      "title": "GPS, camera, and what to keep",
+      "body": "A phone photo usually carries coordinates precise enough to place the shot on a street. Anyone with the file can map them in seconds. You can still edit photo metadata rather than wipe it: keep copyright and credit, drop location and camera identity. If you want the whole job spelled out one step at a time, the [guide on how to remove metadata from photos](/how-to-remove-metadata-from-photos/) walks through it from drop to download.",
       "items": [
         {
           "title": "What coordinates expose",
@@ -68,81 +122,49 @@
           "body": "Facebook, Instagram and Twitter remove location data on upload, but they are not a policy: email, cloud links and direct file transfer pass the coordinates through untouched. Removing them before sending is the only step you control."
         },
         {
-          "title": "Check before and after",
-          "body": "[ExifTool's GPS tag reference](https://exiftool.org/TagNames/GPS.html) documents the coordinate fields a photo can carry, and the [EXIF viewer](/exif-viewer/) on this site reads them back from the cleaned file so you can confirm the location data is gone."
+          "title": "What to keep",
+          "body": "A photo you sell can keep its copyright, creator and credit line while location and camera serial go. Content Credentials (C2PA) record where an image came from; a full clear takes that record with it. Where the history matters, clear only the privacy fields."
         }
       ]
     },
     {
-      "id": "originals-untouched",
-      "title": "Your original stays untouched",
-      "body": "If you want the whole job spelled out one step at a time, the guide on [how to remove metadata from photos, step by step](/how-to-remove-metadata-from-photos/) walks through it from drop to download. The remover never edits the file you picked. Every cleared field lives in a new downloaded copy, so if a removal went too far, the untouched original is still on your device. Archive the original with its full metadata for your own records, and send the clean copy out."
+      "id": "check-the-download",
+      "title": "Check the file you downloaded",
+      "body": "The remover reads the downloaded file back and lists which fields remain, so you are not trusting a button press. For a second look, open that same file in the [EXIF viewer](/exif-viewer/), or print every tag with the open-source ExifTool command. The original you dropped in is never edited; the clean copy is a new download.",
+      "steps": [
+        {
+          "title": "Read the clean copy here",
+          "body": "After download, this page re-reads the file it just wrote and shows the fields still present. A full clear should show none of the groups you selected."
+        },
+        {
+          "title": "Open it in the viewer",
+          "body": "Drop the downloaded file into the EXIF viewer. It lists every field the file still carries, grouped the same way, so a leftover GPS line cannot hide in a caption."
+        },
+        {
+          "title": "Keep the original",
+          "body": "Archive the untouched original with its full metadata for your own records, and send only the clean copy."
+        }
+      ]
     },
     {
-      "id": "formats-and-limits",
-      "title": "Formats and limits",
-      "body": "The free remover handles one photo at a time and keeps the original format. For shoots of many files, the paid plan runs batches with a saved preset so every file gets the same clearing rules.",
-      "table": {
-        "caption": "What the remover clears, by format",
-        "columns": [
-          "Format",
-          "Fields cleared",
-          "Original preserved"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "JPEG",
-              "EXIF, IPTC, XMP — selected or all",
-              "yes, as a separate download"
-            ],
-            "status": "working",
-            "recordKey": "rm-jpeg",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "HEIC",
-              "EXIF, IPTC, XMP — selected or all",
-              "yes, as a separate download"
-            ],
-            "status": "working",
-            "recordKey": "rm-heic",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "PNG",
-              "EXIF, IPTC, XMP — selected or all",
-              "yes, as a separate download"
-            ],
-            "status": "working",
-            "recordKey": "rm-png",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "WebP / TIFF",
-              "EXIF, IPTC, XMP — selected or all",
-              "yes, as a separate download"
-            ],
-            "status": "working",
-            "recordKey": "rm-webp-tiff",
-            "observedAt": "2026-12-03"
-          }
-        ],
-        "lastCheckedAt": "2026-12-03"
-      }
+      "id": "one-photo-is-free",
+      "title": "One photo is free",
+      "body": "The free tier takes one photo in a batch. That single clear, the re-read, and the download cost nothing and need no account. A second file in the same batch is where the free tier stops: the editor shows the paid plans, and checkout starts from there. Saved presets and a before/after report across many files sit on those same plans.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "One photo per batch. Every field the editor can read, a selective or full clear, and a clean download in the original format. Nothing is uploaded."
+        },
+        {
+          "title": "When a batch needs a plan",
+          "body": "Drop a second photo into the same batch and the editor stops on the free limit. That is the only place this page asks you to pay. Open plans, then checkout, for Pro or Studio."
+        }
+      ]
     },
     {
       "id": "faq",
-      "title": "Removal questions",
-      "body": "The things visitors check before they send a file out."
-    },
-    {
-      "id": "get-started",
-      "title": "Clean a photo now",
-      "body": "One drop, one download, and the file says only what you let it say. The remover is at the top of this page."
+      "title": "Questions",
+      "body": "The things visitors check before they send a file out. To edit metadata of photo files one field at a time, including fields you want to change rather than clear, use the editor on the home page."
     }
   ],
   "faq": [
@@ -156,11 +178,11 @@
     },
     {
       "question": "Can I remove metadata from a whole shoot at once?",
-      "answer": "Not on the free tier, which clears one photo per session. The paid plan runs batches of files with a saved preset and returns a before/after report. Details are on the pricing page."
+      "answer": "Not on the free tier, which clears one photo per batch. A second file is where the free tier stops and the paid plans begin. Those plans run batches with a saved preset and return a before/after report. Details are on the pricing page."
     },
     {
       "question": "How do I verify the metadata is really gone?",
-      "answer": "The remover reads the downloaded file back and shows what remains. For a second opinion outside this site, the open-source ExifTool command prints every field a file carries."
+      "answer": "The remover reads the downloaded file back and shows what remains. Drop that same file into the EXIF viewer for a second reading, or use the open-source ExifTool command, which prints every field a file carries."
     },
     {
       "question": "Does removal also erase the Content Credentials history?",
@@ -207,7 +229,7 @@
             "name": "Can I remove metadata from a whole shoot at once?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Not on the free tier, which clears one photo per session. The paid plan runs batches of files with a saved preset and returns a before/after report."
+              "text": "Not on the free tier, which clears one photo per batch. A second file is where the free tier stops and the paid plans begin."
             }
           },
           {
