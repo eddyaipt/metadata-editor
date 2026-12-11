@@ -76,6 +76,11 @@ export default function PricingCards({
                           ? "Get Studio — $6.99/month"
                           : `Get ${tier.name} — ${money(tier.monthly)}/mo`
                     }
+                    note={
+                      tier.id === "pro"
+                        ? "Sign in with Google first, then checkout."
+                        : "Same Google sign-in, then Studio checkout."
+                    }
                   />
                 </>
               )}

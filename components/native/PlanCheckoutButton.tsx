@@ -3,9 +3,6 @@
 import { useState } from "react";
 import { trackEvent } from "./site-events.ts";
 
-/** The honest line beside every checkout link: a signed-out click goes to Google first. */
-export const SIGN_IN_THEN_CHECKOUT = "Sign in with Google first, then checkout.";
-
 /**
  * The paid plan's buy control. It is a real link to /api/pay/checkout, so a
  * visitor with JavaScript off still reaches checkout (and, when signed out,
@@ -15,7 +12,7 @@ export const SIGN_IN_THEN_CHECKOUT = "Sign in with Google first, then checkout."
  * instead of leaving the visitor on the pricing page with no sign the click
  * did anything.
  */
-/** Shown beside every checkout link before the click, including with JavaScript off. */
+/** Said once, beside the plan the visitor is asked to choose. */
 export const SIGN_IN_BEFORE_CHECKOUT = "Sign in with Google first, then checkout.";
 
 export default function PlanCheckoutButton({
@@ -23,11 +20,14 @@ export default function PlanCheckoutButton({
   label,
   product,
   ghost = false,
+  note,
 }: {
   href: string;
   label: string;
   product: string;
   ghost?: boolean;
+  /** The line under the button. Omit it where the same fact is already said. */
+  note?: string;
 }) {
   const [state, setState] = useState<"idle" | "opening" | "failed">("idle");
 
@@ -62,7 +62,7 @@ export default function PlanCheckoutButton({
       >
         {state === "opening" ? "Opening checkout…" : label}
       </a>
-      <p className="plan-cta-note">{SIGN_IN_BEFORE_CHECKOUT}</p>
+      {note ? <p className="plan-cta-note">{note}</p> : null}
       {state === "opening" ? (
         <p className="plan-cta-status" role="status">
           Opening checkout. If you are not signed in, Google sign-in opens first.
