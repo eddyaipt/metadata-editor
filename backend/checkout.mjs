@@ -12,10 +12,16 @@
 
 import { paymentKeys, isProductionCharge } from "./payments.mjs";
 import { recordServerEvent } from "./api.mjs";
+import { WaffoPancake } from "@waffo/pancake-ts";
 
-// The test store slug the owner forbade falling back to (2026-12). A store
-// whose slug is this one is the test shop, even if a recorded id points at it.
-const TEST_STORE_SLUG = "metadata-editor-qfpa8ygt";
+// The only store the owner approved for live charges (2026-12-11). Production
+// never discovers another store, and never charges STO_1L0P6f4BI35ZCLvtbTfSUM
+// or STO_3RGST4sNDs8LfdMjeL9Z2W. Preview keeps discovering its test store.
+// Waffo assigns this store the slug metadata-editor-qfpa8ygt and will not
+// change it. A live-key checkout URL therefore contains that slug. That is
+// not the test shop: the same slug under the test key shows "Test Mode
+// Active"; under the live key the banner is absent and the charge is real.
+const LIVE_STORE_ID = "STO_6b4F8M2AvKPyIg3f4ITYds";
 
 const TIERS = {
   pro: {
@@ -45,6 +51,10 @@ function productionOrigin(env, request) {
  * live-enabled. Preview uses the store the test environment names. */
 async function storeIdFor(client, env, request) {
   const live = productionOrigin(env, request);
+  // Production charges only the approved live store. A missing or different
+  // WAFFO_STORE_ID must not send a real buyer to another shop (the test slug
+  // metadata-editor-qfpa8ygt, or an unapproved store).
+  if (live) return env.WAFFO_STORE_ID || LIVE_STORE_ID;
   const named = env.WAFFO_STORE_ID || env.PAYMENT_STORE_ID || "";
   const { data } = await graphqlCall("product_lookup", client, {
     query: "query { stores { id name status slug website prodEnabled } }",
@@ -255,6 +265,14 @@ export async function payStatus(env, request) {
     products: { pro: "", studio: "" },
     siteRecords: [],
   };
+  // Production always reports the pinned live store and the product ids the
+  // environment charges with, even when a catalog lookup fails. An empty store
+  // is what sent live checkout to the test shop.
+  if (productionOrigin(env, request)) {
+    body.store = env.WAFFO_STORE_ID || LIVE_STORE_ID;
+    body.products.pro = env.WAFFO_PRODUCT_PRO_MONTHLY || "";
+    body.products.studio = env.WAFFO_PRODUCT_STUDIO_MONTHLY || "";
+  }
   if (keys) {
     try {
       const client = new WaffoPancake({ privateKey: keys.privateKey, merchantId: keys.merchantId });
