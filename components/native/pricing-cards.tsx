@@ -79,7 +79,7 @@ export default function PricingCards({
                     note={
                       tier.id === "pro"
                         ? "Sign in with Google first, then checkout."
-                        : "Same Google sign-in, then Studio checkout."
+                        : "Studio adds 200 files a batch, 200 runs a month, 50 presets and 200 report exports."
                     }
                   />
                 </>
