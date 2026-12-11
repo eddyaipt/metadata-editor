@@ -75,8 +75,8 @@
     {
       "path": "/exif-viewer/",
       "contentKey": "exif-viewer",
-      "title": "EXIF Viewer — Read Photo EXIF Data Online",
-      "description": "Read the EXIF data a photo carries — date taken, camera, GPS and more — in your browser. View IPTC and XMP fields free, with nothing uploaded.",
+      "title": "EXIF Data Viewer — Date, Camera and GPS",
+      "description": "See the EXIF data a photo carries: date taken, camera, lens and GPS, plus IPTC and XMP. Read in your browser. Nothing is uploaded.",
       "index": true,
       "canonical": "/exif-viewer/",
       "navLabel": "EXIF viewer",

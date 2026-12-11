@@ -94,6 +94,7 @@ export default function HomePage({ content, config }: PageRendererProps) {
                 <a className="back-link" href="#editor">
                   {closing.label}
                 </a>
+                <a className="quiet-link" href="/exif-viewer/">exif data viewer</a>
               </div>
             </section>
           ) : null}

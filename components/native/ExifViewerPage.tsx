@@ -1,4 +1,6 @@
+import { useState } from "react";
 import MetadataEditor from "../tool/MetadataEditor.tsx";
+import { ToolFrame } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
 import { uiStringsFor } from "../../lib/ui-strings";
 import type { PageRendererProps } from "./types.ts";
@@ -14,6 +16,18 @@ export default function ExifViewerPage({ content, config }: PageRendererProps) {
   const t = uiStringsFor(language);
   const closing = body.ctas?.find((cta) => cta.primary) ?? body.ctas?.[0];
   const secondary = body.ctas?.find((cta) => !cta.primary);
+  // The kit reads ToolFrame's data-state as the viewer's step. "ready" means a
+  // photo is parsed and its fields are on screen; the kit records that as the
+  // result. A download of the original is the export. Nothing fires on load.
+  const [frameState, setFrameState] = useState("empty");
+  const [frameReason, setFrameReason] = useState("");
+  const onFrameState = (next: string, reason?: string) => {
+    setFrameState(next);
+    if (reason) setFrameReason(reason);
+  };
+  // Pass the editor's state through. Mapping result onto success is fine only
+  // after working has already been reported, which loadFiles does first.
+  const frameForKit = frameState === "working" ? "working" : frameState === "success" || frameState === "result" ? "success" : frameState === "error" ? "error" : "idle";
   return (
     <>
       <SiteHeader config={config} currentPath="/exif-viewer/" />
@@ -26,7 +40,9 @@ export default function ExifViewerPage({ content, config }: PageRendererProps) {
             </p>
 
             <div id="editor">
-              <MetadataEditor t={t} variant="viewer" />
+              <ToolFrame id="exif-viewer" label="EXIF data viewer" state={frameForKit} error={frameState === "error" ? frameReason || "read_failed" : undefined}>
+                <MetadataEditor t={t} variant="viewer" onFrameState={onFrameState} />
+              </ToolFrame>
             </div>
           </div>
 

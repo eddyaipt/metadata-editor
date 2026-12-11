@@ -50,6 +50,7 @@ export default function RemoveMetadataPage({ content, config }: PageRendererProp
                 >
                   How to remove metadata from photos: the step-by-step guide
                 </a>
+                <a className="quiet-link" href="/exif-viewer/">exif data viewer</a>
               </div>
             </section>
           ) : null}

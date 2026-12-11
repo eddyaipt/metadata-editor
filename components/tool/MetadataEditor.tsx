@@ -42,6 +42,8 @@ type Doc = {
   out?: Uint8Array;
   /** The object URL the saved file downloads from, once this file is saved. */
   outUrl?: string;
+  /** A preview of the original file, so a read-only format can still be downloaded. */
+  preview?: string;
   /** The state this save started from, kept for the before/after report. */
   saved?: { values: Record<string, string>; removed: string[] };
   error?: string;
@@ -56,7 +58,7 @@ type ToolProps = {
       from the EXIF viewer page. */
   variant?: "editor" | "remove" | "viewer";
   /** The homepage frame records start and result from this state. */
-  onFrameState?: (state: string) => void;
+  onFrameState?: (state: string, reason?: string) => void;
 };
 
 const RAW_EXT = /\.(heic|heif|avif|dng|cr2|cr3|nef|arw|raf|orf|rw2|srw|pef)$/i;
@@ -154,6 +156,10 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     async (files: FileList | File[], append = false) => {
       const list = Array.from(files);
       if (!list.length) return;
+      // A viewer read is both the start and the result. Tell the frame the run
+      // has started before the fields land, so the kit records a start and then
+      // a result rather than a result with no open run.
+      if (variant === "viewer") onFrameState?.("working");
       setState("working");
       setStage(0);
       setProgress(0);
@@ -162,6 +168,12 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       const skipped = list.length - take.length;
       const next: Doc[] = [];
       let failure = "";
+      const previewFor = (file: File, buffer: Uint8Array): string | undefined => {
+        if (variant !== "viewer") return undefined;
+        const url = URL.createObjectURL(new Blob([buffer as unknown as BlobPart], { type: file.type || "application/octet-stream" }));
+        urls.current.push(url);
+        return url;
+      };
       for (const file of take) {
         try {
           const buffer = new Uint8Array(await file.arrayBuffer());
@@ -178,6 +190,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
               status: "ready",
               changes: [],
               missing: [],
+              preview: previewFor(file, buffer),
             });
             continue;
           }
@@ -196,18 +209,20 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
             status: "ready",
             changes: [],
             missing: [],
+            preview: previewFor(file, buffer),
           });
         } catch {
           failure = t.errorNotPhoto;
         }
       }
       if (skipped > 0) {
-      setGate("batch");
-      if (!paywallSeen.current) {
-        paywallSeen.current = true;
-        trackEvent("paywall_shown", { reason: "files_per_batch", files: list.length, limit });
+        setGate("batch");
+        onFrameState?.("paywall", "files_per_batch");
+        if (!paywallSeen.current) {
+          paywallSeen.current = true;
+          trackEvent("paywall_shown", { reason: "files_per_batch", files: list.length, limit });
+        }
       }
-    }
       if (!next.length) {
         if (!skipped) {
           setState("error");
@@ -428,6 +443,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     const batchLimit = planById(plan)?.batch ?? 1;
     if (docs.length > batchLimit) {
       setGate("batch");
+      onFrameState?.("paywall", "files_per_batch");
       if (!paywallSeen.current) {
         paywallSeen.current = true;
         trackEvent("paywall_shown", { reason: "files_per_batch", files: docs.length, limit: batchLimit });
@@ -679,9 +695,27 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   const surfaceState = state === "result" ? "success" : state === "ready" || state === "readonly" ? "marked" : state;
   // The measurement kit records tool_start and tool_result from the frame that
   // wraps this editor. Report the visitor-facing state, not the sample alias.
+  // A viewer read is the result: "ready" means the fields are on screen, so the
+  // frame goes working then success. "result" is a later download, not a second
+  // result. An error carries a reason code. Nothing fires while the frame is idle.
+  const frameStateRef = useRef<string>("");
   useEffect(() => {
-    onFrameState?.(state === "readonly" ? "ready" : state);
-  }, [state, onFrameState]);
+    if (!onFrameState) return;
+    let next = "";
+    let reason: string | undefined;
+    if (state === "working") next = "working";
+    else if (state === "error") {
+      next = "error";
+      reason = "read_failed";
+    } else if (variant === "viewer" && (state === "ready" || state === "readonly")) {
+      // The read started in loadFiles. This is the result the kit records.
+      next = "success";
+    }
+    else if (variant !== "viewer" && (state === "result" || state === "ready" || state === "readonly")) next = state === "readonly" ? "ready" : state;
+    if (!next || next === frameStateRef.current) return;
+    frameStateRef.current = next;
+    onFrameState(next, reason);
+  }, [state, variant, onFrameState]);
 
   const openSample = async (file: string) => {
     setState("working");
@@ -867,6 +901,17 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
               <span className="fact fact-dim">
                 <b>{t.factReadOnly}</b>
               </span>
+            ) : null}
+            {variant === "viewer" && doc.preview ? (
+              <a
+                className="btn btn--primary"
+                href={doc.preview}
+                download={doc.name}
+                onClick={countDownload}
+                data-shipsite-export="download"
+              >
+                {t.download}
+              </a>
             ) : null}
           </div>
 

@@ -60,6 +60,12 @@ export const PLAN_TIERS: PlanTier[] = [
   },
 ];
 
+/** The price a card shows, from the plan contract. No price is written into copy. */
+export function priceLabel(tier: PlanTier): string {
+  if (tier.monthly <= 0) return "$0";
+  return `$${tier.monthly.toFixed(2)}/mo`;
+}
+
 export function planById(id: string): PlanTier | undefined {
   return PLAN_TIERS.find((tier) => tier.id === id);
 }

@@ -5,7 +5,7 @@
   "heroText": "Clear the EXIF, GPS and XMP fields you select, then download a clean copy.",
   "ctas": [
     {
-      "label": "Add one photo"
+      "label": "Add one photo",
       "href": "/remove-metadata/",
       "primary": true
     },
