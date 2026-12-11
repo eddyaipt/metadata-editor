@@ -48,7 +48,7 @@
       "steps": [
         {
           "title": "Drop the photo in",
-          "body": "The editor reads the file on your device and lists every field it finds. There is no upload step and no wait on a server."
+          "body": "JPG, PNG, WebP or TIFF from a camera roll, a download or a desktop folder all open the same way. A phone screenshot with no camera record still shows whatever the file does carry."
         },
         {
           "title": "Clear what you chose",
