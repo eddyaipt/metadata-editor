@@ -68,10 +68,10 @@ export default function PricingCards({
                     product={tier.id}
                     label={
                       tier.id === "pro"
-                        ? "Sign in, then get Pro — $2.99/mo"
+                        ? "Get Pro — $2.99/mo"
                         : tier.id === "studio"
-                          ? "Sign in, then get Studio — $6.99/mo"
-                          : formatMessage(toolStrings.planBuyCta, { plan: tier.name, price: money(tier.monthly) })
+                          ? "Get Studio — $6.99/mo"
+                          : `Get ${tier.name} — ${money(tier.monthly)}/mo`
                     }
                   />
                 </>

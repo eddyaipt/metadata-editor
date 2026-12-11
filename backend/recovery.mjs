@@ -19,7 +19,9 @@ const PROMISES = [
   { plan: "pro", promise: "On-device processing, nothing uploaded", cost_usd: 0 },
   { plan: "studio", promise: "200 photos in one batch", cost_usd: 0 },
   { plan: "studio", promise: "Change report as CSV and JSON", cost_usd: 0 },
-  { plan: "studio", promise: "Everything in Pro", cost_usd: 0 },
+  { plan: "pro", promise: "Saved field presets", cost_usd: 0 },
+  { plan: "studio", promise: "Saved field presets", cost_usd: 0 },
+  { plan: "studio", promise: "On-device processing, nothing uploaded", cost_usd: 0 },
 ];
 
 function priceOf(plan) {
@@ -76,6 +78,36 @@ async function ensureTables(db) {
         ON fulfilment (plan, promise)`,
     )
     .run();
+}
+
+/** Records that a checkout was opened and not paid. No reminder is sent here:
+ * recovery waits for an explicit consent POST to /api/pay/recover. */
+export async function recordCheckoutAbandoned(env, plan, email) {
+  const tier = plan === "studio" ? "studio" : plan === "pro" ? "pro" : "";
+  if (!tier) return;
+  const buyer = String(email || "").trim().toLowerCase();
+  const { recordServerEvent } = await import("./api.mjs");
+  await recordServerEvent(env, "checkout_abandoned", "/api/pay/checkout", {
+    plan: tier,
+    email: buyer,
+    reason: "unpaid",
+  });
+  if (!env.DB || !buyer) return;
+  const now = new Date().toISOString();
+  const id = `abn_${tier}_${buyer}`;
+  try {
+    await env.DB.prepare(
+      `INSERT INTO checkout_recovery (id, email, plan, amount_usd, consented_at, reminded_at, created_at)
+       VALUES (?, ?, ?, ?, '', NULL, ?)
+       ON CONFLICT(email, plan) DO UPDATE SET
+         amount_usd = excluded.amount_usd,
+         created_at = CASE WHEN checkout_recovery.consented_at = '' THEN excluded.created_at ELSE checkout_recovery.created_at END`,
+    )
+      .bind(id, buyer, tier, tier === "studio" ? 6.99 : 2.99, now)
+      .run();
+  } catch (error) {
+    console.error("checkout abandon record failed", String(error && error.message ? error.message : error));
+  }
 }
 
 export async function recordFulfilment(env) {
@@ -142,10 +174,21 @@ export async function recoverAbandoned(env, request, body) {
     )
       .bind(id, email, plan, amount, now, now)
       .run();
+  } else {
+    await env.DB.prepare("UPDATE checkout_recovery SET consented_at = ? WHERE id = ? AND consented_at = ''")
+      .bind(now, id)
+      .run();
   }
   await env.DB.prepare("UPDATE checkout_recovery SET reminded_at = ? WHERE id = ?")
     .bind(now, id)
     .run();
+  const { recordServerEvent } = await import("./api.mjs");
+  await recordServerEvent(env, "recovery_sent", "/api/pay/recover", {
+    plan,
+    plan_id: plan,
+    amount_usd: amount,
+    once: true,
+  });
   return {
     status: 200,
     body: {
@@ -158,7 +201,7 @@ export async function recoverAbandoned(env, request, body) {
   };
 }
 
-/** The offer a returning visitor left, if they consented to one reminder. */
+/** The plan a returning visitor left, whether or not they asked for a reminder. */
 export async function leftOffer(env, email) {
   if (!env.DB || !email) return null;
   try {

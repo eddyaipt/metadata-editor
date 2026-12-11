@@ -202,13 +202,12 @@ function Title({ level, id, children }: { level: HeadingLevel; id: string; child
 
 function Checkout({ moment, offer, marks }: { moment: PaywallMoment; offer: PaywallOffer; marks: Marks }) {
   const product = offer.tierId || "";
-  const signedLabel = /sign in, then/i.test(offer.button)
-    ? offer.button
-    : product === "studio"
-      ? "Sign in, then get Studio — $6.99/mo"
+  const signedLabel =
+    product === "studio"
+      ? "Get Studio — $6.99/mo"
       : product === "pro"
-        ? "Sign in, then get Pro — $2.99/mo"
-        : `Sign in, then ${offer.button.replace(/^get /i, "get ")}`;
+        ? "Get Pro — $2.99/mo"
+        : offer.button;
   return (
     <>
       <span {...ctaMarks(moment, offer, marks)}>

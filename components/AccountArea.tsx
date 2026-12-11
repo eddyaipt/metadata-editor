@@ -80,7 +80,19 @@ async function confirmCheckoutLanding(): Promise<void> {
     });
     const body = response.ok ? await response.json().catch(() => null) : null;
     if (body && body.ok === true) {
-      // The order was found and the plan granted: clean the address.
+      // A real paid order was confirmed. Count that the paid plan was used
+      // once the visitor is back on the site with that plan.
+      const plan = new URLSearchParams(location.search).get("plan") || body.tier || "";
+      void fetch("/api/_site/events", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: "first_paid_use",
+          path: location.pathname,
+          props: { plan, source: "checkout_confirm" },
+        }),
+      }).catch(() => undefined);
       history.replaceState(null, "", location.pathname + location.hash);
     }
   } catch { /* the webhook still carries the grant */ }

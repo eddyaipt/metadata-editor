@@ -259,6 +259,7 @@ export async function startCheckout(env, tierId, buyer, origin = "", request) {
 	        currency: "USD",
 	        buyerEmail: buyer.email || undefined,
 	        successUrl: `${originBase}/?checkout=success&plan=${tierId}`,
+        cancelUrl: `${originBase}/pricing/?abandoned=${tierId}`,
 	        metadata: {
 	          shipsite_project_id: env.SHIPSITE_PROJECT_ID || "",
 	          shipsite_tier_id: tierId,
@@ -272,17 +273,6 @@ export async function startCheckout(env, tierId, buyer, origin = "", request) {
         error && error.message ? error.message : "Waffo checkout creation failed",
     };
   }
-  await recordServerEvent(env, "checkout", "/api/pay/checkout", {
-    tier: tierId,
-    amount_usd: tier.amount,
-    product_id: productId,
-    store_id: resolvedStoreId,
-  });
-  await recordServerEvent(env, "checkout_open", "/api/pay/checkout", {
-    tier: tierId,
-    amount_usd: tier.amount,
-    product_id: productId,
-  });
   const url = result && (result.checkoutUrl || result.url);
   if (!url) {
     console.error("waffo checkout_create returned no checkout url", JSON.stringify(result).slice(0, 500));
@@ -291,6 +281,30 @@ export async function startCheckout(env, tierId, buyer, origin = "", request) {
       provider_message: "checkout_create: Waffo returned no checkout url",
     };
   }
+  await recordServerEvent(env, "checkout", "/api/pay/checkout", {
+    tier: tierId,
+    plan_id: tierId,
+    amount_usd: tier.amount,
+    product_id: productId,
+    store_id: resolvedStoreId,
+  });
+  await recordServerEvent(env, "checkout_open", "/api/pay/checkout", {
+    tier: tierId,
+    plan_id: tierId,
+    amount_usd: tier.amount,
+    product_id: productId,
+  });
+  await recordServerEvent(env, "checkout_started", "/api/pay/checkout", {
+    tier: tierId,
+    plan_id: tierId,
+    amount_usd: tier.amount,
+    product_id: productId,
+    store_id: resolvedStoreId,
+  });
+  // The hosted page is about to open and is not yet paid. Recovery waits for
+  // consent; this only records the unpaid checkout so a return can show the same plan.
+  const { recordCheckoutAbandoned } = await import("./recovery.mjs");
+  await recordCheckoutAbandoned(env, tierId, buyer && buyer.email);
   return { url };
 }
 

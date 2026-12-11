@@ -117,10 +117,12 @@ export async function payWebhook(request, env) {
   const grants = ["order.completed", "subscription.activated", "subscription.renewed", "subscription.payment_succeeded", "subscription.recovered"];
   const cancels = ["subscription.canceled", "refund.succeeded"];
   if (grants.includes(type)) {
+    // A real paid order stores each sold promise as its own fulfilment row.
+    // Use of the plan is recorded later, when the buyer actually runs the tool.
     await recordFulfilment(env);
   }
   if (grants.includes(type) || type === "refund.succeeded") {
-    await recordServerEvent(env, type === "refund.succeeded" ? "refund" : "purchase", "/api/pay/webhook", {
+    await recordServerEvent(env, type === "refund.succeeded" ? "refund" : "checkout_success", "/api/pay/webhook", {
       tier,
       amount_usd: Number.isFinite(amount) ? amount : 0,
       order_id: orderId,

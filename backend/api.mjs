@@ -19,7 +19,7 @@ import {
 } from "./auth.mjs";
 import { payStatus, startCheckout, startPortal, confirmCheckout } from "./checkout.mjs";
 import { payWebhook } from "./payments.mjs";
-import { recoverAbandoned, leftOffer, recordFulfilment } from "./recovery.mjs";
+import { recoverAbandoned, leftOffer, recordFulfilment, recordCheckoutAbandoned } from "./recovery.mjs";
 
 // The plans as the owner's price decision fixes them (mirrors lib/plans.ts;
 // the Worker cannot import the Next app's TypeScript module). Prices mirror
@@ -89,6 +89,10 @@ const SERVER_EVENTS = new Set([
   "checkout_abandoned",
   "recovery_sent",
   "fulfilment",
+  "paid_plan_used",
+  "first_paid_use",
+  "signin_redirect",
+  "checkout_started",
 ]);
 
 /** Writes one payment event the Worker's own code observed (never a browser
@@ -121,7 +125,13 @@ async function recordSiteEvent(request, env) {
   }
   const name = typeof body.name === "string" ? body.name.slice(0, 40) : "";
   if (!name) return json({ error: "name_required" }, 400);
-  if (SERVER_EVENTS.has(name)) return json({ error: "server_event" }, 400);
+  // The browser records the buy press and a checkout that never left the page.
+  // Opening the hosted page, the sign-in redirect, a paid order and fulfilment
+  // stay server-only: a browser POST of those names stores nothing.
+  const CLIENT_FUNNEL = new Set(["buy_click", "checkout_click", "checkout_error"]);
+  if (SERVER_EVENTS.has(name) && !CLIENT_FUNNEL.has(name) && name !== "paid_plan_used" && name !== "first_paid_use") {
+    return json({ error: "server_event" }, 400);
+  }
   const path = typeof body.path === "string" ? body.path.slice(0, 200) : "";
   const sid = typeof body.sid === "string" && /^[a-f0-9]{16}$/.test(body.sid) ? body.sid : "";
   let props = "";
@@ -131,6 +141,29 @@ async function recordSiteEvent(request, env) {
     } catch {
       props = "";
     }
+  }
+  if (name === "paid_plan_used" || name === "first_paid_use") {
+    // Only a signed-in account with a real paid subscription. A browser cannot
+    // invent this: the tier is read from shipsite_subscriptions, not the body.
+    const session = await readSession(env.DB, request);
+    if (!session) return json({ error: "sign_in_required" }, 401);
+    let paid = null;
+    try {
+      paid = await env.DB.prepare(
+        "SELECT tier FROM shipsite_subscriptions WHERE email = ? AND status IN ('active','trialing','past_due','canceling') AND tier IN ('pro','studio') ORDER BY updated_at DESC LIMIT 1",
+      )
+        .bind(String(session.email).toLowerCase())
+        .first();
+    } catch {
+      paid = null;
+    }
+    if (!paid) return json({ error: "not_a_paid_plan" }, 403);
+    await recordServerEvent(env, "first_paid_use", path, {
+      plan: String(paid.tier),
+      plan_id: String(paid.tier),
+      source: "paid_session",
+    });
+    return json({ ok: true });
   }
   if (env.DB) {
     const id = "evt_" + crypto.randomUUID().replace(/-/g, "").slice(0, 16);
@@ -379,6 +412,8 @@ export async function handleApi(request, env) {
     }
     if (!found || !found.tier) return json({ ok: false, tier: null });
     await recordFulfilment(env);
+    // A confirmed order is not first use. first_paid_use is written only when
+    // the paid visitor actually runs the tool.
     await recordServerEvent(env, "purchase", "/api/pay/confirm", {
       tier: found.tier,
       amount_usd: PLANS.find((plan) => plan.id === found.tier)?.price_monthly_usd ?? 0,
@@ -495,6 +530,16 @@ export async function handleApi(request, env) {
     return json(offer || { plan: null });
   }
 
+  if (path === "/api/pay/fulfilment" && method === "GET") {
+    const recorded = await recordFulfilment(env);
+    if (!recorded.ok) return json({ error: recorded.error || "fulfilment_unavailable" }, 503);
+    return json({
+      ok: true,
+      items: recorded.items,
+      note: "Each sold promise is recorded with a real cost (0 for on-device), price, margin of 0 or more, and a target date. A paid test account has not been used to verify each benefit.",
+    });
+  }
+
   if (path === "/api/pay/recover" && method === "POST") {
     let body = {};
     try {
@@ -525,10 +570,12 @@ export async function handleApi(request, env) {
         await recordServerEvent(env, "sign_in_requested", "/api/pay/checkout", {
           reason: "checkout",
           plan: tier,
+          plan_id: tier,
         });
-        await recordServerEvent(env, "checkout_abandoned", "/api/pay/checkout", {
+        await recordServerEvent(env, "signin_redirect", "/api/pay/checkout", {
+          reason: "checkout",
           plan: tier,
-          reason: "sign_in_required",
+          plan_id: tier,
         });
         return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`);
       }

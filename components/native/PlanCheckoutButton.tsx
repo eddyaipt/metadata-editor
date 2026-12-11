@@ -32,14 +32,20 @@ export default function PlanCheckoutButton({
   const [state, setState] = useState<"idle" | "opening" | "failed">("idle");
 
   function openCheckout() {
-    // Record the buy press before navigation. The Worker only writes a
-    // checkout row after a signed-in session creates a provider checkout,
-    // and a signed-out press is redirected to Google first.
-    trackEvent("checkout", { plan: product });
+    // Record the buy press before navigation. The Worker writes checkout_open
+    // and checkout_started when the hosted page is created; a signed-out press
+    // is redirected to Google first (signin_redirect). If this page is still
+    // here a few seconds later, the click did not leave: record checkout_error.
+    trackEvent("buy_click", { plan: product, step: "checkout_open" });
+    trackEvent("checkout_click", { plan: product, step: "checkout_open" });
     setState("opening");
     window.setTimeout(() => {
-      setState((current) => (current === "opening" ? "failed" : current));
-    }, 8000);
+      setState((current) => {
+        if (current !== "opening") return current;
+        trackEvent("checkout_error", { plan: product, reason: "still_on_page" });
+        return "failed";
+      });
+    }, 4000);
   }
 
   return (
@@ -48,11 +54,13 @@ export default function PlanCheckoutButton({
         className={ghost ? "btn btn--outline plan-cta" : "btn btn--primary plan-cta"}
         href={href}
         data-shipsite-checkout="true"
+        data-shipsite-cta=""
+        data-shipsite-offer={product}
         data-product={product}
         aria-busy={state === "opening" ? "true" : undefined}
         onClick={openCheckout}
       >
-        {state === "opening" ? "Opening checkout…" : state === "failed" ? "Try checkout again" : label}
+        {state === "opening" ? "Opening checkout…" : label}
       </a>
       <p className="plan-cta-note">{SIGN_IN_BEFORE_CHECKOUT}</p>
       {state === "opening" ? (
@@ -62,7 +70,11 @@ export default function PlanCheckoutButton({
       ) : null}
       {state === "failed" ? (
         <p className="plan-cta-status" role="alert">
-          Checkout did not open. Check your connection, or press the button again.
+          Checkout did not open. Check your connection, then try the same checkout again.
+          {" "}
+          <a href={href} data-shipsite-checkout="true" data-shipsite-cta="" data-shipsite-offer={product} data-product={product} onClick={openCheckout}>
+            Try {label} again
+          </a>
         </p>
       ) : null}
     </span>

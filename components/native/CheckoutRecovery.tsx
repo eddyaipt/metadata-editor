@@ -9,6 +9,7 @@ import PlanCheckoutButton from "./PlanCheckoutButton.tsx";
  */
 export function CheckoutRecovery() {
   const [plan, setPlan] = useState<"pro" | "studio" | null>(null);
+  const [asked, setAsked] = useState(false);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
   const [note, setNote] = useState("");
@@ -18,15 +19,19 @@ export function CheckoutRecovery() {
     const params = new URLSearchParams(window.location.search);
     const abandoned = params.get("abandoned");
     if (abandoned === "pro" || abandoned === "studio") setPlan(abandoned);
-    void fetch("/api/pay/left-offer")
+    void fetch("/api/pay/left-offer", { credentials: "same-origin" })
       .then((response) => (response.ok ? response.json() : null))
       .then((body) => {
-        if (body && (body.plan === "pro" || body.plan === "studio")) setLeft(body);
+        if (body && (body.plan === "pro" || body.plan === "studio")) {
+          setLeft(body);
+          setPlan(body.plan);
+        }
       })
       .catch(() => undefined);
   }, []);
 
   if (!plan && !left) return null;
+  const showConsent = Boolean(plan) && !asked && !left;
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -38,9 +43,13 @@ export function CheckoutRecovery() {
       body: JSON.stringify({ email, plan, consent: true }),
     });
     const body = await response.json().catch(() => ({}));
-    if (body.already) setNote("That reminder was already saved. We will not save another.");
-    else if (body.ok) setNote("Saved. When you come back, this plan is still here.");
-    else setNote("Could not save that. Try again.");
+    if (body.already) {
+      setAsked(true);
+      setNote("That reminder was already saved. We will not save another.");
+    } else if (body.ok) {
+      setAsked(true);
+      setNote("Saved. When you come back, this plan is still here.");
+    } else setNote("Could not save that. Try again.");
   }
 
   const label = (id: string, amount: number) =>
@@ -55,11 +64,11 @@ export function CheckoutRecovery() {
             href={`/api/pay/checkout?plan=${left.plan}`}
             product={left.plan}
             ghost
-            label={left.plan === "studio" ? "Sign in, then get Studio — $6.99/mo" : "Sign in, then get Pro — $2.99/mo"}
+            label={left.plan === "studio" ? "Get Studio — $6.99/mo" : "Get Pro — $2.99/mo"}
           />
         </p>
       ) : null}
-      {plan ? (
+      {showConsent ? (
         <form className="recovery-form" onSubmit={send}>
           <p>You left checkout for {plan === "studio" ? "Studio" : "Pro"}. Save one reminder, only if you ask for it.</p>
           <label>

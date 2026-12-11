@@ -425,6 +425,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
         saved.missing.length ? formatMessage(t.resultUnverified, { count: saved.missing.length }) : t.resultVerified,
       );
       trackEvent("task_complete", { format: saved.facts.format, changes: saved.changes.length });
+      if (plan === "pro" || plan === "studio") trackEvent("first_paid_use", { plan, plan_id: plan });
     } catch {
       updateDoc({ status: "error", error: t.errorWrite });
       setState("error");
@@ -493,7 +494,10 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setState(allFailed ? "error" : "result");
     setStatus(`${done} of ${working.length} photos saved${failed ? `, ${failed} could not be` : ""}.`);
     if (allFailed) trackEvent("task_error", { reason: "write", files: working.length });
-    else trackEvent("task_complete", { files: working.length, saved: done, failed });
+    else {
+      trackEvent("task_complete", { files: working.length, saved: done, failed });
+      if (plan === "pro" || plan === "studio") trackEvent("first_paid_use", { plan, plan_id: plan, files: working.length });
+    }
   };
 
   // The before/after report, from what each save actually changed.
