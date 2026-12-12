@@ -9,9 +9,9 @@
 // sign-in start does, and the editor keeps working on the visitor's device.
 
 const PLAN_LIMITS = {
-  free: { batch: 1, presets: 0, runs: 0, reports: [] },
-  pro: { batch: 25, presets: 10, runs: 30, reports: ["CSV"] },
-  studio: { batch: 200, presets: 50, runs: 200, reports: ["CSV", "JSON"] },
+  free: { batch: 1, presets: 0, runs: 0, reports: [], reportsPerMonth: 0 },
+  pro: { batch: 25, presets: 10, runs: 30, reports: ["CSV"], reportsPerMonth: 30 },
+  studio: { batch: 200, presets: 50, runs: 200, reports: ["CSV", "JSON"], reportsPerMonth: 200 },
 };
 
 import { readSession } from "./auth.mjs";
@@ -256,11 +256,38 @@ async function countPresets(env, userId) {
   return row && Number.isFinite(Number(row.n)) ? Number(row.n) : 0;
 }
 
+async function deletePreset(request, env) {
+  const account = await requireAccount(request, env);
+  if (account.response) return account.response;
+  const { user, limits } = account;
+  if (limits.presets < 1) {
+    return json({ error: "plan_required", saved_presets: limits.presets }, 403);
+  }
+  const url = new URL(request.url);
+  let id = (url.searchParams.get("id") || "").trim();
+  if (!id) {
+    try {
+      const body = await request.json();
+      id = String((body && body.id) || "").trim();
+    } catch {
+      id = "";
+    }
+  }
+  if (!id) return json({ error: "id_required" }, 400);
+  try {
+    await env.DB.prepare("DELETE FROM presets WHERE id = ? AND user_id = ?").bind(id, user.id).run();
+    const count = await countPresets(env, user.id);
+    return json({ ok: true, id, count, saved_presets: limits.presets });
+  } catch {
+    return json({ error: "storage_unavailable" }, 503);
+  }
+}
+
 async function exportReport(request, env) {
   const account = await requireAccount(request, env);
   if (account.response) return account.response;
   const { user, plan, limits } = account;
-  if (!limits.reports.length) {
+  if (!limits.reports.length || limits.reportsPerMonth < 1) {
     return json({ error: "plan_required", plan, reports: limits.reports }, 403);
   }
   let body = {};
@@ -275,6 +302,15 @@ async function exportReport(request, env) {
   if (limits.reports.indexOf(wanted) === -1) {
     return json({ error: "report_format_not_in_plan", plan, reports: limits.reports }, 403);
   }
+  const used = await countSince(env, "report_exports", user.id);
+  if (used >= limits.reportsPerMonth) {
+    return json({
+      error: "monthly_limit",
+      plan,
+      report_exports_per_month: limits.reportsPerMonth,
+      used,
+    }, 429);
+  }
   const files = cleanFiles(body && body.files, 1);
   const id = `report_${crypto.randomUUID()}`;
   try {
@@ -284,7 +320,15 @@ async function exportReport(request, env) {
   } catch {
     return json({ error: "storage_unavailable" }, 503);
   }
-  return json({ ok: true, export_id: id, format: wanted, files, reports: limits.reports });
+  return json({
+    ok: true,
+    export_id: id,
+    format: wanted,
+    files,
+    reports: limits.reports,
+    remaining: Math.max(0, limits.reportsPerMonth - used - 1),
+    report_exports_per_month: limits.reportsPerMonth,
+  });
 }
 
 // The routes this module answers, or null for a path that is not one of them.
@@ -298,6 +342,7 @@ export async function handlePaidApi(request, env, path, method) {
     if (path === "/api/presets") {
       if (method === "GET") return await listPresets(request, env);
       if (method === "POST") return await savePreset(request, env);
+      if (method === "DELETE") return await deletePreset(request, env);
       return json({ error: "method_not_allowed" }, 405);
     }
     if (path === "/api/report") {

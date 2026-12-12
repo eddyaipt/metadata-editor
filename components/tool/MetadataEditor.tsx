@@ -1,8 +1,9 @@
 "use client";
 
-import { loadPresets, removePreset, upsertPreset, type Preset } from "../../lib/metadata/presets";
-import { PLAN_TIERS, planById } from "../../lib/plans";
+import { loadPresets, removePreset, storePresets, upsertPreset, type Preset } from "../../lib/metadata/presets";
+import { PLAN_TIERS } from "../../lib/plans";
 import { OfferCard } from "../Paywall";
+import { useAccount } from "../AccountArea";
 
 const PRESET_CAP: Record<string, number> = { free: 0, pro: 10, studio: 50 };
 
@@ -42,10 +43,6 @@ type Doc = {
   changes: Change[];
   missing: string[];
   out?: Uint8Array;
-  /** The object URL the saved file downloads from, once this file is saved. */
-  outUrl?: string;
-  /** A preview of the original file, so a read-only format can still be downloaded. */
-  preview?: string;
   /** The state this save started from, kept for the before/after report. */
   saved?: { values: Record<string, string>; removed: string[] };
   error?: string;
@@ -80,7 +77,19 @@ function downloadName(name: string, facts: PhotoFacts): string {
   return `${base}.${facts.extension}`;
 }
 
-export default function MetadataEditor({ t, plan = "free", variant = "editor", onFrameState }: ToolProps) {
+export default function MetadataEditor({ t, plan: planProp, variant = "editor", onFrameState }: ToolProps) {
+  const account = useAccount();
+  const isSignedIn = account.status === "signed-in";
+  const accountPlan =
+    isSignedIn && (account.plan === "pro" || account.plan === "studio") ? account.plan : "free";
+  const plan: "free" | "pro" | "studio" =
+    planProp === "pro" || planProp === "studio" ? planProp : accountPlan;
+
+  const [here, setHere] = useState("/");
+  useEffect(() => {
+    setHere(`${window.location.pathname}${window.location.search}`);
+  }, []);
+
   const [docs, setDocs] = useState<Doc[]>([]);
   const [active, setActive] = useState(0);
   const [filter, setFilter] = useState("");
@@ -104,10 +113,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   const [presetsOpen, setPresetsOpen] = useState(false);
   const [presetName, setPresetName] = useState("");
   const [presetNote, setPresetNote] = useState("");
+  const [reportNote, setReportNote] = useState("");
   const [presets, setPresets] = useState<Preset[]>([]);
-  useEffect(() => {
-    setPresets(loadPresets());
-  }, []);
   // The free tier stops at files_per_batch. Past that, the editor shows the
   // plans and a checkout link. Prices come from the plan contract, not copy.
   const [preview] = useState<null | "pro" | "studio">(null);
@@ -117,13 +124,11 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   const [batchSummary, setBatchSummary] = useState<
     null | { files: number; saved: number; failed: number }
   >(null);
+  const [batchDownloadUrls, setBatchDownloadUrls] = useState<Record<string, string>>({});
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const urls = useRef<string[]>([]);
 
-  // The plan the editor runs at. Until the owner connects sign-in and the
-  // plans go on sale, a visitor may preview a paid tier's allowances — the
-  // photo work is on their own device either way — and the page's own plan
-  // governs once an account is in play.
+  // The plan the editor runs at, derived from the signed-in account's active
+  // subscription (defaulting to free until signed in on a paid tier).
   const tier = PLAN_TIERS.find((item) => item.id === (preview ?? plan)) ?? PLAN_TIERS[0];
   const proPlan = PLAN_TIERS.find((item) => item.id === "pro") ?? PLAN_TIERS[1];
   const studioPlan = PLAN_TIERS.find((item) => item.id === "studio") ?? PLAN_TIERS[2];
@@ -135,13 +140,30 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   const readOnly = !!doc && !doc.facts.writable;
   const ro = readOnly;
 
-  useEffect(
-    () => () => {
-      urls.current.forEach((u) => URL.revokeObjectURL(u));
-      urls.current = [];
-    },
-    [],
-  );
+  useEffect(() => {
+    setPresets(loadPresets());
+    if (!isSignedIn || presetCap < 1) {
+      setPresetsOpen(false);
+      return;
+    }
+    let cancelled = false;
+    void fetch("/api/presets", {
+      credentials: "same-origin",
+      headers: { accept: "application/json" },
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body) => {
+        if (cancelled || !body || body.ok !== true || !Array.isArray(body.presets)) return;
+        const remote = body.presets as Preset[];
+        setPresets(remote);
+        storePresets(remote);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [isSignedIn, presetCap]);
 
   const tick = (ms = 90) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -175,12 +197,6 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       const skipped = list.length - take.length;
       const next: Doc[] = [];
       let failure = "";
-      const previewFor = (file: File, buffer: Uint8Array): string | undefined => {
-        if (variant !== "viewer") return undefined;
-        const url = URL.createObjectURL(new Blob([buffer as unknown as BlobPart], { type: file.type || "application/octet-stream" }));
-        urls.current.push(url);
-        return url;
-      };
       for (const file of take) {
         try {
           const buffer = new Uint8Array(await file.arrayBuffer());
@@ -197,7 +213,6 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
               status: "ready",
               changes: [],
               missing: [],
-              preview: previewFor(file, buffer),
             });
             continue;
           }
@@ -216,7 +231,6 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
             status: "ready",
             changes: [],
             missing: [],
-            preview: previewFor(file, buffer),
           });
         } catch (err) {
           failure = err instanceof Error && err.message && err.message !== "not a photo" ? err.message : t.errorNotPhoto;
@@ -254,11 +268,12 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       setStage(-1);
       setProgress(0);
       setBatchSummary(null);
+      setReportNote("");
       const first = append ? docs[active] ?? next[0] : next[0];
       setState(first.facts.writable ? "ready" : "readonly");
-      setStatus(skipped > 0 ? `${skipped} more photo${skipped === 1 ? "" : "s"} ${tierName === "Free" ? "were" : "were"} skipped — the ${tierName} plan takes ${limit} file${limit === 1 ? "" : "s"} in one batch.` : "");
+      setStatus(skipped > 0 ? `${skipped} more photo${skipped === 1 ? "" : "s"} were skipped — the ${tierName} plan takes ${limit} file${limit === 1 ? "" : "s"} in one batch.` : "");
     },
-    [active, docs, limit, t],
+    [active, docs, limit, t, tierName],
   );
 
   const pendingSave = useRef(false);
@@ -440,6 +455,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     updateDoc({ draft: { ...doc.values }, removed: [] });
     setStatus("");
     setActionNote("");
+    setReportNote("");
   };
 
   const collectSetup = (base: Doc) => {
@@ -454,8 +470,6 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   const commit = (base: Doc): Doc => {
     const setup = collectSetup(base);
     const result = editPhoto(base.bytes, setup.values, base.removed);
-    const url = URL.createObjectURL(new Blob([result.bytes as unknown as BlobPart], { type: base.facts.mime }));
-    urls.current.push(url);
     return {
       ...base,
       status: "saved",
@@ -465,7 +479,6 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       changes: result.changes,
       missing: result.missing,
       out: result.bytes,
-      outUrl: url,
       error: undefined,
     };
   };
@@ -492,6 +505,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setProgress(38);
     setStatus("");
     setActionNote("");
+    setReportNote("");
     trackEvent("task_start", { files: 1 });
     try {
       setStage(2);
@@ -528,20 +542,65 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       await save();
       return;
     }
-    const batchLimit = planById(plan)?.batch ?? 1;
-    if (docs.length > batchLimit) {
+    if (docs.length > limit) {
       setGate("batch");
       onFrameState?.("paywall", "files_per_batch");
       if (!paywallSeen.current) {
         paywallSeen.current = true;
-        trackEvent("paywall_shown", { reason: "files_per_batch", files: docs.length, limit: batchLimit });
+        trackEvent("paywall_shown", { reason: "files_per_batch", files: docs.length, limit });
       }
-      setDocs((prev) => prev.slice(0, batchLimit));
+      setDocs((prev) => prev.slice(0, limit));
       setActive(0);
       setState("error");
       setStatus(
-        `This plan saves ${batchLimit} photo${batchLimit === 1 ? "" : "s"} at a time. The extra files were set aside. Retry saves the ${batchLimit} that stayed open.`,
+        `This plan saves ${limit} photo${limit === 1 ? "" : "s"} at a time. The extra files were set aside. Retry saves the ${limit} that stayed open.`,
       );
+      return;
+    }
+    if (!isSignedIn) {
+      setGate("batch");
+      setStatus("Sign in with Google to run a batch.");
+      return;
+    }
+    let batchRemaining: number | null = null;
+    try {
+      const res = await fetch("/api/batch/start", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ files: docs.length }),
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        if (res.status === 401) {
+          setStatus("Sign in with Google to run a batch.");
+          return;
+        }
+        if (res.status === 403 || res.status === 400) {
+          setGate("batch");
+          setStatus("This batch requires a Pro or Studio plan.");
+          return;
+        }
+        if (res.status === 429) {
+          const used = typeof body?.used === "number" ? body.used : 0;
+          const cap = typeof body?.batch_runs_per_month === "number" ? body.batch_runs_per_month : 0;
+          setState("error");
+          setStatus(
+            cap
+              ? `Monthly batch limit reached (${used}/${cap} runs used on ${tierName}).`
+              : `Monthly batch limit reached on ${tierName}.`,
+          );
+          if (plan === "pro") setGate("batch");
+          return;
+        }
+        setState("error");
+        setStatus("Could not verify your monthly batch quota right now. Please try again.");
+        return;
+      }
+      if (typeof body?.remaining === "number") batchRemaining = body.remaining;
+    } catch {
+      setState("error");
+      setStatus("Could not verify your monthly batch quota right now. Please try again.");
       return;
     }
     setState("working");
@@ -549,6 +608,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setProgress(6);
     setStatus("");
     setActionNote("");
+    setReportNote("");
+    setReportNote("");
     setBatchSummary(null);
     trackEvent("task_start", { files: docs.length });
     const setup = collectSetup(docs[active] ?? docs[0]);
@@ -586,7 +647,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     if (allFailed && !fail) setFail({ where: "save", message: t.errorWrite });
     setState(allFailed ? "error" : "result");
     setBusy(null);
-    setStatus(`${done} of ${working.length} photos saved${failed ? `, ${failed} could not be` : ""}.`);
+    const quotaSuffix = batchRemaining !== null ? ` · ${batchRemaining} batch runs remaining this month.` : ".";
+    setStatus(`${done} of ${working.length} photos saved${failed ? `, ${failed} could not be` : ""}${quotaSuffix}`);
     if (allFailed) trackEvent("task_error", { reason: "write", files: working.length });
     else {
       trackEvent("task_complete", { files: working.length, saved: done, failed });
@@ -683,7 +745,11 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setPresetNote(`Preset “${preset.name}” applied to ${all ? docs.length : 1} photo${all && docs.length > 1 ? "s" : ""}.`);
   };
 
-  const savePreset = () => {
+  const savePreset = async () => {
+    if (presetCap < 1) {
+      setGate("presets");
+      return;
+    }
     const setup = doc ? collectSetup(doc) : { values: {}, removed: [] as string[] };
     const result = upsertPreset(presets, presetName, setup.removed, setup.values, presetCap);
     if (result.error === "empty") {
@@ -694,20 +760,73 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       setPresetNote(`The ${tierName} plan keeps ${presetCap} presets; delete one to save another.`);
       return;
     }
+    if (isSignedIn) {
+      try {
+        const res = await fetch("/api/presets", {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", accept: "application/json" },
+          body: JSON.stringify({
+            name: presetName.trim().slice(0, 60),
+            removed: setup.removed,
+            values: setup.values,
+          }),
+        });
+        const body = await res.json().catch(() => null);
+        if (!res.ok) {
+          if (res.status === 409) {
+            setPresetNote(`The ${tierName} plan keeps ${presetCap} presets; delete one to save another.`);
+            return;
+          }
+          if (res.status === 403) {
+            setGate("presets");
+            return;
+          }
+          setPresetNote("Could not save preset to your account right now.");
+          return;
+        }
+        if (body?.preset) {
+          const saved = body.preset as Preset;
+          const idx = presets.findIndex((p) => p.name.toLowerCase() === saved.name.toLowerCase());
+          const synced = idx >= 0 ? presets.map((p, i) => (i === idx ? saved : p)) : [...presets, saved];
+          setPresets(synced);
+          storePresets(synced);
+          setPresetName("");
+          setPresetNote("Preset saved to your account.");
+          return;
+        }
+      } catch {
+        setPresetNote("Could not save preset to your account right now.");
+        return;
+      }
+    }
     setPresets(result.presets);
     setPresetName("");
     setPresetNote("Preset saved on this device.");
   };
 
-  const deletePreset = (id: string) => {
-    setPresets(removePreset(presets, id));
+  const deletePreset = async (id: string) => {
+    const next = removePreset(presets, id);
+    setPresets(next);
     setPresetNote("Preset deleted.");
+    if (isSignedIn && presetCap > 0) {
+      try {
+        await fetch(`/api/presets?id=${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          credentials: "same-origin",
+          headers: { accept: "application/json" },
+        });
+      } catch {
+        // local state is already updated
+      }
+    }
   };
 
   const resetDocs = () => {
     setDocs((prev) => prev.slice(0, 1));
     setActive(0);
     setBatchSummary(null);
+    setReportNote("");
     setStatus("");
   };
 
@@ -729,9 +848,9 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   };
 
   const downloadUrl = useMemo(() => {
-    if (!doc || !doc.out) return "";
+    if (!isSignedIn || !doc || !doc.out) return "";
     return URL.createObjectURL(new Blob([doc.out as unknown as BlobPart], { type: doc.facts.mime }));
-  }, [doc]);
+  }, [isSignedIn, doc]);
 
   useEffect(
     () => () => {
@@ -739,6 +858,115 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     },
     [downloadUrl],
   );
+
+  const viewerDownloadUrl = useMemo(() => {
+    if (!isSignedIn || variant !== "viewer" || !doc) return "";
+    return URL.createObjectURL(new Blob([doc.bytes as unknown as BlobPart], { type: doc.facts.mime || "application/octet-stream" }));
+  }, [isSignedIn, variant, doc]);
+
+  useEffect(
+    () => () => {
+      if (viewerDownloadUrl) URL.revokeObjectURL(viewerDownloadUrl);
+    },
+    [viewerDownloadUrl],
+  );
+
+  useEffect(() => {
+    if (!isSignedIn || !batchSummary) {
+      setBatchDownloadUrls({});
+      return;
+    }
+    const created: Record<string, string> = {};
+    for (const item of docs) {
+      if (item.status === "saved" && item.out) {
+        created[item.id] = URL.createObjectURL(new Blob([item.out as unknown as BlobPart], { type: item.facts.mime }));
+      }
+    }
+    setBatchDownloadUrls(created);
+    return () => {
+      Object.values(created).forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [isSignedIn, batchSummary, docs]);
+
+  const downloadReport = async (format: "csv" | "json") => {
+    if (!reportLinks) return;
+    if (!isSignedIn) {
+      setReportNote("Sign in with Google to download the before/after report.");
+      return;
+    }
+    const href = format === "json" ? reportLinks.json : reportLinks.csv;
+    const filename = format === "json" ? reportLinks.nameJson : reportLinks.name;
+    if (!href) return;
+    try {
+      const res = await fetch("/api/report", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ format, files: reportLinks.files }),
+      });
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        if (res.status === 401) {
+          setReportNote("Sign in with Google to download the before/after report.");
+          return;
+        }
+        if (res.status === 403) {
+          setGate("report");
+          return;
+        }
+        if (res.status === 429) {
+          const used = typeof body?.used === "number" ? body.used : 0;
+          const cap = typeof body?.report_exports_per_month === "number" ? body.report_exports_per_month : 0;
+          setReportNote(
+            cap
+              ? `Monthly report export limit reached (${used}/${cap} used on ${tierName}).`
+              : `Monthly report export limit reached on ${tierName}.`,
+          );
+          return;
+        }
+        setReportNote("Could not verify monthly report quota right now. Please try again.");
+        return;
+      }
+      const anchor = document.createElement("a");
+      anchor.href = href;
+      anchor.download = filename;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      trackExport(`report_${format}`);
+      const remaining = typeof body?.remaining === "number" ? ` (${body.remaining} report exports remaining this month)` : "";
+      setReportNote(`${format.toUpperCase()} report downloaded${remaining}.`);
+    } catch {
+      setReportNote("Could not verify monthly report quota right now. Please try again.");
+    }
+  };
+
+  const renderSignInDownloadCta = (label: string) => {
+    if (account.status === "loading") {
+      return (
+        <button type="button" className="btn btn--primary" disabled data-download-signin-gate="true">
+          Checking sign-in…
+        </button>
+      );
+    }
+    if (account.status === "signed-out" && account.signInReady) {
+      return (
+        <a
+          className="btn btn--primary"
+          href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`}
+          data-shipsite-google-login="true"
+          data-download-signin-gate="true"
+        >
+          {label}
+        </a>
+      );
+    }
+    return (
+      <button type="button" className="btn btn--primary" disabled data-shipsite-google-login="true" data-download-signin-gate="true">
+        Sign in required to download
+      </button>
+    );
+  };
 
   const shown = useMemo(() => {
     if (!doc) return [] as { group: (typeof FIELD_GROUPS)[number]; fields: FieldDef[] }[];
@@ -822,6 +1050,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setProgress(0);
     setStatus("");
     setActionNote("");
+    setReportNote("");
     try {
       const res = await fetch(`/samples/${file}`);
       if (!res.ok) throw new Error("sample");
@@ -996,16 +1225,20 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                 <b>{t.factReadOnly}</b>
               </span>
             ) : null}
-            {variant === "viewer" && doc.preview ? (
-              <a
-                className="btn btn--primary"
-                href={doc.preview}
-                download={doc.name}
-                onClick={countDownload}
-                data-shipsite-export="download"
-              >
-                {t.download}
-              </a>
+            {variant === "viewer" && doc ? (
+              isSignedIn && viewerDownloadUrl ? (
+                <a
+                  className="btn btn--primary"
+                  href={viewerDownloadUrl}
+                  download={doc.name}
+                  onClick={countDownload}
+                  data-shipsite-export="download"
+                >
+                  {t.download}
+                </a>
+              ) : (
+                renderSignInDownloadCta("Sign in to download")
+              )
             ) : null}
           </div>
 
@@ -1257,9 +1490,13 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
               </p>
               <div className="gate-actions">
                 <PlanCheckoutButton
-                  href="/api/pay/checkout?plan=pro"
-                  label={`Get Pro — $${proPlan.monthly.toFixed(2)}/month`}
-                  product="pro"
+                  href={plan === "pro" ? "/api/pay/checkout?plan=studio" : "/api/pay/checkout?plan=pro"}
+                  label={
+                    plan === "pro"
+                      ? `Get Studio — $${studioPlan.monthly.toFixed(2)}/month`
+                      : `Get Pro — $${proPlan.monthly.toFixed(2)}/month`
+                  }
+                  product={plan === "pro" ? "studio" : "pro"}
                 />
                 <a className="btn btn--outline" href="/pricing/">See the plans</a>
                 <button type="button" className="btn btn--quiet" onClick={() => setGate(null)}>
@@ -1274,8 +1511,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
               <h3>Saved presets</h3>
               <p className="field-hint">
                 A preset is the setup on this photo: the fields you keep, the fields you clear and the values you
-                write. Applying it to another photo or the whole batch saves doing it twice. Presets stay on this
-                device.
+                write. Applying it to another photo or the whole batch saves doing it twice. Presets sync with your
+                account.
               </p>
               {presets.length ? (
                 <ul className="preset-list" role="list">
@@ -1377,10 +1614,10 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                         Retry
                       </button>
                     ) : null}
-                    {item.outUrl ? (
+                    {isSignedIn && batchDownloadUrls[item.id] ? (
                       <a
                         className="btn btn--quiet"
-                        href={item.outUrl}
+                        href={batchDownloadUrls[item.id]}
                         download={downloadName(item.name, item.facts)}
                         onClick={countDownload}
                         data-batch-download
@@ -1392,6 +1629,14 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                   </li>
                 ))}
               </ul>
+              {!isSignedIn ? (
+                <div className="result-actions">
+                  {renderSignInDownloadCta("Sign in to download photos")}
+                  <span className="field-hint" data-download-auth-note>
+                    Sign in with Google to download the edited photos.
+                  </span>
+                </div>
+              ) : null}
             </div>
           ) : null}
 
@@ -1402,16 +1647,35 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                 {`${reportLinks.files} photo${reportLinks.files === 1 ? "" : "s"}, with the value each field carried before the run and what it carries now.`}
               </p>
               {reportFormats.length ? (
-                <div className="report-actions">
-                  <a className="btn btn--outline" href={reportLinks.csv} download={reportLinks.name} data-report-format="csv">
-                    Download report: CSV
-                  </a>
-                  {reportFormats.indexOf("JSON") >= 0 && reportLinks.json ? (
-                    <a className="btn btn--outline" href={reportLinks.json} download={reportLinks.nameJson} data-report-format="json">
-                      Download report: JSON
-                    </a>
-                  ) : null}
-                </div>
+                <>
+                  <div className="report-actions">
+                    {isSignedIn ? (
+                      <>
+                        <button
+                          type="button"
+                          className="btn btn--outline"
+                          data-report-format="csv"
+                          onClick={() => void downloadReport("csv")}
+                        >
+                          Download report: CSV
+                        </button>
+                        {reportFormats.indexOf("JSON") >= 0 && reportLinks.json ? (
+                          <button
+                            type="button"
+                            className="btn btn--outline"
+                            data-report-format="json"
+                            onClick={() => void downloadReport("json")}
+                          >
+                            Download report: JSON
+                          </button>
+                        ) : null}
+                      </>
+                    ) : (
+                      renderSignInDownloadCta("Sign in to download report")
+                    )}
+                  </div>
+                  {reportNote ? <p className="field-hint" role="status">{reportNote}</p> : null}
+                </>
               ) : (
                 <div className="report-actions">
                   <PlanCheckoutButton
@@ -1465,17 +1729,26 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                 </p>
               ) : null}
               <p className="result-note">{t.resultNote}</p>
+              {!isSignedIn ? (
+                <p className="field-hint" data-download-auth-note>
+                  Editing and verification run locally without an account. Sign in with Google to download the edited photo.
+                </p>
+              ) : null}
               <div className="result-actions">
-                <a
-                  className="btn btn--primary"
-                  href={downloadUrl}
-                  download={downloadName(doc.name, doc.facts)}
-                  onClick={countDownload}
-                  data-shipsite-export="download"
-                >
-                  {t.download}
-                </a>
-                {docs.length === 1 && doc.out && !resultPaywallSeen.current ? (
+                {isSignedIn && downloadUrl ? (
+                  <a
+                    className="btn btn--primary"
+                    href={downloadUrl}
+                    download={downloadName(doc.name, doc.facts)}
+                    onClick={countDownload}
+                    data-shipsite-export="download"
+                  >
+                    {t.download}
+                  </a>
+                ) : (
+                  renderSignInDownloadCta("Sign in to download edited photo")
+                )}
+                {plan === "free" && docs.length === 1 && doc.out && !resultPaywallSeen.current ? (
                   <OfferCard
                     moment="result"
                     offer={{
@@ -1491,7 +1764,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                       "10 saved presets",
                       "A CSV before-and-after report",
                     ]}
-                    workaround="This free download stays complete: no watermark, nothing blocked."
+                    workaround="Single-photo editing stays free: sign in to download the complete file with no watermark."
                   />
                 ) : null}
                 <button
