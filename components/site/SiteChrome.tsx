@@ -135,7 +135,6 @@ export function SiteHeader({
         <div className="nav-account nav-account--desktop">
           <AccountArea />
         </div>
-        <CheckoutRecovery />
         <button
           type="button"
           className="theme-toggle"
@@ -146,6 +145,9 @@ export function SiteHeader({
         </button>
       </div>
       </header>
+      <div className="container recovery-wrap">
+        <CheckoutRecovery />
+      </div>
     </>
   );
 }

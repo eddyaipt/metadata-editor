@@ -67,6 +67,24 @@ ul,ol{margin:0;padding:0}
 .nav-links a[aria-current=page]{color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
 .header-cta{flex:none}
 .site-header .btn--primary{width:auto;min-width:0;padding-inline:20px}
+.recovery-wrap:empty{display:none}
+.recovery-wrap:not(:empty){padding-block:0 12px}
+.recovery{background:var(--surface);border:1px solid var(--field-edge);border-radius:var(--r-card);padding:12px 16px;font-size:var(--t-small);color:var(--text);max-width:100%}
+.recovery-left{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.recovery-copy{margin:0;flex:1 1 260px;min-width:0;line-height:1.5;overflow-wrap:break-word}
+.recovery-left .plan-cta-wrap{width:auto;flex:0 0 auto;max-width:100%}
+.recovery-form{display:grid;gap:10px}
+.recovery-form label{display:grid;gap:4px;font-size:var(--t-small)}
+.recovery-form input[type="email"]{width:100%;max-width:340px;min-height:40px;padding:8px 12px;border-radius:var(--r-ctrl);border:1px solid var(--field-edge);background:var(--bg);color:var(--text);font:inherit;font-size:var(--t-small)}
+.recovery-form label:has(input[type="checkbox"]){display:flex;align-items:flex-start;gap:8px}
+.recovery-form input[type="checkbox"]{margin-top:3px;width:18px;height:18px;flex:0 0 auto;accent-color:var(--accent)}
+@media (max-width:720px){
+  .recovery{padding:12px}
+  .recovery-left{flex-direction:column;align-items:stretch}
+  .recovery-copy{flex:none}
+  .recovery-left .plan-cta-wrap{width:100%}
+  .recovery-left .btn{width:100%}
+}
 
 /* ---- buttons ---- */
 .edit-add-field-foot{display:none}
