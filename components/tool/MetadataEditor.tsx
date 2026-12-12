@@ -848,9 +848,9 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
   };
 
   const downloadUrl = useMemo(() => {
-    if (!isSignedIn || !doc || !doc.out) return "";
+    if (!doc || !doc.out) return "";
     return URL.createObjectURL(new Blob([doc.out as unknown as BlobPart], { type: doc.facts.mime }));
-  }, [isSignedIn, doc]);
+  }, [doc]);
 
   useEffect(
     () => () => {
@@ -1731,11 +1731,11 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
               <p className="result-note">{t.resultNote}</p>
               {!isSignedIn ? (
                 <p className="field-hint" data-download-auth-note>
-                  Editing and verification run locally without an account. Sign in with Google to download the edited photo.
+                  Editing, verification and the download all run in your browser — no account needed.
                 </p>
               ) : null}
               <div className="result-actions">
-                {isSignedIn && downloadUrl ? (
+                {downloadUrl ? (
                   <a
                     className="btn btn--primary"
                     href={downloadUrl}
@@ -1764,7 +1764,7 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
                       "10 saved presets",
                       "A CSV before-and-after report",
                     ]}
-                    workaround="Single-photo editing stays free: sign in to download the complete file with no watermark."
+                    workaround="Single-photo editing stays free: download the complete file with no watermark, no account needed."
                   />
                 ) : null}
                 <button
