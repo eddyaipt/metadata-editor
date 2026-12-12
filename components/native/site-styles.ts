@@ -250,6 +250,11 @@ td:first-child{color:var(--text);font-weight:500}
    path ("Try the sample photo"), the alternates kept visible but unobtrusive */
 .chip--quiet{background:transparent;border-color:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px;min-height:24px;padding:2px 4px;font-size:var(--t-micro)}
 .chip--quiet:hover{color:var(--accent-deep);border-color:transparent}
+.samples{margin-top:12px}
+.samples-title{font-size:var(--t-small);font-weight:600;margin-bottom:4px}
+.samples-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0}
+.samples-credit{font-size:var(--t-micro);color:var(--muted)}
+.tool-edit-note{flex:1 0 100%;grid-column:1/-1;margin:2px 0 0;padding:8px 12px;border-radius:var(--r-ctrl);background:rgba(242,194,48,.12);color:var(--text);font-size:var(--t-small)}
 /* the aside beside the tool's how-it-works steps, so the two-column
    section never leaves an empty half */
 .tool-aside{background:var(--surface);border:1px solid var(--line,rgba(0,0,0,.18));border-radius:var(--r-card);padding:16px 18px;display:grid;gap:10px;align-content:start}

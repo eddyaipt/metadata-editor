@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // The site's navigation: one row of links on desktop, one menu button on a
 // phone. It is the only client code in the chrome, so the pages stay static.
@@ -14,18 +14,29 @@ export function SiteNav({
   menuLabel: string;
 }) {
   const [open, setOpen] = useState(false);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target && drawerRef.current && !drawerRef.current.contains(target)) {
+        setOpen(false);
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
 
   return (
-    <div className="nav-drawer" data-open={open ? "1" : "0"}>
+    <div className="nav-drawer" data-open={open ? "1" : "0"} ref={drawerRef}>
       <button
         type="button"
         className="nav-toggle"
