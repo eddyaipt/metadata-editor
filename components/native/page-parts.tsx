@@ -120,7 +120,6 @@ export function PageHero({
         <p className="page-hero-action">
           {cta.action === "checkout" && cta.product ? (
             <span className="hero-checkout">
-              <span className="field-hint">Free is 1 file. Pro is 25 files. Studio is 200 files.</span>
               <PlanCheckoutButton
                 href={`/api/pay/checkout?plan=${cta.product}`}
                 label={
