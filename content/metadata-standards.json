@@ -102,7 +102,7 @@
     {
       "id": "c2pa",
       "title": "C2PA: content credentials",
-      "body": "To act on what the standards tell you, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) walks through stripping the fields a photo carries. C2PA is a newer standard that attaches signed content credentials to a file: what tool created it, what was edited and by whom, including markers for AI generation. Where EXIF can be edited by anyone, C2PA entries are cryptographically signed, so stripping or altering them breaks the chain — that is the point. Today you meet content credentials mostly on files from camera makers and creative tools that adopted the standard, and most photos still carry none. Reading them, when present, is part of judging where an image really came from."
+      "body": "To act on what the standards tell you, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) walks through stripping the fields a photo carries, and [how to edit photo metadata](/how-to-edit-photo-metadata/) covers rewriting the fields you want to keep. C2PA is a newer standard that attaches signed content credentials to a file: what tool created it, what was edited and by whom, including markers for AI generation. Where EXIF can be edited by anyone, C2PA entries are cryptographically signed, so stripping or altering them breaks the chain — that is the point. Today you meet content credentials mostly on files from camera makers and creative tools that adopted the standard, and most photos still carry none. Reading them, when present, is part of judging where an image really came from."
     },
     {
       "id": "faq",

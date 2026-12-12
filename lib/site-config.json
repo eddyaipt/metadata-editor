@@ -307,6 +307,17 @@
       "navLabel": "Remove metadata guide",
       "lastModified": "2026-12-08",
       "canonical": "/how-to-remove-metadata-from-photos/"
+    },
+    {
+      "path": "/how-to-edit-photo-metadata/",
+      "contentKey": "how-to-edit-photo-metadata",
+      "role": "guide",
+      "title": "How to Edit Photo Metadata",
+      "description": "Edit photo metadata in your browser: which EXIF, IPTC and XMP fields to change, what to leave, and how to check the rewrite without uploading the file.",
+      "index": true,
+      "navLabel": "How to edit",
+      "lastModified": "2026-12-12",
+      "canonical": "/how-to-edit-photo-metadata/"
     }
   ],
   "nav": [
@@ -330,6 +341,10 @@
         {
           "label": "Remove metadata guide",
           "href": "/how-to-remove-metadata-from-photos/"
+        },
+        {
+          "label": "How to edit",
+          "href": "/how-to-edit-photo-metadata/"
         },
         {
           "label": "EXIF viewer",
@@ -1862,6 +1877,10 @@
         {
           "label": "Remove metadata guide",
           "href": "/how-to-remove-metadata-from-photos/"
+        },
+        {
+          "label": "How to edit",
+          "href": "/how-to-edit-photo-metadata/"
         },
         {
           "label": "Standards",

@@ -109,7 +109,7 @@
     },
     {
       "question": "How do I remove metadata from photos without uploading them?",
-      "answer": "Use the editor on this page or the remover. The file is read and written in your browser. Nothing is uploaded, and you do not need an account for a single photo."
+      "answer": "Use the editor on this page or the remover. The file is read and written in your browser. Nothing is uploaded, and you do not need an account for a single photo. To rewrite a chosen field instead of stripping it, use the [guide to editing photo metadata](/how-to-edit-photo-metadata/)."
     }
   ]
 }

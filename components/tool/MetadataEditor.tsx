@@ -2,6 +2,7 @@
 
 import { loadPresets, removePreset, upsertPreset, type Preset } from "../../lib/metadata/presets";
 import { PLAN_TIERS, planById } from "../../lib/plans";
+import { OfferCard } from "../Paywall";
 
 const PRESET_CAP: Record<string, number> = { free: 0, pro: 10, studio: 50 };
 
@@ -158,6 +159,9 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     async (files: FileList | File[], append = false) => {
       const list = Array.from(files);
       if (!list.length) return;
+      lastFiles.current = list;
+      retryFiles.current = list;
+      setFail(null);
       // A viewer read is both the start and the result. Tell the frame the run
       // has started before the fields land, so the kit records a start and then
       // a result rather than a result with no open run.
@@ -214,8 +218,9 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
             missing: [],
             preview: previewFor(file, buffer),
           });
-        } catch {
-          failure = t.errorNotPhoto;
+        } catch (err) {
+          failure = err instanceof Error && err.message && err.message !== "not a photo" ? err.message : t.errorNotPhoto;
+          setFail({ where: "upload", message: failure });
         }
       }
       if (skipped > 0) {
@@ -232,9 +237,12 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
           setStatus(failure || t.errorNotPhoto);
           trackEvent("task_error", { reason: failure ? "unsupported" : "corrupt" });
         }
+        setBusy(null);
         return;
       }
       trackEvent("task_start", { files: next.length });
+      setFail(null);
+      setBusy(null);
       setDocs((prev) => (append ? [...prev, ...next] : next));
       if (!append) {
         setActive(0);
@@ -254,14 +262,41 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   );
 
   const pendingSave = useRef(false);
+  const retrySave = useRef(false);
+  const retryFiles = useRef<File[]>([]);
+  const lastFiles = useRef<File[]>([]);
+  const [fail, setFail] = useState<{ where: "upload" | "file" | "save"; message: string } | null>(null);
+  const [busy, setBusy] = useState<null | "upload" | "file" | "save">(null);
+  const resultPaywallSeen = useRef(false);
   const resultRef = useRef<HTMLDivElement | null>(null);
+
+  const retrySame = () => {
+    const list = retryFiles.current.length ? retryFiles.current : lastFiles.current;
+    if (!list.length) {
+      inputRef.current?.click();
+      return;
+    }
+    const where = fail?.where ?? "upload";
+    setBusy(where);
+    setFail(null);
+    if (where === "save" || retrySave.current) {
+      retrySave.current = true;
+      pendingSave.current = true;
+    }
+    void loadFiles(list).finally(() => {
+      if (!pendingSave.current) setBusy(null);
+    });
+  };
 
   // A visitor's file picker (or a test driver) can set files on the input
   // before React has attached its change listener. On mount, pick up whatever
   // is already in the input so the photo still loads.
   useEffect(() => {
     const el = inputRef.current;
-    if (el?.files?.length) void loadFiles(el.files);
+    if (el?.files?.length) {
+      retryFiles.current = Array.from(el.files);
+      void loadFiles(el.files);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -472,11 +507,16 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       );
       trackEvent("task_complete", { format: saved.facts.format, changes: saved.changes.length });
       if (plan === "pro" || plan === "studio") trackEvent("first_paid_use", { plan, plan_id: plan });
-    } catch {
-      updateDoc({ status: "error", error: t.errorWrite });
+    } catch (err) {
+      const message = err instanceof Error && err.message ? err.message : t.errorWrite;
+      updateDoc({ status: "error", error: message });
+      setFail({ where: "save", message });
       setState("error");
-      setStatus(t.errorWrite);
+      setStatus(message);
       trackEvent("task_error", { reason: "write" });
+    } finally {
+      retrySave.current = false;
+      setBusy(null);
     }
   };
 
@@ -528,9 +568,11 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
         try {
           working[i] = commit(base);
           done += 1;
-        } catch {
-          working[i] = { ...base, status: "error", error: t.errorWrite };
+        } catch (err) {
+          const message = err instanceof Error && err.message ? err.message : t.errorWrite;
+          working[i] = { ...base, status: "error", error: message };
           failed += 1;
+          setFail({ where: "file", message });
         }
       }
       setDocs(working.map((item) => ({ ...item })));
@@ -541,7 +583,9 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setBatchSummary({ files: working.length, saved: done, failed });
     await new Promise((resolve) => window.setTimeout(resolve, 50));
     const allFailed = failed === working.length;
+    if (allFailed && !fail) setFail({ where: "save", message: t.errorWrite });
     setState(allFailed ? "error" : "result");
+    setBusy(null);
     setStatus(`${done} of ${working.length} photos saved${failed ? `, ${failed} could not be` : ""}.`);
     if (allFailed) trackEvent("task_error", { reason: "write", files: working.length });
     else {
@@ -783,9 +827,13 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       if (!res.ok) throw new Error("sample");
       const blob = await res.blob();
       await loadFiles([new File([blob], file, { type: blob.type || "image/jpeg" })]);
-    } catch {
+    } catch (err) {
+      const message = err instanceof Error && err.message && err.message !== "sample" ? err.message : t.errorNotPhoto;
+      setFail({ where: "upload", message });
       setState("error");
-      setStatus(t.errorNotPhoto);
+      setStatus(message);
+    } finally {
+      setBusy(null);
     }
   };
 
@@ -1308,6 +1356,27 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                           ? (item.error ?? "Could not be saved")
                           : "Ready"}
                     </span>
+                    {item.status === "error" ? (
+                      <button
+                        type="button"
+                        className="btn btn--outline"
+                        data-file-retry
+                        aria-busy={busy === "file" ? "true" : undefined}
+                        onClick={() => {
+                          const again = retryFiles.current[docs.indexOf(item)] ?? lastFiles.current[docs.indexOf(item)];
+                          if (!again) {
+                            retrySame();
+                            return;
+                          }
+                          setActive(docs.indexOf(item));
+                          setBusy("file");
+                          setFail(null);
+                          void loadFiles([again]).finally(() => setBusy(null));
+                        }}
+                      >
+                        Retry
+                      </button>
+                    ) : null}
                     {item.outUrl ? (
                       <a
                         className="btn btn--quiet"
@@ -1406,6 +1475,25 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                 >
                   {t.download}
                 </a>
+                {docs.length === 1 && doc.out && !resultPaywallSeen.current ? (
+                  <OfferCard
+                    moment="result"
+                    offer={{
+                      id: "pro",
+                      tierId: "pro",
+                      button: "Get Pro — $2.99/month",
+                      terms: null,
+                      href: "/api/pay/checkout?plan=pro",
+                    }}
+                    title="One photo is free. A batch is Pro."
+                    bullets={[
+                      "Up to 25 files in one run",
+                      "10 saved presets",
+                      "A CSV before-and-after report",
+                    ]}
+                    workaround="This free download stays complete: no watermark, nothing blocked."
+                  />
+                ) : null}
                 <button
                   type="button"
                   className="btn btn--outline"
@@ -1428,8 +1516,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
           {state === "error" ? (
             <div className="tool-error" role="alert" data-tool-output data-state="error">
               <p>{doc.error || status || t.errorRead}</p>
-              <button type="button" className="btn btn--outline" onClick={() => inputRef.current?.click()}>
-                {t.retry}
+              <button type="button" className="btn btn--outline" onClick={retrySame} aria-busy={busy === "file" || busy === "save" ? "true" : undefined}>
+                Retry
               </button>
             </div>
           ) : null}
@@ -1532,8 +1620,8 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       {state === "error" && !doc ? (
         <div className="tool-error" role="alert" data-tool-output data-state="error">
           <p>{status || t.errorRead}</p>
-          <button type="button" className="btn btn--outline" onClick={() => inputRef.current?.click()}>
-            {t.retry}
+          <button type="button" className="btn btn--outline" onClick={retrySame} aria-busy={busy === "upload" || busy === "save" ? "true" : undefined}>
+            Retry
           </button>
         </div>
       ) : null}

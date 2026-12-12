@@ -28,6 +28,7 @@ type HowToRemoveMetadataPageProps = { config: SiteConfig; content?: unknown };
 // their destination, as the site's link rule asks.
 const RELATED: { href: string; label: string }[] = [
   { href: "/remove-metadata/", label: "Remove metadata from a photo: the tool" },
+  { href: "/how-to-edit-photo-metadata/", label: "How to edit photo metadata" },
   { href: "/exif-viewer/", label: "EXIF viewer: read a photo's metadata first" },
   { href: "/metadata-standards/", label: "EXIF vs IPTC vs XMP, and C2PA" },
 ];

@@ -9,6 +9,7 @@ import ContactPage from "./ContactPage.tsx";
 import CookiesPage from "./CookiesPage.tsx";
 import ExifViewerPage from "./ExifViewerPage.tsx";
 import HowToRemoveMetadataPage from "./HowToRemoveMetadataPage.tsx";
+import HowToEditPhotoMetadataPage from "./HowToEditPhotoMetadataPage.tsx";
 import MetadataStandardsPage from "./MetadataStandardsPage.tsx";
 import PricingPage from "./PricingPage.tsx";
 import PrivacyPage from "./PrivacyPage.tsx";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/exif-viewer/": ExifViewerPage,
   "/how-to-remove-metadata-from-photos/": HowToRemoveMetadataPage,
+  "/how-to-edit-photo-metadata/": HowToEditPhotoMetadataPage,
   "/metadata-standards/": MetadataStandardsPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
