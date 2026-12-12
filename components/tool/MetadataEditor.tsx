@@ -93,6 +93,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     source: true,
   });
   const [status, setStatus] = useState("");
+  const [actionNote, setActionNote] = useState("");
   const [state, setState] = useState<"empty" | "ready" | "working" | "result" | "error" | "readonly">("empty");
   const [stage, setStage] = useState(-1);
   const [progress, setProgress] = useState(0);
@@ -164,6 +165,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
       setState("working");
       setStage(0);
       setProgress(0);
+      setActionNote("");
       const room = Math.max(0, limit - (append ? docs.length : 0));
       const take = list.slice(0, room);
       const skipped = list.length - take.length;
@@ -301,29 +303,68 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
   // Clear one group in one step: the same tick-to-clear logic the global
   // erase uses, but only for the group whose header carries the button.
   const clearGroup = (group: (typeof FIELD_GROUPS)[number]) => {
-    if (!doc || readOnly) return;
+    if (!doc) return;
+    if (readOnly) {
+      setStatus(t.readOnlySaveBlocked);
+      setActionNote(t.readOnlySaveBlocked);
+      return;
+    }
     const present = FIELDS.filter((f) => f.group === group.id && (doc.values[f.key] ?? "") !== "").map(
       (f) => f.key,
     );
+    const newlyCleared = FIELDS.filter(
+      (f) =>
+        f.group === group.id &&
+        (((doc.values[f.key] ?? "") !== "" && !doc.removed.includes(f.key)) || (doc.draft[f.key] ?? "") !== ""),
+    ).map((f) => f.key);
     const draft = { ...doc.draft };
-    for (const k of present) draft[k] = "";
-    updateDoc({ draft, removed: Array.from(new Set([...doc.removed, ...present])) });
-    setStatus(formatMessage(t.eraseDone, { count: present.length }));
+    for (const k of newlyCleared) draft[k] = "";
+    const nextRemoved = Array.from(new Set([...doc.removed, ...present]));
+    updateDoc({ draft, removed: nextRemoved });
+    if (state === "result" && newlyCleared.length > 0) setState("ready");
+    const msg = formatMessage(t.eraseDone, { count: newlyCleared.length });
+    setStatus(msg);
+    setActionNote(msg);
   };
 
   // Clear every populated field in one step (the tool spec's data-remove-all):
   // the group-clear logic applied to all groups at once.
   const removeAll = () => {
-    if (!doc || readOnly) return;
-    const present = FIELDS.filter((f) => (doc.values[f.key] ?? "") !== "").map((f) => f.key);
+    if (!doc) return;
+    if (readOnly) {
+      setStatus(t.readOnlySaveBlocked);
+      setActionNote(t.readOnlySaveBlocked);
+      return;
+    }
+    const valueKeys = FIELDS.filter((f) => (doc.values[f.key] ?? "") !== "").map((f) => f.key);
+    const newlyCleared = FIELDS.filter(
+      (f) =>
+        ((doc.values[f.key] ?? "") !== "" && !doc.removed.includes(f.key)) ||
+        (doc.draft[f.key] ?? "") !== "",
+    ).map((f) => f.key);
     const draft = { ...doc.draft };
-    for (const k of present) draft[k] = "";
-    updateDoc({ draft, removed: Array.from(new Set([...doc.removed, ...present])) });
-    setStatus(formatMessage(t.eraseDone, { count: present.length }));
+    for (const k of newlyCleared) draft[k] = "";
+    const nextRemoved = Array.from(new Set([...doc.removed, ...valueKeys]));
+    updateDoc({ draft, removed: nextRemoved });
+    if (state === "result" && newlyCleared.length > 0) setState("ready");
+    let nextCount = nextRemoved.length;
+    for (const key of Object.keys(draft)) {
+      if (nextRemoved.includes(key)) continue;
+      if ((draft[key] ?? "") !== (doc.values[key] ?? "")) nextCount += 1;
+    }
+    const msg =
+      newlyCleared.length > 0
+        ? `${formatMessage(t.eraseDone, { count: newlyCleared.length })} Click “Save ${nextCount} change${nextCount === 1 ? "" : "s"}” to download.`
+        : nextRemoved.length > 0
+          ? `All ${nextRemoved.length} field${nextRemoved.length === 1 ? "" : "s"} already marked to remove — click “Save ${nextCount} change${nextCount === 1 ? "" : "s"}” to download.`
+          : "This photo has no metadata fields left to remove.";
+    setStatus(msg);
+    setActionNote(msg);
   };
 
   const undoKey = (key: string) => {
     if (!doc) return;
+    setActionNote("");
     updateDoc({
       draft: { ...doc.draft, [key]: doc.values[key] ?? "" },
       removed: doc.removed.filter((k) => k !== key),
@@ -352,14 +393,18 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     const draft = { ...doc.draft };
     for (const k of present) draft[k] = "";
     updateDoc({ draft, removed: Array.from(new Set([...doc.removed, ...present])) });
+    if (state === "result" && present.length > 0) setState("ready");
     setEraseOpen(false);
-    setStatus(formatMessage(t.eraseDone, { count: present.length }));
+    const msg = formatMessage(t.eraseDone, { count: present.length });
+    setStatus(msg);
+    setActionNote(msg);
   };
 
   const undoErase = () => {
     if (!doc) return;
     updateDoc({ draft: { ...doc.values }, removed: [] });
     setStatus("");
+    setActionNote("");
   };
 
   const collectSetup = (base: Doc) => {
@@ -411,6 +456,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setStage(1);
     setProgress(38);
     setStatus("");
+    setActionNote("");
     trackEvent("task_start", { files: 1 });
     try {
       setStage(2);
@@ -462,6 +508,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setStage(1);
     setProgress(6);
     setStatus("");
+    setActionNote("");
     setBatchSummary(null);
     trackEvent("task_start", { files: docs.length });
     const setup = collectSetup(docs[active] ?? docs[0]);
@@ -729,12 +776,15 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
     setState("working");
     setStage(0);
     setProgress(0);
+    setStatus("");
+    setActionNote("");
     try {
       const res = await fetch(`/samples/${file}`);
       if (!res.ok) throw new Error("sample");
       const blob = await res.blob();
-      await loadFiles([new File([blob], file, { type: blob.type || "image/png" })]);
+      await loadFiles([new File([blob], file, { type: blob.type || "image/jpeg" })]);
     } catch {
+      setState("error");
       setStatus(t.errorNotPhoto);
     }
   };
@@ -844,19 +894,7 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
                 type="button"
                 className={sample.quiet ? "chip chip--sample chip--quiet" : "chip chip--sample"}
                 data-shipsite-example={sample.file}
-                onClick={async () => {
-                  setState("working");
-                  setStage(0);
-                  setProgress(0);
-                  try {
-                    const res = await fetch(`/samples/${sample.file}`);
-                    if (!res.ok) throw new Error("sample");
-                    const blob = await res.blob();
-                    await loadFiles([new File([blob], sample.file, { type: blob.type || "image/jpeg" })]);
-                  } catch {
-                    setStatus(t.errorNotPhoto);
-                  }
-                }}
+                onClick={() => void openSample(sample.file)}
               >
                 {sample.title}
               </button>
@@ -1466,6 +1504,11 @@ export default function MetadataEditor({ t, plan = "free", variant = "editor", o
             >
               {t.clearAll}
             </button>
+            {actionNote ? (
+              <p className="tool-edit-note" role="status" aria-live="polite" data-edit-note>
+                {actionNote}
+              </p>
+            ) : null}
           </div>
           </div>
           </div>

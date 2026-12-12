@@ -38,7 +38,7 @@
       "items": [
         {
           "title": "Change one field",
-          "body": "A wrong date, a missing copyright line or a caption that names the wrong place is an edit. Type the new value, download, and the rest of the file stays as it was."
+          "body": "A wrong date, a missing copyright line or a caption that names the wrong place is an edit. Type the new value, download, and the rest of the file stays as it was. The [how to edit photo metadata](/how-to-edit-photo-metadata/) guide walks through rewriting those fields, and when to leave a signed C2PA manifest alone."
         },
         {
           "title": "Clear a group, or all of it",

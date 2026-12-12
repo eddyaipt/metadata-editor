@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -32,6 +32,7 @@ export function SiteHeader({
   const nav = config.nav ?? [];
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark" | null>(null);
+  const drawerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -68,8 +69,18 @@ export function SiteHeader({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target && drawerRef.current && !drawerRef.current.contains(target)) {
+        setOpen(false);
+      }
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [open]);
 
   const path = usePathname();
@@ -92,7 +103,7 @@ export function SiteHeader({
           ) : null}
           <span className="brand-name">{config.brandName}</span>
         </a>
-        <div className="nav-drawer" data-open={open ? "1" : "0"}>
+        <div className="nav-drawer" data-open={open ? "1" : "0"} ref={drawerRef}>
           <button
             type="button"
             className="nav-toggle"

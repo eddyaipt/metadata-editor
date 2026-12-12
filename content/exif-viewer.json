@@ -38,7 +38,7 @@
     {
       "id": "what-exif-holds",
       "title": "What EXIF holds",
-      "body": "Once you have read what a photo carries, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) shows how to strip exactly the fields you do not want to send. EXIF is the technical block a camera writes into the file at the moment of capture. A phone or a DSLR fills it automatically, and photo apps keep adding to it.",
+      "body": "Once you have read what a photo carries, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) shows how to strip exactly the fields you do not want to send, and [how to edit photo metadata](/how-to-edit-photo-metadata/) shows how to rewrite a field instead. EXIF is the technical block a camera writes into the file at the moment of capture. A phone or a DSLR fills it automatically, and photo apps keep adding to it.",
       "items": [
         {
           "title": "Date taken",

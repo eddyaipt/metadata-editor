@@ -1,0 +1,77 @@
+{
+  "title": "How to Edit Photo Metadata",
+  "description": "Edit photo metadata in your browser: which EXIF, IPTC and XMP fields to change, what to leave, and how to check the rewrite without uploading the file.",
+  "h1": "How to edit photo metadata",
+  "heroText": "Editing means rewriting the fields you choose so the downloaded file carries only those, while the original file is not changed. That is not the same job as stripping metadata. If you only want fields removed, use the [guide to removing metadata from photos](/how-to-remove-metadata-from-photos/); this page does not repeat that guide. EXIF, IPTC and XMP can be rewritten in the browser on JPEG, PNG, WebP and TIFF. HEIC, AVIF and RAW are read-only: write-back is unavailable.",
+  "ctas": [
+    {
+      "label": "Open the editor",
+      "href": "/#editor",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "which-fields",
+      "title": "Judge what you mean to publish",
+      "body": "Correct or clear what you mean to publish. You are making that call, not working through a raw tag list.",
+      "items": [
+        {
+          "title": "Privacy",
+          "body": "What would give away a place or a person if the photo went public, including GPS coordinates."
+        },
+        {
+          "title": "Provenance",
+          "body": "Where the file came from. Keep that record if you stand behind it, or correct it if it should say something else."
+        },
+        {
+          "title": "Copyright",
+          "body": "The rights line you want the file to carry, including the copyright notice."
+        }
+      ]
+    },
+    {
+      "id": "signed-credentials",
+      "title": "Credentials you do not edit",
+      "body": "Signed C2PA credentials stay as they are. This page does not teach removing AI source markers or content credentials to pass generated work off as human."
+    },
+    {
+      "id": "steps",
+      "title": "Edit in the existing editor",
+      "body": "Do the edit in this order. There is no second tool on this page.",
+      "items": [
+        {
+          "title": "Open the editor",
+          "body": "Use the [editor on the homepage](/#editor)."
+        },
+        {
+          "title": "Drop the photo in",
+          "body": "Drop the photo in so it never uploads."
+        },
+        {
+          "title": "Change or clear the chosen fields",
+          "body": "Set a new value, or clear the field, for each one you decided to touch."
+        },
+        {
+          "title": "Download the original format",
+          "body": "Take the file the editor gives you back. That is the file to share."
+        },
+        {
+          "title": "Check the before-and-after re-read",
+          "body": "Trust the after side of that downloaded file before you send it."
+        }
+      ]
+    },
+    {
+      "id": "try-the-editor",
+      "title": "Try it on your photo",
+      "body": "When you are ready, [open the editor](/#editor) and run the photo."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does editing metadata recompress the photo?",
+      "answer": "No. The picture is not recompressed. You are changing fields, not the image."
+    }
+  ]
+}
