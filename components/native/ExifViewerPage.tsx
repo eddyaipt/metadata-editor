@@ -54,7 +54,7 @@ export default function ExifViewerPage({ content, config }: PageRendererProps) {
           {closing ? (
             <section className="section back-to-tool">
               <div className="section-body back-links">
-                <a className="btn btn--primary" href="#editor">
+                <a className="back-link" href="#editor">
                   {closing.label}
                 </a>
                 {secondary ? (

@@ -86,7 +86,7 @@ export default function HomePage({ content, config }: PageRendererProps) {
             </div>
           </section>
 
-          <Faq title="Questions people ask" entries={body.faq} id="home-faq" />
+          <Faq title="Questions people ask" entries={body.faq} id="faq" />
 
           {closing ? (
             <section className="section back-to-tool">

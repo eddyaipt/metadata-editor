@@ -18,7 +18,7 @@
   ],
   "sections": [
     {
-      "id": "what-a-photo-carries",
+      "id": "checklist",
       "title": "What a photo carries before you send it",
       "body": "Before you remove metadata from a photo, know what the file already holds. A camera writes EXIF: date taken, camera model, lens, shutter, and often GPS coordinates precise enough to place the shot. Editing software adds IPTC (creator, caption, copyright) and XMP (the same facts plus edit history). Some files also carry signed C2PA content credentials. None of that shows in the picture itself. It travels with the file when you email it, attach it, or hand someone the original. To remove metadata from a photo on purpose, you first have to see the record, then decide which parts should not leave with it. The guide to what each standard carries is on the [metadata standards](/metadata-standards/) page."
     },
@@ -42,7 +42,7 @@
       ]
     },
     {
-      "id": "strip-in-the-browser",
+      "id": "steps",
       "title": "Strip it in the browser",
       "body": "The working step is on this page and on the [metadata remover](/remove-metadata/). Drop one photo in. The editor reads the file on your device — nothing is uploaded — and lists every field it finds. Select the groups or the single fields you decided to clear, or edit a value you want to keep in a different form. Then download. You get the same JPEG, PNG, WebP or TIFF back, same pixels, only the fields changed. Nothing is re-encoded or re-compressed. One photo is free, as many times as you like, with no account.",
       "steps": [
@@ -61,12 +61,12 @@
       ]
     },
     {
-      "id": "check-the-download",
+      "id": "proof",
       "title": "Check the download is actually clean",
       "body": "Trust comes from the file, not the promise. After you download, the tool reads that downloaded file back and shows which fields are gone and which remain, side by side with the original. If GPS coordinates and the camera model show as removed in the after column, they are gone from the file you are about to share. If a field you meant to delete still appears, fix it and download again — before anyone else sees the photo. That readback is the check that the remove-metadata-from-photo step actually landed."
     },
     {
-      "id": "which-formats",
+      "id": "platforms",
       "title": "Which formats can be written back",
       "body": "The editor reads and displays HEIC, AVIF and RAW files in full, but it cannot write metadata back into those formats — it says so up front rather than after you have done the work. For write-back, use JPEG, PNG, WebP or TIFF. macOS, Windows and phone galleries can strip location, and sometimes all EXIF, in one tap: quick, but coarse. They typically cannot edit a single IPTC or XMP field, put a copyright notice back, or show you exactly what survived. MP3 audio uses the same editing flow for ID3 tags.",
       "items": [

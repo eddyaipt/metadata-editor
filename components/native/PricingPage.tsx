@@ -48,7 +48,7 @@ export default function PricingPage({ config, content }: PricingPageProps) {
           <Faq entries={page.faq} />
           <section className="section back-to-tool">
             <div className="section-body">
-              <a className="btn btn--primary" href="/#editor">
+              <a className="back-link" href="/#editor">
                 {t.openEditor}
               </a>
             </div>

@@ -35,7 +35,7 @@ const RELATED: { href: string; label: string }[] = [
 
 function RelatedPages() {
   return (
-    <section className="section" id="related-pages" aria-labelledby="related-pages-h">
+    <section className="section" id="next" aria-labelledby="related-pages-h">
       <div className="section-head">
         <h2 id="related-pages-h">Where to go next</h2>
       </div>
@@ -109,7 +109,7 @@ export default function HowToRemoveMetadataPage({ config, content }: HowToRemove
   const page = pageBody(content);
   const sections = page.sections ?? [];
   const primary = page.ctas?.find((cta) => cta.primary) ?? page.ctas?.[0];
-  const stripAt = sections.findIndex((section) => section.id === "strip-in-the-browser");
+  const stripAt = sections.findIndex((section) => section.id === "steps");
   const before = stripAt >= 0 ? sections.slice(0, stripAt + 1) : sections;
   const after = stripAt >= 0 ? sections.slice(stripAt + 1) : [];
 
@@ -124,7 +124,9 @@ export default function HowToRemoveMetadataPage({ config, content }: HowToRemove
 
           <div className="container page-prose">
             <Sections sections={before} checkedLabel={t.lastChecked} />
-            <GuideTool />
+            <div id="tool" className="guide-anchor">
+              <GuideTool />
+            </div>
             {after.length ? <Sections sections={after} checkedLabel={t.lastChecked} /> : null}
             <Faq entries={page.faq} id="guide-faq" />
             <RelatedPages />
