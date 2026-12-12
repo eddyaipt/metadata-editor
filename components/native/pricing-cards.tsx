@@ -63,9 +63,6 @@ export default function PricingCards({
                 </a>
               ) : (
                 <>
-                  <p className="field-hint">
-                    Free is 1 file. Pro is 25 files. Studio is 200 files.
-                  </p>
                   <PlanCheckoutButton
                     href={`/api/pay/checkout?plan=${tier.id}`}
                     product={tier.id}
@@ -86,6 +83,7 @@ export default function PricingCards({
           );
         })}
       </div>
+      <p className="field-hint">Free is 1 file. Pro is 25 files. Studio is 200 files.</p>
       <p className="plan-manage">
         <a href="/api/pay/portal" data-shipsite-billing-portal="true">
           Manage or cancel your subscription
