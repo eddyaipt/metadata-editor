@@ -35,7 +35,7 @@ export default function RemoveMetadataPage({ content, config }: PageRendererProp
             title="Common questions about clearing metadata"
             body="The things visitors check before they send a file out."
             entries={body.faq}
-            id="remove-faq"
+            id="faq"
           />
 
           {closing ? (

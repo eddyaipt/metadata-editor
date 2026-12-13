@@ -59,7 +59,38 @@
           "title": "The file never leaves the browser",
           "body": "The read, the edit and the write happen on your device. There is no upload step and no account for one photo. A script on your machine can do the same; this page is how you do it without installing one."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The same job, two tools: this editor and ExifTool on the command line",
+        "columns": ["", "In this editor", "On the command line"],
+        "rows": [
+          {
+            "cells": ["See the field before you change it", "Before and after values sit beside the control", "A flag prints one line, no comparison"],
+            "status": "working",
+            "recordKey": "vs-see-before",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Where the file is read", "On your device, in the browser", "On your machine, in a shell"],
+            "status": "working",
+            "recordKey": "vs-where-read",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Field labels", "Grouped by meaning: privacy, provenance, copyright", "Tag names only"],
+            "status": "working",
+            "recordKey": "vs-labels",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Setup for one photo", "None", "Install ExifTool"],
+            "status": "working",
+            "recordKey": "vs-setup",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
     },
     {
       "id": "free-then-paid",
@@ -98,15 +129,15 @@
       "steps": [
         {
           "title": "Drop in a photo",
-          "body": "Pick any photo from your device. The editor reads its EXIF, IPTC and XMP fields and groups them by what they mean for you: privacy, provenance and copyright."
+          "body": "Any photo from your device. Its EXIF, IPTC and XMP fields group as the file is read."
         },
         {
-          "title": "Change or clear the fields you pick",
-          "body": "Edit a wrong date, replace a caption, or select fields and remove them — each change is shown before and after."
+          "title": "Change or clear fields",
+          "body": "Edit a wrong date or caption, or select fields to remove — each change shows before and after."
         },
         {
           "title": "Download and verify",
-          "body": "Download in the original format. The editor then reads the metadata back from the downloaded bytes and shows the before/after comparison."
+          "body": "The editor re-reads the downloaded bytes and shows the before/after."
         }
       ]
     },
@@ -125,13 +156,38 @@
         },
         {
           "title": "What free and paid cover",
-          "body": "Editing a single photo is free, with no sign-up. The paid plan adds batch runs over many files, saved field presets and an exportable before/after report. Prices are on the [pricing page](/pricing/)."
+          "body": "Editing a single photo is free, with no sign-up. What a batch adds is set out beside the plans above. Prices are on the [pricing page](/pricing/)."
         }
       ]
     },
     {
       "id": "fields-by-group",
       "title": "Fields, by what they mean to you",
+      "table": {
+        "caption": "The three groups at a glance: what they hold and the usual decision",
+        "columns": ["Group", "Example fields", "The usual decision"],
+        "rows": [
+          {
+            "cells": ["Privacy", "GPS coordinates, camera make and model, serial, date taken", "Remove before publishing"],
+            "status": "working",
+            "recordKey": "grp-privacy",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Provenance", "EXIF software field, XMP creator tool", "Decide first: clearing it erases the record of what wrote the file"],
+            "status": "working",
+            "recordKey": "grp-provenance",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": ["Copyright", "Caption, keywords, creator, licence", "Keep and set it — agencies and libraries rely on it"],
+            "status": "working",
+            "recordKey": "grp-copyright",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      },
       "body": "A photo can carry three kinds of fields, and each kind answers a different question. [ExifTool's tag documentation](https://exiftool.org/) lists the full field sets these standards define.",
       "items": [
         {
@@ -244,7 +300,7 @@
     {
       "id": "back-to-the-editor",
       "title": "Back to the metadata editor",
-      "body": "The questions above are the usual ones. The work is still the editor at the top of this page: drop a photo in, edit metadata or remove metadata, and download the file. One photo stays free. A second file in the same run is the point where the plans open."
+      "body": "The questions above are the usual ones. The work is still the editor at the top of this page: drop a photo in, edit metadata or remove metadata, and download the file."
     }
   ],
   "faq": [
