@@ -47,14 +47,17 @@ export default function HomePage({ content, config }: PageRendererProps) {
             checkedLabel={t.lastChecked}
             after={{
               "free-then-paid": (
-                <p className="plan-prices" data-plan-prices>
-                  {priced.map((tier) => (
-                    <span key={tier.id}>
-                      {tier.name} ${tier.monthly.toFixed(2)}/month, {tier.batch} photos a batch.{" "}
-                    </span>
-                  ))}
-                  <a href="/pricing/">Open the plans</a>
-                </p>
+                <figure className="tool-aside" aria-label="What the plans cost">
+                  <figcaption>What the plans cost today</figcaption>
+                  <p className="plan-prices" data-plan-prices>
+                    {priced.map((tier) => (
+                      <span key={tier.id}>
+                        {tier.name} ${tier.monthly.toFixed(2)}/month, {tier.batch} photos a batch.{" "}
+                      </span>
+                    ))}
+                    <a href="/pricing/">Open the plans</a>
+                  </p>
+                </figure>
               ),
               tool: (
                 <figure className="tool-aside" aria-label="The job in numbers">
@@ -74,6 +77,93 @@ export default function HomePage({ content, config }: PageRendererProps) {
                     </div>
                   </dl>
                   <p>Every edit is checked by reading the metadata back from the downloaded file.</p>
+                </figure>
+              ),
+              "sample-before-after": (
+                <figure className="tool-aside" aria-label="The sample file, before and after">
+                  <figcaption>The sample file, before and after</figcaption>
+                  <dl>
+                    <div>
+                      <dt>Before</dt>
+                      <dd>GPS, camera make and model, date taken, IPTC caption</dd>
+                    </div>
+                    <div>
+                      <dt>After</dt>
+                      <dd>Only the fields you kept</dd>
+                    </div>
+                    <div>
+                      <dt>After download</dt>
+                      <dd>The file is read back and compared</dd>
+                    </div>
+                  </dl>
+                </figure>
+              ),
+              "edit-or-clear": (
+                <figure className="tool-aside" aria-label="Edit or clear, decided per field">
+                  <figcaption>Two decisions, one screen</figcaption>
+                  <dl>
+                    <div>
+                      <dt>Edit</dt>
+                      <dd>The field stays, corrected</dd>
+                    </div>
+                    <div>
+                      <dt>Clear</dt>
+                      <dd>The field goes before it travels</dd>
+                    </div>
+                  </dl>
+                </figure>
+              ),
+              "about-this-tool": (
+                <figure className="tool-aside" aria-label="Where this editor gets used">
+                  <figcaption>Where it gets used</figcaption>
+                  <dl>
+                    <div>
+                      <dt>Client deliveries</dt>
+                      <dd>Freelance photographers</dd>
+                    </div>
+                    <div>
+                      <dt>Stock submissions</dt>
+                      <dd>Fields cleared first</dd>
+                    </div>
+                    <div>
+                      <dt>Marketplace listings</dt>
+                      <dd>No home coordinates shown</dd>
+                    </div>
+                  </dl>
+                </figure>
+              ),
+              "back-to-the-editor": (
+                <figure className="tool-aside" aria-label="Free, and where paying starts">
+                  <figcaption>Free, and where paying starts</figcaption>
+                  <dl>
+                    <div>
+                      <dt>One photo in a run</dt>
+                      <dd>Free</dd>
+                    </div>
+                    <div>
+                      <dt>A second file in the same run</dt>
+                      <dd>The plans open</dd>
+                    </div>
+                  </dl>
+                </figure>
+              ),
+              "get-started": (
+                <figure className="tool-aside" aria-label="The one-photo loop">
+                  <figcaption>The one-photo loop</figcaption>
+                  <dl>
+                    <div>
+                      <dt>1 · Drop a photo</dt>
+                      <dd>Fields group as it reads</dd>
+                    </div>
+                    <div>
+                      <dt>2 · Edit or clear</dt>
+                      <dd>Before and after beside each field</dd>
+                    </div>
+                    <div>
+                      <dt>3 · Download</dt>
+                      <dd>The read-back verifies it</dd>
+                    </div>
+                  </dl>
                 </figure>
               ),
             }}

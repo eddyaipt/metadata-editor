@@ -232,7 +232,8 @@ ul,ol{margin:0;padding:0}
 .section+.section{padding-top:0;margin-top:var(--s-seam)}
 .section-head h2{font-size:var(--t-h2)}
 .section-head .section-note{margin-top:10px;color:var(--muted);font-size:var(--t-small);max-width:64ch}
-.section-body{max-width:72ch}
+.section-body{max-width:60ch}
+.section-body .prose{max-width:60ch}
 .section-body>*+*{margin-top:16px}
 .prose p+p{margin-top:14px}
 .prose ul,.prose ol{list-style:none;display:grid;gap:10px;margin-top:12px}
@@ -505,6 +506,9 @@ td:first-child{color:var(--text);font-weight:500}
 /* Figures drawn from the tool's own model: a photo's byte layout and the
    field sheet. They sit under the section they prove. */
 .section-fig{grid-column:1/-1;margin:2px 0 0}
+/* reading paragraphs inside a full-width figure block keep the page's measure */
+.section-fig > p{max-width:60ch}
+.section-fig .tool-aside{max-width:60ch}
 .fig{margin:0;display:grid;gap:10px;background:var(--surface);border-radius:var(--r-card);padding:clamp(14px,2vw,20px)}
 .fig figcaption{font-size:var(--t-small);color:var(--muted);line-height:1.5;max-width:78ch}
 .fig-title{font-size:var(--t-body);font-weight:700;color:var(--text);margin:0}
@@ -578,7 +582,7 @@ h1,h2,h3,p,li,td,th,dd,.page-lede{overflow-wrap:break-word}
 main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a,main dd a,main figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 /* a section reads as one column: heading above its body, one measure for both */
 .section{grid-template-columns:minmax(0,1fr)}
-.section-head,.section-body{max-width:72ch}
+.section-head,.section-body{max-width:60ch}
 .section-head{margin-bottom:14px}
 .prose li+li,.item-cards li+li{margin-top:10px}
 .item-cards{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}

@@ -1,5 +1,5 @@
 {
-  "title": "Remove Metadata From a Photo — Strip EXIF & GPS Free",
+  "title": "Remove Metadata From Photo — Strip EXIF & GPS Free",
   "description": "Remove EXIF, GPS and XMP from a photo in your browser and download a clean copy, then read back what remains. Free, nothing is uploaded.",
   "h1": "Remove metadata from a photo",
   "heroText": "Clear the EXIF, GPS and XMP fields you select, then download a clean copy.",
@@ -145,7 +145,7 @@
         },
         {
           "title": "Drop one photo in",
-          "body": "JPEG, HEIC, PNG, WebP or TIFF. The editor reads the file on your device and lists every field it finds, grouped so a GPS coordinate never hides between copyright lines."
+          "body": "JPEG, HEIC, PNG, WebP or TIFF. The groups build as the file is read on your device."
         },
         {
           "title": "Pick what to clear",
@@ -267,7 +267,7 @@
       "steps": [
         {
           "title": "Download the clean copy",
-          "body": "The remover writes a new file in the original format and never touches the photo you picked."
+          "body": "Save that download — it is the clean copy the verification panel re-opens next."
         },
         {
           "title": "Read the verification panel",
