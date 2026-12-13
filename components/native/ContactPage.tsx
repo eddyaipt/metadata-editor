@@ -12,13 +12,14 @@ import {
   type PageSection,
 } from "./page-parts.tsx";
 
-// The contact page: the form is where the eye lands and the approved copy sits
-// beside it, so a visitor writes once with what a reply needs. The first
-// section of the copy runs beside the form; the rest follows in its order.
+// The contact page: the form is where the eye lands. One short lede sits above
+// it; the what-to-write guidance folds behind one "More options" beside the
+// form, so the first screen shows the inputs and the send button first. The
+// rest of the copy follows in its order below the form.
 
 type ContactPageProps = { config: SiteConfig; content?: unknown };
 
-function Aside({ section }: { section?: PageSection }) {
+function Aside({ section, moreLabel }: { section?: PageSection; moreLabel: string }) {
   if (!section) return null;
   const items = section.items ?? [];
   return (
@@ -28,28 +29,35 @@ function Aside({ section }: { section?: PageSection }) {
       aria-labelledby={section.title ? `${section.id}-h` : undefined}
     >
       {section.title ? <h2 id={`${section.id}-h`}>{section.title}</h2> : null}
-      <Paragraphs text={section.body} />
-      {items.length ? (
-        <ul className="aside-list">
-          {items.map((item, i) => (
-            <li key={i}>
-              {typeof item === "string" ? (
-                <Inline text={item} />
-              ) : (
-                <>
-                  {item.title ? <strong>{item.title}</strong> : null}
-                  {item.body ? (
+      {/* The guidance sits folded, so the form keeps the first screen: the
+          details reuses the tool kit's own fold. */}
+      <details className="ss-tool-more">
+        <summary>{moreLabel}</summary>
+        <div className="ss-tool-part">
+          <Paragraphs text={section.body} />
+          {items.length ? (
+            <ul className="aside-list">
+              {items.map((item, i) => (
+                <li key={i}>
+                  {typeof item === "string" ? (
+                    <Inline text={item} />
+                  ) : (
                     <>
-                      {" "}
-                      <Inline text={item.body} />
+                      {item.title ? <strong>{item.title}</strong> : null}
+                      {item.body ? (
+                        <>
+                          {" "}
+                          <Inline text={item.body} />
+                        </>
+                      ) : null}
                     </>
-                  ) : null}
-                </>
-              )}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </details>
     </section>
   );
 }
@@ -78,7 +86,7 @@ export default function ContactPage({ config, content }: ContactPageProps) {
               className="contact-aside"
               aria-labelledby={first?.title ? `${first.id}-h` : undefined}
             >
-              <Aside section={first} />
+              <Aside section={first} moreLabel={t.contactMoreOptions} />
             </aside>
           </div>
         </div>
