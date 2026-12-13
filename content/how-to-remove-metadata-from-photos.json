@@ -44,7 +44,7 @@
     {
       "id": "steps",
       "title": "Strip it in the browser",
-      "body": "The working step is on this page and on the [metadata remover](/remove-metadata/). Drop one photo in. The editor reads the file on your device — nothing is uploaded — and lists every field it finds. Select the groups or the single fields you decided to clear, or edit a value you want to keep in a different form. Then download. You get the same JPEG, PNG, WebP or TIFF back, same pixels, only the fields changed. Nothing is re-encoded or re-compressed. One photo is free, as many times as you like, with no account.",
+      "body": "The working step is on this page and on the [remove photo metadata](/remove-metadata/) page. Drop one photo in. The editor reads the file on your device — nothing is uploaded — and lists every field it finds. Select the groups or the single fields you decided to clear, or edit a value you want to keep in a different form. Then download. You get the same JPEG, PNG, WebP or TIFF back, same pixels, only the fields changed. Nothing is re-encoded or re-compressed. One photo is free, as many times as you like, with no account.",
       "steps": [
         {
           "title": "Drop the photo in",

@@ -298,10 +298,12 @@ export function Sections({
 
 export function Faq({
   title,
+  body,
   entries,
   id,
 }: {
   title?: string;
+  body?: string;
   entries?: FaqEntry[];
   id?: string;
 }) {
@@ -314,6 +316,11 @@ export function Faq({
         </div>
       ) : null}
       <div className="section-body faq-body">
+        {body ? (
+          <div className="prose">
+            <Paragraphs text={body} />
+          </div>
+        ) : null}
         <div className="faq-list">
           {entries.map((entry, i) => (
             <FaqRow key={i} entry={entry} />
