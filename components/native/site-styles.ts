@@ -231,7 +231,7 @@ ul,ol{margin:0;padding:0}
 .section{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:var(--s-seam);align-items:start;border-top:0}
 .section+.section{padding-top:0;margin-top:var(--s-seam)}
 .section-head h2{font-size:var(--t-h2)}
-.section-head .section-note{margin-top:10px;color:var(--muted);font-size:var(--t-small);max-width:64ch}
+.section-head .section-note{margin-top:10px;color:var(--muted);font-size:var(--t-small)}
 .section-body{max-width:60ch}
 .section-body .prose{max-width:60ch}
 .section-body>*+*{margin-top:16px}
@@ -507,8 +507,8 @@ td:first-child{color:var(--text);font-weight:500}
    field sheet. They sit under the section they prove. */
 .section-fig{grid-column:1/-1;margin:2px 0 0}
 /* reading paragraphs inside a full-width figure block keep the page's measure */
-.section-fig > p{max-width:60ch}
-.section-fig .tool-aside{max-width:60ch}
+.section-fig > p{max-width:60ch;margin-inline:auto}
+.section-fig .tool-aside{max-width:60ch;margin-inline:auto}
 .fig{margin:0;display:grid;gap:10px;background:var(--surface);border-radius:var(--r-card);padding:clamp(14px,2vw,20px)}
 .fig figcaption{font-size:var(--t-small);color:var(--muted);line-height:1.5;max-width:78ch}
 .fig-title{font-size:var(--t-body);font-weight:700;color:var(--text);margin:0}
@@ -582,7 +582,9 @@ h1,h2,h3,p,li,td,th,dd,.page-lede{overflow-wrap:break-word}
 main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a,main dd a,main figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 /* a section reads as one column: heading above its body, one measure for both */
 .section{grid-template-columns:minmax(0,1fr)}
-.section-head,.section-body{max-width:60ch}
+/* one reading column, one measure, centred in the container so no screen
+   leaves an empty half beside it (the layout review's half-width column) */
+.section-head,.section-body{max-width:60ch;margin-inline:auto}
 .section-head{margin-bottom:14px}
 .prose li+li,.item-cards li+li{margin-top:10px}
 .item-cards{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
@@ -622,7 +624,7 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
    next to the group list, the two long lists split in half. */
 @media (min-width:1000px){
   #tool,#fields-by-group{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(24px,3vw,44px)}
-  #tool > .section-head,#fields-by-group > .section-head{grid-column:1 / -1}
+  #tool > .section-head,#fields-by-group > .section-head{grid-column:1 / -1;margin-inline:0}
   #tool > .section-body,#fields-by-group > .section-body{grid-column:1;grid-row:2;min-width:0}
   #tool > .section-fig{grid-column:2;grid-row:2;margin:0;min-width:0}
   /* The group list reads in one measure and the field sheet that draws it sits
@@ -637,6 +639,7 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
 
   #about-this-tool .item-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   #formats-and-limits .section-body{max-width:none}
+  #formats-and-limits > .section-head{margin-inline:0}
   #formats-and-limits .item-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 

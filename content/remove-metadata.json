@@ -50,7 +50,7 @@
         },
         {
           "title": "Editing traces",
-          "body": "The software field records which applications opened and saved the file, and XMP history can log every processing step. Removal takes the whole trail out with the file."
+          "body": "Removal takes the whole editing trail out with the file: clear the source group and the record of how the file was made goes too."
         }
       ]
     },
@@ -76,7 +76,21 @@
     {
       "id": "originals-untouched",
       "title": "Your original stays untouched",
-      "body": "If you want the whole job spelled out one step at a time, the guide on [how to remove metadata from photos, step by step](/how-to-remove-metadata-from-photos/) walks through it from drop to download. To rewrite a field instead of clearing it, the [how to edit photo metadata](/how-to-edit-photo-metadata/) guide covers that path. The remover never edits the file you picked. Every cleared field lives in a new downloaded copy, so if a removal went too far, the untouched original is still on your device. Archive the original with its full metadata for your own records, and send the clean copy out."
+      "body": "The remover never edits the file you picked. Every cleared field lives in a new downloaded copy, so if a removal went too far, the untouched original is still on your device.",
+      "items": [
+        {
+          "title": "Archive the original",
+          "body": "Keep the untouched original with its full metadata for your own records, and send the clean copy out."
+        },
+        {
+          "title": "The whole job, step by step",
+          "body": "The guide on [how to remove metadata from photos, step by step](/how-to-remove-metadata-from-photos/) walks through it from drop to download."
+        },
+        {
+          "title": "Rewrite instead of clear",
+          "body": "The [how to edit photo metadata](/how-to-edit-photo-metadata/) guide covers that path."
+        }
+      ]
     },
     {
       "id": "formats-and-limits",
@@ -145,7 +159,7 @@
         },
         {
           "title": "Drop one photo in",
-          "body": "JPEG, HEIC, PNG, WebP or TIFF. The groups build as the file is read on your device."
+          "body": "The groups build as the file is read on your device, and the download comes back in the original format."
         },
         {
           "title": "Pick what to clear",
@@ -153,7 +167,7 @@
         },
         {
           "title": "Download and check",
-          "body": "Save the clean copy, then read the verification panel: it opens the downloaded file again and shows which fields are still inside."
+          "body": "Save the clean copy, then read the verification panel before the photo goes out."
         }
       ]
     },
@@ -161,24 +175,16 @@
       "id": "what-travels",
       "title": "What information travels with a photo",
       "body": "Renaming a file changes none of this. Everything below rides inside the file and arrives with it, whichever route it takes — a recipient gets all of it when you send the raw original instead of a file you have cleaned first.",
-      "items": [
-        {
-          "title": "Where and when",
-          "body": "GPS coordinates precise enough to place the shot on a street, plus the exact date and time. Together they map a routine: home, work, school, the same café every Tuesday."
-        },
-        {
-          "title": "The camera and the lens",
-          "body": "Make, model, lens and, in some bodies, the serial number. A buyer, an editor or a stranger can tell what gear took the photo and match it to other shots from the same camera."
-        },
-        {
-          "title": "Who made it and what it says",
-          "body": "Creator, copyright, credit line, caption and keywords (IPTC and XMP). Newsrooms and image libraries read these fields — and so can anyone you send the file to."
-        },
-        {
-          "title": "The editing trail",
-          "body": "The software field names every application that opened and saved the file, and XMP history can log each processing step. Some files also carry a thumbnail of the frame as it was before editing."
-        }
-      ]
+      "table": {
+        "caption": "What rides inside the file, and what it tells whoever opens it",
+        "columns": ["What travels", "What it tells whoever opens the file"],
+        "rows": [
+          ["Where and when", "GPS coordinates precise enough to place the shot on a street, plus the exact date and time — together they map a routine: home, work, school, the same café every Tuesday."],
+          ["The camera and the lens", "Make, model, lens and, in some bodies, the serial number — enough to match the photo to other shots from the same camera."],
+          ["Who made it and what it says", "Creator, copyright, credit line, caption and keywords (IPTC and XMP). Newsrooms and image libraries read these fields — and so can anyone you send the file to."],
+          ["The editing trail", "The software field names every application that opened and saved the file, and XMP history can log each processing step."]
+        ]
+      }
     },
     {
       "id": "by-platform",
@@ -277,7 +283,18 @@
           "title": "Second opinion",
           "body": "The [EXIF viewer](/exif-viewer/) on this site reads any file you point it at, and the open-source ExifTool command prints every field outside the browser."
         }
-      ]
+      ],
+      "table": {
+        "caption": "What the verification panel reports after a clearing pass",
+        "columns": ["Field group", "What the panel shows"],
+        "rows": [
+          ["GPS coordinates", "None — the location data is gone"],
+          ["Dates and times", "None — the dates group went with them"],
+          ["Camera, lens and software", "None — the source group is cleared"],
+          ["Creator, copyright and caption you kept", "As you left them"],
+          ["The image itself", "Unchanged — pixels, resolution, compression"]
+        ]
+      }
     },
     {
       "id": "cannot-remove",
