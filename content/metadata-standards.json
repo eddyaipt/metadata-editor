@@ -97,7 +97,7 @@
     {
       "id": "xmp",
       "title": "XMP: the flexible container",
-      "body": "XMP is the newest of the three and the one editing software prefers, because it can hold everything IPTC holds plus edit histories and custom fields. For photos, the same values often exist twice: a caption in IPTC form and the same caption in XMP form. That duplication is not an error — tools write both so older and newer software each find what they expect. When you edit descriptive fields here, the tool writes the container back consistently so the value you set is the value other software reads."
+      "body": "XMP is the newest of the three and the one editing software prefers, because it can hold everything IPTC holds plus edit histories and custom fields. For photos, the same values often exist twice: a caption in IPTC form and the same caption in XMP form. That duplication is not an error — tools write both so older and newer software each find what they expect. When you edit descriptive fields here, the tool writes the container back consistently so the value you set is the value other software reads. When the record should be gone instead of rewritten, the [remove photo metadata](/remove-metadata/) page strips EXIF, GPS and XMP in the browser."
     },
     {
       "id": "c2pa",

@@ -31,7 +31,12 @@ export default function RemoveMetadataPage({ content, config }: PageRendererProp
           </div>
 
           <Sections sections={body.sections} checkedLabel={t.lastChecked} />
-          <Faq title="Removal questions" entries={body.faq} id="remove-faq" />
+          <Faq
+            title="Common questions about clearing metadata"
+            body="The things visitors check before they send a file out."
+            entries={body.faq}
+            id="remove-faq"
+          />
 
           {closing ? (
             <section className="section back-to-tool">
