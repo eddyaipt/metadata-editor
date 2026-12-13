@@ -87,7 +87,7 @@
     {
       "id": "exif",
       "title": "EXIF: how the shot was made",
-      "body": "EXIF is written the instant the shutter fires and most owners never touch it. It is also the block with the sharpest privacy edge, because it carries the date taken and often GPS coordinates. Cameras write it; photographers read it to compare settings; investigators read it to check when and where a file was captured. If you share photos publicly, the safe habit is to check EXIF first and strip GPS every time: the [EXIF viewer](/exif-viewer/) reads the whole block in your browser, and the [metadata remover](/remove-metadata/) takes out only the fields you pick."
+      "body": "EXIF is written the instant the shutter fires and most owners never touch it. It is also the block with the sharpest privacy edge, because it carries the date taken and often GPS coordinates. Cameras write it; photographers read it to compare settings; investigators read it to check when and where a file was captured. If you share photos publicly, the safe habit is to check EXIF first and strip GPS every time: the [EXIF viewer](/exif-viewer/) reads the whole block in your browser, and the [remove metadata from photo](/remove-metadata/) tool takes out only the fields you pick."
     },
     {
       "id": "iptc",
