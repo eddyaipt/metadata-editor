@@ -79,7 +79,7 @@
     {
       "id": "clear-on-remove-page",
       "title": "Stripping details lives on the remove page",
-      "body": "Editing a caption and stripping a GPS point are different decisions. This page is the metadata editor: change the fields you want to keep. When the job is only to remove metadata — location, camera, serial, the whole privacy set — use the remove page, which starts from that choice instead of a blank field list.",
+      "body": "Editing a caption and stripping a GPS point are different decisions. This page is the metadata editor: change the fields you want to keep. When the job is only to remove metadata — location, camera, serial, the whole privacy set — use the [remove metadata from photo](/remove-metadata/) page, which starts from that choice instead of a blank field list.",
       "items": [
         {
           "title": "Stay here to rewrite",
