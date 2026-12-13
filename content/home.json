@@ -32,6 +32,52 @@
       ]
     },
     {
+      "id": "most-edited-fields",
+      "title": "The most-edited fields at a glance",
+      "body": "Most sessions on a metadata editor touch a short list of fields. The table names them, what the camera or the software put there, and what a person usually writes instead.",
+      "table": {
+        "caption": "The fields people change most, and what they become",
+        "columns": [
+          "Field",
+          "What the file usually carries",
+          "What people change it to"
+        ],
+        "rows": [
+          [
+            "Date taken (EXIF)",
+            "The camera's clock time, sometimes a time zone off",
+            "The corrected capture time"
+          ],
+          [
+            "Creator / artist (IPTC, XMP)",
+            "Empty, or a generic device name",
+            "The photographer's name as it should be credited"
+          ],
+          [
+            "Copyright notice",
+            "Empty",
+            "© year, name and the licence or usage terms"
+          ],
+          [
+            "Description / caption",
+            "Empty",
+            "A sentence that says what the picture shows"
+          ],
+          [
+            "Software",
+            "The application that last saved the file",
+            "Cleared, or the tool the credit should name"
+          ],
+          [
+            "GPS coordinates",
+            "Where the shot was taken",
+            "Removed, or kept when the place is the story"
+          ]
+        ]
+      },
+      "after": "Drop a photo into the editor at the top of this page and these fields appear with their current values beside them."
+    },
+    {
       "id": "edit-or-clear",
       "title": "Edit metadata, or clear the whole block",
       "body": "This metadata editor online does both jobs on one screen. Edit metadata when a field is wrong and should stay. Remove metadata when the field should not travel with the photo at all.",
@@ -45,6 +91,12 @@
           "body": "GPS, camera serial and lens are the usual remove. Copyright, creator and caption are the usual keep. The [remove photo metadata](/remove-metadata/) page is the shorter path when you want the privacy fields gone and nothing rewritten."
         }
       ]
+    },
+    {
+      "id": "change-date-author",
+      "title": "Changing capture date and author info",
+      "body": "A camera clock set to the wrong time zone writes a wrong date into every file until someone fixes it, and scans and downloads arrive with no author line at all. Both are field edits, not picture edits: type the corrected capture date, add the creator, copyright and caption the picture should carry, and download. Galleries, libraries and stock portals then read the file the way it should have been written, and everything you did not touch — pixels, format, every other field — stays as it was.",
+      "after": "The editor at the top of this page writes these values into the download and reads the saved file back, so the corrected date and credit are confirmed, not assumed."
     },
     {
       "id": "versus-command-line",
@@ -63,7 +115,7 @@
     },
     {
       "id": "free-then-paid",
-      "title": "One photo is free. A batch is the paid plan.",
+      "title": "Batch processing a set of photos",
       "body": "The free metadata editor takes one photo at a time: open it, edit metadata or remove metadata, and download, with no sign-up. A batch is where the free tier stops. Pro takes up to 25 files in one run. Studio takes up to 200. The price on each plan is the one the pricing page charges today.",
       "items": [
         {
@@ -125,7 +177,7 @@
         },
         {
           "title": "What free and paid cover",
-          "body": "Editing a single photo is free, with no sign-up. The paid plan adds batch runs over many files, saved field presets and an exportable before/after report. Prices are on the [pricing page](/pricing/)."
+          "body": "Editing a single photo is free, with no sign-up. Where a batch run stops being free is spelled out in [batch processing a set of photos](#free-then-paid) above; prices are on the [pricing page](/pricing/)."
         }
       ]
     },
@@ -150,8 +202,8 @@
     },
     {
       "id": "formats-and-limits",
-      "title": "Formats and limits",
-      "body": "The free editor handles one photo at a time and writes the same container back, so a JPEG stays a JPEG. These are the formats it reads and writes today.",
+      "title": "Unsupported formats or unreadable fields",
+      "body": "The free editor handles one photo at a time and writes the same container back, so a JPEG stays a JPEG. The table lists what it reads and writes today, and where a container is unsupported the editor says so before you download instead of handing back a file that still carries the old values.",
       "items": [
         {
           "title": "If a container cannot be written",

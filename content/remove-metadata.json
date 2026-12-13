@@ -1,5 +1,5 @@
 {
-  "title": "Remove Photo Metadata — Strip EXIF, GPS & XMP Online Free",
+  "title": "Remove Metadata from Photo — Strip EXIF, GPS & XMP Online Free",
   "description": "Strip EXIF, GPS location and XMP from a photo in your browser, then download a clean copy and verify what remains. Free, nothing is uploaded.",
   "h1": "Remove metadata from a photo",
   "heroText": "Clear the EXIF, GPS and XMP fields you select, then download a clean copy.",
@@ -17,131 +17,13 @@
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "The remover",
-      "body": "Same editor, preset for removal. Drop the photo in, review what it carries, select what to clear, download.",
+      "id": "checklist",
+      "title": "Publishing checklist: clean a photo in 60 seconds",
+      "body": "The whole job fits in the time it takes to write the post the photo goes with. Four steps, one photo, nothing uploaded. If you want the whole job spelled out one step at a time, the guide on [how to remove metadata from photos, step by step](/how-to-remove-metadata-from-photos/) walks through it from drop to download.",
       "steps": [
         {
-          "title": "Drop the photo in",
-          "body": "The editor lists every field it finds, grouped the same way as on the [home page](/), so a GPS coordinate never hides between copyright lines."
-        },
-        {
-          "title": "Select what to clear",
-          "body": "Remove everything, or pick groups and single fields. A photo you sell keeps its copyright fields while its location data goes; a family snapshot can lose everything."
-        },
-        {
-          "title": "Download the clean copy",
-          "body": "The remover writes a new file in the original format. Before you publish it, it reads that downloaded file back and shows which fields remain."
-        }
-      ]
-    },
-    {
-      "id": "what-gets-removed",
-      "title": "What gets removed",
-      "body": "Three standards carry most of what a photo leaks. Here is what each holds, and who can read it. The [field index](/metadata-standards/) lists them one by one.",
-      "items": [
-        {
-          "title": "EXIF",
-          "body": "The camera record: camera model, lens, serial numbers in some models, exposure settings, timestamps, and GPS coordinates. This is the group that identifies where and with what a photo was made."
-        },
-        {
-          "title": "IPTC and XMP",
-          "body": "Caption, keywords, creator, credit line, licence and editing history. Newsrooms and image libraries read these; so can anyone you send the file to."
-        },
-        {
-          "title": "Editing traces",
-          "body": "The software field records which applications opened and saved the file, and XMP history can log every processing step. Removal takes the whole trail out with the file."
-        }
-      ]
-    },
-    {
-      "id": "gps-and-location",
-      "title": "GPS and location, the quiet leak",
-      "body": "A phone photo usually carries coordinates precise enough to place the shot on a street. Anyone with the file can map them in seconds, no technical skill needed.",
-      "items": [
-        {
-          "title": "What coordinates expose",
-          "body": "Street-level position for every photo taken with location on: your home, your client's address, a child's school. Marketplace listings and social uploads have both shown this leak in practice."
-        },
-        {
-          "title": "Some platforms strip it for you",
-          "body": "Facebook, Instagram and Twitter remove location data on upload, but they are not a policy: email, cloud links and direct file transfer pass the coordinates through untouched. Removing them before sending is the only step you control."
-        },
-        {
-          "title": "Check before and after",
-          "body": "[ExifTool's GPS tag reference](https://exiftool.org/TagNames/GPS.html) documents the coordinate fields a photo can carry, and the [EXIF viewer](/exif-viewer/) on this site reads them back from the cleaned file so you can confirm the location data is gone."
-        }
-      ]
-    },
-    {
-      "id": "originals-untouched",
-      "title": "Your original stays untouched",
-      "body": "If you want the whole job spelled out one step at a time, the guide on [how to remove metadata from photos, step by step](/how-to-remove-metadata-from-photos/) walks through it from drop to download. To rewrite a field instead of clearing it, the [how to edit photo metadata](/how-to-edit-photo-metadata/) guide covers that path. The remover never edits the file you picked. Every cleared field lives in a new downloaded copy, so if a removal went too far, the untouched original is still on your device. Archive the original with its full metadata for your own records, and send the clean copy out."
-    },
-    {
-      "id": "formats-and-limits",
-      "title": "Formats and limits",
-      "body": "The remover handles one photo at a time and keeps the original format. For a shoot of many files, clear them one after another and give each the same field choices.",
-      "table": {
-        "caption": "What the remover clears, by format",
-        "columns": [
-          "Format",
-          "Fields cleared",
-          "Original preserved"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "JPEG",
-              "EXIF, IPTC, XMP — selected or all",
-              "yes, as a separate download"
-            ],
-            "status": "working",
-            "recordKey": "rm-jpeg",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "HEIC",
-              "EXIF, IPTC, XMP — selected or all",
-              "yes, as a separate download"
-            ],
-            "status": "working",
-            "recordKey": "rm-heic",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "PNG",
-              "EXIF, IPTC, XMP — selected or all",
-              "yes, as a separate download"
-            ],
-            "status": "working",
-            "recordKey": "rm-png",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": [
-              "WebP / TIFF",
-              "EXIF, IPTC, XMP — selected or all",
-              "yes, as a separate download"
-            ],
-            "status": "working",
-            "recordKey": "rm-webp-tiff",
-            "observedAt": "2026-12-03"
-          }
-        ],
-        "lastCheckedAt": "2026-12-03"
-      }
-    },
-    {
-      "id": "sixty-seconds",
-      "title": "60 seconds before you publish: the steps to remove photo metadata",
-      "body": "The whole job fits in the time it takes to write the post the photo goes with. Four steps, one photo, nothing uploaded.",
-      "steps": [
-        {
-          "title": "Open the editor",
-          "body": "The remover sits at the top of this page and runs in your browser. There is no account to make and no file to upload."
+          "title": "Open the remover",
+          "body": "The tool sits at the top of this page and runs in your browser. There is no account to make and no file to upload."
         },
         {
           "title": "Drop one photo in",
@@ -149,22 +31,22 @@
         },
         {
           "title": "Pick what to clear",
-          "body": "The removal preset has the privacy, dates and source groups already selected; take everything to strip photo metadata in full, or untick the fields a licence or caption must keep."
+          "body": "The removal preset has the privacy, dates and source groups already selected. Take everything to strip photo metadata in full, or untick the fields a licence or caption must keep."
         },
         {
           "title": "Download and check",
-          "body": "Save the clean copy, then read the verification panel: it opens the downloaded file again and shows which fields are still inside."
+          "body": "Save the clean copy and read the verification panel before you publish — select, export, read back: that is the whole checklist."
         }
       ]
     },
     {
       "id": "what-travels",
       "title": "What information travels with a photo",
-      "body": "Renaming a file changes none of this. Everything below rides inside the file and arrives with it, whichever route it takes — a recipient gets all of it when you send the raw original instead of a file you have cleaned first.",
+      "body": "Renaming a file changes none of this. Everything below rides inside the file and arrives with it, whichever route it takes — a recipient gets all of it when you send the raw original instead of a file you have cleaned first. Three standards carry most of it: EXIF written by the camera, IPTC and XMP written by people and software. The [field index](/metadata-standards/) lists them one by one.",
       "items": [
         {
           "title": "Where and when",
-          "body": "GPS coordinates precise enough to place the shot on a street, plus the exact date and time. Together they map a routine: home, work, school, the same café every Tuesday."
+          "body": "GPS coordinates precise enough to place the shot on a street — your home, your client's address, a child's school — plus the exact date and time. Together they map a routine: home, work, school, the same café every Tuesday."
         },
         {
           "title": "The camera and the lens",
@@ -176,14 +58,15 @@
         },
         {
           "title": "The editing trail",
-          "body": "The software field names every application that opened and saved the file, and XMP history can log each processing step. Some files also carry a thumbnail of the frame as it was before editing."
+          "body": "The software field records which applications opened and saved the file, and XMP history can log every processing step. Some files also carry a thumbnail of the frame as it was before editing."
         }
-      ]
+      ],
+      "after": "See the list for your own file: drop a photo into the remover at the top of this page and read what it carries before you clear anything."
     },
     {
       "id": "by-platform",
-      "title": "Platform by platform: social, email and cloud storage differ",
-      "body": "The same photo leaks differently depending on the route. Large social platforms re-encode on upload and drop most of the camera record; the routes that deliver the file itself strip nothing.",
+      "title": "Per-platform differences: social, email, cloud",
+      "body": "The same photo leaks differently depending on the route. Large social platforms re-encode on upload and drop most of the camera record; the routes that deliver the file itself strip nothing. A platform's own feed policy is not a privacy policy you can lean on — removing the fields before sending is the only step you control.",
       "table": {
         "caption": "What each route does to a photo's metadata",
         "columns": [
@@ -218,11 +101,12 @@
             "Strip before listing or delivering"
           ]
         ]
-      }
+      },
+      "after": "Whichever route the file takes, the remover at the top of this page clears the fields before it leaves your device."
     },
     {
       "id": "before-after",
-      "title": "Before and after: the field comparison",
+      "title": "Before/after field comparison",
       "body": "Clearing is selective, and the selection is the point. The table shows what changes for a typical send.",
       "table": {
         "caption": "One photo, before and after a clearing pass",
@@ -258,16 +142,17 @@
             "Unchanged"
           ]
         ]
-      }
+      },
+      "after": "Compare the two files yourself: clean a copy in the remover at the top of this page, then read it back in the [EXIF viewer](/exif-viewer/). A field you would rather rewrite than clear — a caption, a date, a copyright line — is a job for the editor: [how to edit photo metadata](/how-to-edit-photo-metadata/) walks through it."
     },
     {
       "id": "verify-after-export",
-      "title": "Verify after export: what remains, at a glance",
+      "title": "Read-back verification after export",
       "body": "A download is not the end of the job. The remover reads the exported file back, so \"clean\" is a check you made, not a hope.",
       "steps": [
         {
           "title": "Download the clean copy",
-          "body": "The remover writes a new file in the original format and never touches the photo you picked."
+          "body": "The remover writes a new file in the original format and never touches the photo you picked. The untouched original stays on your device, so archive it with its full metadata for your own records and send the clean copy out."
         },
         {
           "title": "Read the verification panel",
@@ -277,11 +162,12 @@
           "title": "Second opinion",
           "body": "The [EXIF viewer](/exif-viewer/) on this site reads any file you point it at, and the open-source ExifTool command prints every field outside the browser."
         }
-      ]
+      ],
+      "after": "Run the check on your own file: the remover at the top of this page verifies every export it writes, so what you publish is what you checked."
     },
     {
       "id": "cannot-remove",
-      "title": "What removal cannot take out: the information in the picture itself",
+      "title": "What can't be removed: information in the image itself",
       "body": "Metadata clearing takes fields out of the file. It cannot take facts out of the frame, and a sender who needs those gone has to edit the picture, not the metadata.",
       "items": [
         {
@@ -296,12 +182,13 @@
           "title": "Sensor-level traces",
           "body": "Forensic researchers can attribute images to a specific camera from pattern noise in the pixels. It is a specialist technique, but it does not depend on metadata."
         }
-      ]
+      ],
+      "after": "For everything metadata can reach — EXIF, GPS and XMP — the remover at the top of this page takes the fields out in one pass."
     },
     {
       "id": "vs-location",
-      "title": "Clearing metadata and turning off phone location are different jobs",
-      "body": "Both matter, and neither does the other's work.",
+      "title": "Removing metadata vs turning off phone geotagging",
+      "body": "Both matter, and neither does the other's work. Turning geotagging off changes the next shot; to remove photo metadata, change the file you already have — that is the job for the tool on this page.",
       "items": [
         {
           "title": "The location switch protects the next photo",
@@ -315,12 +202,8 @@
           "title": "Do both",
           "body": "Leave location off for everyday shots, and strip the files you already have before they leave the device."
         }
-      ]
-    },
-    {
-      "id": "get-started",
-      "title": "Clean a photo now",
-      "body": "One drop, one download, and the file says only what you let it say. The remover is at the top of this page."
+      ],
+      "after": "Strip the files you already have now: drop one into the remover at the top of this page and the privacy group is already ticked."
     }
   ],
   "faq": [

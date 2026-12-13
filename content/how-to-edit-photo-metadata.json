@@ -1,77 +1,109 @@
 {
-  "title": "How to Edit Photo Metadata",
-  "description": "Edit photo metadata in your browser: which EXIF, IPTC and XMP fields to change, what to leave, and how to check the rewrite without uploading the file.",
+  "title": "How to Edit Photo Metadata — EXIF, IPTC & XMP in the Browser",
+  "description": "Edit photo metadata in your browser: change photo date, rewrite creator, copyright and description, and download the same file back with the fields you chose. Free, no sign-up, nothing uploaded.",
   "h1": "How to edit photo metadata",
-  "heroText": "Editing means rewriting the fields you choose so the downloaded file carries only those, while the original file is not changed. That is not the same job as stripping metadata. If you only want fields removed, use the [guide to removing metadata from photos](/how-to-remove-metadata-from-photos/); this page does not repeat that guide. EXIF, IPTC and XMP can be rewritten in the browser on JPEG, PNG, WebP and TIFF. HEIC, AVIF and RAW are read-only: write-back is unavailable.",
+  "primaryKeyword": "how to edit photo metadata",
+  "heroText": "The job is usually small: change photo date fields when the camera clock was wrong, put the creator and copyright lines in, write a caption that names the right place. The picture itself stays byte for byte the same. This guide walks through how to edit photo metadata field by field, and each section ends with the photo metadata editor on this page doing exactly that edit.",
   "ctas": [
     {
       "label": "Open the editor",
-      "href": "/#editor",
+      "href": "#tool",
       "primary": true
+    },
+    {
+      "label": "Strip the fields instead",
+      "href": "/remove-metadata/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "which-fields",
-      "title": "Judge what you mean to publish",
-      "body": "Correct or clear what you mean to publish. You are making that call, not working through a raw tag list.",
+      "id": "not-deleting",
+      "title": "Editing is not deleting",
+      "body": "An edit rewrites the value of a field you keep. A removal strips the field and its value out of the file entirely. The two answers to \"what should this photo say about itself?\" are: fix the fact (the date was wrong because of a time zone) or erase the fact (the GPS point should not travel). When the job is erasing, the [remove photo metadata](/remove-metadata/) page starts from that choice; when it is fixing, this page does it.",
       "items": [
         {
-          "title": "Privacy",
-          "body": "What would give away a place or a person if the photo went public, including GPS coordinates."
+          "title": "Edit",
+          "body": "The field stays in the file and its value changes: date taken, creator, caption, keywords, copyright notice."
         },
         {
-          "title": "Provenance",
-          "body": "Where the file came from. Keep that record if you stand behind it, or correct it if it should say something else."
+          "title": "Clear",
+          "body": "The field stays, the value becomes empty — useful when a library rejects a filled field but wants the slot present."
         },
         {
-          "title": "Copyright",
-          "body": "The rights line you want the file to carry, including the copyright notice."
+          "title": "Remove",
+          "body": "The field leaves the file. That is the remover's job, linked above."
+        }
+      ],
+      "after": "The editor on this page does all three; the sections below take them one field at a time."
+    },
+    {
+      "id": "change-date",
+      "title": "Change capture date and time",
+      "body": "The reason people change photo date fields is almost always a clock: a camera set to the wrong time zone, a phone brought home from a trip still on the old one, a scan whose date is the scanning day instead of the shoot. The field to change is EXIF Date Taken (DateTimeOriginal, and the related Create Date and Modify Date). Type the corrected date and time into the editor's date field, download, and every tool that sorts or displays by date — galleries, libraries, file managers — now reads the corrected one.",
+      "after": "Drop the photo into the tool below, open the date field, and type the corrected capture time."
+    },
+    {
+      "id": "change-author",
+      "title": "Change author, copyright and description",
+      "body": "The IPTC and XMP record is what agencies, image libraries and content management systems read: creator, copyright notice, description (caption), keywords and usage terms. Editing these is the ordinary delivery job — the photographer's name spelled right, the notice with the year on it, a caption that says what the picture actually shows. Fill them in the editor's copyright and description fields; the values land in both the IPTC and XMP sides of the file so a reader using either standard sees the same facts.",
+      "after": "The editor below writes these fields into the downloaded copy — type the values and save."
+    },
+    {
+      "id": "technical",
+      "title": "Editing EXIF technical fields safely",
+      "body": "Some EXIF fields describe the shot rather than the subject: camera make and model, lens, shutter, ISO, software. Changing them is safe for the image — they are text records, not picture data — but two rules keep the edit honest. First, do not edit fields whose job is to prove what happened: a signed C2PA content credential breaks the moment any covered field changes, by design, so decide whether provenance matters more than the correction. Second, leave fields alone when you cannot say what the correct value is; a wrong value written over a wrong one is still wrong. Fields the editor cannot write back (HEIC, AVIF and RAW containers are read-only) are marked as such before you work, not after.",
+      "after": "Every editable technical field is listed in the editor below with its current value beside it."
+    },
+    {
+      "id": "batch",
+      "title": "Batch-editing a set",
+      "body": "One file at a time is the free path, and it stays free. A set — a shoot where every file needs the same corrected date or the same creator line — is where the free tier stops. The editor names the limit when you drop more files than the free allowance allows, and that is the moment a paid plan is offered: batch runs over many files, saved presets so the same edit applies itself, and an exportable before/after report. The prices and what each plan includes are on the [pricing page](/pricing/), taken from the plan contract, not typed into this guide."
+    },
+    {
+      "id": "tool",
+      "title": "Edit and save with this site's tool",
+      "body": "The photo metadata editor runs below. It reads the file on your device, groups the fields by what they mean, and writes the edited copy back in the original format — pixels untouched.",
+      "steps": [
+        {
+          "title": "Drop in a photo",
+          "body": "JPEG, PNG, WebP and TIFF write back in place. HEIC, AVIF and camera RAW are read in full but not rewritten — the editor says so up front."
+        },
+        {
+          "title": "Edit the fields you picked",
+          "body": "Type the corrected date, the creator line, the caption. Each change is shown before and after, and nothing leaves your browser."
+        },
+        {
+          "title": "Save and download",
+          "body": "Download in the original format. The editor reads the saved file back and shows the before/after comparison, so the edit is confirmed, not assumed."
         }
       ]
-    },
-    {
-      "id": "signed-credentials",
-      "title": "Credentials you do not edit",
-      "body": "Signed C2PA credentials stay as they are. This page does not teach removing AI source markers or content credentials to pass generated work off as human."
-    },
-    {
-      "id": "steps",
-      "title": "Edit in the existing editor",
-      "body": "Do the edit in this order. There is no second tool on this page.",
-      "items": [
-        {
-          "title": "Open the editor",
-          "body": "Use the [editor on the homepage](/#editor)."
-        },
-        {
-          "title": "Drop the photo in",
-          "body": "Drop the photo in so it never uploads."
-        },
-        {
-          "title": "Change or clear the chosen fields",
-          "body": "Set a new value, or clear the field, for each one you decided to touch."
-        },
-        {
-          "title": "Download the original format",
-          "body": "Take the file the editor gives you back. That is the file to share."
-        },
-        {
-          "title": "Check the before-and-after re-read",
-          "body": "Trust the after side of that downloaded file before you send it."
-        }
-      ]
-    },
-    {
-      "id": "try-the-editor",
-      "title": "Try it on your photo",
-      "body": "When you are ready, [open the editor](/#editor) and run the photo."
     }
   ],
   "faq": [
     {
-      "question": "Does editing metadata recompress the photo?",
-      "answer": "No. The picture is not recompressed. You are changing fields, not the image."
+      "question": "What is the difference between editing and removing metadata?",
+      "answer": "Editing rewrites a field's value and keeps the field; removing strips the field out of the file. Wrong date or a misspelled creator is an edit. A GPS point that should not travel is a removal — that job starts on the [remove photo metadata](/remove-metadata/) page."
+    },
+    {
+      "question": "Can I change the date a photo was taken?",
+      "answer": "Yes. Edit the EXIF date fields (Date Taken and the related create and modify dates) and download; every gallery and library that sorts by date then reads the corrected value. The original file on your device is never modified — the corrected copy is a new download."
+    },
+    {
+      "question": "Does editing metadata change image quality?",
+      "answer": "No. The editor writes fields into the original container without re-encoding the image, so the pixels come out exactly as they went in — the same format, the same compression."
+    },
+    {
+      "question": "Which fields can a photo metadata editor change?",
+      "answer": "Everything the container carries: EXIF date, camera and technical fields, and the IPTC and XMP record of creator, copyright, description and keywords. HEIC, AVIF and RAW files can be read but not written back — for those, export a JPEG, PNG, WebP or TIFF first."
+    },
+    {
+      "question": "Will editing metadata break C2PA content credentials?",
+      "answer": "If the file carries signed C2PA content credentials, yes — the signature exists to detect exactly that change, and it breaks by design. Most everyday photos carry no C2PA data at all. When provenance matters, leave the signed record alone."
+    },
+    {
+      "question": "How do I know the edit worked?",
+      "answer": "After you download, the editor reads the metadata back out of the downloaded bytes and shows the before/after comparison field by field. You see the values the published file actually carries."
     }
   ]
 }

@@ -18,14 +18,9 @@
   ],
   "sections": [
     {
-      "id": "checklist",
-      "title": "What a photo carries before you send it",
-      "body": "Before you remove metadata from a photo, know what the file already holds. A camera writes EXIF: date taken, camera model, lens, shutter, and often GPS coordinates precise enough to place the shot. Editing software adds IPTC (creator, caption, copyright) and XMP (the same facts plus edit history). Some files also carry signed C2PA content credentials. None of that shows in the picture itself. It travels with the file when you email it, attach it, or hand someone the original. To remove metadata from a photo on purpose, you first have to see the record, then decide which parts should not leave with it. The guide to what each standard carries is on the [metadata standards](/metadata-standards/) page."
-    },
-    {
-      "id": "see-it-first",
-      "title": "See it first, then decide what to strip",
-      "body": "How to remove metadata from photos starts with a read, not a wipe. Drop the file into the [EXIF viewer](/exif-viewer/) or the editor and the fields appear grouped by what they expose: privacy (GPS, date taken, serial numbers), provenance (camera, lens, editing history), and copyright (creator, notice, usage terms). A family snapshot sent to a group chat usually loses GPS and the camera serial. A photo you sell keeps the copyright notice and loses the location. Decide field by field. A blanket strip is one option, not the only one, and you can change the choice before anything is written.",
+      "id": "what-hides",
+      "title": "What information hides in a photo",
+      "body": "Before you remove metadata from photo files, know what the record already holds. A camera writes EXIF: date taken, camera model, lens, shutter, and often GPS coordinates precise enough to place the shot. Editing software adds IPTC (creator, caption, copyright) and XMP (the same facts plus edit history). Some files also carry signed C2PA content credentials. None of that shows in the picture itself. It travels with the file when you email it, attach it, or hand someone the original. The guide to what each standard carries is on the [metadata standards](/metadata-standards/) page.",
       "items": [
         {
           "title": "Privacy",
@@ -39,16 +34,113 @@
           "title": "Copyright",
           "body": "Creator, notice and usage terms state your rights inside the file. Removing privacy fields and keeping copyright is the normal combination."
         }
-      ]
+      ],
+      "after": "Each of these groups is exactly what the tool on this page lists — read your own file there before you decide anything."
+    },
+    {
+      "id": "expose",
+      "title": "Which fields expose location and device",
+      "body": "Field names are technical; what a stranger learns from them is not. The table below is the read a stranger makes from a raw file.",
+      "table": {
+        "caption": "Fields that expose location and device, and what each tells a stranger",
+        "columns": [
+          "Field",
+          "Group",
+          "What it tells a stranger"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "GPS latitude & longitude",
+              "privacy",
+              "a map pin, often to the building"
+            ]
+          },
+          {
+            "cells": [
+              "Date taken",
+              "privacy",
+              "where you usually are, and when"
+            ]
+          },
+          {
+            "cells": [
+              "Camera make, model, serial",
+              "device",
+              "what you own, and what it cost"
+            ]
+          },
+          {
+            "cells": [
+              "Software & editing history",
+              "provenance",
+              "which applications opened and saved the file"
+            ]
+          },
+          {
+            "cells": [
+              "Creator & copyright notice",
+              "rights",
+              "who owns the picture — the field you usually keep"
+            ]
+          }
+        ]
+      },
+      "after": "Select these by name in the tool at the bottom of this page; nothing is removed until you download."
+    },
+    {
+      "id": "phone",
+      "title": "Removing on a phone",
+      "body": "A phone gallery is the fastest way to strip photo metadata when the job is a coarse GPS wipe before posting.",
+      "steps": [
+        {
+          "title": "iPhone (Photos app)",
+          "body": "Open the photo, swipe up or tap the ⓘ info button, then adjust or remove the location. When sharing, tap Options and turn All Photo Data off to send the picture without its record."
+        },
+        {
+          "title": "Android (Google Photos or the maker's gallery)",
+          "body": "Open the photo, swipe up to the details panel, tap the pencil next to the location and remove it. Location is the only field most galleries expose."
+        },
+        {
+          "title": "What a phone cannot do",
+          "body": "Gallery shortcuts are coarse: they cannot edit a single IPTC or XMP field, put a copyright notice back, or show you exactly what survived."
+        }
+      ],
+      "after": "For a field-level strip with proof of what left the file, use the tool at the bottom of this page instead."
+    },
+    {
+      "id": "computer",
+      "title": "Removing on a computer",
+      "body": "A desktop OS gives you more of the record than a phone does, still without a readback.",
+      "steps": [
+        {
+          "title": "macOS (Preview)",
+          "body": "Open the photo in Preview, choose Tools → Show Inspector, and read the EXIF and GPS tabs. Preview strips location and much of EXIF when you export a copy."
+        },
+        {
+          "title": "Windows (File Explorer)",
+          "body": "Right-click the file, open Properties → Details, and use Remove Properties and Personal Information to clear the listed fields, or selected ones."
+        },
+        {
+          "title": "What the desktop still cannot do",
+          "body": "Neither step rewrites IPTC captions or copyright, and neither shows a field-by-field before/after of the file you actually saved."
+        }
+      ],
+      "after": "The tool on this page does both: it edits the fields you pick and reads the saved file back."
+    },
+    {
+      "id": "many-files",
+      "title": "Batch-cleaning many photos",
+      "body": "One photo at a time is the free path, and it stays free. A batch — a set of product shots before a listing, the same fields cleared every week — is where the free tier stops. The editor names the limit when you drop more files than the free allowance allows, and that is the moment a paid plan is offered: batch runs over many files, saved field presets so the same decisions apply themselves, and an exportable before/after report. The prices and what each plan includes are on the [pricing page](/pricing/), taken from the plan contract, not typed into this guide."
     },
     {
       "id": "steps",
-      "title": "Strip it in the browser",
+      "title": "Strip it in one step with this site's tool",
       "body": "The working step is on this page and on the [remove photo metadata](/remove-metadata/) page. Drop one photo in. The editor reads the file on your device — nothing is uploaded — and lists every field it finds. Select the groups or the single fields you decided to clear, or edit a value you want to keep in a different form. Then download. You get the same JPEG, PNG, WebP or TIFF back, same pixels, only the fields changed. Nothing is re-encoded or re-compressed. One photo is free, as many times as you like, with no account.",
       "steps": [
         {
           "title": "Drop the photo in",
-          "body": "JPG, PNG, WebP or TIFF from a camera roll, a download or a desktop folder all open the same way. A phone screenshot with no camera record still shows whatever the file does carry."
+          "body": "JPG, PNG, WebP or TIFF write back in place. HEIC, AVIF and camera RAW are read in full but not rewritten — the editor says so up front."
         },
         {
           "title": "Clear what you chose",
@@ -62,32 +154,41 @@
     },
     {
       "id": "proof",
-      "title": "Check the download is actually clean",
-      "body": "Trust comes from the file, not the promise. After you download, the tool reads that downloaded file back and shows which fields are gone and which remain, side by side with the original. If GPS coordinates and the camera model show as removed in the after column, they are gone from the file you are about to share. If a field you meant to delete still appears, fix it and download again — before anyone else sees the photo. That readback is the check that the remove-metadata-from-photo step actually landed."
-    },
-    {
-      "id": "platforms",
-      "title": "Which formats can be written back",
-      "body": "The editor reads and displays HEIC, AVIF and RAW files in full, but it cannot write metadata back into those formats — it says so up front rather than after you have done the work. For write-back, use JPEG, PNG, WebP or TIFF. macOS, Windows and phone galleries can strip location, and sometimes all EXIF, in one tap: quick, but coarse. They typically cannot edit a single IPTC or XMP field, put a copyright notice back, or show you exactly what survived. MP3 audio uses the same editing flow for ID3 tags.",
-      "items": [
-        {
-          "title": "Written back",
-          "body": "JPEG, PNG, WebP and TIFF. The download keeps the original container and the original pixels."
-        },
-        {
-          "title": "Read only",
-          "body": "HEIC, AVIF and camera RAW. You can see every field. To strip them, export a JPEG, PNG, WebP or TIFF first."
-        },
-        {
-          "title": "OS shortcuts",
-          "body": "A phone or desktop strip is fine for a coarse GPS wipe. It will not edit one IPTC field or prove what remained."
-        }
-      ]
-    },
-    {
-      "id": "many-files",
-      "title": "When you have many files at once",
-      "body": "One photo at a time is the free path, and it stays free. A batch — a set of product shots before a listing, the same fields cleared every week — is where the free tier stops. The editor names the limit when you drop more files than the free allowance allows, and that is the moment a paid plan is offered: batch runs over many files, saved field presets so the same decisions apply themselves, and an exportable before/after report. The prices and what each plan includes are on the [pricing page](/pricing/), taken from the plan contract, not typed into this guide."
+      "title": "How to confirm it's clean",
+      "body": "Trust comes from the file, not the promise. After you download, the tool reads that downloaded file back and shows which fields are gone and which remain, side by side with the original. If a field you meant to delete still appears, fix it and download again — before anyone else sees the photo. That readback is the check that the strip actually landed.",
+      "table": {
+        "caption": "What a clean download shows in the after column",
+        "columns": [
+          "Field",
+          "What the after column shows"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "GPS coordinates",
+              "removed — no location reads back from the file"
+            ]
+          },
+          {
+            "cells": [
+              "Camera serial",
+              "removed when the device group was selected"
+            ]
+          },
+          {
+            "cells": [
+              "Date taken",
+              "whatever you decided: cleared, or kept"
+            ]
+          },
+          {
+            "cells": [
+              "Copyright notice",
+              "kept, values unchanged, when you did not select it"
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [

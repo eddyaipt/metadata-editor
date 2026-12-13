@@ -38,6 +38,10 @@ export type PageSection = {
   items?: ListEntry[];
   steps?: ListEntry[];
   table?: PageTable;
+  // An optional hand-off sentence, from the content JSON, that closes the
+  // section by pointing at the tool it describes. Rendered inline like body
+  // copy; a page component can still pass a richer ReactNode as the after prop.
+  after?: string;
 };
 export type FaqEntry = { question: string; answer: string };
 export type PageBody = {
@@ -259,6 +263,7 @@ function EntryList({ entries, steps }: { entries: ListEntry[]; steps: boolean })
 
 export function Section({ section, checkedLabel, after }: { section: PageSection; checkedLabel?: string; after?: import("react").ReactNode }) {
   const entries = section.steps?.length ? section.steps : section.items ?? [];
+  const tail = after ?? (section.after ? <Inline text={section.after} /> : null);
   return (
     <section className="section" id={section.id}>
       {section.title ? (
@@ -275,7 +280,7 @@ export function Section({ section, checkedLabel, after }: { section: PageSection
         {entries.length ? <EntryList entries={entries} steps={Boolean(section.steps?.length)} /> : null}
         {section.table ? <TableBlock table={section.table} checkedLabel={checkedLabel} /> : null}
       </div>
-      {after ? <div className="section-fig">{after}</div> : null}
+      {tail ? <div className="section-fig">{tail}</div> : null}
     </section>
   );
 }
