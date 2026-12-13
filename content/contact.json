@@ -2,13 +2,13 @@
   "title": "Contact Metadata Editor",
   "description": "Write to the owner of Metadata Editor through the message form: a result that looks wrong, a missing field, a billing question, or a privacy request.",
   "h1": "Contact Metadata Editor",
-  "heroText": "The form below goes straight to the owner of this independent site. Tell us what you need in a sentence or two; a reply comes to the address you leave in the form. Everything the site does happens in your browser, so most tool questions are answered fastest on the tool pages themselves.",
+  "heroText": "The form below goes straight to the owner of this independent site. Tell us what you need in a sentence or two; a reply comes to the address you leave in the form.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What visitors write about",
-      "body": "Pick the kind of message below and include the details listed with it, so the answer can be specific.",
+      "body": "Pick the kind of message below and include the details listed with it, so the answer can be specific. Everything the site does happens in your browser, so most tool questions are answered fastest on the tool pages themselves.",
       "items": [
         {
           "title": "A result that looks wrong",

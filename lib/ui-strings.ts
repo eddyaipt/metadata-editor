@@ -143,6 +143,7 @@ const primary = {
   contactStored: "Message stored. We reply to the address you gave.",
   contactFailed: "The message did not reach us. Check your connection and send it again.",
   contactRequired: "Add your name, an email address and a message first.",
+  contactMoreOptions: "More options",
 
   // Shared bits
   backToTop: "Back to the editor",
