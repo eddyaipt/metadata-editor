@@ -12,66 +12,102 @@
   ],
   "sections": [
     {
-      "id": "which-fields",
-      "title": "Judge what you mean to publish",
-      "body": "Correct or clear what you mean to publish. You are making that call, not working through a raw tag list.",
+      "id": "read-first",
+      "title": "First see what the photo carries now",
+      "body": "Editing photo metadata starts with reading, not writing. Drop the photo into [the editor](/#editor): it reads the file in your browser, nothing uploads, and it lists every EXIF, IPTC and XMP field the photo carries, grouped the way you will act on them — Privacy, Rights and Provenance. If a field is not on that list, no edit of yours will touch it.",
+      "table": {
+        "head": ["Group", "What the standard records", "What you can edit here"],
+        "rows": [
+          ["EXIF", "How the shot was made", "Camera make, model and body serial, lens, the three dates, GPS coordinates"],
+          ["IPTC", "The caption and credit record", "Creator, by-line title, credit line, title, description, keywords, city and country"],
+          ["XMP", "The rights and tooling layer", "Copyright notice, usage terms, rights web page, software, and mirrors of the EXIF and IPTC values"]
+        ]
+      }
+    },
+    {
+      "id": "one-field",
+      "title": "Change one field: date, author or caption",
+      "body": "To edit EXIF data you rewrite the value, not the picture. Pick the field in the editor's list, type the new value, and Save. One edit reaches every standard that carries the field, so a date you set also lands in XMP where the file carries it.",
+      "table": {
+        "head": ["You change", "The editor writes"],
+        "rows": [
+          ["Date taken", "EXIF DateTimeOriginal (0x9003) and XMP exif:DateTimeOriginal"],
+          ["Creator / artist", "EXIF IFD0:Artist, IPTC 2:80 and XMP dc:creator"],
+          ["Description or caption", "EXIF ImageDescription (0x010E), IPTC 2:120 and XMP dc:description"]
+        ]
+      }
+    },
+    {
+      "id": "keep-gps",
+      "title": "Keep GPS and change only the capture details",
+      "body": "GPS latitude and longitude are fields like any other: leave their boxes as they are and they pass into the saved file untouched. Clearing the software line or a date does not clear GPS, and the reverse holds too — decide about the location separately, because no other edit removes it for you.",
       "items": [
         {
-          "title": "Privacy",
-          "body": "What would give away a place or a person if the photo went public, including GPS coordinates."
+          "title": "Leave the GPS boxes alone",
+          "body": "The coordinates ride along into the downloaded file exactly as they were read."
         },
         {
-          "title": "Provenance",
-          "body": "Where the file came from. Keep that record if you stand behind it, or correct it if it should say something else."
+          "title": "Change the camera lines freely",
+          "body": "Make, model, body serial, lens and the dates rewrite without disturbing the GPS fields."
         },
         {
-          "title": "Copyright",
-          "body": "The rights line you want the file to carry, including the copyright notice."
+          "title": "A stripped caption is not a stripped location",
+          "body": "A photo can lose its description and still point at the place it was taken."
         }
       ]
+    },
+    {
+      "id": "download-and-reread",
+      "title": "Download, then re-read the same file to confirm",
+      "body": "Save rewrites the file in its own container, downloads it, and reads the downloaded file back before the result card reports anything. The before-and-after lines state what changed and whether the saved file now carries it, so nothing is taken on trust. To confirm it independently, drop the downloaded file into [the EXIF viewer](/exif-viewer/) and read the changed fields there."
     },
     {
       "id": "signed-credentials",
-      "title": "Credentials you do not edit",
-      "body": "Signed C2PA credentials stay as they are. This page does not teach removing AI source markers or content credentials to pass generated work off as human."
-    },
-    {
-      "id": "steps",
-      "title": "Edit in the existing editor",
-      "body": "Do the edit in this order. There is no second tool on this page.",
+      "title": "Which changes cost the photo its credibility: the signed checklist",
+      "body": "Some fields are not yours to rewrite, because a signature vouches for them. The checklist below is what stops a photo reading as trustworthy once changed.",
       "items": [
         {
-          "title": "Open the editor",
-          "body": "Use the [editor on the homepage](/#editor)."
+          "title": "Signed C2PA content credentials",
+          "body": "They stay as they are. Rewriting the fields under a signature leaves a manifest that no longer matches, and a manifest that does not match reads as tampered."
         },
         {
-          "title": "Drop the photo in",
-          "body": "Drop the photo in so it never uploads."
+          "title": "The capture record a signed photo vouches for",
+          "body": "Make, model, body serial and the dates taken: changing them claims a different camera made the photo."
         },
         {
-          "title": "Change or clear the chosen fields",
-          "body": "Set a new value, or clear the field, for each one you decided to touch."
-        },
-        {
-          "title": "Download the original format",
-          "body": "Take the file the editor gives you back. That is the file to share."
-        },
-        {
-          "title": "Check the before-and-after re-read",
-          "body": "Trust the after side of that downloaded file before you send it."
+          "title": "AI source markers",
+          "body": "This page does not teach removing content credentials to pass generated work off as human."
         }
       ]
     },
     {
-      "id": "try-the-editor",
-      "title": "Try it on your photo",
-      "body": "When you are ready, [open the editor](/#editor) and run the photo."
+      "id": "read-only-formats",
+      "title": "Fields the format cannot take: why HEIC, AVIF and RAW are read-only",
+      "body": "The editor reads the EXIF, IPTC and XMP fields out of every format below, but writing metadata back is a different job: the container has to be rebuilt around the new values, and the browser editor rebuilds JPEG, PNG, WebP and TIFF only. In HEIC, AVIF and camera RAW the fields show and every control stays in place — Save simply refuses, so nothing is written that the format cannot hold.",
+      "table": {
+        "head": ["Format", "Read fields", "Write back"],
+        "rows": [
+          ["JPEG, PNG, WebP, TIFF", "Yes", "Yes — saved in the same format you dropped in"],
+          ["HEIC", "Yes", "No — read-only in the browser"],
+          ["AVIF", "Yes", "No — read-only in the browser"],
+          ["Camera RAW (DNG, CR2, NEF, ARW)", "Yes", "No — read-only in the browser"]
+        ]
+      }
+    },
+    {
+      "id": "remove-not-edit",
+      "title": "Want to remove fields instead of editing them?",
+      "body": "Rewriting a value and stripping it are different jobs. If GPS, the dates or the whole camera record should simply be gone, hand the file to the [clear guide](/remove-metadata/) — the removal tool there starts with the privacy, dates and source switches already on — and the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) covers every switch in detail. This page stops at editing."
     }
   ],
   "faq": [
     {
       "question": "Does editing metadata recompress the photo?",
       "answer": "No. The picture is not recompressed. You are changing fields, not the image."
+    },
+    {
+      "question": "Which fields can I edit?",
+      "answer": "Every field the editor lists after reading the file: the EXIF dates, camera make, model, body serial and lens, the software line, GPS coordinates, and the IPTC and XMP rights fields — creator, copyright notice, credit line, title, description and keywords. You can edit image metadata this way in JPEG, PNG, WebP and TIFF."
     }
   ]
 }
