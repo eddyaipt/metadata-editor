@@ -85,7 +85,7 @@
         },
         {
           "title": "Go to remove metadata to strip",
-          "body": "The remove-metadata page selects the privacy fields first and writes a copy without them. Same browser, same rule: nothing is uploaded."
+          "body": "The remove-metadata page selects the privacy fields first and writes a copy without them."
         }
       ]
     },
@@ -107,7 +107,7 @@
     {
       "id": "edit-or-clear",
       "title": "Edit metadata, or clear the whole block",
-      "body": "This metadata editor online does both jobs on one screen. Edit metadata when a field is wrong and should stay. Remove metadata when the field should not travel with the photo at all.",
+      "body": "This metadata editor online does both jobs on one screen.",
       "items": [
         {
           "title": "Change one field",
