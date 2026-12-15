@@ -13,9 +13,10 @@ import {
 } from "./page-parts.tsx";
 
 // The contact page: the form is where the eye lands. One short lede sits above
-// it; the what-to-write guidance folds behind one "More options" beside the
-// form, so the first screen shows the inputs and the send button first. The
-// rest of the copy follows in its order below the form.
+// it; beside the form the aside shows the one-line what-to-write intro, folds
+// the per-message details behind "More options" and keeps the answer-time note
+// under it, so the column carries content of its own. The rest of the copy
+// follows in its order below the form.
 
 type ContactPageProps = { config: SiteConfig; content?: unknown };
 
@@ -29,13 +30,13 @@ function Aside({ section, moreLabel }: { section?: PageSection; moreLabel: strin
       aria-labelledby={section.title ? `${section.id}-h` : undefined}
     >
       {section.title ? <h2 id={`${section.id}-h`}>{section.title}</h2> : null}
-      {/* The guidance sits folded, so the form keeps the first screen: the
-          details reuses the tool kit's own fold. */}
-      <details className="ss-tool-more">
-        <summary>{moreLabel}</summary>
-        <div className="ss-tool-part">
-          <Paragraphs text={section.body} />
-          {items.length ? (
+      {/* The one-line intro stays visible beside the form; the per-message
+          details sit folded behind it, so the first screen keeps the inputs. */}
+      {section.body ? <Paragraphs text={section.body} /> : null}
+      {items.length ? (
+        <details className="ss-tool-more">
+          <summary>{moreLabel}</summary>
+          <div className="ss-tool-part">
             <ul className="aside-list">
               {items.map((item, i) => (
                 <li key={i}>
@@ -55,9 +56,9 @@ function Aside({ section, moreLabel }: { section?: PageSection; moreLabel: strin
                 </li>
               ))}
             </ul>
-          ) : null}
-        </div>
-      </details>
+          </div>
+        </details>
+      ) : null}
     </section>
   );
 }
@@ -66,7 +67,7 @@ export default function ContactPage({ config, content }: ContactPageProps) {
   const t = uiStringsFor((config as { language?: string }).language ?? "en");
   const page = pageBody(content);
   const sections = page.sections ?? [];
-  const [first, ...rest] = sections;
+  const [first, second, ...rest] = sections;
   const primary = page.ctas?.find((cta) => cta.primary) ?? page.ctas?.[0];
 
   return (
@@ -87,6 +88,7 @@ export default function ContactPage({ config, content }: ContactPageProps) {
               aria-labelledby={first?.title ? `${first.id}-h` : undefined}
             >
               <Aside section={first} moreLabel={t.contactMoreOptions} />
+              <Aside section={second} moreLabel={t.contactMoreOptions} />
             </aside>
           </div>
         </div>

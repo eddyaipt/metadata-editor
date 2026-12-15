@@ -42,15 +42,15 @@
       "items": [
         {
           "title": "EXIF",
-          "body": "The camera record: camera model, lens, serial numbers in some models, exposure settings, timestamps, and GPS coordinates. This is the group that identifies where and with what a photo was made."
+          "body": "**Holds:** camera model, lens, serial numbers in some models, exposure settings, timestamps, GPS coordinates. **Says:** where and with what a photo was made."
         },
         {
           "title": "IPTC and XMP",
-          "body": "Caption, keywords, creator, credit line, licence and editing history. Newsrooms and image libraries read these; so can anyone you send the file to."
+          "body": "**Holds:** caption, keywords, creator, credit line, licence, editing history. **Reads it:** newsrooms, image libraries — anyone you send the file to."
         },
         {
           "title": "Editing traces",
-          "body": "Removal takes the whole editing trail out with the file: clear the source group and the record of how the file was made goes too."
+          "body": "**Holds:** the record of how the file was made. **Goes when:** you clear the source group — the whole trail goes with it."
         }
       ]
     },

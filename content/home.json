@@ -192,7 +192,7 @@
       "items": [
         {
           "title": "Privacy",
-          "body": "EXIF and IPTC fields record where and when the photo was made: camera make and model, lens, body serial, the date taken and GPS coordinates down to street level, plus the city and country written into the file. Anyone who receives the file can read them."
+          "body": "Where the photo was made, down to street level, with the city and country written into the file by some cameras. Publish or send the photo and the coordinates travel with it."
         },
         {
           "title": "Provenance",

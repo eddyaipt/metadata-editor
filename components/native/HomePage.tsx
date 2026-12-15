@@ -85,7 +85,7 @@ export default function HomePage({ content, config }: PageRendererProps) {
                   <dl>
                     <div>
                       <dt>Before</dt>
-                      <dd>GPS, camera make and model, date taken, IPTC caption</dd>
+                      <dd>Read it field by field in the editor</dd>
                     </div>
                     <div>
                       <dt>After</dt>
