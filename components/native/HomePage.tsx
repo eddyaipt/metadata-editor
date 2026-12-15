@@ -24,6 +24,21 @@ export default function HomePage({ content, config }: PageRendererProps) {
   // is open, not a finished result: only working, result and error are steps.
   const frameForKit = frameState === "working" ? "working" : frameState === "result" ? "result" : frameState === "error" ? "error" : "idle";
   const priced = PLAN_TIERS.filter((tier) => tier.monthly > 0);
+  const backAside = (
+    <figure className="tool-aside" aria-label="Free, and where paying starts">
+      <figcaption>Free, and where paying starts</figcaption>
+      <dl>
+        <div>
+          <dt>One photo in a run</dt>
+          <dd>Free</dd>
+        </div>
+        <div>
+          <dt>A second file in the same run</dt>
+          <dd>The plans open</dd>
+        </div>
+      </dl>
+    </figure>
+  );
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
@@ -41,11 +56,32 @@ export default function HomePage({ content, config }: PageRendererProps) {
           </div>
 
           {/* An aside beside the tool's steps: the job in numbers, so the
-              two-column section never leaves an empty half. */}
+              two-column section never leaves an empty half. "back-to-the-editor"
+              renders after the FAQ (the growth record's order), so it is held
+              back here. */}
           <Sections
-            sections={body.sections}
+            sections={(body.sections ?? []).filter((s) => s.id !== "back-to-the-editor")}
             checkedLabel={t.lastChecked}
             after={{
+              "what-metadata-editor-does": (
+                <figure className="tool-aside" aria-label="The whole job, one screen">
+                  <figcaption>The whole job, one screen</figcaption>
+                  <dl>
+                    <div>
+                      <dt>Read</dt>
+                      <dd>EXIF, IPTC and XMP, in your browser</dd>
+                    </div>
+                    <div>
+                      <dt>Edit or clear</dt>
+                      <dd>Any field, before and after shown</dd>
+                    </div>
+                    <div>
+                      <dt>Save</dt>
+                      <dd>Download the photo; nothing is uploaded</dd>
+                    </div>
+                  </dl>
+                </figure>
+              ),
               "free-then-paid": (
                 <figure className="tool-aside" aria-label="What the plans cost">
                   <figcaption>What the plans cost today</figcaption>
@@ -132,21 +168,7 @@ export default function HomePage({ content, config }: PageRendererProps) {
                   </dl>
                 </figure>
               ),
-              "back-to-the-editor": (
-                <figure className="tool-aside" aria-label="Free, and where paying starts">
-                  <figcaption>Free, and where paying starts</figcaption>
-                  <dl>
-                    <div>
-                      <dt>One photo in a run</dt>
-                      <dd>Free</dd>
-                    </div>
-                    <div>
-                      <dt>A second file in the same run</dt>
-                      <dd>The plans open</dd>
-                    </div>
-                  </dl>
-                </figure>
-              ),
+              "back-to-the-editor": backAside,
               "get-started": (
                 <figure className="tool-aside" aria-label="The one-photo loop">
                   <figcaption>The one-photo loop</figcaption>
@@ -177,6 +199,13 @@ export default function HomePage({ content, config }: PageRendererProps) {
           </section>
 
           <Faq title="Questions people ask" entries={body.faq} id="faq" />
+
+          {/* The growth record's last section: after the FAQ, hand the visitor
+              back to the editor with one clear way in. */}
+          <Sections
+            sections={(body.sections ?? []).filter((s) => s.id === "back-to-the-editor")}
+            after={{ "back-to-the-editor": backAside }}
+          />
 
           {closing ? (
             <section className="section back-to-tool">
