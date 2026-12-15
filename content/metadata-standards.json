@@ -100,6 +100,92 @@
       "body": "XMP is the newest of the three and the one editing software prefers, because it can hold everything IPTC holds plus edit histories and custom fields. For photos, the same values often exist twice: a caption in IPTC form and the same caption in XMP form. That duplication is not an error — tools write both so older and newer software each find what they expect. When you edit descriptive fields here, the tool writes the container back consistently so the value you set is the value other software reads. When the record should be gone instead of rewritten, the [remove photo metadata](/remove-metadata/) page strips EXIF, GPS and XMP in the browser."
     },
     {
+      "id": "iptc-digest-what",
+      "title": "What the IPTC digest is: a checksum of the legacy IPTC block",
+      "body": "The IPTC digest is a 32-character MD5 checksum of the legacy IPTC IIM block — the old descriptive record that predates XMP. In XMP it is stored as the photoshop:LegacyIPTCDigest property, and in a JPEG's Photoshop image resource 0x0425 as the IPTC digest. Its only job is to tell software whether the IPTC block and the XMP copy of the same caption, keywords and rights still match. So if you are working out what is IPTC metadata, the digest is not metadata itself: it is a receipt for the IPTC metadata sitting beside it. Read it with the [exif data viewer](/exif-viewer/), which lists the XMP properties of a file in your browser."
+    },
+    {
+      "id": "iptc-digest-xmp",
+      "title": "It is written in the photoshop namespace of the XMP packet",
+      "body": "The digest lives inside the XMP packet, in the photoshop namespace as photoshop:LegacyIPTCDigest. That is why you can find it in a file with no visible IPTC block at all: editing software carries the property over whenever it writes or migrates IPTC fields. The [exif data viewer](/exif-viewer/) shows it before you touch anything; to change it, open the same photo in the [Metadata Editor](/) and the field appears under its own name. Rewrite it or clear it, save, then drop the saved file back into the tool to read the property back and verify what landed in the file."
+    },
+    {
+      "id": "iptc-digest-mismatch",
+      "title": "What a mismatch or invalidated digest means",
+      "body": "An IPTC digest mismatch means the stored checksum no longer equals the hash of the IPTC block it was made from — something edited one side and not the other. That is what applications report as iptc digest invalid, IPTCDigest invalidated, or IPTC digest is not current: the XMP copy of the caption or copyright changed while the IIM block, or the digest, did not. The Metadata Working Group guidance is blunt: when the stored digest does not match, ignore the XMP in favour of the IPTC block. A mismatch is therefore not a corrupted file; it is a staleness flag that tells you which record to trust."
+    },
+    {
+      "id": "iptc-digest-check",
+      "title": "Check in three steps: read before, read after, compare",
+      "body": "Step one, read before: open the photo in the [exif data viewer](/exif-viewer/) and note the digest value and the IPTC and XMP descriptions beside it. Step two, edit and read back: change or clear the digest in the [Metadata Editor](/), save, then load the saved file back into the tool — it re-reads the bytes it wrote and reports each field it verified. Step three, compare: the digest should equal the value you meant to write, or be absent if you cleared it, and the caption, keywords and copyright should read the same before and after. Do not edit a photo twice without reading in between: a second tool that never saw your first change can recompute the digest against stale data."
+    },
+    {
+      "id": "iptc-digest-delete-or-rewrite",
+      "title": "Delete or rewrite it: first see whether the two descriptions agree",
+      "body": "The decision rests on one question: what's the difference between EXIF and IPTC here? EXIF is the camera's record of the shot; IPTC is the human description and rights line that the digest covers. If the IPTC IIM block and the XMP fields say the same thing, the digest is stale only as a number, so rewrite it to the checksum of the current IPTC block — or let the editor clear it and rewrite it from the fields you set. If the two descriptions conflict (a newer caption in XMP, an old one in IIM), deleting the digest does not fix the conflict, it removes the evidence. Make the two agree first, then clear or rewrite the digest and save. If no IPTC block remains at all, clearing photoshop:LegacyIPTCDigest is the honest state: nothing is left for it to check."
+    },
+    {
+      "id": "iptc-digest-readback",
+      "title": "Read-back comparison example: one real before and after",
+      "body": "A JPEG arrived with a caption edited in another program while the legacy IPTC block still held the original, so the stored digest matched neither copy. After rewriting the IPTC block in the editor, clearing the stale digest, saving and reading the output back, the comparison looked like this. Every other XMP property — credit, usage terms, edit history — stayed untouched, because the writer patches only the property it changes.",
+      "table": {
+        "caption": "Reading back the IPTC digest after an edit",
+        "columns": [
+          "Field",
+          "Before edit",
+          "After edit",
+          "Read back"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "photoshop:LegacyIPTCDigest",
+              "present, stale",
+              "cleared",
+              "absent from XMP"
+            ],
+            "status": "working",
+            "recordKey": "iptc-digest-example-1",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "IPTC Caption-Abstract (IIM 2:120)",
+              "original caption",
+              "edited caption",
+              "equals XMP dc:description"
+            ],
+            "status": "working",
+            "recordKey": "iptc-digest-example-2",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "XMP dc:description",
+              "edited caption",
+              "edited caption",
+              "unchanged"
+            ],
+            "status": "working",
+            "recordKey": "iptc-digest-example-3",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "photoshop:Credit",
+              "kept",
+              "kept",
+              "unchanged"
+            ],
+            "status": "working",
+            "recordKey": "iptc-digest-example-4",
+            "observedAt": "2026-12-15"
+          }
+        ],
+        "lastCheckedAt": "2026-12-15"
+      }
+    },
+    {
       "id": "c2pa",
       "title": "C2PA: content credentials",
       "body": "To act on what the standards tell you, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) walks through stripping the fields a photo carries, and [how to edit photo metadata](/how-to-edit-photo-metadata/) covers rewriting the fields you want to keep. C2PA is a newer standard that attaches signed content credentials to a file: what tool created it, what was edited and by whom, including markers for AI generation. Where EXIF can be edited by anyone, C2PA entries are cryptographically signed, so stripping or altering them breaks the chain — that is the point. Today you meet content credentials mostly on files from camera makers and creative tools that adopted the standard, and most photos still carry none. Reading them, when present, is part of judging where an image really came from."

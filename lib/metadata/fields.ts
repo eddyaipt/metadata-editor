@@ -43,6 +43,7 @@ export const FIELDS: FieldDef[] = [
   { key: "exif.serial", label: "Body serial number", group: "privacy", tag: "EXIF Exif:BodySerialNumber (0xA431)", sweep: true, sensitive: true, exif: { block: "exif", tag: 0xa431, type: "ascii" }, xmp: "exif:BodySerialNumber" },
   { key: "exif.lens", label: "Lens model", group: "privacy", tag: "EXIF Exif:LensModel (0xA434)", sensitive: true, exif: { block: "exif", tag: 0xa434, type: "ascii" }, xmp: "exif:LensModel" },
   { key: "exif.software", label: "Software", group: "source", tag: "EXIF IFD0:Software (0x0131)", sweep: true, sensitive: true, exif: { block: "ifd0", tag: 0x0131, type: "ascii" }, xmp: "xmp:CreatorTool" },
+  { key: "source.iptcDigest", label: "IPTC digest (XMP)", group: "source", tag: "XMP photoshop:LegacyIPTCDigest", xmp: "photoshop:LegacyIPTCDigest" },
   { key: "date.original", label: "Date taken", group: "privacy", tag: "EXIF Exif:DateTimeOriginal (0x9003)", sweep: true, sensitive: true, exif: { block: "exif", tag: 0x9003, type: "ascii" }, xmp: "exif:DateTimeOriginal" },
   { key: "date.digitized", label: "Date digitised", group: "privacy", tag: "EXIF Exif:CreateDate (0x9004)", sweep: true, sensitive: true, exif: { block: "exif", tag: 0x9004, type: "ascii" }, xmp: "xmp:CreateDate" },
   { key: "date.modified", label: "Date modified", group: "privacy", tag: "EXIF IFD0:DateTime (0x0132)", sweep: true, sensitive: true, exif: { block: "ifd0", tag: 0x0132, type: "ascii" }, xmp: "xmp:ModifyDate" },
