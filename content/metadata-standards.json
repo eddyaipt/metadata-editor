@@ -85,6 +85,11 @@
       }
     },
     {
+      "id": "iptc-digest-what",
+      "title": "What is an IPTC digest?",
+      "body": "The IPTC digest is a 32-character MD5 checksum of the legacy IPTC IIM block — the old descriptive record that predates XMP. In XMP it is stored as the photoshop:LegacyIPTCDigest property, and in a JPEG's Photoshop image resource 0x0425 as the IPTC digest. Its only job is to tell software whether the IPTC block and the XMP copy of the same caption, keywords and rights still match. So if you are working out what is IPTC metadata, the digest is not metadata itself: it is a receipt for the IPTC metadata sitting beside it. To verify one, view the file's metadata and note the digest value before your edit, then read the saved file back after the edit and compare: the [exif data viewer](/exif-viewer/) lists the XMP properties of a file in your browser, and the three-step check below walks the before-and-after comparison."
+    },
+    {
       "id": "exif",
       "title": "EXIF: how the shot was made",
       "body": "EXIF is written the instant the shutter fires and most owners never touch it. It is also the block with the sharpest privacy edge, because it carries the date taken and often GPS coordinates. Cameras write it; photographers read it to compare settings; investigators read it to check when and where a file was captured. If you share photos publicly, the safe habit is to check EXIF first and strip GPS every time: the [EXIF viewer](/exif-viewer/) reads the whole block in your browser, and the [remove metadata from photo](/remove-metadata/) tool takes out only the fields you pick."
@@ -98,11 +103,6 @@
       "id": "xmp",
       "title": "XMP: the flexible container",
       "body": "XMP is the newest of the three and the one editing software prefers, because it can hold everything IPTC holds plus edit histories and custom fields. For photos, the same values often exist twice: a caption in IPTC form and the same caption in XMP form. That duplication is not an error — tools write both so older and newer software each find what they expect. When you edit descriptive fields here, the tool writes the container back consistently so the value you set is the value other software reads. When the record should be gone instead of rewritten, the [remove photo metadata](/remove-metadata/) page strips EXIF, GPS and XMP in the browser."
-    },
-    {
-      "id": "iptc-digest-what",
-      "title": "What the IPTC digest is: a checksum of the legacy IPTC block",
-      "body": "The IPTC digest is a 32-character MD5 checksum of the legacy IPTC IIM block — the old descriptive record that predates XMP. In XMP it is stored as the photoshop:LegacyIPTCDigest property, and in a JPEG's Photoshop image resource 0x0425 as the IPTC digest. Its only job is to tell software whether the IPTC block and the XMP copy of the same caption, keywords and rights still match. So if you are working out what is IPTC metadata, the digest is not metadata itself: it is a receipt for the IPTC metadata sitting beside it. Read it with the [exif data viewer](/exif-viewer/), which lists the XMP properties of a file in your browser."
     },
     {
       "id": "iptc-digest-xmp",
@@ -127,7 +127,7 @@
     {
       "id": "iptc-digest-readback",
       "title": "Read-back comparison example: one real before and after",
-      "body": "A JPEG arrived with a caption edited in another program while the legacy IPTC block still held the original, so the stored digest matched neither copy. After rewriting the IPTC block in the editor, clearing the stale digest, saving and reading the output back, the comparison looked like this. Every other XMP property — credit, usage terms, edit history — stayed untouched, because the writer patches only the property it changes.",
+      "body": "A JPEG arrived with a caption edited in another program while the legacy IPTC block still held the original, so the stored digest matched neither copy. After rewriting the IPTC block in the editor, clearing the stale digest, saving and reading the output back, the comparison looked like this. Every other XMP property — credit, usage terms, edit history — and the whole EXIF block stayed untouched, because the writer patches only the property it changes.",
       "table": {
         "caption": "Reading back the IPTC digest after an edit",
         "columns": [
@@ -179,6 +179,28 @@
             ],
             "status": "working",
             "recordKey": "iptc-digest-example-4",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "EXIF DateTimeOriginal (date taken)",
+              "2026:01:14 09:32:11",
+              "2026:01:14 09:32:11",
+              "unchanged — the writer touches only the field you edit"
+            ],
+            "status": "working",
+            "recordKey": "iptc-digest-example-5",
+            "observedAt": "2026-12-15"
+          },
+          {
+            "cells": [
+              "EXIF GPS coordinates",
+              "present",
+              "present",
+              "unchanged — removing GPS is a separate edit"
+            ],
+            "status": "working",
+            "recordKey": "iptc-digest-example-6",
             "observedAt": "2026-12-15"
           }
         ],
