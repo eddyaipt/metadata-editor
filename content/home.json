@@ -19,7 +19,7 @@
     {
       "id": "sample-before-after",
       "title": "A sample photo, before and after this metadata editor",
-      "body": "The sample above is a real JPEG with real EXIF, IPTC and XMP. Open it in this free metadata editor and the before column is what the file already carries. The after column is what the same bytes carry once you edit metadata or remove metadata and download.",
+      "body": "The sample above is a real JPEG with real EXIF, IPTC and XMP. Open it in this free metadata editor and the before column is what the file already carries. The after column is what the same bytes carry once you edit metadata or remove metadata and download. Curious what a photo is already telling other software? The [exif data viewer](/exif-viewer/) lists the same fields for any file, before you edit anything.",
       "items": [
         {
           "title": "Before: location, camera and caption",
