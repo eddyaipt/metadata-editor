@@ -122,7 +122,7 @@
     {
       "id": "iptc-digest-delete-or-rewrite",
       "title": "Delete or rewrite it: first see whether the two descriptions agree",
-      "body": "The decision rests on one question: what's the difference between EXIF and IPTC here? EXIF is the camera's record of the shot; IPTC is the human description and rights line that the digest covers. If the IPTC IIM block and the XMP fields say the same thing, the digest is stale only as a number, so rewrite it to the checksum of the current IPTC block — or let the editor clear it and rewrite it from the fields you set. If the two descriptions conflict (a newer caption in XMP, an old one in IIM), deleting the digest does not fix the conflict, it removes the evidence. Make the two agree first, then clear or rewrite the digest and save. If no IPTC block remains at all, clearing photoshop:LegacyIPTCDigest is the honest state: nothing is left for it to check."
+      "body": "The decision rests on one question: what's the difference between EXIF and IPTC here? EXIF is the camera's record of the shot; IPTC is the human description and rights line that the digest covers.\n\nIf the IPTC IIM block and the XMP fields say the same thing, the digest is stale only as a number, so rewrite it to the checksum of the current IPTC block — or let the editor clear it and rewrite it from the fields you set.\n\nIf the two descriptions conflict (a newer caption in XMP, an old one in IIM), deleting the digest does not fix the conflict, it removes the evidence. Make the two agree first, then clear or rewrite the digest and save.\n\nIf no IPTC block remains at all, clearing photoshop:LegacyIPTCDigest is the honest state: nothing is left for it to check."
     },
     {
       "id": "iptc-digest-readback",

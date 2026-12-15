@@ -384,6 +384,7 @@ td:first-child{color:var(--text);font-weight:500}
 .form-status[data-tone=error]{color:var(--err)}
 .contact-aside{display:grid;gap:16px;align-content:start}
 .contact-aside h2{font-size:1.5rem}
+.contact-aside p{margin:0 0 10px;color:var(--muted);font-size:var(--t-small)}
 .contact-aside ul{list-style:none;display:grid;gap:10px}
 .contact-aside li{color:var(--muted);font-size:var(--t-small);padding-left:20px;position:relative}
 .contact-aside li::before{content:"";position:absolute;left:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
@@ -424,6 +425,8 @@ td:first-child{color:var(--text);font-weight:500}
   .tool-local{text-align:left;max-width:none}
   .dropzone{min-height:200px;padding:18px}
   .ledger{max-height:none;overflow:visible}
+  .tool-aside dl{grid-template-columns:1fr}
+  .tool-aside dd{text-align:left}
   .field-row{grid-template-columns:22px minmax(0,1fr);gap:6px 8px;padding:8px 6px;background:var(--surface);border-radius:10px;margin-top:6px}
   .field-row[data-changed]{background:var(--surface-2)}
   .field-input{grid-column:1/-1;min-height:44px}
