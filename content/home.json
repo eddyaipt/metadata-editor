@@ -17,8 +17,13 @@
   ],
   "sections": [
     {
+      "id": "what-metadata-editor-does",
+      "title": "What is a metadata editor? The direct answer",
+      "body": "A metadata editor is a tool that opens the EXIF, IPTC and XMP fields inside a photo, shows what each one holds, and writes your changes back into the same file. This photo metadata editor does the whole job in your browser: it reads and rewrites the fields, you save and download the finished photo, and nothing is uploaded to a server at any step. Edit metadata when a field is wrong and should stay; remove metadata when it should not travel with the photo at all."
+    },
+    {
       "id": "sample-before-after",
-      "title": "A sample photo, before and after this metadata editor",
+      "title": "Before and after: one real photo's fields, read back",
       "body": "The sample above is a real JPEG with real EXIF, IPTC and XMP. Open it in this free metadata editor and the before column is what the file already carries. The after column is what the same bytes carry once you edit metadata or remove metadata and download. Curious what a photo is already telling other software? The [exif data viewer](/exif-viewer/) lists the same fields for any file, before you edit anything.",
       "items": [
         {
@@ -28,6 +33,74 @@
         {
           "title": "After: only the fields you kept",
           "body": "Clear the privacy fields, keep the caption, and download. The editor reads the downloaded file back and shows the comparison, so you see the metadata that left your device, not a done message."
+        }
+      ]
+    },
+    {
+      "id": "tool",
+      "title": "Change fields in three steps: pick a photo, edit, save and download",
+      "body": "Three moves, one screen. The editor runs beside this copy, and the result is a download you can send out right away.",
+      "steps": [
+        {
+          "title": "Drop in a photo",
+          "body": "Any photo from your device. Its EXIF, IPTC and XMP fields group as the file is read."
+        },
+        {
+          "title": "Change or clear fields",
+          "body": "Edit a wrong date or caption, or select fields to remove — each change shows before and after."
+        },
+        {
+          "title": "Download and verify",
+          "body": "The editor re-reads the downloaded bytes and shows the before/after."
+        }
+      ]
+    },
+    {
+      "id": "exif-iptc-xmp",
+      "title": "What EXIF, IPTC and XMP each write",
+      "body": "One sentence each, and the [metadata standards guide](/metadata-standards/) holds the full field lists for all three.",
+      "items": [
+        {
+          "title": "EXIF",
+          "body": "EXIF carries what the camera recorded: date taken, make and model, lens, exposure settings and GPS coordinates."
+        },
+        {
+          "title": "IPTC",
+          "body": "IPTC carries the fields editors and agencies read: caption, keywords, creator, credit and copyright notice."
+        },
+        {
+          "title": "XMP",
+          "body": "XMP is the extensible layer that mirrors EXIF and IPTC and adds fields of its own, such as the creator tool and rights statements."
+        }
+      ]
+    },
+    {
+      "id": "clear-on-remove-page",
+      "title": "Only want some fields gone? Use the metadata remover",
+      "body": "Editing a caption and stripping a GPS point are different decisions. This page is the metadata editor: change the fields you want to keep. When the job is only to remove metadata — location, camera, serial, the whole privacy set — the [metadata remover](/remove-metadata/) starts from that choice instead of a blank field list. Same browser, same rule: nothing is uploaded.",
+      "items": [
+        {
+          "title": "Stay here to rewrite",
+          "body": "Copyright, creator, caption, keywords and a corrected date are edits. Do them here, then download the same format back."
+        },
+        {
+          "title": "Go to remove metadata to strip",
+          "body": "The remove-metadata page selects the privacy fields first and writes a copy without them. Same browser, same rule: nothing is uploaded."
+        }
+      ]
+    },
+    {
+      "id": "exif-viewer-only",
+      "title": "Only want to look, not change? Use the EXIF viewer",
+      "body": "Some jobs are read-only: check what a photo carries before you send it, or verify what a file still holds after a download. The [EXIF viewer](/exif-viewer/) lists the same EXIF, IPTC and XMP fields this editor writes, with no editing controls and nothing to download.",
+      "items": [
+        {
+          "title": "Read any file",
+          "body": "Drop a photo on the viewer page and every field it carries is listed, read-only."
+        },
+        {
+          "title": "Check before you publish",
+          "body": "See what a recipient would read, before the photo leaves your device."
         }
       ]
     },
@@ -47,6 +120,66 @@
       ]
     },
     {
+      "id": "fields-by-group",
+      "title": "Fields, by what they mean to you",
+      "table": {
+        "caption": "The three groups at a glance: what they hold and the usual decision",
+        "columns": [
+          "Group",
+          "Example fields",
+          "The usual decision"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Privacy",
+              "GPS coordinates, camera make and model, serial, date taken",
+              "Remove before publishing"
+            ],
+            "status": "working",
+            "recordKey": "grp-privacy",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Provenance",
+              "EXIF software field, XMP creator tool",
+              "Decide first: clearing it erases the record of what wrote the file"
+            ],
+            "status": "working",
+            "recordKey": "grp-provenance",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Copyright",
+              "Caption, keywords, creator, licence",
+              "Keep and set it — agencies and libraries rely on it"
+            ],
+            "status": "working",
+            "recordKey": "grp-copyright",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      },
+      "body": "A photo can carry three kinds of fields, and each kind answers a different question. [ExifTool's tag documentation](https://exiftool.org/) lists the full field sets these standards define.",
+      "items": [
+        {
+          "title": "Privacy",
+          "body": "Where the photo was made, down to street level, with the city and country written into the file by some cameras. Publish or send the photo and the coordinates travel with it."
+        },
+        {
+          "title": "Provenance",
+          "body": "The source group is the software that wrote the file, stored as the EXIF software field and the XMP creator tool. Clearing it removes the record of which application last saved the photo, so decide before you clear it."
+        },
+        {
+          "title": "Copyright",
+          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information news agencies and image libraries rely on — the fields you set, not remove. The [guide to adding copyright fields](/metadata-standards/) walks through it."
+        }
+      ]
+    },
+    {
       "id": "versus-command-line",
       "title": "How this differs from a command-line tool",
       "body": "ExifTool on the command line is the reference for reading and writing photo tags. This image metadata editor is the same job for a person who has a photo open and does not want a terminal.",
@@ -62,28 +195,48 @@
       ],
       "table": {
         "caption": "The same job, two tools: this editor and ExifTool on the command line",
-        "columns": ["", "In this editor", "On the command line"],
+        "columns": [
+          "",
+          "In this editor",
+          "On the command line"
+        ],
         "rows": [
           {
-            "cells": ["See the field before you change it", "Before and after values sit beside the control", "A flag prints one line, no comparison"],
+            "cells": [
+              "See the field before you change it",
+              "Before and after values sit beside the control",
+              "A flag prints one line, no comparison"
+            ],
             "status": "working",
             "recordKey": "vs-see-before",
             "observedAt": "2026-12-03"
           },
           {
-            "cells": ["Where the file is read", "On your device, in the browser", "On your machine, in a shell"],
+            "cells": [
+              "Where the file is read",
+              "On your device, in the browser",
+              "On your machine, in a shell"
+            ],
             "status": "working",
             "recordKey": "vs-where-read",
             "observedAt": "2026-12-03"
           },
           {
-            "cells": ["Field labels", "Grouped by meaning: privacy, provenance, copyright", "Tag names only"],
+            "cells": [
+              "Field labels",
+              "Grouped by meaning: privacy, provenance, copyright",
+              "Tag names only"
+            ],
             "status": "working",
             "recordKey": "vs-labels",
             "observedAt": "2026-12-03"
           },
           {
-            "cells": ["Setup for one photo", "None", "Install ExifTool"],
+            "cells": [
+              "Setup for one photo",
+              "None",
+              "Install ExifTool"
+            ],
             "status": "working",
             "recordKey": "vs-setup",
             "observedAt": "2026-12-03"
@@ -108,40 +261,6 @@
       ]
     },
     {
-      "id": "clear-on-remove-page",
-      "title": "Stripping details lives on the remove page",
-      "body": "Editing a caption and stripping a GPS point are different decisions. This page is the metadata editor: change the fields you want to keep. When the job is only to remove metadata — location, camera, serial, the whole privacy set — use the [remove metadata from photo](/remove-metadata/) page, which starts from that choice instead of a blank field list.",
-      "items": [
-        {
-          "title": "Stay here to rewrite",
-          "body": "Copyright, creator, caption, keywords and a corrected date are edits. Do them here, then download the same format back."
-        },
-        {
-          "title": "Go to remove metadata to strip",
-          "body": "The remove-metadata page selects the privacy fields first and writes a copy without them. Same browser, same rule: nothing is uploaded."
-        }
-      ]
-    },
-    {
-      "id": "tool",
-      "title": "How it works",
-      "body": "Three moves, one screen. The editor runs beside this copy, and the result is a download you can send out right away.",
-      "steps": [
-        {
-          "title": "Drop in a photo",
-          "body": "Any photo from your device. Its EXIF, IPTC and XMP fields group as the file is read."
-        },
-        {
-          "title": "Change or clear fields",
-          "body": "Edit a wrong date or caption, or select fields to remove — each change shows before and after."
-        },
-        {
-          "title": "Download and verify",
-          "body": "The editor re-reads the downloaded bytes and shows the before/after."
-        }
-      ]
-    },
-    {
       "id": "about-this-tool",
       "title": "What this tool is for",
       "body": "People who publish photos need to control what each file reveals before it leaves their device. That is the whole job, on one screen.",
@@ -157,50 +276,6 @@
         {
           "title": "What free and paid cover",
           "body": "Editing a single photo is free, with no sign-up. What a batch adds sits beside the plans above; prices are on the [pricing page](/pricing/)."
-        }
-      ]
-    },
-    {
-      "id": "fields-by-group",
-      "title": "Fields, by what they mean to you",
-      "table": {
-        "caption": "The three groups at a glance: what they hold and the usual decision",
-        "columns": ["Group", "Example fields", "The usual decision"],
-        "rows": [
-          {
-            "cells": ["Privacy", "GPS coordinates, camera make and model, serial, date taken", "Remove before publishing"],
-            "status": "working",
-            "recordKey": "grp-privacy",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": ["Provenance", "EXIF software field, XMP creator tool", "Decide first: clearing it erases the record of what wrote the file"],
-            "status": "working",
-            "recordKey": "grp-provenance",
-            "observedAt": "2026-12-03"
-          },
-          {
-            "cells": ["Copyright", "Caption, keywords, creator, licence", "Keep and set it — agencies and libraries rely on it"],
-            "status": "working",
-            "recordKey": "grp-copyright",
-            "observedAt": "2026-12-03"
-          }
-        ],
-        "lastCheckedAt": "2026-12-03"
-      },
-      "body": "A photo can carry three kinds of fields, and each kind answers a different question. [ExifTool's tag documentation](https://exiftool.org/) lists the full field sets these standards define.",
-      "items": [
-        {
-          "title": "Privacy",
-          "body": "Where the photo was made, down to street level, with the city and country written into the file by some cameras. Publish or send the photo and the coordinates travel with it."
-        },
-        {
-          "title": "Provenance",
-          "body": "The source group is the software that wrote the file, stored as the EXIF software field and the XMP creator tool. Clearing it removes the record of which application last saved the photo, so decide before you clear it."
-        },
-        {
-          "title": "Copyright",
-          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information news agencies and image libraries rely on — the fields you set, not remove. The [guide to adding copyright fields](/metadata-standards/) walks through it."
         }
       ]
     },
@@ -300,7 +375,7 @@
     {
       "id": "back-to-the-editor",
       "title": "Back to the metadata editor",
-      "body": "The questions above are the usual ones. The work is still the editor at the top of this page: drop a photo in, edit metadata or remove metadata, and download the file."
+      "body": "The questions above are the usual ones. The work is still the editor at the top of this page: put in your own photo, edit metadata or remove metadata, and download the file."
     }
   ],
   "faq": [
