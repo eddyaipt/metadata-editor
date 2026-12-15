@@ -138,6 +138,62 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// A production request for a static public page on the canonical host's other
+// spelling (the www twin of an apex address, or the apex twin of a www
+// address) is moved permanently to the host NEXT_PUBLIC_SITE_URL names, so
+// the site answers on one host only. Custom routes never reach this helper
+// (it runs after the API layer), and it refuses itself when a rule is
+// uncertain or would conflict: non-production (preview, the dev Worker),
+// non-GET/HEAD, no https canonical, a canonical with a port, a path, or a
+// workers.dev/pages.dev/localhost host, an http or non-standard request, an
+// API/auth/payment/billing/admin path, a query carrying an OAuth or checkout
+// token, and every non-page path (assets with dots or underscores do not
+// match the page shape; robots.txt and sitemap.xml do).
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// A hashed stylesheet under /_next/static/{chunks,css} or /__shipsite/static
+// never changes under its name, so in production its 200 answer is kept in
+// the edge cache; and when a deploy window leaves a hashed CSS name the
+// asset layer no longer has (the 404-page answer), the exact cached copy is
+// restored instead of serving a broken page. Cache availability never
+// blocks asset delivery: every failure returns the original response. The
+// Worker execution context carries the cache write off the request path.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 import { handleApi } from "./backend/api.mjs";
 
 export default {
@@ -179,7 +235,7 @@ export default {
     try { await keep; } catch (error) { console.warn("mail_copy_failed", String(error)); message.setReject("Temporary delivery failure, please try again later"); }
   },
 
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // Production lives on the site's own address: the workers.dev origin (and
@@ -190,7 +246,17 @@ export default {
     // The site's own routes answer before the asset layer sees the request.
     const apiResponse = await handleApi(request, env);
     if (apiResponse) return apiResponse;
-    const response = await env.ASSETS.fetch(request);
+    // Static public pages requested on the canonical host's www/apex alias
+    // move to the configured host before the asset layer answers, so the
+    // alias never serves a second copy of a page. API, auth, payment and
+    // preview traffic never reaches this (publicHostRedirect returns null
+    // for those paths and for any environment but production).
+    const publicUrl = publicHostRedirect(request, env);
+    if (publicUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: publicUrl, "Cache-Control": "public, max-age=3600" } });
+    // A production CSS miss keeps the last known copy of the file (cache) and
+    // a production CSS hit seeds it; both await before the headers below are
+    // applied, so whichever response comes back carries the full header set.
+    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
