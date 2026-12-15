@@ -253,6 +253,10 @@ ul,ol{margin:0;padding:0}
 .item-cards li{background:var(--surface);border-radius:var(--r-card);padding:16px}
 .item-cards h3{font-family:var(--font-body);font-size:1rem;font-weight:700}
 .item-cards p{color:var(--muted);font-size:var(--t-small);margin-top:4px}
+/* A long list item reads as a wall when it is one paragraph: when the copy
+   marks a break, the first chunk is the point and the rest sits under it. */
+.item-cards .entry-lead,.step .entry-lead{color:var(--text)}
+.item-cards .entry-detail,.step .entry-detail{color:var(--muted);font-size:12px;margin-top:2px}
 .table-wrap{overflow-x:auto;margin-top:16px;background:var(--surface);border-radius:var(--r-card);padding:4px 14px 10px}
 table{width:100%;border-collapse:collapse;font-size:var(--t-small)}
 caption{text-align:left;padding:10px 0 6px;color:var(--muted);font-size:var(--t-micro)}

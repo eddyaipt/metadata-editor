@@ -23,15 +23,15 @@
       "steps": [
         {
           "title": "Pick a photo",
-          "body": "Drop in a JPG, PNG, WebP, HEIC or TIFF from your computer or phone. Large files are fine because the reading happens locally."
+          "body": "Drop in a JPG, PNG, WebP, HEIC or TIFF from your computer or phone.\n\nLarge files are fine because the reading happens locally."
         },
         {
           "title": "Read the record",
-          "body": "The viewer lists every EXIF, IPTC and XMP field it finds: the date taken, exposure settings, camera and lens, GPS coordinates and any caption or copyright line."
+          "body": "The viewer lists every EXIF, IPTC and XMP field it finds:\n\nthe date taken, exposure settings, camera and lens, GPS coordinates and any caption or copyright line."
         },
         {
           "title": "Decide what stays",
-          "body": "Keep the photo as it is, or use the [remove metadata from photo](/remove-metadata/) tool to strip the fields you would rather not share before you post or send the file."
+          "body": "Keep the photo as it is.\n\nOr use the [remove metadata from photo](/remove-metadata/) tool to strip the fields you would rather not share before you post or send the file."
         }
       ]
     },
