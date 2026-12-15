@@ -213,6 +213,26 @@ function TableBlock({ table, checkedLabel }: { table: PageTable; checkedLabel?: 
   );
 }
 
+// A long list item runs as one paragraph and reads as a wall. When the copy
+// marks a blank line, split it: the first chunk is the point, the rest the
+// detail under it, so each item can be scanned.
+function splitBody(body: string): { lead: string; detail: string } | null {
+  const m = /\n\s*\n/.exec(body);
+  if (!m || m.index === undefined) return null;
+  return { lead: body.slice(0, m.index), detail: body.slice(m.index + m[0].length) };
+}
+
+function ItemBody({ text }: { text: string }) {
+  const split = splitBody(text);
+  if (!split) return <p><Inline text={text} /></p>;
+  return (
+    <>
+      <p className="entry-lead"><Inline text={split.lead} /></p>
+      <p className="entry-detail"><Inline text={split.detail} /></p>
+    </>
+  );
+}
+
 function EntryList({ entries, steps }: { entries: ListEntry[]; steps: boolean }) {
   if (steps) {
     return (
@@ -226,11 +246,7 @@ function EntryList({ entries, steps }: { entries: ListEntry[]; steps: boolean })
               </span>
               <div className="step-text">
                 {e.title ? <h3>{e.title}</h3> : null}
-                {e.body ? (
-                  <p>
-                    <Inline text={e.body} />
-                  </p>
-                ) : null}
+                {e.body ? <ItemBody text={e.body} /> : null}
               </div>
             </li>
           );
@@ -245,11 +261,7 @@ function EntryList({ entries, steps }: { entries: ListEntry[]; steps: boolean })
         return (
           <li key={i}>
             {e.title ? <h3>{e.title}</h3> : null}
-            {e.body ? (
-              <p>
-                <Inline text={e.body} />
-              </p>
-            ) : null}
+            {e.body ? <ItemBody text={e.body} /> : null}
           </li>
         );
       })}

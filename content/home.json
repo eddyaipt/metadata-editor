@@ -167,15 +167,15 @@
       "items": [
         {
           "title": "Privacy",
-          "body": "Where the photo was made, down to street level, with the city and country written into the file by some cameras. Publish or send the photo and the coordinates travel with it."
+          "body": "Where the photo was made, down to street level, with the city and country written into the file by some cameras.\n\nPublish or send the photo and the coordinates travel with it."
         },
         {
           "title": "Provenance",
-          "body": "The source group is the software that wrote the file, stored as the EXIF software field and the XMP creator tool. Clearing it removes the record of which application last saved the photo, so decide before you clear it."
+          "body": "The source group is the software that wrote the file, stored as the EXIF software field and the XMP creator tool.\n\nClearing it removes the record of which application last saved the photo, so decide before you clear it."
         },
         {
           "title": "Copyright",
-          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information news agencies and image libraries rely on — the fields you set, not remove. The [guide to adding copyright fields](/metadata-standards/) walks through it."
+          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information news agencies and image libraries rely on — the fields you set, not remove.\n\nThe [guide to adding copyright fields](/metadata-standards/) walks through it."
         }
       ]
     },

@@ -56,11 +56,9 @@ export default function HomePage({ content, config }: PageRendererProps) {
           </div>
 
           {/* An aside beside the tool's steps: the job in numbers, so the
-              two-column section never leaves an empty half. "back-to-the-editor"
-              renders after the FAQ (the growth record's order), so it is held
-              back here. */}
+              two-column section never leaves an empty half. */}
           <Sections
-            sections={(body.sections ?? []).filter((s) => s.id !== "back-to-the-editor")}
+            sections={body.sections ?? []}
             checkedLabel={t.lastChecked}
             after={{
               "what-metadata-editor-does": (
@@ -199,13 +197,6 @@ export default function HomePage({ content, config }: PageRendererProps) {
           </section>
 
           <Faq title="Questions people ask" entries={body.faq} id="faq" />
-
-          {/* The growth record's last section: after the FAQ, hand the visitor
-              back to the editor with one clear way in. */}
-          <Sections
-            sections={(body.sections ?? []).filter((s) => s.id === "back-to-the-editor")}
-            after={{ "back-to-the-editor": backAside }}
-          />
 
           {closing ? (
             <section className="section back-to-tool">
