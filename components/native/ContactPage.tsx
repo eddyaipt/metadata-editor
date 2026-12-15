@@ -12,11 +12,10 @@ import {
   type PageSection,
 } from "./page-parts.tsx";
 
-// The contact page: the form is where the eye lands. One short lede sits above
-// it; beside the form the aside shows the one-line what-to-write intro, folds
-// the per-message details behind "More options" and keeps the answer-time note
-// under it, so the column carries content of its own. The rest of the copy
-// follows in its order below the form.
+// The contact page: the form is where the eye lands. The first screen keeps
+// only the one-line what-to-write hint beside the form, with the per-message
+// details folded behind "More options"; the lede, the answer-time note and the
+// rest of the copy follow in their order below the form.
 
 type ContactPageProps = { config: SiteConfig; content?: unknown };
 
@@ -77,7 +76,7 @@ export default function ContactPage({ config, content }: ContactPageProps) {
         <article>
 
         <div className="container">
-          <PageHero title={page.h1} lead={page.heroText} cta={primary} />
+          <PageHero title={page.h1} cta={primary} />
 
           <div className="contact-grid">
             <div className="contact-form-card">
@@ -88,13 +87,17 @@ export default function ContactPage({ config, content }: ContactPageProps) {
               aria-labelledby={first?.title ? `${first.id}-h` : undefined}
             >
               <Aside section={first} moreLabel={t.contactMoreOptions} />
-              <Aside section={second} moreLabel={t.contactMoreOptions} />
             </aside>
           </div>
         </div>
 
         <div className="container page-prose">
-          <Sections sections={rest} checkedLabel={t.lastChecked} />
+          {page.heroText ? (
+            <div className="contact-lede">
+              <Paragraphs text={page.heroText} />
+            </div>
+          ) : null}
+          <Sections sections={second ? [second, ...rest] : rest} checkedLabel={t.lastChecked} />
           <Faq entries={page.faq} />
           <section className="section back-to-tool">
             <div className="section-body">
