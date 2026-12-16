@@ -688,6 +688,14 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
 @media (min-width:900px){
   .step-list{grid-template-columns:minmax(0,1fr);gap:14px}
   .legal-body .item-cards,#fields-by-group > .section-body .item-cards,#about-this-tool .item-cards,#formats-and-limits .item-cards{grid-template-columns:minmax(0,1fr)}
+  /* The "Who uses it" list scans as a label column: each item's bold phrase
+     leads its own left column, the body reads beside it at the same measure,
+     and a rule between rows marks each item as its own point. */
+  #about-this-tool .item-cards{gap:0}
+  #about-this-tool .item-cards li{grid-template-columns:minmax(9.5rem,12rem) minmax(0,1fr);column-gap:clamp(16px,2.5vw,36px);align-items:baseline;padding-left:0}
+  #about-this-tool .item-cards li::before{content:none}
+  #about-this-tool .item-cards li p{margin:0}
+  #about-this-tool .item-cards li+li{margin-top:0;padding-top:10px;border-top:1px solid var(--line)}
   /* A small plan card and the contact list read in one column as rows; beside
      another in a row they were 245-355px wide, under 45 characters a line. */
   .plans,.item-cards,.plan-who,.plan-notes,.price-block .plan{max-width:none}
