@@ -1,9 +1,28 @@
-import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
-import type { PageRendererProps } from "./types.ts";
-import { BackToTool, Faq, PageHero, Sections, pageBody } from "./page-parts.tsx";
+"use client";
 
-// Same family as /metadata-standards/: header, one reading column, related
-// pages, footer. The words stay the content file's; this page only lays them out.
+import { useState } from "react";
+import type { SiteConfig } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { PLAN_TIERS, priceLabel } from "../../lib/plans.ts";
+import PlanCheckoutButton from "./PlanCheckoutButton.tsx";
+import MetadataEditor from "../tool/MetadataEditor.tsx";
+import { ToolFrame } from "../Layout.tsx";
+import { SiteFooter, SiteHeader } from "../site/SiteChrome.tsx";
+import {
+  BackToTool,
+  Faq,
+  PageHero,
+  Sections,
+  pageBody,
+} from "./page-parts.tsx";
+
+// The editing guide: which fields to change, three steps, a real before/after
+// comparison, and the editor itself at the end. The words are
+// content/how-to-edit-photo-metadata.json, in its order; nothing is reworded.
+// Family: same header, footer, type and section parts as /how-to-remove-metadata-from-photos/.
+
+type HowToEditPhotoMetadataPageProps = { config: SiteConfig; content?: unknown };
+
 const RELATED: { href: string; label: string }[] = [
   { href: "/", label: "Metadata Editor: read, change and save the fields" },
   { href: "/how-to-remove-metadata-from-photos/", label: "How to remove metadata from photos: the step-by-step guide" },
@@ -33,20 +52,80 @@ function RelatedPages() {
   );
 }
 
-export default function HowToEditPhotoMetadataPage({ content, config }: PageRendererProps) {
-  const body = pageBody(content);
-  const primary = body.ctas?.find((cta) => cta.primary) ?? body.ctas?.[0];
+function GuideTool() {
+  const t = uiStringsFor("en");
+  const [frameState, setFrameState] = useState("empty");
+  const [frameReason, setFrameReason] = useState("");
+  const [stopped, setStopped] = useState(false);
+  const onFrameState = (next: string, reason?: string) => {
+    setFrameState(next);
+    if (reason) setFrameReason(reason);
+    if (next === "paywall" && reason === "files_per_batch") setStopped(true);
+  };
+  const frameForKit =
+    frameState === "working" ? "working" : frameState === "result" || frameState === "success" ? "success" : frameState === "error" ? "error" : "idle";
+  const free = PLAN_TIERS.find((item) => item.id === "free");
+  const paid = PLAN_TIERS.filter((item) => item.monthly > 0);
+  return (
+    <div id="editor" className="guide-tool">
+      <ToolFrame
+        id="edit-metadata-guide"
+        label="Edit photo metadata"
+        state={frameForKit}
+        error={frameState === "error" ? frameReason || "read_failed" : undefined}
+      >
+        <MetadataEditor t={t} onFrameState={onFrameState} />
+      </ToolFrame>
+      {stopped ? (
+        <div className="paywall" data-shipsite-paywall="files_per_batch">
+          <p>
+            The free plan takes {free ? free.batch : 1} photo in one batch, and one photo is free with no account.
+            A larger batch is a paid plan.
+          </p>
+          <ul className="plan-adds">
+            {paid.map((item) => (
+              <li key={item.id}>
+                <p className="field-hint">{item.batch} photos in one batch — {priceLabel(item)}</p>
+                <PlanCheckoutButton
+                  href={`/api/pay/checkout?plan=${item.id}`}
+                  label={`Get ${item.name} — ${priceLabel(item)}`}
+                  product={item.id}
+                />
+              </li>
+            ))}
+          </ul>
+          <p>
+            <a href="/pricing/">See the plans</a>
+          </p>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export default function HowToEditPhotoMetadataPage({ config, content }: HowToEditPhotoMetadataPageProps) {
+  const t = uiStringsFor((config as { language?: string }).language ?? "en");
+  const page = pageBody(content);
+  const sections = page.sections ?? [];
+  const primary = page.ctas?.find((cta) => cta.primary) ?? page.ctas?.[0];
+  // The editor itself is the "after" of the last section: the guide ends on
+  // the tool it teaches, exactly where its visitor lands.
+  const toolAt = sections.findIndex((section) => section.id === "edit-in-editor");
+  const before = toolAt >= 0 ? sections.slice(0, toolAt) : sections;
+  const after = toolAt >= 0 ? sections.slice(toolAt) : [];
+
   return (
     <>
       <SiteHeader config={config} currentPath="/how-to-edit-photo-metadata/" />
       <main id="main">
         <article>
           <div className="container">
-            <PageHero title={body.h1} lead={body.heroText} cta={primary} />
+            <PageHero title={page.h1} lead={page.heroText} cta={primary} />
           </div>
           <div className="container page-prose">
-            <Sections sections={body.sections} />
-            <Faq title="Editing questions" entries={body.faq} id="editing-faq" />
+            <Sections sections={before} checkedLabel={t.lastChecked} />
+            <Faq title="Frequently asked questions" entries={page.faq} id="editing-faq" />
+            <Sections sections={after} checkedLabel={t.lastChecked} after={{ "edit-in-editor": <GuideTool /> }} />
             <RelatedPages />
             {primary ? <BackToTool href={primary.href} label={primary.label} /> : null}
           </div>
