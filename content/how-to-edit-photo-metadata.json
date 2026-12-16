@@ -6,13 +6,13 @@
   "ctas": [
     {
       "label": "Open the editor",
-      "href": "/#editor",
+  "href": "#editor",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "which-fields",
+      "id": "judge",
       "title": "Judge what you mean to publish",
       "body": "Correct or clear what you mean to publish. You are making that call, not working through a raw tag list.",
       "items": [
@@ -31,47 +31,105 @@
       ]
     },
     {
+      "id": "fields-to-change",
+      "title": "Which fields to change: dates, camera, location, copyright",
+      "body": "To edit photo metadata well, work through four groups of fields. To edit exif data is mostly the first two groups; location and copyright usually live in EXIF GPS records or IPTC and XMP fields. The picture metadata editor in this site lists every group by name, so you change photo metadata without hunting through a tag dump.",
+      "items": [
+        {
+          "title": "Dates",
+          "body": "Date taken is the field most software reads first. Set it when the file's clock was wrong, a timezone is off, or a scanned photo should carry the day the film was shot. The digitised and modified dates sit beside it; a scan normally gets the same digitised date as its date taken."
+        },
+        {
+          "title": "Camera",
+          "body": "Make, model, body serial number and lens describe the gear. Studios rewrite these when a house camera stands in for a personal one, and clear the serial number before a file leaves the office."
+        },
+        {
+          "title": "Location",
+          "body": "GPS latitude and longitude put the shot on a map, street level included. Clear them before publishing anything shot at a home address, a clinic, a school or a client site you may not name."
+        },
+        {
+          "title": "Copyright",
+          "body": "Creator, copyright notice and credit are the rights lines. Put the name you want credited into the creator field and a full notice such as © 2026 Studio Name into the copyright notice."
+        }
+      ]
+    },
+    {
       "id": "signed-credentials",
       "title": "Credentials you do not edit",
       "body": "Signed C2PA credentials stay as they are. This page does not teach removing AI source markers or content credentials to pass generated work off as human."
     },
     {
       "id": "steps",
-      "title": "Edit in the existing editor",
-      "body": "Do the edit in this order. There is no second tool on this page.",
-      "items": [
+      "title": "Three steps: pick a photo, change fields, save and download",
+      "body": "The whole edit is three steps, and none of them uploads the file. Every read and write happens in your browser.",
+      "steps": [
         {
-          "title": "Open the editor",
-          "body": "Use the [editor on the homepage](/#editor)."
+          "title": "Pick a photo",
+          "body": "Drop a JPEG, PNG, WebP or TIFF into the editor. The editor reads it on the spot and lists every field the file actually carries, with its current value."
         },
         {
-          "title": "Drop the photo in",
-          "body": "Drop the photo in so it never uploads."
+          "title": "Change the fields",
+          "body": "Type a new value into a field to rewrite it, or clear it to leave the field empty. Dates, camera, location and copyright all work the same way."
         },
         {
-          "title": "Change or clear the chosen fields",
-          "body": "Set a new value, or clear the field, for each one you decided to touch."
-        },
-        {
-          "title": "Download the original format",
-          "body": "Take the file the editor gives you back. That is the file to share."
-        },
-        {
-          "title": "Check the before-and-after re-read",
-          "body": "Trust the after side of that downloaded file before you send it."
+          "title": "Save and download",
+          "body": "Save the changes and download the file in its original format. The editor re-reads what it wrote, so you can check the after side before you share the file."
         }
       ]
     },
     {
-      "id": "try-the-editor",
-      "title": "Try it on your photo",
-      "body": "When you are ready, [open the editor](/#editor) and run the photo."
+      "id": "before-after",
+      "title": "Before and after: a real photo's field comparison",
+      "body": "This comparison was made with the editor itself, on the sample photo listing-camera.jpg — a 2012 Nikon D300 JPEG — by changing the dates and the rights lines and clearing two camera fields, then saving and re-reading the downloaded file. Every After value below is what the re-read found in the saved file, not what was typed in.",
+      "table": {
+        "head": ["Field", "Before", "After"],
+        "rows": [
+          ["Date taken", "2012-02-22 17:28:30", "2026-06-14 09:41:22"],
+          ["Date digitised", "2012-02-22 17:28:30", "2026-06-14 09:41:22"],
+          ["Creator / artist", "Derrick Coetzee (dcoetzee)", "Riverside Realty Ltd."],
+          ["Copyright notice", "All rights waived under CC0 Waiver", "© 2026 Riverside Realty Ltd."],
+          ["Body serial number", "2105608", "cleared"],
+          ["Software", "Adobe Photoshop CS5.1 Windows", "cleared"]
+        ],
+        "caption": "listing-camera.jpg, saved and re-read by the editor"
+      }
+    },
+    {
+      "id": "one-or-group",
+      "title": "Edit one photo or clear a group",
+      "body": "One photo is free: pick it, change its fields and download it, no account needed. For a group — a shoot, a batch of scans, a folder of client files — drop the whole set in and clear or set the same fields across all of them at once, then download the batch. The free plan takes one file in a batch; a larger batch is a paid plan, and the editor says so when you reach that point."
+    },
+    {
+      "id": "phones-vs-desktops",
+      "title": "Phones vs desktops",
+      "body": "The editor runs in the browser the same way on both. On a phone you pick the photo from your library, change the fields on the same screen and save; nothing uploads either way. Phone photos carry GPS by default, so clearing location matters more on a phone-shot file than on a scan. On a desktop you drag files from a folder, which is the faster way to work through a group, and the field list is easier to scan on a full-size screen. The saved file downloads in the original format on both."
+    },
+    {
+      "id": "edit-in-editor",
+      "title": "Edit it in the editor",
+      "body": "The picture metadata editor below is the tool this page teaches. Drop a photo in, change photo metadata field by field, save and download, and check the re-read."
     }
   ],
   "faq": [
     {
       "question": "Does editing metadata recompress the photo?",
       "answer": "No. The picture is not recompressed. You are changing fields, not the image."
+    },
+    {
+      "question": "Which formats can I edit?",
+      "answer": "JPEG, PNG, WebP and TIFF can be rewritten in the browser. HEIC, AVIF and RAW are read-only here: you can read their fields but write-back is unavailable."
+    },
+    {
+      "question": "Is my original file changed?",
+      "answer": "No. The editor never touches the file you picked. The download is a new copy with the fields you changed; the original stays as it was."
+    },
+    {
+      "question": "Can I clear GPS from a phone photo?",
+      "answer": "Yes. Clear the GPS latitude and longitude fields and save; the re-read confirms both are gone from the downloaded file."
+    },
+    {
+      "question": "Do I need an account to edit one photo?",
+      "answer": "No. One photo is free and needs no account. An account and a paid plan are only for larger batches."
     }
   ]
 }
