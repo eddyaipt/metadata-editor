@@ -61,6 +61,11 @@
       ]
     },
     {
+      "id": "strip-vs-editor",
+      "title": "Strip photo metadata, or edit it with a photo metadata editor",
+      "body": "To strip photo metadata is to clear the fields you do not want and keep the file's pixels: the picture itself, the format and the quality all stay exactly as they were. That is what the [remove metadata from photo](/remove-metadata/) page does — drop the photo in, the fields are read on your device, nothing uploads, you clear the ones you chose, and you download the same file with those fields gone. A photo metadata editor is the right tool instead when the answer is not \"remove\" but \"change\": rewriting a date or a caption so it reads correctly, or adding a copyright notice that was never there. Stripping takes fields out; editing writes values in. The [Metadata Editor](/) does both on the same file, so you can strip the privacy fields and set the copyright notice in one pass."
+    },
+    {
       "id": "proof",
       "title": "Check the download is actually clean",
       "body": "Trust comes from the file, not the promise. After you download, the tool reads that downloaded file back and shows which fields are gone and which remain, side by side with the original. If GPS coordinates and the camera model show as removed in the after column, they are gone from the file you are about to share. If a field you meant to delete still appears, fix it and download again — before anyone else sees the photo. That readback is the check that the remove-metadata-from-photo step actually landed."
@@ -110,6 +115,14 @@
     {
       "question": "How do I remove metadata from photos without uploading them?",
       "answer": "Use the editor on this page or the remover. The file is read and written in your browser. Nothing is uploaded, and you do not need an account for a single photo. To rewrite a chosen field instead of stripping it, use the [guide to editing photo metadata](/how-to-edit-photo-metadata/)."
+    },
+    {
+      "question": "How do I strip photo metadata from a JPEG?",
+      "answer": "Drop the JPEG into the editor. The fields are read on your device — nothing is uploaded — and listed for you. Clear the fields you do not want, then download the same JPEG with those fields gone and the pixels unchanged. Check the before-and-after readback: the tool reads the downloaded file back and shows exactly which fields were removed and which survived, so you know before you send it."
+    },
+    {
+      "question": "Can I remove photo metadata without an account?",
+      "answer": "Yes. One photo at a time is free with no sign-in, and the download carries no watermark — the file you get is the file you send. An account is only part of a paid plan, which covers batch runs over many files, saved field presets and an exportable before-and-after report."
     }
   ]
 }
