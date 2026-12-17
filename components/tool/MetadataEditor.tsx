@@ -839,7 +839,7 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
       void fetch("/api/usage/result", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ n: 1 }),
+        body: JSON.stringify({ n: 1, j: crypto.randomUUID().replace(/-/g, "") }),
         keepalive: true,
       });
     } catch {

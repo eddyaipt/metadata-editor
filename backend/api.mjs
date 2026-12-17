@@ -20,6 +20,7 @@ import {
 import { payStatus, startCheckout, startPortal, confirmCheckout } from "./checkout.mjs";
 import { payWebhook } from "./payments.mjs";
 import { recoverAbandoned, leftOffer, recordFulfilment, recordCheckoutAbandoned } from "./recovery.mjs";
+import { settleTrialTask } from "./trial-task.mjs";
 
 // The plans as the owner's price decision fixes them (mirrors lib/plans.ts;
 // the Worker cannot import the Next app's TypeScript module). Prices mirror
@@ -93,6 +94,7 @@ const SERVER_EVENTS = new Set([
   "first_paid_use",
   "signin_redirect",
   "checkout_started",
+  "trial_task",
 ]);
 
 /** Writes one payment event the Worker's own code observed (never a browser
@@ -262,6 +264,17 @@ export async function handleApi(request, env) {
       )
         .bind(day, n)
         .run();
+      // The trial_task settlement rides on this existing completion ping: it
+      // fires only once a usable edited file has been delivered, so the
+      // server-evidenced outcome is ok. Every measured field (access, cost,
+      // allowance, hit) is derived on the server, never taken from the body,
+      // and a replayed ping for the same job id settles one row only. A
+      // settlement that cannot run never breaks the count the page shows.
+      try {
+        await settleTrialTask(env, request, typeof body.j === "string" ? body.j : "", path);
+      } catch (error) {
+        console.error("trial_task settlement error:", String(error && error.message ? error.message : error));
+      }
       return json({ ok: true });
     } catch {
       return json({ error: "store_failed" }, 500);
