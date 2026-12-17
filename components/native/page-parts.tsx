@@ -38,6 +38,7 @@ export type PageSection = {
   items?: ListEntry[];
   steps?: ListEntry[];
   table?: PageTable;
+  anchors?: string[];
 };
 export type FaqEntry = { question: string; answer: string };
 export type PageBody = {
@@ -275,6 +276,11 @@ export function Section({ section, checkedLabel, after }: { section: PageSection
     <section className="section" id={section.id}>
       {section.title ? (
         <div className="section-head">
+          {/* Alternate anchor names a section is known by: a link to one of
+              these ids lands on the same heading as the section's own id. */}
+          {(section.anchors ?? []).map((alias) => (
+            <span key={alias} id={alias} className="section-anchor" aria-hidden="true" />
+          ))}
           <h2>{section.title}</h2>
         </div>
       ) : null}
