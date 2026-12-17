@@ -2,7 +2,7 @@
   "title": "How to Edit Photo Metadata",
   "description": "Edit photo metadata in your browser: which EXIF, IPTC and XMP fields to change, what to leave, and how to check the rewrite without uploading the file.",
   "h1": "How to edit photo metadata",
-  "heroText": "Editing means rewriting the fields you choose so the downloaded file carries only those, while the original file is not changed. That is not the same job as stripping metadata. If you only want fields removed, use the [guide to removing metadata from photos](/how-to-remove-metadata-from-photos/); this page does not repeat that guide. EXIF, IPTC and XMP can be rewritten in the browser on JPEG, PNG, WebP and TIFF. HEIC, AVIF and RAW are read-only: write-back is unavailable.",
+  "heroText": "Editing means rewriting the fields you choose so the downloaded file carries only those, while the original file is not changed. That is not the same job as stripping metadata. If you only want fields removed, use the [guide to removing metadata from photos](/how-to-remove-metadata-from-photos/); this page does not repeat that guide. If you only want the coordinates gone and the rest of the file kept, [removing GPS data from photos](/remove-gps-from-photos/) is the narrower job. EXIF, IPTC and XMP can be rewritten in the browser on JPEG, PNG, WebP and TIFF. HEIC, AVIF and RAW are read-only: write-back is unavailable.",
   "ctas": [
     {
       "label": "Open the editor",

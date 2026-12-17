@@ -29,6 +29,7 @@ const RELATED: { href: string; label: string }[] = [
   { href: "/remove-metadata/", label: "Remove metadata from a photo: the tool" },
   { href: "/exif-viewer/", label: "EXIF viewer: read a photo's metadata first" },
   { href: "/metadata-standards/", label: "EXIF vs IPTC vs XMP, and C2PA" },
+  { href: "/remove-gps-from-photos/", label: "How to remove GPS data from photos: location only" },
 ];
 
 function RelatedPages() {

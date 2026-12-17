@@ -10,10 +10,11 @@ import CookiesPage from "./CookiesPage.tsx";
 import ExifViewerPage from "./ExifViewerPage.tsx";
 import HowToRemoveMetadataPage from "./HowToRemoveMetadataPage.tsx";
 import HowToEditPhotoMetadataPage from "./HowToEditPhotoMetadataPage.tsx";
-import MetadataStandardsPage from "./MetadataStandardsPage.tsx";
+import RemoveGpsFromPhotosPage from "./RemoveGpsFromPhotosPage.tsx";
 import PricingPage from "./PricingPage.tsx";
 import PrivacyPage from "./PrivacyPage.tsx";
 import RefundPolicyPage from "./RefundPolicyPage.tsx";
+import MetadataStandardsPage from "./MetadataStandardsPage.tsx";
 import RemoveMetadataPage from "./RemoveMetadataPage.tsx";
 import TermsPage from "./TermsPage.tsx";
 
@@ -35,6 +36,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-to-remove-metadata-from-photos/": HowToRemoveMetadataPage,
   "/how-to-edit-photo-metadata/": HowToEditPhotoMetadataPage,
   "/metadata-standards/": MetadataStandardsPage,
+  "/remove-gps-from-photos/": RemoveGpsFromPhotosPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,

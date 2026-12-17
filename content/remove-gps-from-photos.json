@@ -1,0 +1,74 @@
+{
+  "title": "How to Remove GPS Data From Photos (Location) — Metadata Editor",
+  "description": "GPS coordinates in EXIF can pinpoint where a photo was taken. See how to find and delete location data in your browser, then verify it is really gone.",
+  "h1": "How to Remove GPS Data From Photos",
+  "heroText": "Most phones stamp every photo with the coordinates of the spot where you pressed the shutter. Anyone who receives the file can read that spot in seconds — a listing photo, a portfolio image, a picture sent to a stranger. This guide shows how to see what your photo reveals, clear the location fields in your browser without uploading the file anywhere, and then prove the data is actually gone before you hit send.",
+  "ctas": [
+    {
+      "label": "Open your photo in Metadata Editor",
+      "href": "/#editor",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-gps-reveals",
+      "title": "What GPS data in a photo reveals",
+      "body": "Your camera or phone writes GPS coordinates into the EXIF block the moment a photo is taken, without asking. The fields — GPSLatitude, GPSLongitude and their references — describe a position precise enough to drop a pin on a map and identify the building the photo was shot from or of. For a holiday landscape that may not matter. For a photo taken at home, at a client's address, or at a school gate, it is a privacy leak built into the file itself, and it travels with the image wherever you upload or send it. Social platforms usually strip it; direct file transfers by email, chat or marketplace listings do not.",
+      "items": [
+        {
+          "title": "Check your photo first",
+          "body": "Before removing anything, see whether the location is there at all. Drop the photo into the [Metadata Editor](/#editor) and look at the privacy group: if the file carries GPS, the coordinates appear there with their own field names. Photos taken in airplane mode, on cameras without GPS, or already scrubbed by another tool will show nothing — which is a useful answer in itself."
+        }
+      ]
+    },
+    {
+      "id": "clear-gps-fields",
+      "title": "Clearing GPS fields in the browser",
+      "body": "The removal itself is short: the file is read locally in your browser, nothing is uploaded, and no sign-in is asked for. Drag the photo in, find the GPS fields under the privacy group, and clear each one. Save, and you download the same photo in its original format with the location fields gone.",
+      "items": [
+        {
+          "title": "Step 1: Drop in the photo",
+          "body": "Drag the file onto the editor or pick it from your disk. The fields load immediately and are grouped so the GPS entries sit together — you do not have to scroll a raw tag table to find them."
+        },
+        {
+          "title": "Step 2: Clear the GPS fields",
+          "body": "Delete the value in GPSLatitude, GPSLongitude and the GPS latitude and longitude references. If your file shows a GPS timestamp or GPS version field, clear those too so no fragment of the location record survives."
+        },
+        {
+          "title": "Step 3: Save and download",
+          "body": "Save the change and download the file in its original format — the pixels are not recompressed, only the metadata is rewritten. If you also want to write fields such as a copyright notice while you are in the file, the [photo metadata editing guide](/how-to-edit-photo-metadata/) covers that alongside the removal."
+        }
+      ]
+    },
+    {
+      "id": "verify-removal",
+      "title": "Verify the location data is really gone",
+      "body": "A download is not proof. The habit that closes the loop: load the saved file back into the editor and read the fields it now carries. The tool re-reads the bytes it wrote and shows you the file as any other software will see it. You should find no GPSLatitude, no GPSLongitude and no GPS references in the privacy group. What was there before and what remains after sit side by side, so the check is a glance rather than an investigation. This read-back is the same verification the editor runs on every save — you are confirming the write landed, not trusting that it did."
+    },
+    {
+      "id": "one-photo-vs-batch",
+      "title": "One photo or a whole batch",
+      "body": "Single-file GPS removal is free and unlimited in the browser, one photo at a time, and that covers the moment before you send a file out. When the job is a folder of images — a full listing shoot, an event set, a month of client photos — clearing each file by hand stops scaling. The paid tier runs a whole batch in one pass and produces a before-and-after verification report for the set, so you confirm removal across every file at once instead of one download at a time. If you strip location regularly, batching is the difference between a habit you keep and one you abandon."
+    },
+    {
+      "id": "gps-only-vs-all-metadata",
+      "title": "Remove only GPS, or clear all metadata?",
+      "body": "GPS is the sharpest privacy edge, but not the only field a photo carries. EXIF also records the camera and phone model, the date and time, and sometimes the software used; XMP can carry your editing history. Removing only GPS is the right call when you want the file to stay informative — a photo for a portfolio still benefits from camera and date, and a work image may need its copyright fields intact. Clearing all metadata is the stronger move when you want the file to say nothing about you at all — a marketplace photo, a submission to a stranger, anything where origin matters less than privacy. If that is your case, the [remove metadata](/remove-metadata/) page handles the full wipe, EXIF and XMP together, in the same browser flow."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does removing GPS data affect the image itself?",
+      "answer": "No. The pixels are untouched — only the metadata block is rewritten, and the file downloads in its original format without recompression."
+    },
+    {
+      "question": "Which photo formats can have GPS removed?",
+      "answer": "Common formats such as JPEG support metadata write-back here. HEIC, AVIF and RAW files are displayed read-only — the editor shows you their fields, including GPS, but marks write-back as unavailable for those formats."
+    },
+    {
+      "question": "Can I stop my phone from adding GPS in the first place?",
+      "answer": "Yes. Both iOS and Android let you turn off location access for the camera app, which leaves photos with no coordinates to remove. The catch is that it applies to everything you shoot, so most people leave it on and scrub the files that will be shared."
+    }
+  ]
+}
