@@ -318,6 +318,17 @@
       "navLabel": "How to edit",
       "lastModified": "2026-12-12",
       "canonical": "/how-to-edit-photo-metadata/"
+    },
+    {
+      "path": "/remove-gps-from-photos/",
+      "contentKey": "remove-gps-from-photos",
+      "role": "guide",
+      "title": "How to Remove GPS Data From Photos (Location)",
+      "description": "GPS coordinates in EXIF can pinpoint where a photo was taken. See how to find and delete location data in your browser, then verify it is really gone.",
+      "index": true,
+      "navLabel": "Remove GPS",
+      "lastModified": "2026-12-17",
+      "canonical": "/remove-gps-from-photos/"
     }
   ],
   "nav": [
@@ -353,6 +364,10 @@
         {
           "label": "Standards",
           "href": "/metadata-standards/"
+        },
+        {
+          "label": "Remove GPS",
+          "href": "/remove-gps-from-photos/"
         }
       ]
     }
@@ -1885,6 +1900,10 @@
         {
           "label": "Standards",
           "href": "/metadata-standards/"
+        },
+        {
+          "label": "Remove GPS",
+          "href": "/remove-gps-from-photos/"
         }
       ]
     },
