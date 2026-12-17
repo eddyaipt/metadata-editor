@@ -229,6 +229,7 @@ ul,ol{margin:0;padding:0}
 /* ---- page sections ---- */
 .page-prose{padding-block:0}
 .section{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:var(--s-seam);align-items:start;border-top:0}
+.section-anchor{display:block;height:0;scroll-margin-top:16px}
 .section+.section{padding-top:0;margin-top:var(--s-seam)}
 .section-head h2{font-size:var(--t-h2)}
 .section-head .section-note{margin-top:10px;color:var(--muted);font-size:var(--t-small)}
@@ -248,7 +249,7 @@ ul,ol{margin:0;padding:0}
 .step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px}
 .step-num{width:30px;height:30px;border-radius:50%;background:var(--surface-2);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:var(--t-small)}
 .step h3{font-family:var(--font-body);font-size:1rem;font-weight:700}
-.step p{color:var(--muted);font-size:var(--t-small);margin-top:2px}
+.step p{color:var(--muted);font-size:var(--t-small);margin-top:8px}
 .item-cards{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}
 .item-cards li{background:var(--surface);border-radius:var(--r-card);padding:16px}
 .item-cards h3{font-family:var(--font-body);font-size:1rem;font-weight:700}
@@ -256,7 +257,7 @@ ul,ol{margin:0;padding:0}
 /* A long list item reads as a wall when it is one paragraph: when the copy
    marks a break, the first chunk is the point and the rest sits under it. */
 .item-cards .entry-lead,.step .entry-lead{color:var(--text)}
-.item-cards .entry-detail,.step .entry-detail{color:var(--muted);font-size:12px;margin-top:2px}
+.item-cards .entry-detail,.step .entry-detail{color:var(--muted);font-size:12px;margin-top:8px}
 .table-wrap{overflow-x:auto;margin-top:16px;background:var(--surface);border-radius:var(--r-card);padding:4px 14px 10px}
 table{width:100%;border-collapse:collapse;font-size:var(--t-small)}
 caption{text-align:left;padding:10px 0 6px;color:var(--muted);font-size:var(--t-micro)}
@@ -678,24 +679,30 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
    a span that crosses the columns gives the paragraph a line of about 45-75
    characters while the cards themselves stay as they are. */
 .step{grid-template-columns:30px minmax(0,1fr)}
-.step p{grid-column:1 / -1;margin-top:6px}
-@supports (grid-template-columns:subgrid){
-  .step{grid-template-columns:30px minmax(0,1fr)}
-}
 .item-cards li{display:grid;grid-template-columns:minmax(0,1fr)}
 .fig-legend{display:block}
 .fig-legend span{display:flex;margin-bottom:4px}
 @media (min-width:900px){
-  .step-list{grid-template-columns:minmax(0,1fr);gap:14px}
-  .legal-body .item-cards,#fields-by-group > .section-body .item-cards,#about-this-tool .item-cards,#formats-and-limits .item-cards{grid-template-columns:minmax(0,1fr)}
-  /* The "Who uses it" list scans as a label column: each item's bold phrase
-     leads its own left column, the body reads beside it at the same measure,
-     and a rule between rows marks each item as its own point. */
-  #about-this-tool .item-cards{gap:0}
-  #about-this-tool .item-cards li{grid-template-columns:minmax(9.5rem,12rem) minmax(0,1fr);column-gap:clamp(16px,2.5vw,36px);align-items:baseline;padding-left:0}
-  #about-this-tool .item-cards li::before{content:none}
-  #about-this-tool .item-cards li p{margin:0}
-  #about-this-tool .item-cards li+li{margin-top:0;padding-top:10px;border-top:1px solid var(--line)}
+  .step-list{grid-template-columns:minmax(0,1fr);gap:0}
+  /* A step list scans as a row per step: the number and its bold phrase lead
+     the left column, the body reads beside it at the same measure, and a rule
+     between rows marks each step as its own point. */
+  .step{grid-template-columns:30px minmax(9rem,12rem) minmax(0,1fr);column-gap:clamp(14px,2vw,30px);row-gap:10px;align-items:baseline;padding-block:10px}
+  .step+.step{border-top:1px solid var(--line)}
+  .step-text{display:contents}
+  .step h3{grid-column:2}
+  .step p{grid-column:3;margin-top:0}
+  .step .entry-detail{margin-top:0}
+  .legal-body .item-cards,#fields-by-group > .section-body .item-cards,#about-this-tool .item-cards,#formats-and-limits .item-cards,#gps-and-location .item-cards{grid-template-columns:minmax(0,1fr)}
+  /* A long list scans as a label column: each item's bold phrase leads its
+     own left column, the body reads beside it at the same measure, and a rule
+     between rows marks each item as its own point. */
+  #fields-by-group > .section-body .item-cards,#about-this-tool .item-cards,#gps-and-location .item-cards{gap:0}
+  #fields-by-group > .section-body .item-cards li,#about-this-tool .item-cards li,#gps-and-location .item-cards li{grid-template-columns:minmax(9.5rem,12rem) minmax(0,1fr);column-gap:clamp(16px,2.5vw,36px);align-items:baseline;padding-left:0}
+  #fields-by-group > .section-body .item-cards li::before,#about-this-tool .item-cards li::before,#gps-and-location .item-cards li::before{content:none}
+  #fields-by-group > .section-body .item-cards li p,#about-this-tool .item-cards li p,#gps-and-location .item-cards li p{margin:0}
+  #fields-by-group > .section-body .item-cards li p+p,#about-this-tool .item-cards li p+p,#gps-and-location .item-cards li p+p{margin-top:10px}
+  #fields-by-group > .section-body .item-cards li+li,#about-this-tool .item-cards li+li,#gps-and-location .item-cards li+li{margin-top:0;padding-top:10px;border-top:1px solid var(--line)}
   /* A small plan card and the contact list read in one column as rows; beside
      another in a row they were 245-355px wide, under 45 characters a line. */
   .plans,.item-cards,.plan-who,.plan-notes,.price-block .plan{max-width:none}

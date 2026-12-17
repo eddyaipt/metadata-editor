@@ -32,6 +32,7 @@
     },
     {
       "id": "fields-to-change",
+      "anchors": ["which-fields"],
       "title": "Which fields to change: dates, camera, location, copyright",
       "body": "To edit photo metadata well, work through four groups of fields. To edit exif data is mostly the first two groups; location and copyright usually live in EXIF GPS records or IPTC and XMP fields. The picture metadata editor in this site lists every group by name, so you change photo metadata without hunting through a tag dump.",
       "items": [
@@ -106,6 +107,7 @@
     },
     {
       "id": "edit-in-editor",
+      "anchors": ["try-the-editor"],
       "title": "Edit it in the editor",
       "body": "The picture metadata editor below is the tool this page teaches. Drop a photo in, change photo metadata field by field, save and download, and check the re-read."
     }
