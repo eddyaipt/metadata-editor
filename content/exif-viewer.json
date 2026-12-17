@@ -17,6 +17,11 @@
   ],
   "sections": [
     {
+      "id": "what-you-see",
+      "title": "What can an exif data viewer show you",
+      "body": "An exif data viewer shows the hidden record your camera or phone writes into a photo. Open a file and you can read: the exact date and time the shutter fired (DateTimeOriginal); the make and model of the camera and lens (Make, Model, LensModel); the exposure settings behind the shot — shutter speed, aperture, ISO, focal length; the GPS coordinates of where it was taken; and the IPTC and XMP blocks that sit beside EXIF — caption, credit, copyright and the editing software's history (xmpMM:DocumentID, xmpMM:History).\n\nThis viewer reads all of it in your browser: drop a JPG, PNG, WebP, HEIC or TIFF in above and every field appears with its value. Nothing is uploaded, and the file itself is never changed by being read."
+    },
+    {
       "id": "tool",
       "title": "Read EXIF in three steps",
       "body": "The viewer reads the file on your device, so the photo never leaves it and nothing is stored. When a field should change rather than just be read, the same [metadata editor](/) writes the edit back.",
@@ -37,35 +42,43 @@
     },
     {
       "id": "what-exif-holds",
-      "title": "What EXIF holds",
-      "body": "Once you have read what a photo carries, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) shows how to strip exactly the fields you do not want to send, and [how to edit photo metadata](/how-to-edit-photo-metadata/) shows how to rewrite a field instead. EXIF is the technical block a camera writes into the file at the moment of capture. A phone or a DSLR fills it automatically, and photo apps keep adding to it.",
+      "title": "EXIF camera fields, and what each one shows",
+      "body": "EXIF is the technical block a camera writes into the file at the moment of capture. A phone or a DSLR fills it automatically, and photo apps keep adding to it. Each item below is a real EXIF tag, named as the viewer lists it. Once you have read what a photo carries, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) shows how to strip exactly the fields you do not want to send, and [how to edit photo metadata](/how-to-edit-photo-metadata/) shows how to rewrite a field instead.",
       "items": [
         {
-          "title": "Date taken",
-          "body": "When the shutter fired, down to the second, plus the time zone some cameras record."
+          "title": "DateTimeOriginal — date taken",
+          "body": "When the shutter fired, down to the second, plus the time zone some cameras record alongside it (OffsetTimeOriginal)."
         },
         {
-          "title": "Camera and lens",
-          "body": "The make and model that took the photo and, on cameras with interchangeable lenses, the lens used."
+          "title": "Make and Model — camera",
+          "body": "The maker and model of the camera that took the photo, down to the exact device, e.g. an iPhone 15 Pro or a Canon EOS R6."
         },
         {
-          "title": "Exposure settings",
-          "body": "Shutter speed, aperture, ISO and focal length: the settings behind the look of the shot."
+          "title": "LensModel — lens",
+          "body": "The lens the photo was shot with, recorded by cameras with interchangeable lenses."
         },
         {
-          "title": "GPS location",
+          "title": "ExposureTime, FNumber and ISOSpeedRatings — exposure",
+          "body": "Shutter speed, aperture and sensor sensitivity: the settings behind the look of the shot."
+        },
+        {
+          "title": "FocalLength — framing",
+          "body": "The focal length the shot was taken at, with the 35mm equivalent where the camera records it."
+        },
+        {
+          "title": "GPSLatitude and GPSLongitude — location",
           "body": "Coordinates of where the photo was taken, when location services were on. This is the field most people strip first."
         },
         {
-          "title": "Copyright and credits",
+          "title": "Copyright and Artist — credit",
           "body": "Creator, rights line and usage terms, usually written by editing software rather than the camera."
         }
       ]
     },
     {
       "id": "fields-by-group",
-      "title": "Fields the viewer reads, by group",
-      "body": "Photos carry more than one standard, so the viewer groups what it finds by the standard that defines each field.",
+      "title": "IPTC and XMP: the fields that ride beside the EXIF block",
+      "body": "EXIF is not the only record in the file. IPTC holds the publishing fields — caption, credit, keywords — that newsrooms, libraries and agencies write. XMP is Adobe's Extensible Metadata Platform, an RDF/XML block that carries the same descriptive fields plus the editing-software history (xmpMM:DocumentID, xmpMM:History) and the rights statements (xmpRights:WebStatement, xmpRights:UsageTerms). The viewer groups every field it finds under the standard that defines it, and this table shows what each tells you.",
       "table": {
         "caption": "Common photo metadata fields and the standard each belongs to",
         "columns": [
@@ -174,7 +187,7 @@
           },
           {
             "cells": [
-              "Title",
+              "Title (dc:title)",
               "XMP for photos",
               "What the file is about"
             ],
@@ -188,7 +201,7 @@
           },
           {
             "cells": [
-              "Caption",
+              "Caption (dc:description)",
               "XMP for photos",
               "Descriptive text for the image"
             ],
@@ -202,7 +215,7 @@
           },
           {
             "cells": [
-              "Keywords",
+              "Keywords (Iptc4xmpCore:Keywords)",
               "IPTC / XMP",
               "Search and catalogue terms"
             ],
@@ -216,7 +229,7 @@
           },
           {
             "cells": [
-              "Copyright",
+              "Copyright (dc:rights)",
               "IPTC / XMP",
               "Rights line and creator credit"
             ],
