@@ -19,7 +19,7 @@
     {
       "id": "what-you-see",
       "title": "What can an exif data viewer show you",
-      "body": "An exif data viewer shows the hidden record your camera or phone writes into a photo.\n\nThis viewer reads all of it in your browser: drop a JPG, PNG, WebP, HEIC or TIFF in above and every field appears with its value. Nothing is uploaded, and the file itself is never changed by being read.\n\nOpen a file above and you can read:",
+      "body": "An exif data viewer shows the hidden record your camera or phone writes into a photo.\n\nThis viewer reads all of it in your browser: drop a JPG, PNG, WebP, HEIC or TIFF in above and every field appears with its value.\n\n- Nothing is uploaded.\n- The file itself is never changed by being read.\n\nOpen a file above and you can read:",
       "items": [
         {
           "title": "Date and time taken",
@@ -50,7 +50,7 @@
       "steps": [
         {
           "title": "Pick a photo",
-          "body": "Drop in a photo from your computer or phone.\n\nLarge files are fine because the reading happens locally."
+          "body": "Large files are fine because the reading happens locally."
         },
         {
           "title": "Read the record",
