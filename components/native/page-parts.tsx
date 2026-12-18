@@ -89,13 +89,30 @@ export function Paragraphs({ text }: { text?: string }) {
     <>
       {text
         .split(/\n{2,}/)
-        .map((chunk) => chunk.replace(/\s*\n\s*/g, " ").trim())
+        .map((chunk) => chunk.trim())
         .filter(Boolean)
-        .map((chunk, i) => (
-          <p key={i}>
-            <Inline text={chunk} />
-          </p>
-        ))}
+        .map((chunk, i) => {
+          if (isBulletChunk(chunk)) {
+            const items = chunk
+              .split("\n")
+              .map((line) => line.replace(/^\s*-\s*/, "").trim())
+              .filter(Boolean);
+            return (
+              <ul key={i}>
+                {items.map((item, j) => (
+                  <li key={j}>
+                    <Inline text={item} />
+                  </li>
+                ))}
+              </ul>
+            );
+          }
+          return (
+            <p key={i}>
+              <Inline text={chunk.replace(/\s*\n\s*/g, " ").trim()} />
+            </p>
+          );
+        })}
     </>
   );
 }
