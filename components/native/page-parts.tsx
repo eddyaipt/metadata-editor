@@ -216,20 +216,41 @@ function TableBlock({ table, checkedLabel }: { table: PageTable; checkedLabel?: 
 
 // A long list item runs as one paragraph and reads as a wall. When the copy
 // marks a blank line, split it: the first chunk is the point, the rest the
-// detail under it, so each item can be scanned.
-function splitBody(body: string): { lead: string; detail: string } | null {
-  const m = /\n\s*\n/.exec(body);
-  if (!m || m.index === undefined) return null;
-  return { lead: body.slice(0, m.index), detail: body.slice(m.index + m[0].length) };
+// detail under it, and "- " lines become the item's own sub-points, so each
+// item reads as itemized points a visitor can scan.
+function isBulletChunk(chunk: string): boolean {
+  return /^- /.test(chunk) && chunk.split("\n").every((line) => /^- /.test(line.trim()));
+}
+
+function Points({ chunk }: { chunk: string }) {
+  const items = chunk
+    .split("\n")
+    .map((line) => line.replace(/^\s*-\s*/, "").trim())
+    .filter(Boolean);
+  return (
+    <ul className="entry-points">
+      {items.map((item, i) => (
+        <li key={i}><Inline text={item} /></li>
+      ))}
+    </ul>
+  );
 }
 
 function ItemBody({ text }: { text: string }) {
-  const split = splitBody(text);
-  if (!split) return <p><Inline text={text} /></p>;
+  const chunks = text.split(/\n\s*\n/).map((chunk) => chunk.trim()).filter(Boolean);
+  if (chunks.length === 0) return null;
+  if (chunks.length === 1 && !isBulletChunk(chunks[0])) return <p><Inline text={chunks[0]} /></p>;
   return (
     <>
-      <p className="entry-lead"><Inline text={split.lead} /></p>
-      <p className="entry-detail"><Inline text={split.detail} /></p>
+      {chunks.map((chunk, i) =>
+        isBulletChunk(chunk) ? (
+          <Points key={i} chunk={chunk} />
+        ) : i === 0 && chunks.length > 1 ? (
+          <p key={i} className="entry-lead"><Inline text={chunk} /></p>
+        ) : (
+          <p key={i} className="entry-detail"><Inline text={chunk} /></p>
+        ),
+      )}
     </>
   );
 }

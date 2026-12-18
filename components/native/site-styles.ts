@@ -257,7 +257,15 @@ ul,ol{margin:0;padding:0}
 /* A long list item reads as a wall when it is one paragraph: when the copy
    marks a break, the first chunk is the point and the rest sits under it. */
 .item-cards .entry-lead,.step .entry-lead{color:var(--text)}
-.item-cards .entry-detail,.step .entry-detail{color:var(--muted);font-size:12px;margin-top:8px}
+/* the space between an item's point and its detail comes from the spacing
+   scale: at the reading sizes here a 8-10px margin left the two paragraphs
+   nearly touching once the line boxes' leading is subtracted */
+.item-cards .entry-detail,.step .entry-detail{color:var(--muted);font-size:12px;margin-top:var(--space-xs-s)}
+/* the item's own sub-points: the copy's "- " lines render as a compact
+   bulleted list, so a long item reads as itemized points, not a wall */
+.entry-points{list-style:none;display:grid;gap:var(--space-3xs);margin:var(--space-xs-s) 0 0;padding:0}
+.entry-points li{position:relative;padding-left:18px;color:var(--muted);font-size:12px}
+.entry-points li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
 .table-wrap{overflow-x:auto;margin-top:16px;background:var(--surface);border-radius:var(--r-card);padding:4px 14px 10px}
 table{width:100%;border-collapse:collapse;font-size:var(--t-small)}
 caption{text-align:left;padding:10px 0 6px;color:var(--muted);font-size:var(--t-micro)}
@@ -692,16 +700,20 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
   .step-text{display:contents}
   .step h3{grid-column:2}
   .step p{grid-column:3;margin-top:0}
-  .step .entry-detail{margin-top:0}
+  .step .entry-detail,.step .entry-points{grid-column:3;margin-top:var(--space-xs-s)}
   .legal-body .item-cards,#fields-by-group > .section-body .item-cards,#about-this-tool .item-cards,#formats-and-limits .item-cards,#gps-and-location .item-cards{grid-template-columns:minmax(0,1fr)}
   /* A long list scans as a label column: each item's bold phrase leads its
      own left column, the body reads beside it at the same measure, and a rule
      between rows marks each item as its own point. */
   #fields-by-group > .section-body .item-cards,#about-this-tool .item-cards,#gps-and-location .item-cards{gap:0}
-  #fields-by-group > .section-body .item-cards li,#about-this-tool .item-cards li,#gps-and-location .item-cards li{grid-template-columns:minmax(9.5rem,12rem) minmax(0,1fr);column-gap:clamp(16px,2.5vw,36px);align-items:baseline;padding-left:0}
+  #fields-by-group > .section-body .item-cards li,#about-this-tool .item-cards li,#gps-and-location .item-cards li{grid-template-columns:minmax(9.5rem,12rem) minmax(0,1fr);column-gap:clamp(16px,2.5vw,36px);row-gap:0;align-items:baseline;padding-left:0}
+  /* without an explicit column the item's detail paragraph auto-placed into
+     the narrow label column under the title; every body block reads beside it */
+  #fields-by-group > .section-body .item-cards li h3,#about-this-tool .item-cards li h3,#gps-and-location .item-cards li h3{grid-column:1}
+  #fields-by-group > .section-body .item-cards li p,#about-this-tool .item-cards li p,#gps-and-location .item-cards li p,#fields-by-group > .section-body .item-cards li .entry-points,#about-this-tool .item-cards li .entry-points,#gps-and-location .item-cards li .entry-points{grid-column:2}
   #fields-by-group > .section-body .item-cards li::before,#about-this-tool .item-cards li::before,#gps-and-location .item-cards li::before{content:none}
   #fields-by-group > .section-body .item-cards li p,#about-this-tool .item-cards li p,#gps-and-location .item-cards li p{margin:0}
-  #fields-by-group > .section-body .item-cards li p+p,#about-this-tool .item-cards li p+p,#gps-and-location .item-cards li p+p{margin-top:10px}
+  #fields-by-group > .section-body .item-cards li p+p,#about-this-tool .item-cards li p+p,#gps-and-location .item-cards li p+p,#fields-by-group > .section-body .item-cards li .entry-points,#about-this-tool .item-cards li .entry-points,#gps-and-location .item-cards li .entry-points{margin-top:var(--space-xs-s)}
   #fields-by-group > .section-body .item-cards li+li,#about-this-tool .item-cards li+li,#gps-and-location .item-cards li+li{margin-top:0;padding-top:10px;border-top:1px solid var(--line)}
   /* A small plan card and the contact list read in one column as rows; beside
      another in a row they were 245-355px wide, under 45 characters a line. */
