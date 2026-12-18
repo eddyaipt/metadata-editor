@@ -19,7 +19,29 @@
     {
       "id": "what-you-see",
       "title": "What can an exif data viewer show you",
-      "body": "An exif data viewer shows the hidden record your camera or phone writes into a photo. Open a file and you can read: the exact date and time the shutter fired (DateTimeOriginal); the make and model of the camera and lens (Make, Model, LensModel); the exposure settings behind the shot — shutter speed, aperture, ISO, focal length; the GPS coordinates of where it was taken; and the IPTC and XMP blocks that sit beside EXIF — caption, credit, copyright and the editing software's history (xmpMM:DocumentID, xmpMM:History).\n\nThis viewer reads all of it in your browser: drop a JPG, PNG, WebP, HEIC or TIFF in above and every field appears with its value. Nothing is uploaded, and the file itself is never changed by being read."
+      "body": "An exif data viewer shows the hidden record your camera or phone writes into a photo.\n\nThis viewer reads all of it in your browser: drop a JPG, PNG, WebP, HEIC or TIFF in above and every field appears with its value. Nothing is uploaded, and the file itself is never changed by being read.\n\nOpen a file above and you can read:",
+      "items": [
+        {
+          "title": "Date and time taken",
+          "body": "The exact date and time the shutter fired (DateTimeOriginal)."
+        },
+        {
+          "title": "Camera and lens",
+          "body": "The make and model of the camera and lens (Make, Model, LensModel)."
+        },
+        {
+          "title": "Exposure settings",
+          "body": "The exposure settings behind the shot — shutter speed, aperture, ISO, focal length."
+        },
+        {
+          "title": "GPS location",
+          "body": "The GPS coordinates of where it was taken."
+        },
+        {
+          "title": "IPTC and XMP beside EXIF",
+          "body": "Caption, credit, copyright and the editing software's history (xmpMM:DocumentID, xmpMM:History)."
+        }
+      ]
     },
     {
       "id": "tool",
@@ -28,7 +50,7 @@
       "steps": [
         {
           "title": "Pick a photo",
-          "body": "Drop in a JPG, PNG, WebP, HEIC or TIFF from your computer or phone.\n\nLarge files are fine because the reading happens locally."
+          "body": "Drop in a photo from your computer or phone.\n\nLarge files are fine because the reading happens locally."
         },
         {
           "title": "Read the record",
