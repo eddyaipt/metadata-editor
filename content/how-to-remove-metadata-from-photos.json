@@ -61,6 +61,33 @@
       ]
     },
     {
+      "id": "step-by-step",
+      "title": "How to remove metadata from photos (step by step)",
+      "body": "How to remove photo metadata from one file, end to end, in the browser tool above — and how to prove it worked. Every step below is what the editor actually does when you follow it, including the check at the end that reads the downloaded file back.\n\nThe free limit applies to how many photos one batch may hold, not to this flow: one photo per batch is free, as many times as you like, with no account. Nothing in these five steps costs anything or asks you to sign in; what the paid plans add is a larger batch, saved field presets and an exportable report (see the [pricing page](/pricing/)).",
+      "steps": [
+        {
+          "title": "Load the photo into the browser tool",
+          "body": "Drop a JPG, PNG, WebP or TIFF into the editor above. The file is read on your device — nothing uploads, and no sign-in is asked for."
+        },
+        {
+          "title": "See which fields the photo carries",
+          "body": "The editor lists every field it finds with its value: the EXIF GPS coordinates, the camera make and model, the date fields (taken, digitised, modified), plus the IPTC and XMP records editing software added. Reading the list first is how you decide what should leave, instead of stripping blindly."
+        },
+        {
+          "title": "Remove the metadata you chose, or edit a field in place",
+          "body": "Clear a whole group — privacy, provenance, copyright — or tick single fields. To **edit metadata** rather than erase it, rewrite the value instead: correct a date, add a copyright notice. Both happen in the same pass before anything is written."
+        },
+        {
+          "title": "Download the cleaned file",
+          "body": "The download is the same file you brought: same format, same pixels, nothing re-encoded — only the fields changed. That downloaded file is the one you send."
+        },
+        {
+          "title": "Re-upload the downloaded file to verify the fields are gone",
+          "body": "The editor re-reads the downloaded bytes by itself and shows the before/after of what each save changed. For a check you run yourself, drop the downloaded file back into the editor — or into the [EXIF viewer](/exif-viewer/) — and read the field list: the GPS coordinates, camera and dates you removed are gone. If a field you meant to clear still appears, clear it and download again."
+        }
+      ]
+    },
+    {
       "id": "strip-vs-editor",
       "title": "Strip photo metadata, or edit it with a photo metadata editor",
       "body": "To strip photo metadata is to clear the fields you do not want and keep the file's pixels: the picture itself, the format and the quality all stay exactly as they were. That is what the [remove metadata from photo](/remove-metadata/) page does — drop the photo in, the fields are read on your device, nothing uploads, you clear the ones you chose, and you download the same file with those fields gone. A photo metadata editor is the right tool instead when the answer is not \"remove\" but \"change\": rewriting a date or a caption so it reads correctly, or adding a copyright notice that was never there. Stripping takes fields out; editing writes values in. The [Metadata Editor](/) does both on the same file, so you can strip the privacy fields and set the copyright notice in one pass."
