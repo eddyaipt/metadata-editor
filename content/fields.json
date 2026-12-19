@@ -1,0 +1,82 @@
+{
+  "title": "EXIF Tags List & IPTC / XMP Photo Metadata Fields — Metadata Editor",
+  "description": "Complete reference list of the 23 EXIF, IPTC IIM and XMP photo metadata fields supported in Metadata Editor — grouped by privacy, rights and provenance.",
+  "h1": "EXIF Tags List & Photo Metadata Fields",
+  "primaryKeyword": "exif tags list",
+  "heroText": "Every tag this browser tool reads and writes, organized by what it reveals: privacy (GPS, dates, camera serials), rights (copyright, creator, usage terms), and provenance (software and IPTC digest). Exact tag names map directly to EXIF, IPTC IIM and XMP specifications.",
+  "ctas": [
+    {
+      "label": "Open the metadata editor",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Compare EXIF vs IPTC vs XMP",
+      "href": "/metadata-standards/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-fields-map",
+      "title": "How photo metadata tags work across standards",
+      "body": "A single photo often stores the same real-world fact in more than one standard. Writing your copyright notice sets `EXIF IFD0:Copyright`, `IPTC 2:116`, and `XMP dc:rights` together, while clearing camera location deletes `EXIF GPSLatitude`, `GPSLongitude`, `GPSAltitude` and their hemisphere references.\n\nFor canonical tag numbers and byte encodings, consult [ExifTool's EXIF tag definitions](https://exiftool.org/TagNames/EXIF.html), [ExifTool's IPTC tags](https://exiftool.org/TagNames/IPTC.html), and the [IPTC Photo Metadata Standard](https://iptc.org/standards/photo-metadata/iptc-standard/). To read these fields on one of your own photos without modifying anything, drop it into the [EXIF viewer](/exif-viewer/)."
+    },
+    {
+      "id": "privacy-fields",
+      "title": "Privacy fields: GPS coordinates, dates and camera hardware",
+      "body": "The fields below identify where and when a photo was captured or tie a file to a specific physical camera body. All 12 are inspectable in the [EXIF viewer](/exif-viewer/), and 10 privacy/source defaults are pre-checked for removal in the [metadata remover](/remove-metadata/). Need to remove only location? Read the [GPS removal guide](/remove-gps-from-photos/)."
+    },
+    {
+      "id": "rights-fields",
+      "title": "Rights & description fields: copyright, creator and licensing",
+      "body": "These 9 IPTC, EXIF and XMP tags declare ownership, authorship, credit and licensing rules, plus searchable title, description and keyword text. See the [guide to adding copyright to photos](/add-copyright-to-photos/) for copy-ready notice templates."
+    },
+    {
+      "id": "source-fields",
+      "title": "Provenance fields: software history and IPTC digest",
+      "body": "Provenance fields track which application exported or edited the image and preserve consistency between legacy IPTC IIM records and XMP packets (`photoshop:LegacyIPTCDigest`). Clearing `exif.software` strips the application signature (such as Adobe Photoshop or Lightroom)."
+    },
+    {
+      "id": "supported-formats",
+      "title": "Which formats allow writing these EXIF, IPTC and XMP tags",
+      "body": "All reads and writes happen in your browser without uploading the image file."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does one field show multiple tag names like EXIF + IPTC + XMP?",
+      "answer": "Different software reads different metadata containers. Writing a rights field such as Copyright notice updates EXIF IFD0:Copyright, IPTC 2:116 and XMP dc:rights together so older OS file inspectors, stock agencies and modern editors agree."
+    },
+    {
+      "question": "Are sensitive MakerNotes or signed C2PA manifests edited silently?",
+      "answer": "No. Metadata Editor lists explicit EXIF, IPTC and XMP fields and never claims to strip or forge signed C2PA content credentials."
+    },
+    {
+      "question": "Which EXIF tags are removed by default in remover mode?",
+      "answer": "Remover mode pre-selects GPS latitude, GPS longitude, GPS altitude, camera make, camera model, body serial number, software, date taken, date digitised and date modified while leaving copyright and caption fields unchecked unless you choose to clear them."
+    },
+    {
+      "question": "Can I inspect HEIC, AVIF or RAW tags from this list?",
+      "answer": "Yes. The EXIF viewer and editor read EXIF, IPTC and XMP fields inside HEIC, AVIF and camera RAW files on your device as read-only inspection. Direct browser write-back applies to JPEG, PNG, WebP and TIFF."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://meta-data-editor.app/fields/#article",
+        "headline": "EXIF Tags List & Photo Metadata Fields",
+        "description": "Reference directory of the 23 EXIF, IPTC IIM and XMP photo metadata fields read and written by Metadata Editor.",
+        "url": "https://meta-data-editor.app/fields/",
+        "author": {
+          "@id": "https://meta-data-editor.app/#org"
+        },
+        "publisher": {
+          "@id": "https://meta-data-editor.app/#org"
+        }
+      }
+    ]
+  }
+}

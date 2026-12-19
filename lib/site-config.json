@@ -42,7 +42,7 @@
       "copyContractRef": "copy:e69d18332c5be5c2ef7782a0a70ad085e82176cae4308d2da33aa73b8f0ac4c6",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-09"
+      "lastModified": "2026-12-19"
     },
     {
       "path": "/remove-metadata/",
@@ -155,7 +155,7 @@
       "copyContractRef": "copy:e578e1475f6f4db1be581ee3a263b2be8bc1e63c253946b87c24eec07d4c065c",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-08"
+      "lastModified": "2026-12-19"
     },
     {
       "path": "/contact/",
@@ -305,7 +305,7 @@
       "description": "Strip EXIF, GPS and XMP from a photo in your browser, step by step, and verify the result with a real before/after field readout before you share it.",
       "index": true,
       "navLabel": "Remove metadata guide",
-      "lastModified": "2026-12-08",
+      "lastModified": "2026-12-19",
       "canonical": "/how-to-remove-metadata-from-photos/"
     },
     {
@@ -316,7 +316,7 @@
       "description": "Edit photo metadata in your browser: which EXIF, IPTC and XMP fields to change, what to leave, and how to check the rewrite without uploading the file.",
       "index": true,
       "navLabel": "How to edit",
-      "lastModified": "2026-12-12",
+      "lastModified": "2026-12-19",
       "canonical": "/how-to-edit-photo-metadata/"
     },
     {
@@ -327,8 +327,30 @@
       "description": "GPS coordinates in EXIF can pinpoint where a photo was taken. See how to find and delete location data in your browser, then verify it is really gone.",
       "index": true,
       "navLabel": "Remove GPS",
-      "lastModified": "2026-12-17",
+      "lastModified": "2026-12-19",
       "canonical": "/remove-gps-from-photos/"
+    },
+    {
+      "path": "/add-copyright-to-photos/",
+      "contentKey": "add-copyright-to-photos",
+      "role": "guide",
+      "title": "How to Add Copyright to Photos (EXIF, IPTC & XMP) — Metadata Editor",
+      "description": "Add a copyright notice, creator name, credit line and licensing terms inside JPEG, PNG, WebP or TIFF photos in your browser. Zero uploads, verified read-back.",
+      "index": true,
+      "navLabel": "Add copyright",
+      "lastModified": "2026-12-19",
+      "canonical": "/add-copyright-to-photos/"
+    },
+    {
+      "path": "/fields/",
+      "contentKey": "fields",
+      "role": "guide",
+      "title": "EXIF Tags List & IPTC / XMP Photo Metadata Fields — Metadata Editor",
+      "description": "Complete reference list of the 23 EXIF, IPTC IIM and XMP photo metadata fields supported in Metadata Editor — grouped by privacy, rights and provenance.",
+      "index": true,
+      "navLabel": "EXIF tags list",
+      "lastModified": "2026-12-19",
+      "canonical": "/fields/"
     }
   ],
   "nav": [
@@ -368,6 +390,14 @@
         {
           "label": "Remove GPS",
           "href": "/remove-gps-from-photos/"
+        },
+        {
+          "label": "Add copyright",
+          "href": "/add-copyright-to-photos/"
+        },
+        {
+          "label": "EXIF tags list",
+          "href": "/fields/"
         }
       ]
     }
@@ -1904,6 +1934,14 @@
         {
           "label": "Remove GPS",
           "href": "/remove-gps-from-photos/"
+        },
+        {
+          "label": "Add copyright",
+          "href": "/add-copyright-to-photos/"
+        },
+        {
+          "label": "EXIF tags list",
+          "href": "/fields/"
         }
       ]
     },

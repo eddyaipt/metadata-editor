@@ -1,8 +1,8 @@
 {
   "title": "EXIF vs IPTC vs XMP, and C2PA — Metadata Editor",
-  "description": "EXIF, IPTC, XMP and C2PA in plain words: what each photo metadata standard stores, who writes it, and when to edit it or remove it before sharing.",
-  "h1": "Photo metadata standards, explained",
-  "heroText": "A photo can carry up to four kinds of metadata, written by different hands at different moments. EXIF records how the shot was made, IPTC and XMP describe and license it, and C2PA content credentials vouch for where it came from. Knowing which standard holds what tells you exactly which fields to edit for credit, catalogue or privacy — and which to leave alone.",
+  "description": "EXIF vs IPTC vs XMP, and C2PA in plain words: what each photo metadata standard stores, who writes it, and when to edit or remove it before sharing.",
+  "h1": "EXIF vs IPTC vs XMP: Photo Metadata Standards Explained",
+  "heroText": "Understanding EXIF vs IPTC vs XMP comes down to who writes each block and what job it does. EXIF records how the shot was made, IPTC and XMP describe and license it, and C2PA content credentials vouch for where it came from. Knowing how EXIF vs IPTC vs XMP compare tells you which fields to edit for credit, catalogue or privacy — and which to leave alone.",
   "ctas": [
     {
       "label": "View your photo's fields in Metadata Editor",
@@ -13,8 +13,8 @@
   "sections": [
     {
       "id": "answer",
-      "title": "The four standards at a glance",
-      "body": "One photo, four records that mostly do not overlap. The table shows who writes each one and what job it does. Field-by-field detail lives in the [fields hub](/metadata-standards/).",
+      "title": "EXIF vs IPTC vs XMP (and C2PA) at a glance",
+      "body": "When comparing EXIF vs IPTC vs XMP in one photo, notice that their blocks have distinct jobs and overlap mainly on captions and rights. The table shows who writes each one and what job it does. Tag-by-tag detail lives in the [fields hub](/fields/).",
       "table": {
         "caption": "EXIF, IPTC, XMP and C2PA compared",
         "columns": [
@@ -92,17 +92,17 @@
     {
       "id": "exif",
       "title": "EXIF: how the shot was made",
-      "body": "EXIF is written the instant the shutter fires and most owners never touch it. It is also the block with the sharpest privacy edge, because it carries the date taken and often GPS coordinates. Cameras write it; photographers read it to compare settings; investigators read it to check when and where a file was captured. If you share photos publicly, the safe habit is to check EXIF first and strip GPS every time: the [EXIF viewer](/exif-viewer/) reads the whole block in your browser, and the [remove metadata from photo](/remove-metadata/) tool takes out only the fields you pick."
+      "body": "In any EXIF vs IPTC vs XMP breakdown, EXIF is the camera's own record written the instant the shutter fires (defined in [ExifTool's EXIF tag specification](https://exiftool.org/TagNames/EXIF.html)). It is also the block with the sharpest privacy edge, because it carries the date taken and often GPS coordinates.\n\nIf you share photos publicly, check EXIF first and strip GPS every time: the [EXIF viewer](/exif-viewer/) reads the whole block in your browser, and the [remove metadata from photo](/remove-metadata/) tool clears only the fields you pick."
     },
     {
       "id": "iptc",
       "title": "IPTC: description and rights",
-      "body": "IPTC fields were built for newsrooms: a caption that explains the picture, keywords that make it findable, a creator line and a copyright notice that states who may use it. Nothing writes them automatically — a person adds them in editing software, which is why a photo with no IPTC data is normal and a photo with clean IPTC data is a sign someone cared. If you publish or sell images, the copyright field is the one worth filling: it travels inside the file wherever the image goes. This site's editor writes IPTC fields the same way, and the [copyright guide](/metadata-standards/) walks through a rights line that holds up."
+      "body": "Defined by the [IPTC Photo Metadata Standard](https://iptc.org/standards/photo-metadata/iptc-standard/), IPTC fields were built for newsrooms: a caption, keywords, a creator line and a copyright notice. Nothing writes them automatically — a photographer adds them later, so clean IPTC data is what protects attribution when images circulate.\n\nIf you publish or sell images, filling in the copyright field keeps your rights inside the file wherever it goes. Follow the [add copyright to photos guide](/add-copyright-to-photos/) to set creator, copyright notice and licensing terms together."
     },
     {
       "id": "xmp",
       "title": "XMP: the flexible container",
-      "body": "XMP is the newest of the three and the one editing software prefers, because it can hold everything IPTC holds plus edit histories and custom fields. For photos, the same values often exist twice: a caption in IPTC form and the same caption in XMP form. That duplication is not an error — tools write both so older and newer software each find what they expect. When you edit descriptive fields here, the tool writes the container back consistently so the value you set is the value other software reads. When the record should be gone instead of rewritten, the [remove photo metadata](/remove-metadata/) page strips EXIF, GPS and XMP in the browser."
+      "body": "XMP is the newest of the three in EXIF vs IPTC vs XMP workflows and the container editing software prefers, documented in [ExifTool's XMP tag reference](https://exiftool.org/TagNames/XMP.html). Because XMP mirrors IPTC captions and rights while adding custom schemas and edit history, desktop apps write both IPTC and XMP so older and newer programs agree.\n\nWhen you edit descriptive or rights fields in Metadata Editor, both formats stay aligned. When a file should carry no history or camera trace, the [remove photo metadata](/remove-metadata/) tool strips EXIF, GPS and XMP in your browser."
     },
     {
       "id": "iptc-digest-xmp",
@@ -122,7 +122,7 @@
     {
       "id": "iptc-digest-delete-or-rewrite",
       "title": "Delete or rewrite it: first see whether the two descriptions agree",
-      "body": "The decision rests on one question: what's the difference between EXIF and IPTC here? EXIF is the camera's record of the shot; IPTC is the human description and rights line that the digest covers.\n\nIf the IPTC IIM block and the XMP fields say the same thing, the digest is stale only as a number, so rewrite it to the checksum of the current IPTC block — or let the editor clear it and rewrite it from the fields you set.\n\nIf the two descriptions conflict (a newer caption in XMP, an old one in IIM), deleting the digest does not fix the conflict, it removes the evidence. Make the two agree first, then clear or rewrite the digest and save.\n\nIf no IPTC block remains at all, clearing photoshop:LegacyIPTCDigest is the honest state: nothing is left for it to check."
+      "body": "The decision rests on EXIF vs IPTC vs XMP boundaries: EXIF is the camera's record of the shot, while IPTC IIM and XMP mirror human descriptions and rights that the digest covers.\n\nIf the IPTC IIM block and the XMP fields say the same thing, the digest is stale only as a number, so rewrite it to the checksum of the current IPTC block — or let the editor clear it and rewrite it from the fields you set.\n\nIf the two descriptions conflict (a newer caption in XMP, an old one in IIM), deleting the digest does not fix the conflict, it removes the evidence. Make the two agree first, then clear or rewrite the digest and save.\n\nIf no IPTC block remains at all, clearing photoshop:LegacyIPTCDigest is the honest state: nothing is left for it to check."
     },
     {
       "id": "iptc-digest-readback",
@@ -210,12 +210,12 @@
     {
       "id": "c2pa",
       "title": "C2PA: content credentials",
-      "body": "To act on what the standards tell you, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) walks through stripping the fields a photo carries, and [how to edit photo metadata](/how-to-edit-photo-metadata/) covers rewriting the fields you want to keep. C2PA is a newer standard that attaches signed content credentials to a file: what tool created it, what was edited and by whom, including markers for AI generation. Where EXIF can be edited by anyone, C2PA entries are cryptographically signed, so stripping or altering them breaks the chain — that is the point. Today you meet content credentials mostly on files from camera makers and creative tools that adopted the standard, and most photos still carry none. Reading them, when present, is part of judging where an image really came from."
+      "body": "To act on what the standards tell you, the [step-by-step removal guide](/how-to-remove-metadata-from-photos/) walks through stripping private fields, [how to add copyright to photos](/add-copyright-to-photos/) covers writing rights, and [how to edit photo metadata](/how-to-edit-photo-metadata/) explains editing dates and gear.\n\n[C2PA Content Credentials](https://c2pa.org/) attach a cryptographically signed manifest stating which tool created an asset and how it was edited, including AI generation markers. Because altering a signed C2PA file invalidates its cryptographic chain, this editor focuses on standard EXIF vs IPTC vs XMP photo metadata instead of stripping C2PA credentials."
     },
     {
       "id": "faq",
       "title": "Standards questions",
-      "body": "Answers to the questions the table above raises in practice. For field-by-field detail, browse the [fields hub](/metadata-standards/); to edit or strip what you have read, open the [editor](/)."
+      "body": "Answers to the questions the table above raises in practice. For tag-by-tag detail across all 23 fields, browse the [EXIF tags list](/fields/); to edit or strip what you have read, open the [editor](/)."
     }
   ],
   "faq": [

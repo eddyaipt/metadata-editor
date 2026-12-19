@@ -14,7 +14,7 @@
     {
       "id": "what-gps-reveals",
       "title": "What GPS data in a photo reveals",
-      "body": "Your camera or phone writes GPS coordinates into the EXIF block the moment a photo is taken, without asking. The fields — GPSLatitude, GPSLongitude and their references — describe a position precise enough to drop a pin on a map and identify the building the photo was shot from or of. For a holiday landscape that may not matter. For a photo taken at home, at a client's address, or at a school gate, it is a privacy leak built into the file itself, and it travels with the image wherever you upload or send it. Social platforms usually strip it; direct file transfers by email, chat or marketplace listings do not.",
+      "body": "Your camera or phone writes GPS coordinates into the EXIF GPS block ([ExifTool GPS tags](https://exiftool.org/TagNames/GPS.html)) the moment a photo is taken, alongside any city or country tags stored under the [IPTC Photo Metadata Standard](https://iptc.org/standards/photo-metadata/iptc-standard/). `GPSLatitude`, `GPSLongitude` and `GPSAltitude` pinpoint a street address or building.\n\nFor a holiday landscape that may not matter. For a photo taken at home, a client's property, or a school, direct file transfers by email, chat or marketplace listings preserve the leak in full.",
       "items": [
         {
           "title": "Check your photo first",
@@ -37,7 +37,7 @@
         },
         {
           "title": "Step 3: Save and download",
-          "body": "Save the change and download the file in its original format — the pixels are not recompressed, only the metadata is rewritten. If you also want to write fields such as a copyright notice while you are in the file, the [photo metadata editing guide](/how-to-edit-photo-metadata/) covers that alongside the removal."
+          "body": "Save the change and download the file in its original format — pixels are not recompressed. Want to keep or add attribution at the same time? See [how to add copyright to photos](/add-copyright-to-photos/), [how to edit photo metadata](/how-to-edit-photo-metadata/) or the complete [EXIF tags list](/fields/)."
         }
       ]
     },

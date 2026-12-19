@@ -16,6 +16,8 @@ import PrivacyPage from "./PrivacyPage.tsx";
 import RefundPolicyPage from "./RefundPolicyPage.tsx";
 import MetadataStandardsPage from "./MetadataStandardsPage.tsx";
 import RemoveMetadataPage from "./RemoveMetadataPage.tsx";
+import AddCopyrightToPhotosPage from "./AddCopyrightToPhotosPage.tsx";
+import FieldsPage from "./FieldsPage.tsx";
 import TermsPage from "./TermsPage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -30,9 +32,11 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
+  "/add-copyright-to-photos/": AddCopyrightToPhotosPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/exif-viewer/": ExifViewerPage,
+  "/fields/": FieldsPage,
   "/how-to-remove-metadata-from-photos/": HowToRemoveMetadataPage,
   "/how-to-edit-photo-metadata/": HowToEditPhotoMetadataPage,
   "/metadata-standards/": MetadataStandardsPage,

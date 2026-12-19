@@ -20,7 +20,7 @@
     {
       "id": "checklist",
       "title": "What a photo carries before you send it",
-      "body": "Before you remove metadata from a photo, know what the file already holds. A camera writes EXIF: date taken, camera model, lens, shutter, and often GPS coordinates precise enough to place the shot. Editing software adds IPTC (creator, caption, copyright) and XMP (the same facts plus edit history). Some files also carry signed C2PA content credentials. None of that shows in the picture itself. It travels with the file when you email it, attach it, or hand someone the original. To remove metadata from a photo on purpose, you first have to see the record, then decide which parts should not leave with it. The guide to what each standard carries is on the [metadata standards](/metadata-standards/) page."
+      "body": "Before you remove metadata from a photo, know what the file already holds. Cameras write EXIF fields ([ExifTool EXIF specification](https://exiftool.org/TagNames/EXIF.html)): date taken, camera model, lens, shutter, and often GPS coordinates precise enough to place the shot. Editing software adds IPTC ([IPTC Photo Metadata Standard](https://iptc.org/standards/photo-metadata/iptc-standard/)) and XMP records for creator, caption and copyright.\n\nNone of that shows in the picture itself — it travels inside the file when you email it, attach it, or hand someone the original. Read what each standard carries on the [metadata standards](/metadata-standards/) page or browse every tag in the [EXIF tags list](/fields/)."
     },
     {
       "id": "see-it-first",
@@ -100,7 +100,7 @@
     {
       "id": "platforms",
       "title": "Which formats can be written back",
-      "body": "The editor reads and displays HEIC, AVIF and RAW files in full, but it cannot write metadata back into those formats — it says so up front rather than after you have done the work. For write-back, use JPEG, PNG, WebP or TIFF. macOS, Windows and phone galleries can strip location, and sometimes all EXIF, in one tap: quick, but coarse. They typically cannot edit a single IPTC or XMP field, put a copyright notice back, or show you exactly what survived. MP3 audio uses the same editing flow for ID3 tags.",
+      "body": "The editor reads and displays HEIC, AVIF and RAW files in full, but it cannot write metadata back into those formats — it says so up front rather than after you have done the work. For write-back, use JPEG, PNG, WebP or TIFF. macOS, Windows and phone galleries can strip location quickly, yet rarely let you keep or [add copyright to photos](/add-copyright-to-photos/) while deleting private tags. See all 23 supported fields in the [EXIF tags list](/fields/).",
       "items": [
         {
           "title": "Written back",

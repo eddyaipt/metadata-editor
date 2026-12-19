@@ -93,6 +93,8 @@ export default function RemoveMetadataPage({ content, config }: PageRendererProp
                 ) : null}
                 <a className="quiet-link" href="/exif-viewer/">exif data viewer</a>
                 <a className="quiet-link" href="/remove-gps-from-photos/">remove GPS data only</a>
+                <a className="quiet-link" href="/add-copyright-to-photos/">add copyright while stripping</a>
+                <a className="quiet-link" href="/fields/">EXIF tags list</a>
               </div>
             </section>
           ) : null}

@@ -132,17 +132,17 @@ export default function HomePage({ content, config }: PageRendererProps) {
                   </dl>
                 </figure>
               ),
-              "edit-or-clear": (
+              "clear-on-remove-page": (
                 <figure className="tool-aside" aria-label="Edit or clear, decided per field">
                   <figcaption>Two decisions, one screen</figcaption>
                   <dl>
                     <div>
-                      <dt>Edit</dt>
-                      <dd>The field stays, corrected</dd>
+                      <dt>Edit or add rights</dt>
+                      <dd>The field stays, updated</dd>
                     </div>
                     <div>
-                      <dt>Clear</dt>
-                      <dd>The field goes before it travels</dd>
+                      <dt>Clear private fields</dt>
+                      <dd>GPS and serials stripped before download</dd>
                     </div>
                   </dl>
                 </figure>

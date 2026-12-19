@@ -55,8 +55,8 @@ export function pageBody(content: unknown): PageBody {
   return (content ?? {}) as PageBody;
 }
 
-// Copy carries two inline marks: [a link](/a/path/) and **emphasis**.
-const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+// Copy carries inline marks: [a link](/a/path/), **emphasis**, and `code`.
+const TOKEN = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|`([^`]+)`/g;
 
 export function Inline({ text }: { text?: string }): ReactNode {
   if (!text) return null;
@@ -75,6 +75,12 @@ export function Inline({ text }: { text?: string }): ReactNode {
       );
     } else if (m[3]) {
       parts.push(<strong key={`s${m.index}`}>{m[3]}</strong>);
+    } else if (m[4]) {
+      parts.push(
+        <code key={`c${m.index}`} className="tag-code">
+          {m[4]}
+        </code>,
+      );
     }
     last = m.index + m[0].length;
     if (re.lastIndex === m.index) re.lastIndex += 1;

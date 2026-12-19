@@ -19,7 +19,7 @@
     {
       "id": "what-metadata-editor-does",
       "title": "What is a metadata editor? The direct answer",
-      "body": "A metadata editor is a tool that opens the EXIF, IPTC and XMP fields inside a photo, shows what each one holds, and writes your changes back into the same file. This photo metadata editor does the whole job in your browser: it reads and rewrites the fields, you save and download the finished photo, and nothing is uploaded to a server at any step. Edit metadata when a field is wrong and should stay; remove metadata when it should not travel with the photo at all."
+      "body": "A metadata editor opens the EXIF, IPTC and XMP fields inside a photo, shows what each tag holds, and writes your changes back into the same file in your browser — nothing is uploaded at any step.\n\nUse this photo metadata editor for client deliveries, stock submissions, or listing photos when fields are wrong or missing; switch to the [metadata remover](/remove-metadata/) when location and camera traces should be wiped before sharing."
     },
     {
       "id": "sample-before-after",
@@ -76,46 +76,16 @@
     },
     {
       "id": "clear-on-remove-page",
-      "title": "Only want some fields gone? Use the metadata remover",
-      "body": "Editing a caption and stripping a GPS point are different decisions. This page is the metadata editor: change the fields you want to keep. When the job is only to remove metadata — location, camera, serial, the whole privacy set — the [metadata remover](/remove-metadata/) starts from that choice instead of a blank field list. Same browser, same rule: nothing is uploaded.",
+      "title": "View, remove or add copyright in one workflow",
+      "body": "Pick the focused screen that matches what you need: inspect tags first in the read-only [EXIF viewer](/exif-viewer/), strip private fields in one click with the [metadata remover](/remove-metadata/), or follow the [photo editing](/how-to-edit-photo-metadata/) and [copyright](/add-copyright-to-photos/) guides.",
       "items": [
         {
-          "title": "Stay here to rewrite",
-          "body": "Copyright, creator, caption, keywords and a corrected date are edits. Do them here, then download the same format back."
+          "title": "Edit fields or add copyright",
+          "body": "Copyright, creator, caption, keywords and corrected dates are edits you make right here, keeping the original format and pixels intact."
         },
         {
-          "title": "Go to remove metadata to strip",
-          "body": "The remove-metadata page selects the privacy fields first and writes a copy without them."
-        }
-      ]
-    },
-    {
-      "id": "exif-viewer-only",
-      "title": "Only want to look, not change? Use the EXIF viewer",
-      "body": "Some jobs are read-only: check what a photo carries before you send it, or verify what a file still holds after a download. The [EXIF viewer](/exif-viewer/) lists the same EXIF, IPTC and XMP fields this editor writes, with no editing controls and nothing to download.",
-      "items": [
-        {
-          "title": "Read any file",
-          "body": "Drop a photo on the viewer page and every field it carries is listed, read-only."
-        },
-        {
-          "title": "Check before you publish",
-          "body": "See what a recipient would read, before the photo leaves your device."
-        }
-      ]
-    },
-    {
-      "id": "edit-or-clear",
-      "title": "Edit metadata, or clear the whole block",
-      "body": "This metadata editor online does both jobs on one screen.",
-      "items": [
-        {
-          "title": "Change one field",
-          "body": "A wrong date, a missing copyright line or a caption that names the wrong place is an edit. Type the new value, download, and the rest of the file stays as it was. The [how to edit photo metadata](/how-to-edit-photo-metadata/) guide walks through rewriting those fields, and when to leave a signed C2PA manifest alone."
-        },
-        {
-          "title": "Clear a group, or all of it",
-          "body": "GPS, camera serial and lens are the usual remove. Copyright, creator and caption are the usual keep. The [remove photo metadata](/remove-metadata/) page is the shorter path when you want the privacy fields gone and nothing rewritten."
+          "title": "Strip private fields on one pass",
+          "body": "Go to the [remove metadata](/remove-metadata/) preset to pre-select GPS coordinates, dates and camera serials for removal while keeping rights fields untouched."
         }
       ]
     },
@@ -175,7 +145,7 @@
         },
         {
           "title": "Copyright",
-          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information news agencies and image libraries rely on — the fields you set, not remove.\n\nThe [guide to adding copyright fields](/metadata-standards/) walks through it."
+          "body": "IPTC and XMP fields carry the caption, keywords, creator and licence information news agencies and image libraries rely on — browse all [23 EXIF, IPTC and XMP fields](/fields/) or read the [guide to adding copyright to photos](/add-copyright-to-photos/)."
         }
       ]
     },
@@ -248,34 +218,15 @@
     {
       "id": "free-then-paid",
       "title": "One photo is free. A batch is the paid plan.",
-      "body": "The free metadata editor takes one photo at a time: open it, edit metadata or remove metadata, and download, with no sign-up. A batch is where the free tier stops. Pro takes up to 25 files in one run. Studio takes up to 200. The price on each plan is the one the pricing page charges today.",
+      "body": "Single-photo editing stays free with no account: edit metadata or remove metadata on one photo at a time, download without watermarks, and verify the read-back.\n\nPro (25 files/batch) and Studio (200 files/batch) add multi-file runs, saved presets and exportable verification reports (see [pricing](/pricing/)).",
       "items": [
         {
           "title": "What stays free",
-          "body": "One file, every field the format can write, and the before/after check on the download. That is the whole single-photo job, and it does not ask you to pay."
+          "body": "One file, all writable formats, and the full before/after verification diff."
         },
         {
           "title": "Where paying starts",
-          "body": "Drop a second file on the free plan and the editor stops that run and shows the plans. Open the plans, then check out, only if a batch is the job you actually have. Saved presets and a before/after report across many files sit on the same paid plans."
-        }
-      ]
-    },
-    {
-      "id": "about-this-tool",
-      "title": "What this tool is for",
-      "body": "People who publish photos need to control what each file reveals before it leaves their device. That is the whole job, on one screen.",
-      "items": [
-        {
-          "title": "Who uses it",
-          "body": "Freelance photographers on client deliveries, stock contributors before submission, and anyone selling second-hand items online who would rather not publish their home coordinates."
-        },
-        {
-          "title": "Where the work happens",
-          "body": "In your browser: the file is read and written on your own device, and closing the tab leaves nothing behind."
-        },
-        {
-          "title": "What free and paid cover",
-          "body": "Editing a single photo is free, with no sign-up. What a batch adds sits beside the plans above; prices are on the [pricing page](/pricing/)."
+          "body": "Drop multiple photos into one batch when you want Pro or Studio batch processing and presets."
         }
       ]
     },
@@ -370,12 +321,7 @@
     {
       "id": "get-started",
       "title": "Start with your own photo",
-      "body": "One file is all it takes to see what your camera has been recording. Open the editor above, drop a photo in, and download a copy that carries only the fields you kept."
-    },
-    {
-      "id": "back-to-the-editor",
-      "title": "Back to the metadata editor",
-      "body": "The questions above are the usual ones. The work is still the editor at the top of this page: put in your own photo, edit metadata or remove metadata, and download the file."
+      "body": "Open the editor above, drop a photo in, and download a copy carrying only the fields you kept."
     }
   ],
   "faq": [

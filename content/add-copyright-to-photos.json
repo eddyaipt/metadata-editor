@@ -1,0 +1,181 @@
+{
+  "title": "How to Add Copyright to Photos (EXIF, IPTC & XMP) — Metadata Editor",
+  "description": "Add a copyright notice, creator name, credit line and licensing terms inside JPEG, PNG, WebP or TIFF photos in your browser. Zero uploads, verified read-back.",
+  "h1": "How to Add Copyright to Photos",
+  "primaryKeyword": "add copyright to photo",
+  "heroText": "Adding copyright to a photo writes your creator name, copyright notice, credit line and licensing URL directly into the file's EXIF, IPTC and XMP blocks — without touching a single pixel. Unlike visible corner watermarks that can be cropped out, embedded rights metadata stays inside the photo when clients, agencies or archives save the file.",
+  "ctas": [
+    {
+      "label": "Add copyright fields now",
+      "href": "#editor",
+      "primary": true
+    },
+    {
+      "label": "Browse all 23 EXIF & IPTC fields",
+      "href": "/fields/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "why-embedded-copyright",
+      "title": "Why embedded rights metadata beats a visible watermark alone",
+      "body": "A watermark across the corner of an image is easy to crop or blur, and it gets in the way of editorial or client use. Embedded rights metadata writes ownership directly into standardized containers defined by the [IPTC Photo Metadata Standard](https://iptc.org/standards/photo-metadata/iptc-standard/) and documented in [ExifTool's IPTC tag reference](https://exiftool.org/TagNames/IPTC.html).\n\nWhen you save a photo with this editor, your rights values are written across EXIF (`Artist`, `Copyright`), IPTC IIM (`2:80`, `2:110`, `2:116`), and XMP (`dc:creator`, `dc:rights`, `photoshop:Credit`, `xmpRights:UsageTerms`, `xmpRights:WebStatement`) so older desktop browsers, stock workflows and modern DAM tools all read the same owner line.",
+      "items": [
+        {
+          "title": "Creator / artist",
+          "body": "Stores the photographer or studio name (`EXIF Artist`, `IPTC 2:80 By-line`, `XMP dc:creator`) so attribution stays attached to the image."
+        },
+        {
+          "title": "Copyright notice",
+          "body": "Stores the formal rights claim such as \"© 2026 Studio Name. All rights reserved.\" across `EXIF Copyright`, `IPTC 2:116` and `XMP dc:rights`."
+        },
+        {
+          "title": "Credit, usage terms & licence URL",
+          "body": "Fills `photoshop:Credit`, `xmpRights:UsageTerms` and `xmpRights:WebStatement` so buyers or publishers know exactly who to credit and where your licence page lives."
+        }
+      ]
+    },
+    {
+      "id": "copyright-fields-table",
+      "title": "Which metadata fields store copyright in a photo",
+      "body": "Different apps check different metadata blocks. Filling in the editor's **Rights** group updates the matching EXIF, IPTC and XMP tags together instead of leaving half the standards blank.",
+      "table": {
+        "caption": "Copyright and licensing fields written by Metadata Editor (across EXIF, IPTC IIM and XMP)",
+        "columns": [
+          "Editor field",
+          "EXIF / IPTC / XMP tags",
+          "Recommended value example"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Creator / artist",
+              "EXIF IFD0:Artist + IPTC 2:80 + XMP dc:creator",
+              "Jordan Lee"
+            ],
+            "status": "working",
+            "recordKey": "cr-artist",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Copyright notice",
+              "EXIF IFD0:Copyright + IPTC 2:116 + XMP dc:rights",
+              "© 2026 Jordan Lee Studio. All rights reserved."
+            ],
+            "status": "working",
+            "recordKey": "cr-copyright",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Credit line",
+              "IPTC 2:110 + XMP photoshop:Credit",
+              "Jordan Lee / Riverstone Press"
+            ],
+            "status": "working",
+            "recordKey": "cr-credit",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "By-line title",
+              "IPTC 2:85 + XMP photoshop:AuthorsPosition",
+              "Staff Photographer"
+            ],
+            "status": "working",
+            "recordKey": "cr-byline",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Usage terms",
+              "XMP xmpRights:UsageTerms",
+              "Editorial use only with attribution; commercial licensing available."
+            ],
+            "status": "working",
+            "recordKey": "cr-usage",
+            "observedAt": "2026-12-19"
+          },
+          {
+            "cells": [
+              "Rights web page",
+              "XMP xmpRights:WebStatement",
+              "https://example.org/licensing"
+            ],
+            "status": "working",
+            "recordKey": "cr-webstatement",
+            "observedAt": "2026-12-19"
+          }
+        ],
+        "lastCheckedAt": "2026-12-19"
+      }
+    },
+    {
+      "id": "steps",
+      "title": "How to add copyright to a photo in three steps",
+      "body": "Everything runs locally inside your browser tab — nothing is uploaded to a server. Single photos are free without creating an account.",
+      "steps": [
+        {
+          "title": "Open your photo in the browser editor",
+          "body": "Drop a JPEG, PNG, WebP or TIFF photo into the tool below. You can also load one of the sample files first to inspect how its existing rights fields look."
+        },
+        {
+          "title": "Fill in Creator, Copyright notice and Usage terms",
+          "body": "Under the **Rights** group, type your Creator / artist and Copyright notice, and optionally use **+ Add field** for Credit line, By-line title, Usage terms or Rights web page. You can simultaneously clear sensitive GPS fields if you are sharing publicly."
+        },
+        {
+          "title": "Save and confirm the read-back diff",
+          "body": "Download the updated photo in its original format with pixels untouched. The editor immediately re-reads the saved file bytes and shows every written copyright field side by side."
+        }
+      ]
+    },
+    {
+      "id": "add-copyright-editor",
+      "title": "Add copyright metadata to your photo now",
+      "body": "Drop one JPEG, PNG, WebP or TIFF below to add or update copyright fields in place. Need to inspect an incoming photo's rights without editing? Open the read-only [EXIF viewer](/exif-viewer/)."
+    },
+    {
+      "id": "protect-plus-strip",
+      "title": "Pro move: strip GPS while keeping copyright",
+      "body": "Most photographers want opposite actions on two groups of tags before sending a file out: remove location and serial numbers so private details do not leak, while keeping or adding copyright metadata so ownership stays intact. Both happen in the same pass in this editor, or you can compare how each block behaves in the [EXIF vs IPTC vs XMP standards guide](/metadata-standards/) and the full [EXIF and IPTC field directory](/fields/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does adding copyright metadata compress or change my photo?",
+      "answer": "No. Metadata Editor rewrites only the metadata segments inside JPEG, PNG, WebP and TIFF files. The image pixels are not decoded or recompressed, and your file keeps its original quality."
+    },
+    {
+      "question": "Can I remove GPS location and add copyright in the same file?",
+      "answer": "Yes. In the editor below, mark GPS and device serial fields for removal while typing your Creator and Copyright notice in the Rights group, then download one clean file with your rights intact."
+    },
+    {
+      "question": "Which photo formats can save embedded copyright metadata?",
+      "answer": "JPEG, PNG, WebP and TIFF support direct browser write-back of EXIF, IPTC and XMP copyright fields. HEIC, AVIF and camera RAW files can be inspected read-only; export them as JPEG, TIFF or PNG first if you need to embed new copyright metadata."
+    },
+    {
+      "question": "What format should I use for the copyright notice field?",
+      "answer": "A clear notice starts with the copyright symbol or word, the year of first publication, and the rights holder name — for example \"© 2026 Studio Name. All rights reserved.\" Keeping Usage terms concise and linking a Rights web page URL gives agencies an unambiguous contact point."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://meta-data-editor.app/add-copyright-to-photos/#article",
+        "headline": "How to Add Copyright to Photos (EXIF, IPTC & XMP)",
+        "description": "Add a copyright notice, creator name, credit line and licensing terms inside JPEG, PNG, WebP or TIFF photos in your browser.",
+        "url": "https://meta-data-editor.app/add-copyright-to-photos/",
+        "author": {
+          "@id": "https://meta-data-editor.app/#org"
+        },
+        "publisher": {
+          "@id": "https://meta-data-editor.app/#org"
+        }
+      }
+    ]
+  }
+}

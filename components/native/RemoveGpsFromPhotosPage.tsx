@@ -14,7 +14,10 @@ type RemoveGpsFromPhotosPageProps = { config: SiteConfig; content?: unknown };
 // sits beside — the wider removal tool and the editing guide.
 const RELATED: { href: string; label: string }[] = [
   { href: "/remove-metadata/", label: "Remove metadata from a photo: the tool" },
+  { href: "/exif-viewer/", label: "EXIF viewer: inspect GPS coordinates before sharing" },
   { href: "/how-to-edit-photo-metadata/", label: "How to edit photo metadata: the guide" },
+  { href: "/add-copyright-to-photos/", label: "Add copyright to photos while clearing location" },
+  { href: "/fields/", label: "EXIF tags list: all GPS, camera and rights tags" },
 ];
 
 function RelatedPages() {

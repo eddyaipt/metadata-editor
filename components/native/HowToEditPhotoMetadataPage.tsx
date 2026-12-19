@@ -25,6 +25,8 @@ type HowToEditPhotoMetadataPageProps = { config: SiteConfig; content?: unknown }
 
 const RELATED: { href: string; label: string }[] = [
   { href: "/", label: "Metadata Editor: read, change and save the fields" },
+  { href: "/add-copyright-to-photos/", label: "Add copyright to photos: creator, notice and licence terms" },
+  { href: "/fields/", label: "EXIF tags list: all 23 privacy, rights and provenance fields" },
   { href: "/how-to-remove-metadata-from-photos/", label: "How to remove metadata from photos: the step-by-step guide" },
   { href: "/remove-metadata/", label: "Remove metadata from a photo: the tool" },
   { href: "/exif-viewer/", label: "EXIF viewer: read a photo's metadata first" },

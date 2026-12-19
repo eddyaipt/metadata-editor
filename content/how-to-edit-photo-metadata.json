@@ -34,7 +34,7 @@
       "id": "fields-to-change",
       "anchors": ["which-fields"],
       "title": "Which fields to change: dates, camera, location, copyright",
-      "body": "To edit photo metadata well, work through four groups of fields. To edit exif data is mostly the first two groups; location and copyright usually live in EXIF GPS records or IPTC and XMP fields. The picture metadata editor in this site lists every group by name, so you change photo metadata without hunting through a tag dump.",
+      "body": "To edit photo metadata well, work through four groups defined across [ExifTool's EXIF tag index](https://exiftool.org/TagNames/EXIF.html) and the [IPTC Photo Metadata Standard](https://iptc.org/standards/photo-metadata/iptc-standard/). Metadata Editor lists all 23 tags in one readable screen (see the full [EXIF tags list](/fields/)), so you change photo metadata without hunting through raw numbers.",
       "items": [
         {
           "title": "Dates",
@@ -50,14 +50,14 @@
         },
         {
           "title": "Copyright",
-          "body": "Creator, copyright notice and credit are the rights lines. Put the name you want credited into the creator field and a full notice such as © 2026 Studio Name into the copyright notice."
+          "body": "Creator, copyright notice and credit are the rights lines. Put the name you want credited into the creator field and a full notice such as © 2026 Studio Name into the copyright notice — see the [guide to adding copyright to photos](/add-copyright-to-photos/)."
         }
       ]
     },
     {
       "id": "signed-credentials",
       "title": "Credentials you do not edit",
-      "body": "Signed C2PA credentials stay as they are. This page does not teach removing AI source markers or content credentials to pass generated work off as human."
+      "body": "Signed [C2PA Content Credentials](https://c2pa.org/) stay outside standard editing. This page does not teach removing AI source markers or content credentials to pass generated work off as human."
     },
     {
       "id": "steps",

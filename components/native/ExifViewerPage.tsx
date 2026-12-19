@@ -92,6 +92,9 @@ export default function ExifViewerPage({ content, config }: PageRendererProps) {
                 >
                   How to remove metadata from photos: the step-by-step guide
                 </a>
+                <a className="quiet-link" href="/fields/">
+                  EXIF tags list (all 23 fields)
+                </a>
               </div>
             </section>
           ) : null}

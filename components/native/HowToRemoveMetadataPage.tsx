@@ -28,8 +28,11 @@ type HowToRemoveMetadataPageProps = { config: SiteConfig; content?: unknown };
 // their destination, as the site's link rule asks.
 const RELATED: { href: string; label: string }[] = [
   { href: "/remove-metadata/", label: "Remove metadata from a photo: the tool" },
+  { href: "/remove-gps-from-photos/", label: "Remove GPS data from photos: location only" },
   { href: "/how-to-edit-photo-metadata/", label: "How to edit photo metadata" },
+  { href: "/add-copyright-to-photos/", label: "Add copyright to photos: keep rights while clearing EXIF" },
   { href: "/exif-viewer/", label: "EXIF viewer: read a photo's metadata first" },
+  { href: "/fields/", label: "EXIF tags list: every field the tool reads and clears" },
   { href: "/metadata-standards/", label: "EXIF vs IPTC vs XMP, and C2PA" },
 ];
 

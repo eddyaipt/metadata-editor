@@ -83,6 +83,8 @@ function FieldTable() {
 // sits beside. The links name their destination, as the site's link rule asks.
 const RELATED: { href: string; label: string }[] = [
   { href: "/", label: "Metadata Editor: read, change and save the fields" },
+  { href: "/fields/", label: "EXIF tags list: all 23 EXIF, IPTC and XMP fields" },
+  { href: "/add-copyright-to-photos/", label: "Add copyright to photos: write rights and credit metadata" },
   { href: "/exif-viewer/", label: "exif data viewer" },
   { href: "/how-to-remove-metadata-from-photos/", label: "How to remove metadata from photos: the step-by-step guide" },
   { href: "/pricing/", label: "Pricing: what a paid plan adds for whole sets" },
