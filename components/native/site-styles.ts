@@ -90,8 +90,9 @@ ul,ol{margin:0;padding:0}
 .edit-add-field-foot{display:none}
 /* The homepage is the editor: a short masthead, then the tool, with no second
    call to action competing with the drop zone on the first screen. */
-.first-screen .masthead{font-size:clamp(1.75rem,3vw,2.25rem);line-height:1.08;max-width:18ch;margin:0 0 4px}
-.first-screen .lede{margin:0 0 12px;max-width:42ch;color:var(--muted);font-size:1rem;line-height:1.45}
+.first-screen .masthead{font-size:clamp(1.65rem,2.7vw,2.15rem);line-height:1.08;max-width:30ch;margin:0 0 4px}
+.first-screen .lede{margin:0 0 12px;max-width:58ch;color:var(--muted);font-size:1rem;line-height:1.45}
+@media (min-width:900px){.first-screen .dropzone{min-height:clamp(240px,31vh,300px)}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r-ctrl);border:0;font:inherit;font-weight:600;font-size:var(--t-small);line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .12s ease}
 .btn--primary{background:var(--accent);color:var(--ink-on-accent)}
 .btn--primary:hover{background:var(--accent-hover);color:var(--ink-on-accent)}
@@ -586,7 +587,7 @@ td:first-child{color:var(--text);font-weight:500}
 .item-cards h3{font-size:1rem;margin:0}
 .item-cards p{color:var(--muted);font-size:var(--t-small);margin:4px 0 0}
 /* Long tokens wrap instead of widening a column past the screen. */
-h1,h2,h3,p,li,td,th,dd,.page-lede{overflow-wrap:break-word}
+h1,h2,h3,p,li,td,th,dd,a,code,.page-lede{overflow-wrap:anywhere}
 /* Legal pages: a fixed sidebar only where there is room for it. */
 .legal{grid-template-columns:minmax(0,1fr)}
 @media (max-width:720px){.legal{grid-template-columns:minmax(0,1fr)}}
@@ -600,7 +601,8 @@ main p a:not(.btn):not(.chip),main li a:not(.btn):not(.chip),main td a,main th a
 .section{grid-template-columns:minmax(0,1fr)}
 /* one reading column, one measure, centred in the container so no screen
    leaves an empty half beside it (the layout review's half-width column) */
-.section-head,.section-body{max-width:60ch;margin-inline:auto}
+.section-head,.section-body{max-width:60ch;width:100%;min-width:0;margin-inline:auto}
+.section-fig,.prose,.table-wrap{min-width:0;max-width:100%}
 .section-head{margin-bottom:14px}
 .prose li+li,.item-cards li+li{margin-top:10px}
 .item-cards{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}

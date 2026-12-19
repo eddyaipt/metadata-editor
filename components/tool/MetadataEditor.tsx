@@ -137,8 +137,9 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
   const reportFormats = tier.reports;
   const tierName = String(tier.name ?? tier.id);
   const doc = docs[active];
-  const readOnly = !!doc && !doc.facts.writable;
-  const ro = readOnly;
+  const formatReadOnly = !!doc && !doc.facts.writable;
+  const readOnly = formatReadOnly;
+  const ro = variant === "viewer" || formatReadOnly;
 
   useEffect(() => {
     setPresets(loadPresets());
@@ -220,14 +221,27 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
           if (["jpeg", "png", "webp", "tiff", "heic", "avif", "raw"].indexOf(read.facts.format) === -1 || !String(read.facts.mime).startsWith("image/")) {
             throw new Error("not a photo");
           }
+          const presetRemoved =
+            variant === "remove" && read.facts.writable
+              ? FIELDS.filter((f) => {
+                  const kind = /date|time/i.test(f.key)
+                    ? "dates"
+                    : /software/i.test(f.key) || f.group === "source"
+                      ? "source"
+                      : f.group;
+                  return (kind === "privacy" || kind === "dates" || kind === "source") && (read.values[f.key] ?? "") !== "";
+                }).map((f) => f.key)
+              : [];
+          const draft = { ...read.values };
+          for (const key of presetRemoved) draft[key] = "";
           next.push({
             id: `${file.name}-${next.length}`,
             name: file.name,
             bytes: buffer,
             facts: read.facts,
             values: read.values,
-            draft: { ...read.values },
-            removed: [],
+            draft,
+            removed: presetRemoved,
             status: "ready",
             changes: [],
             missing: [],
@@ -254,7 +268,6 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
         setBusy(null);
         return;
       }
-      trackEvent("task_start", { files: next.length });
       setFail(null);
       setBusy(null);
       setDocs((prev) => (append ? [...prev, ...next] : next));
@@ -271,9 +284,14 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
       setReportNote("");
       const first = append ? docs[active] ?? next[0] : next[0];
       setState(first.facts.writable ? "ready" : "readonly");
+      if (variant === "remove" && first.facts.writable && first.removed.length > 0 && skipped === 0) {
+        setActionNote(
+          `${first.removed.length} privacy, date and source field${first.removed.length === 1 ? "" : "s"} marked to remove — keep any you need or click “Save ${first.removed.length} change${first.removed.length === 1 ? "" : "s"}” to download.`,
+        );
+      }
       setStatus(skipped > 0 ? `${skipped} more photo${skipped === 1 ? "" : "s"} were skipped — the ${tierName} plan takes ${limit} file${limit === 1 ? "" : "s"} in one batch.` : "");
     },
-    [active, docs, limit, t, tierName],
+    [active, docs, limit, onFrameState, t, tierName, variant],
   );
 
   const pendingSave = useRef(false);
@@ -860,9 +878,9 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
   );
 
   const viewerDownloadUrl = useMemo(() => {
-    if (!isSignedIn || variant !== "viewer" || !doc) return "";
+    if (variant !== "viewer" || !doc) return "";
     return URL.createObjectURL(new Blob([doc.bytes as unknown as BlobPart], { type: doc.facts.mime || "application/octet-stream" }));
-  }, [isSignedIn, variant, doc]);
+  }, [variant, doc]);
 
   useEffect(
     () => () => {
@@ -1073,7 +1091,7 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (!window.location.hash.includes("editor")) return;
-    const label = document.querySelector<HTMLElement>("#photo-editor .dropzone");
+    const label = document.querySelector<HTMLElement>("#photo-editor .dropzone, #editor .dropzone");
     label?.classList.add("is-arrived");
     const clear = window.setTimeout(() => label?.classList.remove("is-arrived"), 6000);
     label?.focus();
@@ -1220,25 +1238,21 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
               <span className="fact-k">{t.factFile}</span>
               <b>{doc.name}</b>
             </span>
-            {readOnly ? (
+            {formatReadOnly ? (
               <span className="fact fact-dim">
                 <b>{t.factReadOnly}</b>
               </span>
             ) : null}
-            {variant === "viewer" && doc ? (
-              isSignedIn && viewerDownloadUrl ? (
-                <a
-                  className="btn btn--primary"
-                  href={viewerDownloadUrl}
-                  download={doc.name}
-                  onClick={countDownload}
-                  data-shipsite-export="download"
-                >
-                  {t.download}
-                </a>
-              ) : (
-                renderSignInDownloadCta("Sign in to download")
-              )
+            {variant === "viewer" && doc && viewerDownloadUrl ? (
+              <a
+                className="btn btn--primary"
+                href={viewerDownloadUrl}
+                download={doc.name}
+                onClick={countDownload}
+                data-shipsite-export="download"
+              >
+                Download photo
+              </a>
             ) : null}
           </div>
 
@@ -1258,22 +1272,24 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
             </div>
           ) : null}
 
-          <div className="tool-actions">
-            {changeCount > 0 ? (
-              <span className="tool-count tool-count--pending">
-                {formatMessage(changeCount === 1 ? t.clearPending : t.clearPendingPlural, { count: changeCount })}
-              </span>
-            ) : null}
-            <button type="button" className="btn btn--outline" onClick={() => setEraseOpen((v) => !v)} aria-expanded={eraseOpen}>
-              {t.eraseAction}
-            </button>
-            <span className="tool-count">{countText}</span>
-            {changeCount > 0 ? (
-              <button type="button" className="btn btn--quiet" onClick={undoErase}>
-                {t.undoErase}
+          {variant !== "viewer" ? (
+            <div className="tool-actions">
+              {changeCount > 0 ? (
+                <span className="tool-count tool-count--pending">
+                  {formatMessage(changeCount === 1 ? t.clearPending : t.clearPendingPlural, { count: changeCount })}
+                </span>
+              ) : null}
+              <button type="button" className="btn btn--outline" onClick={() => setEraseOpen((v) => !v)} aria-expanded={eraseOpen}>
+                {t.eraseAction}
               </button>
-            ) : null}
-          </div>
+              <span className="tool-count">{countText}</span>
+              {changeCount > 0 ? (
+                <button type="button" className="btn btn--quiet" onClick={undoErase}>
+                  {t.undoErase}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
 
           {eraseOpen ? (
             <div className="erase-panel" role="group" aria-label={t.eraseTitle}>
@@ -1324,15 +1340,17 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
                 onChange={(e) => setFilter(e.target.value)}
               />
             </label>
-            <button
-              type="button"
-              className="btn btn--outline"
-              data-add-field
-              onClick={() => setAddOpen((v) => !v)}
-              aria-expanded={addOpen}
-            >
-              {t.addField}
-            </button>
+            {variant !== "viewer" ? (
+              <button
+                type="button"
+                className="btn btn--outline"
+                data-add-field
+                onClick={() => setAddOpen((v) => !v)}
+                aria-expanded={addOpen}
+              >
+                {t.addField}
+              </button>
+            ) : null}
           </div>
 
           {addOpen ? (
@@ -1383,16 +1401,18 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
                 <header className="field-head">
                   <h3>{group.title}</h3>
                   <span>{group.hint}</span>
-                  <button
-                    type="button"
-                    className="field-group-clear"
-                    data-field-group-clear={group.id}
-                    disabled={ro}
-                    aria-label={`${t.clearGroup}: ${group.title}`}
-                    onClick={() => clearGroup(group)}
-                  >
-                    {t.clearGroup}
-                  </button>
+                  {variant !== "viewer" ? (
+                    <button
+                      type="button"
+                      className="field-group-clear"
+                      data-field-group-clear={group.id}
+                      disabled={ro}
+                      aria-label={`${t.clearGroup}: ${group.title}`}
+                      onClick={() => clearGroup(group)}
+                    >
+                      {t.clearGroup}
+                    </button>
+                  ) : null}
                 </header>
                 {fields.map((f) => {
                   const changed =
@@ -1807,6 +1827,16 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
 
           </div>
 
+          {variant === "viewer" ? (
+            <div className="tool-actions" data-viewer-actions>
+              <a className="btn btn--outline" href="/">
+                Edit fields in Metadata Editor
+              </a>
+              <a className="btn btn--outline" href="/remove-metadata/">
+                Strip metadata in Remover
+              </a>
+            </div>
+          ) : (
           <div className="tool-foot-wrap" data-edit-bar>
             {rangeWarnings.length ? (
               <div className="tool-note field-advisory" role="status" data-range-warning>
@@ -1871,6 +1901,7 @@ export default function MetadataEditor({ t, plan: planProp, variant = "editor", 
               </p>
             ) : null}
           </div>
+          )}
           </div>
           </div>
 

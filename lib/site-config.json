@@ -47,8 +47,8 @@
     {
       "path": "/remove-metadata/",
       "contentKey": "remove-metadata",
-      "title": "Remove Metadata From a Photo — Strip EXIF & GPS Free",
-      "description": "Remove EXIF, GPS and XMP from a photo in your browser and download a clean copy, then read back what remains. Free, nothing is uploaded.",
+      "title": "Metadata Remover — Remove Metadata From Photo Free",
+      "description": "Free online metadata remover to remove metadata from photo files (EXIF, GPS and XMP) in your browser, download a clean copy and verify what remains.",
       "index": true,
       "canonical": "/remove-metadata/",
       "navLabel": "Remove metadata",
@@ -75,8 +75,8 @@
     {
       "path": "/exif-viewer/",
       "contentKey": "exif-viewer",
-      "title": "EXIF Data Viewer — Date, Camera and GPS",
-      "description": "See the EXIF data a photo carries: date taken, camera, lens and GPS, plus IPTC and XMP. Read in your browser. Nothing is uploaded.",
+      "title": "EXIF Viewer — Read Photo EXIF, IPTC & XMP Data Online",
+      "description": "Free online EXIF viewer to read date taken, camera, lens, GPS, IPTC and XMP metadata in your browser. Inspect any photo with nothing uploaded.",
       "index": true,
       "canonical": "/exif-viewer/",
       "navLabel": "EXIF viewer",

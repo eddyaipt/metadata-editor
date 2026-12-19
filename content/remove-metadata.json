@@ -1,8 +1,8 @@
 {
-  "title": "Remove Metadata From Photo — Strip EXIF & GPS Free",
-  "description": "Remove EXIF, GPS and XMP from a photo in your browser and download a clean copy, then read back what remains. Free, nothing is uploaded.",
+  "title": "Metadata Remover — Remove Metadata From Photo Free",
+  "description": "Free online metadata remover to remove metadata from photo files (EXIF, GPS and XMP) in your browser, download a clean copy and verify what remains.",
   "h1": "Remove metadata from a photo",
-  "heroText": "Clear the EXIF, GPS and XMP fields you select, then download a clean copy.",
+  "heroText": "Browser metadata remover: privacy, date and camera fields are pre-selected to strip cleanly before download.",
   "ctas": [
     {
       "label": "Add one photo",
@@ -18,20 +18,20 @@
   "sections": [
     {
       "id": "tool",
-      "title": "The remover",
-      "body": "Same editor, preset for removal. Drop the photo in, review what it carries, select what to clear, download.",
+      "title": "How this metadata remover works",
+      "body": "This metadata remover opens with privacy, date and source groups pre-marked so you can remove metadata from photo files in seconds without leaving your browser.",
       "steps": [
         {
           "title": "Drop the photo in",
-          "body": "The editor lists every field it finds, grouped the same way as on the [home page](/), so a GPS coordinate never hides between copyright lines."
+          "body": "Drop any photo above and privacy, date and camera fields are pre-marked for removal; open the full [metadata editor](/) if you prefer a blank editing slate."
         },
         {
-          "title": "Select what to clear",
-          "body": "Remove everything, or pick groups and single fields. A photo you sell keeps its copyright fields while its location data goes; a family snapshot can lose everything."
+          "title": "Keep or clear any field",
+          "body": "Untick copyright or captions if you want to keep attribution, or click Remove all fields to strip every metadata record from the photo."
         },
         {
           "title": "Download the clean copy",
-          "body": "The remover writes a new file in the original format. Before you publish it, it reads that downloaded file back and shows which fields remain."
+          "body": "Save writes a new copy in the original format and immediately re-reads the downloaded bytes to confirm which fields remain."
         }
       ]
     },
@@ -97,8 +97,8 @@
     },
     {
       "id": "what-gets-removed",
-      "title": "What gets removed",
-      "body": "Three standards carry most of what a photo leaks. Here is what each holds, and who can read it. The [field index](/metadata-standards/) lists them one by one.",
+      "title": "What gets removed when you strip photo metadata",
+      "body": "When you remove metadata from photo files, three standards carry most of what leaks: EXIF camera data, [IPTC Photo Metadata](https://iptc.org/standards/photo-metadata/iptc-standard/) credits and Adobe XMP edit history. See the [field index](/metadata-standards/) for every tag.",
       "items": [
         {
           "title": "EXIF",

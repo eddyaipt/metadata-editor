@@ -48,7 +48,31 @@ export default function ExifViewerPage({ content, config }: PageRendererProps) {
             </div>
           </div>
 
-          <Sections sections={body.sections} checkedLabel={t.lastChecked} />
+          <Sections
+            sections={body.sections}
+            checkedLabel={t.lastChecked}
+            after={{
+              tool: (
+                <figure className="tool-aside" aria-label="Read-only EXIF viewer facts">
+                  <figcaption>Read-only inspection</figcaption>
+                  <dl>
+                    <div>
+                      <dt>Standards read</dt>
+                      <dd>EXIF, IPTC and XMP</dd>
+                    </div>
+                    <div>
+                      <dt>File modified</dt>
+                      <dd>Never — read-only inspection</dd>
+                    </div>
+                    <div>
+                      <dt>Upload</dt>
+                      <dd>None — runs in your browser</dd>
+                    </div>
+                  </dl>
+                </figure>
+              ),
+            }}
+          />
           <Faq title="EXIF viewer questions" entries={body.faq} id="viewer-faq" />
 
           {closing ? (

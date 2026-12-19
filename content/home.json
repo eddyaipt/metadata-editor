@@ -23,16 +23,16 @@
     },
     {
       "id": "sample-before-after",
-      "title": "Before and after: one real photo's fields, read back",
-      "body": "The sample above is a real JPEG with real EXIF, IPTC and XMP. Open it in this free metadata editor and the before column is what the file already carries. The after column is what the same bytes carry once you edit metadata or remove metadata and download. Curious what a photo is already telling other software? The [exif data viewer](/exif-viewer/) lists the same fields for any file, before you edit anything.",
+      "title": "Before and after: real field read-back",
+      "body": "Open any sample above in this free metadata editor to see what the photo holds before editing and what stays after download. To inspect any file read-only first, use the [EXIF viewer](/exif-viewer/).",
       "items": [
         {
           "title": "Before: location, camera and caption",
-          "body": "The sample carries a GPS point, a camera make and model, a date taken, and an IPTC caption. Anyone who receives that file can read them without this image metadata editor."
+          "body": "Reads the real GPS point, camera model, date taken and IPTC caption stored inside the image."
         },
         {
-          "title": "After: only the fields you kept",
-          "body": "Clear the privacy fields, keep the caption, and download. The editor reads the downloaded file back and shows the comparison, so you see the metadata that left your device, not a done message."
+          "title": "After: verified from the download",
+          "body": "Re-reads the exported file bytes and renders a field-by-field diff so you can confirm sensitive tags are gone."
         }
       ]
     },
@@ -58,7 +58,7 @@
     {
       "id": "exif-iptc-xmp",
       "title": "What EXIF, IPTC and XMP each write",
-      "body": "One sentence each, and the [metadata standards guide](/metadata-standards/) holds the full field lists for all three.",
+      "body": "One sentence each. Read the [metadata standards guide](/metadata-standards/) or the [IPTC Photo Metadata Standard](https://iptc.org/standards/photo-metadata/iptc-standard/) for full specifications.",
       "items": [
         {
           "title": "EXIF",
